@@ -1,0 +1,1 @@
+// Gráfico del dashboard principal
