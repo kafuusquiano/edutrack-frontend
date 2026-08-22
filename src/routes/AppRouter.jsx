@@ -9,21 +9,21 @@ import RegisterForm from '../features/auth/components/RegisterForm'
 
 // Estudiante
 import EstudianteDashboard from '../features/estudiante/pages/EstudianteDashboard'
+import HorasPage           from '../features/estudiante/pages/HorasPage'
+import DocumentosPage      from '../features/estudiante/pages/DocumentosPage'
 
 // Empresa
-import EmpresaDashboard from '../features/empresa/pages/EmpresaDashboard'
+import EmpresaDashboard  from '../features/empresa/pages/EmpresaDashboard'
+import PracticantesPage  from '../features/empresa/pages/PracticantesPage'
 
 // Coordinador
 import CoordinadorDashboard from '../features/coordinador/pages/CoordinadorDashboard'
+import ConveniosPage        from '../features/coordinador/pages/ConveniosPage'
 
-// Solicitudes
-import SolicitudesPage from '../features/solicitudes/pages/SolicitudesPage'
-
-// Evaluaciones
+// Compartidas
+import SolicitudesPage  from '../features/solicitudes/pages/SolicitudesPage'
 import EvaluacionesPage from '../features/evaluaciones/pages/EvaluacionesPage'
-
-// Reportes
-import ReportesPage from '../features/reportes/pages/ReportesPage'
+import ReportesPage     from '../features/reportes/pages/ReportesPage'
 
 const AppRouter = () => (
   <BrowserRouter>
@@ -32,7 +32,7 @@ const AppRouter = () => (
       <Route path="/login"    element={<LoginForm />} />
       <Route path="/register" element={<RegisterForm />} />
 
-      {/* Estudiante */}
+      {/* ── ESTUDIANTE ── */}
       <Route path="/estudiante/dashboard" element={
         <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
           <EstudianteDashboard />
@@ -43,16 +43,31 @@ const AppRouter = () => (
           <SolicitudesPage />
         </PrivateRoute>
       }/>
+      <Route path="/estudiante/horas" element={
+        <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
+          <HorasPage />
+        </PrivateRoute>
+      }/>
+      <Route path="/estudiante/documentos" element={
+        <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
+          <DocumentosPage />
+        </PrivateRoute>
+      }/>
       <Route path="/estudiante/evaluaciones" element={
         <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
           <EvaluacionesPage />
         </PrivateRoute>
       }/>
 
-      {/* Empresa */}
+      {/* ── EMPRESA ── */}
       <Route path="/empresa/dashboard" element={
         <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
           <EmpresaDashboard />
+        </PrivateRoute>
+      }/>
+      <Route path="/empresa/practicantes" element={
+        <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
+          <PracticantesPage />
         </PrivateRoute>
       }/>
       <Route path="/empresa/evaluaciones" element={
@@ -61,7 +76,7 @@ const AppRouter = () => (
         </PrivateRoute>
       }/>
 
-      {/* Coordinador */}
+      {/* ── COORDINADOR ── */}
       <Route path="/coordinador/dashboard" element={
         <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
           <CoordinadorDashboard />
@@ -72,15 +87,20 @@ const AppRouter = () => (
           <SolicitudesPage />
         </PrivateRoute>
       }/>
+      <Route path="/coordinador/convenios" element={
+        <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
+          <ConveniosPage />
+        </PrivateRoute>
+      }/>
       <Route path="/coordinador/reportes" element={
         <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
           <ReportesPage />
         </PrivateRoute>
       }/>
 
-      {/* Redirect raíz */}
-      <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      {/* Redirect */}
+      <Route path="/"  element={<Navigate to="/login" replace />} />
+      <Route path="*"  element={<Navigate to="/login" replace />} />
     </Routes>
   </BrowserRouter>
 )
