@@ -25,6 +25,9 @@ import SolicitudesPage  from '../features/solicitudes/pages/SolicitudesPage'
 import EvaluacionesPage from '../features/evaluaciones/pages/EvaluacionesPage'
 import ReportesPage     from '../features/reportes/pages/ReportesPage'
 
+// Notificaciones
+import NotificacionesPage from '../features/notificaciones/pages/NotificacionesPage' 
+
 const AppRouter = () => (
   <BrowserRouter>
     <Routes>
@@ -98,6 +101,23 @@ const AppRouter = () => (
         </PrivateRoute>
       }/>
 
+
+      {/* Notificaciones — todos los roles */}
+      <Route path="/estudiante/notificaciones" element={
+        <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
+          <NotificacionesPage />
+        </PrivateRoute>
+      }/>
+      <Route path="/empresa/notificaciones" element={
+        <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
+          <NotificacionesPage />
+        </PrivateRoute>
+      }/>
+      <Route path="/coordinador/notificaciones" element={
+        <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
+          <NotificacionesPage />
+        </PrivateRoute>
+      }/>
       {/* Redirect */}
       <Route path="/"  element={<Navigate to="/login" replace />} />
       <Route path="*"  element={<Navigate to="/login" replace />} />

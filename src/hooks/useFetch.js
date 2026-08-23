@@ -1,12 +1,12 @@
 // Hook genérico para peticiones HTTP
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 const useFetch = (fetchFn, deps = []) => {
   const [data,    setData]    = useState(null)
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState(null)
 
-  const execute = async () => {
+  const execute = useCallback(async () => {
     setLoading(true)
     setError(null)
     try {
@@ -17,9 +17,9 @@ const useFetch = (fetchFn, deps = []) => {
     } finally {
       setLoading(false)
     }
-  }
+  }, deps)
 
-  useEffect(() => { execute() }, deps)
+  useEffect(() => { execute() }, [execute])
 
   return { data, loading, error, refetch: execute }
 }

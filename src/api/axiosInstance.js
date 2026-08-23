@@ -7,17 +7,25 @@ const axiosInstance = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Adjunta token en cada request
 axiosInstance.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 
-// Si el token expira, redirige al login
 axiosInstance.interceptors.response.use(
   (res) => res,
-  (error) => {
+  async (error) => {
+    // Si la respuesta es blob, convertir el error a texto legible
+    if (error.response?.data instanceof Blob) {
+      const text = await error.response.data.text()
+      try {
+        const json = JSON.parse(text)
+        error.response.data = json
+      } catch {
+        error.response.data = { message: text }
+      }
+    }
     if (error.response?.status === 401) {
       localStorage.removeItem('token')
       localStorage.removeItem('user')

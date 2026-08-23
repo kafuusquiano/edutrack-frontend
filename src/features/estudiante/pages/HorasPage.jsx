@@ -10,7 +10,6 @@ import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
 import { formatDate } from '../../../utils/formatDate'
-import { useState as useS } from 'react'
 
 const HorasPage = () => {
   const { success, error } = useNotification()
@@ -19,7 +18,6 @@ const HorasPage = () => {
   const [form, setForm] = useState({ fecha: '', horas: '', descripcion: '' })
 
   const { data: solicitudes } = useFetch(getMisSolicitudes)
-
   const activa = solicitudes?.find(s =>
     s.estado === 'EN_CURSO' || s.estado === 'APROBADA'
   )
@@ -40,7 +38,7 @@ const HorasPage = () => {
     if (!activa) { error('No tienes una práctica activa'); return }
     setLoading(true)
     try {
-      await registrarHoras({ ...form, solicitudId: activa.id })
+      await registrarHoras({ ...form, horas: Number(form.horas), solicitudId: activa.id })
       success('Horas registradas correctamente')
       setModalOpen(false)
       setForm({ fecha: '', horas: '', descripcion: '' })
@@ -61,20 +59,16 @@ const HorasPage = () => {
   return (
     <MainLayout title="Registro de Horas">
       <div className="space-y-6">
-
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-800">Mis Horas</h2>
             <p className="text-slate-500 text-sm">Registra y controla tus horas de práctica</p>
           </div>
           {activa && (
-            <Button onClick={() => setModalOpen(true)}>
-              + Registrar horas
-            </Button>
+            <Button onClick={() => setModalOpen(true)}>+ Registrar horas</Button>
           )}
         </div>
 
-        {/* Progreso */}
         {activa ? (
           <HorasProgress solicitudId={activa.id} horasRequeridas={480} />
         ) : (
@@ -83,7 +77,6 @@ const HorasPage = () => {
           </div>
         )}
 
-        {/* Tabla */}
         <div className="bg-white rounded-2xl border border-slate-200 p-6">
           <h3 className="font-semibold text-slate-700 mb-4">Historial de registros</h3>
           <Table
@@ -94,30 +87,12 @@ const HorasPage = () => {
           />
         </div>
 
-        {/* Modal */}
-        <Modal
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-          title="Registrar Horas"
-        >
+        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Registrar Horas">
           <form onSubmit={onSubmit} className="space-y-4">
-            <Input
-              label="Fecha"
-              name="fecha"
-              type="date"
-              value={form.fecha}
-              onChange={onChange}
-              required
-            />
-            <Input
-              label="Cantidad de horas"
-              name="horas"
-              type="number"
-              value={form.horas}
-              onChange={onChange}
-              placeholder="Ej: 8"
-              required
-            />
+            <Input label="Fecha" name="fecha" type="date"
+              value={form.fecha} onChange={onChange} required />
+            <Input label="Cantidad de horas" name="horas" type="number"
+              value={form.horas} onChange={onChange} placeholder="Ej: 8" required />
             <div className="flex flex-col gap-1">
               <label className="text-sm font-medium text-slate-600">
                 Descripción <span className="text-red-500">*</span>
@@ -136,7 +111,6 @@ const HorasPage = () => {
             </Button>
           </form>
         </Modal>
-
       </div>
     </MainLayout>
   )
