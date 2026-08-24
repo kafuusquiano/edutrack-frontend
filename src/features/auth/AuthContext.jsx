@@ -10,12 +10,22 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const token = localStorage.getItem('token')
-    if (token) {
+    const savedUser = localStorage.getItem('user')
+
+    if (token && savedUser) {
+      // Cargar usuario desde localStorage inmediatamente (sin esperar al backend)
+      try {
+        setUser(JSON.parse(savedUser))
+      } catch {
+        localStorage.removeItem('user')
+      }
+      // Verificar en background que el token sigue válido
       getMe()
-        .then(res => setUser(res.data))
+        .then(res => setUser(res.data.data))
         .catch(() => {
           localStorage.removeItem('token')
           localStorage.removeItem('user')
+          setUser(null)
         })
         .finally(() => setLoading(false))
     } else {

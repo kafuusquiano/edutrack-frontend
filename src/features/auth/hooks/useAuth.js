@@ -20,11 +20,12 @@ export const useAuth = () => {
     setLoading(true)
     try {
       const res = await loginApi(formData)
-      login(res.data.token, res.data.user)
-      const rol = res.data.user.rol
-      if (rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
-      if (rol === 'EMPRESA')     navigate('/empresa/dashboard')
-      if (rol === 'COORDINADOR') navigate('/coordinador/dashboard')
+      // El backend devuelve { success, message, data: { token, user } }
+      const { token, user } = res.data.data
+      login(token, user)
+      if (user.rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
+      if (user.rol === 'EMPRESA')     navigate('/empresa/dashboard')
+      if (user.rol === 'COORDINADOR') navigate('/coordinador/dashboard')
     } catch (err) {
       setErrors({ general: err.response?.data?.message || 'Credenciales incorrectas' })
     } finally {
