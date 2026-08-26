@@ -1,4 +1,4 @@
-// Página de evaluaciones
+// src/features/evaluaciones/pages/EvaluacionesPage.jsx
 import { useState } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Modal from '../../../components/common/Modal/Modal'
@@ -8,6 +8,7 @@ import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch from '../../../hooks/useFetch'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
+import './EvaluacionesPage.css'
 
 const EvaluacionesPage = () => {
   const { user } = useAuthContext()
@@ -18,10 +19,11 @@ const EvaluacionesPage = () => {
 
   return (
     <MainLayout title="Evaluaciones">
-      <div className="space-y-6">
+      <div className="evaluaciones-page">
+
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Evaluaciones</h2>
-          <p className="text-slate-500 text-sm">
+          <h2 className="evaluaciones-header__title">Evaluaciones</h2>
+          <p className="evaluaciones-header__subtitle">
             {user?.rol === ROLES.EMPRESA
               ? 'Evalúa el desempeño de tus practicantes'
               : 'Evalúa tu experiencia en las empresas'}
@@ -29,24 +31,21 @@ const EvaluacionesPage = () => {
         </div>
 
         {loading ? (
-          <p className="text-slate-400 text-sm">Cargando...</p>
+          <p className="evaluaciones-loading">Cargando...</p>
         ) : finalizadas.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-            <p className="text-4xl mb-3"></p>
-            <p className="text-slate-500 text-sm">
+          <div className="evaluaciones-empty">
+            <span className="evaluaciones-empty__icon">📋</span>
+            <p className="evaluaciones-empty__text">
               No hay prácticas finalizadas pendientes de evaluación.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="evaluaciones-lista">
             {finalizadas.map(s => (
-              <div
-                key={s.id}
-                className="bg-white rounded-xl border border-slate-200 p-5 flex items-center justify-between"
-              >
+              <div key={s.id} className="evaluacion-card">
                 <div>
-                  <p className="font-medium text-slate-800">{s.empresa?.nombre}</p>
-                  <p className="text-sm text-slate-500">Práctica finalizada</p>
+                  <p className="evaluacion-card__nombre">{s.empresa?.nombre}</p>
+                  <p className="evaluacion-card__sub">Práctica finalizada</p>
                 </div>
                 <Button
                   size="sm"
@@ -75,6 +74,7 @@ const EvaluacionesPage = () => {
             />
           )}
         </Modal>
+
       </div>
     </MainLayout>
   )

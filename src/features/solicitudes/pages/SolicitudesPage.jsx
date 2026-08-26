@@ -1,4 +1,4 @@
-// Página de gestión de solicitudes
+// src/features/solicitudes/pages/SolicitudesPage.jsx
 import { useState } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Table from '../../../components/common/Table/Table'
@@ -12,13 +12,14 @@ import useFetch from '../../../hooks/useFetch'
 import { formatDate } from '../../../utils/formatDate'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
+import './SolicitudesPage.css'
 
-const BADGE = {
-  PENDIENTE:  'bg-yellow-100 text-yellow-700',
-  APROBADA:   'bg-blue-100 text-blue-700',
-  EN_CURSO:   'bg-green-100 text-green-700',
-  RECHAZADA:  'bg-red-100 text-red-700',
-  FINALIZADA: 'bg-slate-100 text-slate-600',
+const BADGE_CLASS = {
+  PENDIENTE:  'badge badge--pendiente',
+  APROBADA:   'badge badge--aprobada',
+  EN_CURSO:   'badge badge--en-curso',
+  RECHAZADA:  'badge badge--rechazada',
+  FINALIZADA: 'badge badge--finalizada',
 }
 
 const SolicitudesPage = () => {
@@ -30,34 +31,38 @@ const SolicitudesPage = () => {
   const { data: convenios }                      = useFetch(getConvenios)
 
   const columnas = [
-    { key: 'empresa',     label: 'Empresa',      render: r => r.empresa?.nombre || '—' },
-    { key: 'fechaInicio', label: 'Inicio',        render: r => formatDate(r.fechaInicio) },
-    { key: 'fechaFin',    label: 'Fin',           render: r => formatDate(r.fechaFin) },
-    { key: 'estado',      label: 'Estado',
+    { key: 'empresa',     label: 'Empresa', render: r => r.empresa?.nombre || '—' },
+    { key: 'fechaInicio', label: 'Inicio',  render: r => formatDate(r.fechaInicio) },
+    { key: 'fechaFin',    label: 'Fin',     render: r => formatDate(r.fechaFin) },
+    {
+      key: 'estado',
+      label: 'Estado',
       render: r => (
-        <span className={`text-xs font-semibold px-3 py-1 rounded-full ${BADGE[r.estado]}`}>
+        <span className={BADGE_CLASS[r.estado] || 'badge'}>
           {r.estado}
         </span>
-      )
+      ),
     },
-    { key: 'acciones', label: 'Acciones',
+    {
+      key: 'acciones',
+      label: 'Acciones',
       render: r => (
         <Button size="sm" variant="outline" onClick={() => setDetalle(r)}>
           Ver detalle
         </Button>
-      )
+      ),
     },
   ]
 
   return (
     <MainLayout title="Solicitudes de Práctica">
-      <div className="space-y-6">
+      <div className="solicitudes-page">
 
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-slate-800">Solicitudes</h2>
-            <p className="text-slate-500 text-sm">Gestiona tus solicitudes de prácticas</p>
+        <div className="solicitudes-header">
+          <div className="solicitudes-header__text">
+            <h2 className="solicitudes-header__title">Solicitudes</h2>
+            <p className="solicitudes-header__subtitle">Gestiona tus solicitudes de prácticas</p>
           </div>
           {user?.rol === ROLES.ESTUDIANTE && (
             <Button onClick={() => setModalNueva(true)}>
@@ -94,20 +99,22 @@ const SolicitudesPage = () => {
           size="lg"
         >
           {detalle && (
-            <div className="space-y-4">
+            <div className="solicitud-detalle">
               <EstadoSolicitud estadoActual={detalle.estado} />
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div className="bg-slate-50 rounded-lg p-3">
-                  <p className="text-slate-400 text-xs mb-1">Empresa</p>
-                  <p className="font-medium">{detalle.empresa?.nombre}</p>
+              <div className="solicitud-detalle__grid">
+                <div className="solicitud-detalle__card">
+                  <p className="solicitud-detalle__card-label">Empresa</p>
+                  <p className="solicitud-detalle__card-value">{detalle.empresa?.nombre}</p>
                 </div>
-                <div className="bg-slate-50 rounded-lg p-3">
-                  <p className="text-slate-400 text-xs mb-1">Período</p>
-                  <p className="font-medium">{formatDate(detalle.fechaInicio)} — {formatDate(detalle.fechaFin)}</p>
+                <div className="solicitud-detalle__card">
+                  <p className="solicitud-detalle__card-label">Período</p>
+                  <p className="solicitud-detalle__card-value">
+                    {formatDate(detalle.fechaInicio)} — {formatDate(detalle.fechaFin)}
+                  </p>
                 </div>
-                <div className="bg-slate-50 rounded-lg p-3 col-span-2">
-                  <p className="text-slate-400 text-xs mb-1">Descripción</p>
-                  <p className="font-medium">{detalle.descripcion || '—'}</p>
+                <div className="solicitud-detalle__card solicitud-detalle__card--full">
+                  <p className="solicitud-detalle__card-label">Descripción</p>
+                  <p className="solicitud-detalle__card-value">{detalle.descripcion || '—'}</p>
                 </div>
               </div>
             </div>

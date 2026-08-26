@@ -1,4 +1,3 @@
-// Página principal del coordinador
 import MainLayout from '../../../components/layout/MainLayout'
 import ListaSolicitudes from '../components/ListaSolicitudes'
 import ConveniosPorVencer from '../components/ConveniosPorVencer'
@@ -7,6 +6,14 @@ import DashboardChart from '../../../components/charts/DashboardChart/DashboardC
 import { getSolicitudes } from '../../../api/solicitudApi'
 import { getKPIs } from '../../../api/reporteApi'
 import useFetch from '../../../hooks/useFetch'
+import '../../../assets/styles/dashboard.css'
+
+const KPI_CONFIG = [
+  { key: 'total',      label: 'Solicitudes totales',   icon: '📋', mod: 'blue'   },
+  { key: 'pendientes', label: 'Pendientes de revisar',  icon: '⏳', mod: 'yellow' },
+  { key: 'enCurso',    label: 'Prácticas en curso',     icon: '✅', mod: 'green'  },
+  { key: 'porVencer',  label: 'Convenios por vencer',   icon: '⚠️', mod: 'red'    },
+]
 
 const CoordinadorDashboard = () => {
   const { data: solicitudes, loading, refetch } = useFetch(getSolicitudes)
@@ -21,20 +28,15 @@ const CoordinadorDashboard = () => {
 
   return (
     <MainLayout title="Panel Coordinador">
-      <div className="space-y-6">
+      <div className="page">
 
         {/* KPIs */}
-        <div className="grid grid-cols-4 gap-4">
-          {[
-            { label: 'Solicitudes totales',  value: kpis?.total        || 0, icon: '📋', color: 'bg-blue-50   border-blue-200'   },
-            { label: 'Pendientes de revisar',value: kpis?.pendientes   || 0, icon: '⏳', color: 'bg-yellow-50 border-yellow-200' },
-            { label: 'Prácticas en curso',   value: kpis?.enCurso      || 0, icon: '✅', color: 'bg-green-50  border-green-200'  },
-            { label: 'Convenios por vencer', value: kpis?.porVencer    || 0, icon: '⚠️', color: 'bg-red-50    border-red-200'    },
-          ].map(k => (
-            <div key={k.label} className={`rounded-xl border p-4 ${k.color}`}>
-              <p className="text-2xl mb-1">{k.icon}</p>
-              <p className="text-3xl font-bold text-slate-800">{k.value}</p>
-              <p className="text-xs text-slate-500 mt-1">{k.label}</p>
+        <div className="kpi-grid kpi-grid--4">
+          {KPI_CONFIG.map(k => (
+            <div key={k.key} className={`kpi-card kpi-card--${k.mod}`}>
+              <p className="kpi-card__icon">{k.icon}</p>
+              <p className="kpi-card__value">{kpis?.[k.key] || 0}</p>
+              <p className="kpi-card__label">{k.label}</p>
             </div>
           ))}
         </div>
@@ -43,14 +45,16 @@ const CoordinadorDashboard = () => {
         <DashboardChart data={chartData} title="Estado de Solicitudes" />
 
         {/* Alertas */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="alert-grid">
           <ConveniosPorVencer />
-          <EstudiantesRiesgo  />
+          <EstudiantesRiesgo />
         </div>
 
         {/* Tabla solicitudes recientes */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
-          <h3 className="font-semibold text-slate-700 mb-4">Solicitudes recientes</h3>
+        <div className="panel">
+          <div className="panel__header">
+            <h3 className="panel__title">Solicitudes recientes</h3>
+          </div>
           <ListaSolicitudes
             solicitudes={solicitudes?.slice(0, 5)}
             loading={loading}

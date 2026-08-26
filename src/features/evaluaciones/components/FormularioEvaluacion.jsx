@@ -1,26 +1,29 @@
-// Formulario de evaluación bidireccional
+// src/features/evaluaciones/components/FormularioEvaluacion.jsx
 import { useState } from 'react'
 import { createEvaluacion } from '../../../api/evaluacionApi'
 import { useNotification } from '../../../context/NotificationContext'
 import Button from '../../../components/common/Button/Button'
+import './FormularioEvaluacion.css'
 
 const CRITERIOS = [
-  { key: 'puntualidad',    label: 'Puntualidad'     },
-  { key: 'responsabilidad', label: 'Responsabilidad' },
-  { key: 'trabajo_equipo', label: 'Trabajo en equipo'},
-  { key: 'conocimientos',  label: 'Conocimientos'   },
-  { key: 'comunicacion',   label: 'Comunicación'     },
+  { key: 'puntualidad',     label: 'Puntualidad'      },
+  { key: 'responsabilidad', label: 'Responsabilidad'  },
+  { key: 'trabajo_equipo',  label: 'Trabajo en equipo' },
+  { key: 'conocimientos',   label: 'Conocimientos'    },
+  { key: 'comunicacion',    label: 'Comunicación'      },
 ]
 
 const Estrellas = ({ value, onChange }) => (
-  <div className="flex gap-1">
-    {[1,2,3,4,5].map(n => (
+  <div className="estrellas">
+    {[1, 2, 3, 4, 5].map(n => (
       <button
         key={n}
         type="button"
         onClick={() => onChange(n)}
-        className={`text-2xl transition ${n <= value ? 'text-yellow-400' : 'text-slate-200'}`}
-      >★</button>
+        className={`estrella-btn ${n <= value ? 'estrella-btn--activa' : ''}`}
+      >
+        ★
+      </button>
     ))}
   </div>
 )
@@ -50,10 +53,10 @@ const FormularioEvaluacion = ({ solicitudId, tipo, onSuccess }) => {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="evaluacion-form">
       {CRITERIOS.map(c => (
-        <div key={c.key} className="flex items-center justify-between">
-          <p className="text-sm font-medium text-slate-700">{c.label}</p>
+        <div key={c.key} className="evaluacion-criterio">
+          <p className="evaluacion-criterio__label">{c.label}</p>
           <Estrellas
             value={puntajes[c.key]}
             onChange={val => setPuntajes(prev => ({ ...prev, [c.key]: val }))}
@@ -61,14 +64,14 @@ const FormularioEvaluacion = ({ solicitudId, tipo, onSuccess }) => {
         </div>
       ))}
 
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-slate-600">Comentario</label>
+      <div className="evaluacion-comentario">
+        <label className="evaluacion-comentario__label">Comentario</label>
         <textarea
           value={comentario}
           onChange={e => setComentario(e.target.value)}
           rows={3}
           placeholder="Escribe un comentario sobre el desempeño..."
-          className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+          className="evaluacion-comentario__textarea"
         />
       </div>
 

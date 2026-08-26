@@ -1,47 +1,104 @@
 // Componente Navbar
+import { useState, useRef, useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Bell, ChevronDown, LogOut, User } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
 import { contarNoLeidas } from '../../../api/notificacionApi'
 import useFetch from '../../../hooks/useFetch'
-import { Link } from 'react-router-dom'
+import './Navbar.css'
+
+const NOTIF_ROUTE = {
+  ESTUDIANTE:  '/estudiante/notificaciones',
+  EMPRESA:     '/empresa/notificaciones',
+  COORDINADOR: '/coordinador/notificaciones',
+}
+const PERFIL_ROUTE = {
+  ESTUDIANTE:  '/estudiante/perfil',
+  EMPRESA:     '/empresa/perfil',
+  COORDINADOR: '/coordinador/perfil',
+}
 
 const Navbar = ({ title = 'EduTrack' }) => {
-  const { user }   = useAuthContext()
-  const { logout } = useAuth()
+  const { user }        = useAuthContext()
+  const { logout }      = useAuth()
+  const navigate        = useNavigate()
+  const [open, setOpen] = useState(false)
+  const menuRef         = useRef(null)
 
   const { data: noLeidas } = useFetch(contarNoLeidas)
   const count = noLeidas || 0
 
-  const notifRoute = user?.rol === 'ESTUDIANTE'  ? '/estudiante/notificaciones'
-                   : user?.rol === 'EMPRESA'      ? '/empresa/notificaciones'
-                   : '/coordinador/notificaciones'
+  const initials = user?.nombre
+    ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
+    : '?'
+
+  useEffect(() => {
+    const handler = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  const handleLogout = () => { logout(); navigate('/login') }
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
-      <h2 className="text-slate-700 font-semibold text-lg">{title}</h2>
+    <header className="navbar">
+      <h2 className="navbar__title">{title}</h2>
 
-      <div className="flex items-center gap-5">
+      <div className="navbar__actions">
+
         {/* Notificaciones */}
-        <Link to={notifRoute} className="relative">
-          <span className="text-xl">🔔</span>
+        <Link to={NOTIF_ROUTE[user?.rol] || '#'} className="navbar__notif">
+          <Bell size={18} />
           {count > 0 && (
-            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs
-              rounded-full w-4 h-4 flex items-center justify-center font-bold">
-              {count > 9 ? '9+' : count}
-            </span>
+            <span className="navbar__badge">{count > 9 ? '9+' : count}</span>
           )}
         </Link>
 
-        <span className="text-sm text-slate-500">
-          Hola, <span className="font-medium text-slate-700">{user?.nombre}</span>
-        </span>
+        {/* Menú usuario */}
+        <div className="navbar__user" ref={menuRef}>
+          <button
+            className="navbar__user-btn"
+            onClick={() => setOpen(o => !o)}
+          >
+            <div className="navbar__avatar">{initials}</div>
+            <span className="navbar__user-name">
+              {user?.nombre?.split(' ')[0]}
+            </span>
+            <ChevronDown
+              size={14}
+              className={`navbar__chevron${open ? ' open' : ''}`}
+            />
+          </button>
 
-        <button
-          onClick={logout}
-          className="text-sm text-red-500 hover:text-red-700 font-medium transition"
-        >
-          Cerrar sesión
-        </button>
+          {open && (
+            <div className="navbar__dropdown">
+              <div className="navbar__dropdown-header">
+                <div className="navbar__dropdown-nombre">{user?.nombre}</div>
+                <div className="navbar__dropdown-email">{user?.email}</div>
+              </div>
+
+              <Link
+                to={PERFIL_ROUTE[user?.rol] || '#'}
+                className="navbar__dropdown-item"
+                onClick={() => setOpen(false)}
+              >
+                <User size={14} />
+                Mi perfil
+              </Link>
+
+              <button
+                className="navbar__dropdown-item danger"
+                onClick={handleLogout}
+              >
+                <LogOut size={14} />
+                Cerrar sesión
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   )

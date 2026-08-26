@@ -1,0 +1,80 @@
+/* =============================================
+   EvaluacionesPage.css
+   ============================================= */
+
+.evaluaciones-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Header ─────────────────────────────────── */
+.evaluaciones-header__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--clr-slate-800);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.evaluaciones-header__subtitle {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-500);
+  margin: 0;
+}
+
+/* ── Estados vacíos / carga ──────────────────── */
+.evaluaciones-loading {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-400);
+}
+
+.evaluaciones-empty {
+  background: #fff;
+  border: 1px solid var(--clr-slate-200, #e2e8f0);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-12, 3rem);
+  text-align: center;
+}
+
+.evaluaciones-empty__icon {
+  font-size: 2.25rem;
+  margin-bottom: var(--space-3);
+  display: block;
+}
+
+.evaluaciones-empty__text {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-500);
+  margin: 0;
+}
+
+/* ── Lista de prácticas ──────────────────────── */
+.evaluaciones-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ── Tarjeta individual ──────────────────────── */
+.evaluacion-card {
+  background: #fff;
+  border: 1px solid var(--clr-slate-200, #e2e8f0);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.evaluacion-card__nombre {
+  font-weight: 500;
+  color: var(--clr-slate-800);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.evaluacion-card__sub {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-500);
+  margin: 0;
+}

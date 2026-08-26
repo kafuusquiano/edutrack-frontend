@@ -1,8 +1,9 @@
-// Subida de archivos a Cloudinary
+// src/features/solicitudes/components/SubidaDocumentos.jsx
 import { useState } from 'react'
 import { subirDocumento } from '../../../api/documentoApi'
 import { useNotification } from '../../../context/NotificationContext'
 import Button from '../../../components/common/Button/Button'
+import './SubidaDocumentos.css'
 
 const TIPOS = ['CARTA_PRESENTACION', 'CONVENIO', 'INFORME_FINAL', 'OTRO']
 
@@ -23,7 +24,8 @@ const SubidaDocumentos = ({ solicitudId, onSuccess }) => {
     try {
       await subirDocumento(fd)
       success('Documento subido correctamente')
-      setFile(null); setTipo('')
+      setFile(null)
+      setTipo('')
       onSuccess?.()
     } catch {
       error('Error al subir el documento')
@@ -33,30 +35,35 @@ const SubidaDocumentos = ({ solicitudId, onSuccess }) => {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-slate-600">Tipo de documento</label>
+    <form onSubmit={onSubmit} className="subida-form">
+
+      {/* Tipo de documento */}
+      <div className="subida-field">
+        <label className="subida-field__label">Tipo de documento</label>
         <select
           value={tipo}
           onChange={e => setTipo(e.target.value)}
-          className="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-400"
+          className="subida-field__select"
         >
           <option value="">Selecciona un tipo</option>
-          {TIPOS.map(t => <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>)}
+          {TIPOS.map(t => (
+            <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>
+          ))}
         </select>
       </div>
 
-      <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center">
+      {/* Dropzone */}
+      <div className="subida-dropzone">
         <input
           type="file"
           accept=".pdf,.jpg,.png"
           onChange={e => setFile(e.target.files[0])}
-          className="hidden"
+          className="subida-dropzone__input"
           id="file-upload"
         />
-        <label htmlFor="file-upload" className="cursor-pointer">
-          <div className="text-3xl mb-2">📎</div>
-          <p className="text-sm text-slate-500">
+        <label htmlFor="file-upload" className="subida-dropzone__label">
+          <span className="subida-dropzone__icon">📎</span>
+          <p className={`subida-dropzone__text ${file ? 'subida-dropzone__text--archivo' : ''}`}>
             {file ? file.name : 'Haz clic para seleccionar un archivo (PDF, JPG, PNG)'}
           </p>
         </label>
@@ -65,6 +72,7 @@ const SubidaDocumentos = ({ solicitudId, onSuccess }) => {
       <Button type="submit" fullWidth disabled={loading}>
         {loading ? 'Subiendo...' : 'Subir documento'}
       </Button>
+
     </form>
   )
 }

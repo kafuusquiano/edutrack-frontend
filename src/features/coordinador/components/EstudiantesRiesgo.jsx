@@ -1,34 +1,45 @@
-// Estudiantes en riesgo de no completar horas
+import { AlertOctagon } from 'lucide-react'
 import { getEstudiantesRiesgo } from '../../../api/reporteApi'
 import useFetch from '../../../hooks/useFetch'
+import '../../../assets/styles/dashboard.css'
 
 const EstudiantesRiesgo = () => {
   const { data, loading } = useFetch(getEstudiantesRiesgo)
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6">
-      <h3 className="font-semibold text-slate-700 mb-4 flex items-center gap-2">
-         Estudiantes en riesgo
-      </h3>
-      {loading ? <p className="text-sm text-slate-400">Cargando...</p> :
-        data?.length === 0 ? <p className="text-sm text-slate-400 text-center py-4">Sin estudiantes en riesgo </p> :
-        <div className="space-y-3">
-          {data?.map(e => (
-            <div key={e.id} className="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
-              <div>
-                <p className="text-sm font-medium text-slate-800">{e.nombre}</p>
-                <p className="text-xs text-slate-400">{e.horasAcumuladas} / {e.horasRequeridas} hrs</p>
+    <div className="panel">
+      <div className="panel__header">
+        <h3 className="panel__title" style={{ display:'flex', alignItems:'center', gap:'.4rem' }}>
+          <AlertOctagon size={16} style={{ color:'var(--color-danger)' }} />
+          Estudiantes en riesgo
+        </h3>
+      </div>
+
+      {loading ? (
+        <p className="loading-text">Cargando...</p>
+      ) : !data?.length ? (
+        <p className="loading-text" style={{ textAlign:'center', padding:'1.5rem 0' }}>
+          Sin estudiantes en riesgo ✅
+        </p>
+      ) : (
+        <div className="alert-list">
+          {data.map(e => {
+            const pct = Math.min((e.horasAcumuladas / e.horasRequeridas) * 100, 100)
+            return (
+              <div key={e.id} className="alert-item">
+                <div>
+                  <p className="alert-item__name">{e.nombre}</p>
+                  <p className="alert-item__sub">{e.horasAcumuladas} / {e.horasRequeridas} hrs</p>
+                </div>
+                <div className="progress-bar" style={{ width:'6rem' }}>
+                  <div className="progress-bar__fill progress-bar__fill--red"
+                    style={{ width:`${pct}%`, background:'var(--color-danger)' }} />
+                </div>
               </div>
-              <div className="w-24 bg-slate-100 rounded-full h-2">
-                <div
-                  className="h-2 rounded-full bg-red-400"
-                  style={{ width: `${Math.min((e.horasAcumuladas / e.horasRequeridas) * 100, 100)}%` }}
-                />
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
-      }
+      )}
     </div>
   )
 }

@@ -1,16 +1,18 @@
 import Sidebar from './Sidebar/Sidebar'
 import Navbar  from './Navbar/Navbar'
-import Footer  from './Footer/Footer'
+import './MainLayout.css'
 
 const MainLayout = ({ children, title }) => (
-  <div className="flex min-h-screen bg-slate-50">
+  <div className="layout">
     <Sidebar />
-    <div className="flex-1 flex flex-col">
+    <div className="layout__body">
       <Navbar title={title} />
-      <main className="flex-1 p-6 overflow-y-auto">
+      <main className="layout__main">
         {children}
       </main>
-      <Footer />
+      <footer className="layout__footer">
+        © 2026 EduTrack — Sistema de Gestión de Prácticas Preprofesionales · UTP
+      </footer>
     </div>
   </div>
 )

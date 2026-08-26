@@ -11,7 +11,7 @@ const useFetch = (fetchFn, deps = []) => {
     setError(null)
     try {
       const res = await fetchFn()
-      setData(res.data)
+      setData(res.data?.data ?? res.data)  // ← única línea que cambia
     } catch (err) {
       setError(err.response?.data?.message || 'Error al cargar datos')
     } finally {

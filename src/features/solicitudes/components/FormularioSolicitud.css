@@ -1,0 +1,77 @@
+/* =============================================
+   FormularioSolicitud.css
+   ============================================= */
+
+.solicitud-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ── Campo genérico (label + control) ────────── */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-field__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--clr-slate-600);
+}
+
+.form-field__required {
+  color: #ef4444;
+}
+
+/* ── Select ──────────────────────────────────── */
+.form-field__select {
+  width: 100%;
+  border: 1px solid var(--clr-slate-300, #cbd5e1);
+  border-radius: var(--radius-lg);
+  padding: 0.625rem var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--clr-slate-800);
+  background: #fff;
+  outline: none;
+  transition: box-shadow var(--transition), border-color var(--transition);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.form-field__select:focus {
+  border-color: var(--clr-primary, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ── Textarea ────────────────────────────────── */
+.form-field__textarea {
+  width: 100%;
+  border: 1px solid var(--clr-slate-300, #cbd5e1);
+  border-radius: var(--radius-lg);
+  padding: 0.625rem var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--clr-slate-800);
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  transition: box-shadow var(--transition), border-color var(--transition);
+  box-sizing: border-box;
+}
+
+.form-field__textarea::placeholder {
+  color: var(--clr-slate-400);
+}
+
+.form-field__textarea:focus {
+  border-color: var(--clr-primary, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ── Grid fechas ─────────────────────────────── */
+.solicitud-form__fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}

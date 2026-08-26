@@ -1,0 +1,84 @@
+/* =============================================
+   SubidaDocumentos.css
+   ============================================= */
+
+.subida-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ── Campo select (reutiliza .form-field de FormularioSolicitud
+      o puedes duplicar aquí si los CSS van separados) ── */
+.subida-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.subida-field__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--clr-slate-600);
+}
+
+.subida-field__select {
+  width: 100%;
+  border: 1px solid var(--clr-slate-300, #cbd5e1);
+  border-radius: var(--radius-lg);
+  padding: 0.625rem var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--clr-slate-800);
+  background: #fff;
+  outline: none;
+  transition: box-shadow var(--transition), border-color var(--transition);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.subida-field__select:focus {
+  border-color: var(--clr-primary, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ── Zona drag & drop ────────────────────────── */
+.subida-dropzone {
+  border: 2px dashed var(--clr-slate-300, #cbd5e1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6, 1.5rem);
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition);
+  cursor: pointer;
+}
+
+.subida-dropzone:hover {
+  border-color: var(--clr-primary, #3b82f6);
+  background: #eff6ff;
+}
+
+/* Input de archivo oculto */
+.subida-dropzone__input {
+  display: none;
+}
+
+.subida-dropzone__label {
+  cursor: pointer;
+  display: block;
+}
+
+.subida-dropzone__icon {
+  font-size: 1.875rem;
+  margin-bottom: var(--space-2);
+  display: block;
+}
+
+.subida-dropzone__text {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-500);
+  margin: 0;
+}
+
+.subida-dropzone__text--archivo {
+  color: var(--clr-primary, #3b82f6);
+  font-weight: 500;
+}

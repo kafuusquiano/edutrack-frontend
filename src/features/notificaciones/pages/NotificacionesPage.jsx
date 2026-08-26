@@ -1,3 +1,4 @@
+// src/features/notificaciones/pages/NotificacionesPage.jsx
 import { useState } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Button from '../../../components/common/Button/Button'
@@ -8,11 +9,12 @@ import {
 } from '../../../api/notificacionApi'
 import useFetch from '../../../hooks/useFetch'
 import { formatDateTime } from '../../../utils/formatDate'
+import './NotificacionesPage.css'
 
-const TIPO_COLOR = {
-  INFO:   'bg-blue-50   border-blue-200   text-blue-700',
-  ALERTA: 'bg-yellow-50 border-yellow-200 text-yellow-700',
-  EXITO:  'bg-green-50  border-green-200  text-green-700',
+const TIPO_BADGE = {
+  INFO:   'notif-badge notif-badge--info',
+  ALERTA: 'notif-badge notif-badge--alerta',
+  EXITO:  'notif-badge notif-badge--exito',
 }
 
 const NotificacionesPage = () => {
@@ -35,12 +37,12 @@ const NotificacionesPage = () => {
 
   return (
     <MainLayout title="Notificaciones">
-      <div className="space-y-6">
+      <div className="notificaciones-page">
 
-        <div className="flex items-center justify-between">
+        <div className="notificaciones-header">
           <div>
-            <h2 className="text-xl font-bold text-slate-800">Notificaciones</h2>
-            <p className="text-slate-500 text-sm">
+            <h2 className="notificaciones-header__title">Notificaciones</h2>
+            <p className="notificaciones-header__sub">
               {noLeidas > 0 ? `${noLeidas} sin leer` : 'Todo al día ✅'}
             </p>
           </div>
@@ -57,38 +59,32 @@ const NotificacionesPage = () => {
         </div>
 
         {loading ? (
-          <p className="text-slate-400 text-sm">Cargando...</p>
+          <p className="notificaciones-loading">Cargando...</p>
         ) : notificaciones?.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-            <p className="text-4xl mb-3">🔔</p>
-            <p className="text-slate-400 text-sm">No tienes notificaciones aún.</p>
+          <div className="notificaciones-empty">
+            <span className="notificaciones-empty__icon">🔔</span>
+            <p className="notificaciones-empty__text">No tienes notificaciones aún.</p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="notificaciones-lista">
             {notificaciones?.map(n => (
               <div
                 key={n.id}
-                className={`bg-white rounded-xl border p-5 transition
-                  ${!n.leida ? 'border-blue-200 shadow-sm' : 'border-slate-100'}`}
+                className={`notif-card ${!n.leida ? 'notif-card--no-leida' : ''}`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <p className={`font-semibold text-sm ${!n.leida ? 'text-slate-800' : 'text-slate-500'}`}>
+                <div className="notif-card__inner">
+                  <div className="notif-card__body">
+                    <div className="notif-card__meta">
+                      <p className={`notif-card__titulo ${!n.leida ? 'notif-card__titulo--no-leida' : ''}`}>
                         {n.titulo}
                       </p>
-                      {!n.leida && (
-                        <span className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0" />
-                      )}
-                      <span className={`text-xs px-2 py-0.5 rounded-full border
-                        ${TIPO_COLOR[n.tipo] || TIPO_COLOR.INFO}`}>
+                      {!n.leida && <span className="notif-card__punto" />}
+                      <span className={TIPO_BADGE[n.tipo] || TIPO_BADGE.INFO}>
                         {n.tipo || 'INFO'}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-600">{n.mensaje}</p>
-                    <p className="text-xs text-slate-400 mt-2">
-                      {formatDateTime(n.creadoEn)}
-                    </p>
+                    <p className="notif-card__mensaje">{n.mensaje}</p>
+                    <p className="notif-card__fecha">{formatDateTime(n.creadoEn)}</p>
                   </div>
                   {!n.leida && (
                     <Button
@@ -104,6 +100,7 @@ const NotificacionesPage = () => {
             ))}
           </div>
         )}
+
       </div>
     </MainLayout>
   )

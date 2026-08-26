@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PlusCircle, Trash2 } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Table from '../../../components/common/Table/Table'
 import Modal from '../../../components/common/Modal/Modal'
@@ -8,22 +9,17 @@ import { getConvenios, createConvenio, deleteConvenio } from '../../../api/conve
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
 import { formatDate, diasRestantes } from '../../../utils/formatDate'
+import '../../../assets/styles/dashboard.css'
 
 const ConveniosPage = () => {
   const { success, error } = useNotification()
   const [modalOpen, setModalOpen] = useState(false)
   const [loading,   setLoading]   = useState(false)
-  const [form, setForm] = useState({
-    empresaId:   '',
-    descripcion: '',
-    fechaInicio: '',
-    fechaFin:    '',
-  })
+  const [form, setForm] = useState({ empresaId:'', descripcion:'', fechaInicio:'', fechaFin:'' })
 
   const { data: convenios, loading: loadC, refetch } = useFetch(getConvenios)
 
-  const onChange = (e) =>
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
+  const onChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -35,24 +31,16 @@ const ConveniosPage = () => {
       await createConvenio(form)
       success('Convenio creado correctamente')
       setModalOpen(false)
-      setForm({ empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' })
+      setForm({ empresaId:'', descripcion:'', fechaInicio:'', fechaFin:'' })
       refetch()
-    } catch {
-      error('Error al crear el convenio')
-    } finally {
-      setLoading(false)
-    }
+    } catch { error('Error al crear el convenio') }
+    finally  { setLoading(false) }
   }
 
   const handleEliminar = async (id) => {
     if (!window.confirm('¿Eliminar este convenio?')) return
-    try {
-      await deleteConvenio(id)
-      success('Convenio eliminado')
-      refetch()
-    } catch {
-      error('Error al eliminar')
-    }
+    try { await deleteConvenio(id); success('Convenio eliminado'); refetch() }
+    catch { error('Error al eliminar') }
   }
 
   const columnas = [
@@ -60,60 +48,56 @@ const ConveniosPage = () => {
     { key: 'descripcion', label: 'Descripción', render: r => r.descripcion     || '—' },
     { key: 'fechaInicio', label: 'Inicio',      render: r => formatDate(r.fechaInicio) },
     { key: 'fechaFin',    label: 'Vencimiento', render: r => formatDate(r.fechaFin)    },
-    { key: 'estado',      label: 'Estado',
+    { key: 'estado', label: 'Estado',
       render: r => {
-        const dias  = diasRestantes(r.fechaFin)
-        const color = dias <= 0 ? 'bg-red-100 text-red-700' :
-                      dias <= 30 ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-green-100 text-green-700'
-        const label = dias <= 0 ? 'VENCIDO' : dias <= 30 ? `${dias}d` : 'VIGENTE'
-        return (
-          <span className={`text-xs font-semibold px-3 py-1 rounded-full ${color}`}>
-            {label}
-          </span>
-        )
+        const dias = diasRestantes(r.fechaFin)
+        const mod  = dias <= 0 ? 'red' : dias <= 30 ? 'yellow' : 'green'
+        const txt  = dias <= 0 ? 'VENCIDO' : dias <= 30 ? `${dias}d` : 'VIGENTE'
+        return <span className={`badge badge--${mod}`}>{txt}</span>
       }
     },
     { key: 'acciones', label: 'Acciones',
       render: r => (
         <Button size="sm" variant="danger" onClick={() => handleEliminar(r.id)}>
-          Eliminar
+          <Trash2 size={13} style={{ marginRight:'.25rem' }} /> Eliminar
         </Button>
       )
     },
   ]
 
+  const resumen = [
+    { label:'Total convenios',       value: convenios?.length || 0,                                    icon:'🤝', mod:'blue'   },
+    { label:'Vigentes',              value: convenios?.filter(c => diasRestantes(c.fechaFin) > 30).length  || 0, icon:'✅', mod:'green'  },
+    { label:'Por vencer / vencidos', value: convenios?.filter(c => diasRestantes(c.fechaFin) <= 30).length || 0, icon:'⚠️', mod:'yellow' },
+  ]
+
   return (
     <MainLayout title="Gestión de Convenios">
-      <div className="space-y-6">
+      <div className="page">
 
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-slate-800">Convenios</h2>
-            <p className="text-slate-500 text-sm">Administra los convenios con empresas</p>
+        <div className="page-header">
+          <div className="page-header__info">
+            <h2 className="page-header__title">Convenios</h2>
+            <p className="page-header__sub">Administra los convenios con empresas</p>
           </div>
           <Button onClick={() => setModalOpen(true)}>
-            + Nuevo convenio
+            <PlusCircle size={15} style={{ marginRight:'.4rem' }} /> Nuevo convenio
           </Button>
         </div>
 
         {/* Resumen */}
-        <div className="grid grid-cols-3 gap-4">
-          {[
-            { label: 'Total convenios',    value: convenios?.length || 0,                                                                    icon: '🤝', color: 'bg-blue-50   border-blue-200'   },
-            { label: 'Vigentes',           value: convenios?.filter(c => diasRestantes(c.fechaFin) > 30).length  || 0,                       icon: '✅', color: 'bg-green-50  border-green-200'  },
-            { label: 'Por vencer / vencidos', value: convenios?.filter(c => diasRestantes(c.fechaFin) <= 30).length || 0,                    icon: '⚠️', color: 'bg-yellow-50 border-yellow-200' },
-          ].map(k => (
-            <div key={k.label} className={`rounded-xl border p-4 ${k.color}`}>
-              <p className="text-2xl mb-1">{k.icon}</p>
-              <p className="text-2xl font-bold text-slate-800">{k.value}</p>
-              <p className="text-xs text-slate-500">{k.label}</p>
+        <div className="kpi-grid kpi-grid--3">
+          {resumen.map(k => (
+            <div key={k.label} className={`kpi-card kpi-card--${k.mod}`}>
+              <p className="kpi-card__icon">{k.icon}</p>
+              <p className="kpi-card__value">{k.value}</p>
+              <p className="kpi-card__label">{k.label}</p>
             </div>
           ))}
         </div>
 
         {/* Tabla */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+        <div className="panel">
           <Table
             columns={columnas}
             data={convenios || []}
@@ -122,38 +106,16 @@ const ConveniosPage = () => {
           />
         </div>
 
-        {/* Modal nuevo convenio */}
-        <Modal
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-          title="Nuevo Convenio"
-        >
-          <form onSubmit={onSubmit} className="space-y-4">
-            <Input
-              label="Descripción del convenio"
-              name="descripcion"
-              value={form.descripcion}
-              onChange={onChange}
-              placeholder="Ej: Convenio marco de prácticas 2026"
-              required
-            />
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Fecha inicio"
-                name="fechaInicio"
-                type="date"
-                value={form.fechaInicio}
-                onChange={onChange}
-                required
-              />
-              <Input
-                label="Fecha fin"
-                name="fechaFin"
-                type="date"
-                value={form.fechaFin}
-                onChange={onChange}
-                required
-              />
+        {/* Modal */}
+        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Nuevo Convenio">
+          <form onSubmit={onSubmit} style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
+            <Input label="Descripción del convenio" name="descripcion" value={form.descripcion}
+              onChange={onChange} placeholder="Ej: Convenio marco de prácticas 2026" required />
+            <div className="form-grid-2">
+              <Input label="Fecha inicio" name="fechaInicio" type="date"
+                value={form.fechaInicio} onChange={onChange} required />
+              <Input label="Fecha fin" name="fechaFin" type="date"
+                value={form.fechaFin} onChange={onChange} required />
             </div>
             <Button type="submit" fullWidth disabled={loading}>
               {loading ? 'Guardando...' : 'Crear convenio'}

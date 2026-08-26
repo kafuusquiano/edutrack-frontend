@@ -1,0 +1,156 @@
+/* =============================================
+   NotificacionesPage.css
+   ============================================= */
+
+.notificaciones-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Header ─────────────────────────────────── */
+.notificaciones-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notificaciones-header__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--clr-slate-800);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.notificaciones-header__sub {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-500);
+  margin: 0;
+}
+
+/* ── Estado vacío / carga ────────────────────── */
+.notificaciones-loading {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-400);
+}
+
+.notificaciones-empty {
+  background: #fff;
+  border: 1px solid var(--clr-slate-200, #e2e8f0);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-12, 3rem);
+  text-align: center;
+}
+
+.notificaciones-empty__icon {
+  font-size: 2.25rem;
+  margin-bottom: var(--space-3);
+  display: block;
+}
+
+.notificaciones-empty__text {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-400);
+  margin: 0;
+}
+
+/* ── Lista ───────────────────────────────────── */
+.notificaciones-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ── Tarjeta de notificación ─────────────────── */
+.notif-card {
+  background: #fff;
+  border: 1px solid var(--clr-slate-100, #f1f5f9);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.notif-card--no-leida {
+  border-color: #bfdbfe;
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.08);
+}
+
+.notif-card__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.notif-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Fila de título + indicadores ────────────── */
+.notif-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-1);
+}
+
+.notif-card__titulo {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--clr-slate-500);
+  margin: 0;
+}
+
+.notif-card__titulo--no-leida {
+  color: var(--clr-slate-800);
+}
+
+/* Punto azul indicador */
+.notif-card__punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #3b82f6;
+  flex-shrink: 0;
+}
+
+/* ── Badge de tipo ───────────────────────────── */
+.notif-badge {
+  font-size: var(--text-xs);
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+}
+
+.notif-badge--info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.notif-badge--alerta {
+  background: #fefce8;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.notif-badge--exito {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+/* ── Mensaje y fecha ─────────────────────────── */
+.notif-card__mensaje {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-600);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.notif-card__fecha {
+  font-size: var(--text-xs);
+  color: var(--clr-slate-400);
+  margin: 0;
+}

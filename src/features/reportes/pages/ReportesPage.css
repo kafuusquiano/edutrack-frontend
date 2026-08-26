@@ -1,0 +1,42 @@
+/* =============================================
+   ReportesPage.css
+   ============================================= */
+
+.reportes-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Header ─────────────────────────────────── */
+.reportes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reportes-header__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--clr-slate-800);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.reportes-header__sub {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-500);
+  margin: 0;
+}
+
+/* ── Cargando ────────────────────────────────── */
+.reportes-loading {
+  font-size: var(--text-sm);
+  color: var(--clr-slate-400);
+}
+
+/* ── Grid de KPIs ────────────────────────────── */
+.reportes-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}

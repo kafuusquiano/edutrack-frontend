@@ -1,16 +1,16 @@
-// Lista de solicitudes pendientes
 import Table from '../../../components/common/Table/Table'
 import Button from '../../../components/common/Button/Button'
 import { formatDate } from '../../../utils/formatDate'
 import { updateEstadoSolicitud } from '../../../api/solicitudApi'
 import { useNotification } from '../../../context/NotificationContext'
+import '../../../assets/styles/dashboard.css'
 
-const BADGE = {
-  PENDIENTE:  'bg-yellow-100 text-yellow-700',
-  APROBADA:   'bg-blue-100 text-blue-700',
-  EN_CURSO:   'bg-green-100 text-green-700',
-  RECHAZADA:  'bg-red-100 text-red-700',
-  FINALIZADA: 'bg-slate-100 text-slate-600',
+const BADGE_MOD = {
+  PENDIENTE:  'yellow',
+  APROBADA:   'blue',
+  EN_CURSO:   'green',
+  RECHAZADA:  'red',
+  FINALIZADA: 'gray',
 }
 
 const ListaSolicitudes = ({ solicitudes, loading, onRefetch }) => {
@@ -32,14 +32,12 @@ const ListaSolicitudes = ({ solicitudes, loading, onRefetch }) => {
     { key: 'fechaInicio',label: 'Inicio',     render: r => formatDate(r.fechaInicio)   },
     { key: 'estado', label: 'Estado',
       render: r => (
-        <span className={`text-xs font-semibold px-3 py-1 rounded-full ${BADGE[r.estado]}`}>
-          {r.estado}
-        </span>
+        <span className={`badge badge--${BADGE_MOD[r.estado]}`}>{r.estado}</span>
       )
     },
     { key: 'acciones', label: 'Acciones',
       render: r => r.estado === 'PENDIENTE' ? (
-        <div className="flex gap-2">
+        <div style={{ display:'flex', gap:'.5rem' }}>
           <Button size="sm" variant="success" onClick={() => cambiarEstado(r.id, 'APROBADA')}>
             Aprobar
           </Button>
@@ -47,7 +45,7 @@ const ListaSolicitudes = ({ solicitudes, loading, onRefetch }) => {
             Rechazar
           </Button>
         </div>
-      ) : <span className="text-xs text-slate-400">—</span>
+      ) : <span className="loading-text">—</span>
     },
   ]
 

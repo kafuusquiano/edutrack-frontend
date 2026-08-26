@@ -1,36 +1,45 @@
-// Lista de convenios próximos a vencer
+import { AlertTriangle } from 'lucide-react'
 import { getConveniosPorVencer } from '../../../api/convenioApi'
 import useFetch from '../../../hooks/useFetch'
 import { formatDate, diasRestantes } from '../../../utils/formatDate'
+import '../../../assets/styles/dashboard.css'
 
 const ConveniosPorVencer = () => {
   const { data, loading } = useFetch(getConveniosPorVencer)
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6">
-      <h3 className="font-semibold text-slate-700 mb-4 flex items-center gap-2">
-         Convenios por vencer
-      </h3>
-      {loading ? <p className="text-sm text-slate-400">Cargando...</p> :
-        data?.length === 0 ? <p className="text-sm text-slate-400 text-center py-4">Sin alertas pendientes </p> :
-        <div className="space-y-3">
-          {data?.map(c => {
+    <div className="panel">
+      <div className="panel__header">
+        <h3 className="panel__title" style={{ display:'flex', alignItems:'center', gap:'.4rem' }}>
+          <AlertTriangle size={16} style={{ color:'var(--color-warning)' }} />
+          Convenios por vencer
+        </h3>
+      </div>
+
+      {loading ? (
+        <p className="loading-text">Cargando...</p>
+      ) : !data?.length ? (
+        <p className="loading-text" style={{ textAlign:'center', padding:'1.5rem 0' }}>
+          Sin alertas pendientes ✅
+        </p>
+      ) : (
+        <div className="alert-list">
+          {data.map(c => {
             const dias = diasRestantes(c.fechaFin)
             return (
-              <div key={c.id} className="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+              <div key={c.id} className="alert-item">
                 <div>
-                  <p className="text-sm font-medium text-slate-800">{c.empresa?.nombre}</p>
-                  <p className="text-xs text-slate-400">Vence: {formatDate(c.fechaFin)}</p>
+                  <p className="alert-item__name">{c.empresa?.nombre}</p>
+                  <p className="alert-item__sub">Vence: {formatDate(c.fechaFin)}</p>
                 </div>
-                <span className={`text-xs font-bold px-3 py-1 rounded-full
-                  ${dias <= 15 ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'}`}>
+                <span className={`badge badge--${dias <= 15 ? 'red' : 'yellow'}`}>
                   {dias}d
                 </span>
               </div>
             )
           })}
         </div>
-      }
+      )}
     </div>
   )
 }
