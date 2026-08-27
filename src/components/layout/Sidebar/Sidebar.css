@@ -1,5 +1,8 @@
-/* Estilos Sidebar */
-/* ── Sidebar ── */
+/* ══════════════════════════════════════════════
+   Sidebar.css
+   src/components/layout/Sidebar/Sidebar.css
+   ══════════════════════════════════════════════ */
+
 .sidebar {
   width: var(--sidebar-w);
   min-height: 100vh;
@@ -7,62 +10,72 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
-/* Logo */
+/* ── Logo ── */
 .sidebar__logo {
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid rgba(255,255,255,.07);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 .sidebar__logo-name {
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 700;
   color: #fff;
-  letter-spacing: -.3px;
+  letter-spacing: -0.3px;
 }
 .sidebar__logo-sub {
-  font-size: 11px;
-  color: #64748b;
+  font-size: 0.6875rem;
+  color: #475569;
   margin-top: 2px;
 }
 
-/* Perfil compacto */
+/* ── Perfil mini ── */
 .sidebar__profile {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  transition: background .15s;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  margin: var(--space-3) var(--space-3) var(--space-2);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.03);
   text-decoration: none;
+  transition: background var(--transition);
+  cursor: pointer;
 }
-.sidebar__profile:hover { background: rgba(255,255,255,.05); }
+.sidebar__profile:hover { background: rgba(255,255,255,0.07); }
 
 .sidebar__avatar {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
   flex-shrink: 0;
 }
 
 .sidebar__user-name {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: #f1f5f9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 110px;
 }
 .sidebar__user-role {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: #64748b;
+  margin-top: 1px;
 }
 .sidebar__profile-icon {
   margin-left: auto;
@@ -70,41 +83,40 @@
   flex-shrink: 0;
 }
 
-/* Nav */
+/* ── Nav ── */
 .sidebar__nav {
   flex: 1;
-  padding: 10px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding: var(--space-2) var(--space-3);
 }
 
 .sidebar__link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: #94a3b8;
-  transition: background .15s, color .15s;
   text-decoration: none;
+  transition: background var(--transition), color var(--transition);
 }
 .sidebar__link:hover {
-  background: rgba(255,255,255,.06);
+  background: rgba(255,255,255,0.06);
   color: #f1f5f9;
 }
 .sidebar__link.active {
   background: var(--color-primary);
   color: #fff;
 }
-.sidebar__link svg { flex-shrink: 0; }
 
-/* Footer */
+/* ── Footer ── */
 .sidebar__footer {
-  padding: 14px 20px;
-  border-top: 1px solid rgba(255,255,255,.07);
-  font-size: 11px;
+  padding: var(--space-4) var(--space-5);
+  font-size: 0.6875rem;
   color: #334155;
+  border-top: 1px solid rgba(255,255,255,0.05);
 }

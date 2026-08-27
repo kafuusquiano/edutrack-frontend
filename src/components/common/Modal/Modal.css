@@ -1,1 +1,75 @@
-/* Estilos Modal */
+/* ══════════════════════════════════════════════
+   Modal.css
+   src/components/common/Modal/Modal.css
+   ══════════════════════════════════════════════ */
+
+/* ── Overlay ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+/* ── Contenedor ── */
+.modal {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow);
+  width: 100%;
+  margin: 0 var(--space-4);
+  z-index: 10;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Tamaños ── */
+.modal--sm  { max-width: 24rem;  }
+.modal--md  { max-width: 32rem;  }
+.modal--lg  { max-width: 42rem;  }
+.modal--xl  { max-width: 56rem;  }
+
+/* ── Header ── */
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.modal__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition);
+}
+.modal__close:hover { color: var(--color-text-soft); }
+
+/* ── Body ── */
+.modal__body {
+  padding: var(--space-5) var(--space-6);
+  overflow-y: auto;
+}

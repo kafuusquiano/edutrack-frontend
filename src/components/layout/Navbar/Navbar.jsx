@@ -1,6 +1,6 @@
-// Componente Navbar
+// src/components/layout/Navbar/Navbar.jsx
 import { useState, useRef, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Bell, ChevronDown, LogOut, User } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
@@ -20,11 +20,10 @@ const PERFIL_ROUTE = {
 }
 
 const Navbar = ({ title = 'EduTrack' }) => {
-  const { user }        = useAuthContext()
-  const { logout }      = useAuth()
-  const navigate        = useNavigate()
-  const [open, setOpen] = useState(false)
-  const menuRef         = useRef(null)
+  const { user }          = useAuthContext()
+  const { handleLogout }  = useAuth()        // ← mismo handleLogout unificado
+  const [open, setOpen]   = useState(false)
+  const menuRef           = useRef(null)
 
   const { data: noLeidas } = useFetch(contarNoLeidas)
   const count = noLeidas || 0
@@ -40,8 +39,6 @@ const Navbar = ({ title = 'EduTrack' }) => {
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
   }, [])
-
-  const handleLogout = () => { logout(); navigate('/login') }
 
   return (
     <header className="navbar">
@@ -60,6 +57,7 @@ const Navbar = ({ title = 'EduTrack' }) => {
         {/* Menú usuario */}
         <div className="navbar__user" ref={menuRef}>
           <button
+            type="button"
             className="navbar__user-btn"
             onClick={() => setOpen(o => !o)}
           >
@@ -90,6 +88,7 @@ const Navbar = ({ title = 'EduTrack' }) => {
               </Link>
 
               <button
+                type="button"
                 className="navbar__dropdown-item danger"
                 onClick={handleLogout}
               >

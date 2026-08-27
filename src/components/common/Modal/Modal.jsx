@@ -1,43 +1,24 @@
-// Componente Modal
+// src/components/common/Modal/Modal.jsx
 import { useEffect } from 'react'
+import './Modal.css'
 
 const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
-  const SIZES = {
-    sm: 'max-w-sm',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl',
-  }
-
   useEffect(() => {
-    if (isOpen) document.body.style.overflow = 'hidden'
-    else        document.body.style.overflow = 'unset'
-    return ()  => { document.body.style.overflow = 'unset' }
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset'
+    return () => { document.body.style.overflow = 'unset' }
   }, [isOpen])
 
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      {/* Modal */}
-      <div className={`relative bg-white rounded-2xl shadow-2xl w-full ${SIZES[size]} mx-4 z-10`}>
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-          <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
-          <button
-            onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 text-xl leading-none transition"
-          >
-            ✕
-          </button>
+    <div className="modal-overlay">
+      <div className="modal-backdrop" onClick={onClose} />
+      <div className={`modal modal--${size}`}>
+        <div className="modal__header">
+          <h3 className="modal__title">{title}</h3>
+          <button className="modal__close" onClick={onClose}>✕</button>
         </div>
-        {/* Body */}
-        <div className="px-6 py-5">{children}</div>
+        <div className="modal__body">{children}</div>
       </div>
     </div>
   )

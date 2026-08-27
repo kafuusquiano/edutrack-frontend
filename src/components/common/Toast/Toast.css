@@ -1,1 +1,67 @@
-/* Estilos Toast */
+/* ══════════════════════════════════════════════
+   Toast.css
+   src/components/common/Toast/Toast.css
+   ══════════════════════════════════════════════ */
+
+/* ── Contenedor fijo ── */
+.toast-container {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ── Toast individual ── */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: #fff;
+  font-size: var(--text-sm);
+  min-width: 280px;
+  max-width: 380px;
+  animation: toast-in 0.2s ease;
+}
+
+/* ── Variantes ── */
+.toast--success { background: var(--color-success); }
+.toast--error   { background: var(--color-danger);  }
+.toast--info    { background: var(--color-primary); }
+
+/* ── Mensaje ── */
+.toast__msg {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* ── Botón cerrar ── */
+.toast__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+.toast__close:hover { color: #fff; }
+
+/* ── Animación entrada ── */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

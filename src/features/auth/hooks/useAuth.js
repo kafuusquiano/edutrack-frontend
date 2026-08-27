@@ -1,4 +1,4 @@
-// Hook para login, logout y estado de sesión
+// src/features/auth/hooks/useAuth.js
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { login as loginApi, register as registerApi } from '../../../api/authApi'
@@ -7,7 +7,7 @@ import { validateLogin, validateRegister } from '../../../utils/validators'
 
 export const useAuth = () => {
   const { login, logout } = useAuthContext()
-  const navigate = useNavigate()
+  const navigate          = useNavigate()
   const [errors,  setErrors]  = useState({})
   const [loading, setLoading] = useState(false)
 
@@ -20,7 +20,6 @@ export const useAuth = () => {
     setLoading(true)
     try {
       const res = await loginApi(formData)
-      // El backend devuelve { success, message, data: { token, user } }
       const { token, user } = res.data.data
       login(token, user)
       if (user.rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
@@ -50,5 +49,11 @@ export const useAuth = () => {
     }
   }
 
-  return { handleLogin, handleRegister, errors, loading, logout }
+  // ← Fix: logout unificado que limpia estado Y navega
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
+
+  return { handleLogin, handleRegister, handleLogout, errors, loading, logout }
 }

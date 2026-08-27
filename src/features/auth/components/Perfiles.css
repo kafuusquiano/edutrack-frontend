@@ -1,0 +1,421 @@
+/* src/features/auth/components/Perfiles.css */
+
+/* ── Variables ── */
+:root {
+  --perfil-radius:  14px;
+  --perfil-shadow:  0 2px 16px rgba(0,0,0,.07);
+  --perfil-border:  1px solid #e5e7eb;
+  --perfil-bg:      #ffffff;
+  --perfil-text:    #111827;
+  --perfil-muted:   #6b7280;
+  --perfil-label:   #9ca3af;
+
+  --col-estudiante: #1e40af;
+  --col-empresa:    #065f46;
+  --col-coordinador:#6b21a8;
+  --col-primary:    #1e3a5f;
+
+  --transition: .18s ease;
+}
+
+/* ── Wrapper ── */
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ── Tarjeta cabecera ── */
+.perfil__card {
+  background: var(--perfil-bg);
+  border: var(--perfil-border);
+  border-radius: var(--perfil-radius);
+  box-shadow: var(--perfil-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px 24px;
+}
+
+.perfil__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .5px;
+  flex-shrink: 0;
+}
+.perfil__avatar--estudiante  { background: var(--col-estudiante); }
+.perfil__avatar--empresa     { background: var(--col-empresa); }
+.perfil__avatar--coordinador { background: var(--col-coordinador); }
+
+.perfil__nombre {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--perfil-text);
+  text-align: center;
+}
+
+.perfil__badge {
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #fff;
+}
+.perfil__badge--estudiante  { background: var(--col-estudiante); }
+.perfil__badge--empresa     { background: var(--col-empresa); }
+.perfil__badge--coordinador { background: var(--col-coordinador); }
+
+.perfil__since {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .76rem;
+  color: var(--perfil-label);
+}
+
+/* ── Sección genérica ── */
+.perfil__section {
+  background: var(--perfil-bg);
+  border: var(--perfil-border);
+  border-radius: var(--perfil-radius);
+  box-shadow: var(--perfil-shadow);
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.perfil__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.perfil__section-title {
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--perfil-muted);
+  margin: 0;
+}
+
+/* ── Fila de datos (vista) ── */
+.perfil__data {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perfil__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.perfil__row:last-child { border-bottom: none; }
+
+.perfil__row-icon {
+  width: 30px;
+  height: 30px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--col-primary);
+  flex-shrink: 0;
+}
+
+.perfil__row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.perfil__row-label {
+  font-size: .72rem;
+  color: var(--perfil-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.perfil__row-value {
+  font-size: .9rem;
+  color: var(--perfil-text);
+  font-weight: 500;
+}
+
+/* ── Formulario de edición ── */
+.perfil__edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.perfil__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: default;
+}
+
+.perfil__field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--perfil-muted);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.perfil__field-input {
+  height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: .9rem;
+  color: var(--perfil-text);
+  background: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+.perfil__field-input:focus {
+  border-color: var(--col-primary);
+  box-shadow: 0 0 0 3px rgba(30,58,95,.1);
+}
+.perfil__field-input--disabled {
+  background: #f9fafb;
+  color: var(--perfil-muted);
+  cursor: not-allowed;
+}
+.perfil__field-input--code {
+  letter-spacing: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* ── Botones de acción (icono) ── */
+.perfil__icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--perfil-muted);
+  transition: all var(--transition);
+}
+.perfil__icon-btn:hover { background: #f3f4f6; color: var(--perfil-text); }
+.perfil__icon-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.perfil__icon-btn--cancel:hover  { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
+.perfil__icon-btn--save:hover    { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
+
+.perfil__action-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Alerts ── */
+.perfil__alert {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 500;
+}
+.perfil__alert--success {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+.perfil__alert--error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+/* ── Botones generales ── */
+.perfil__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 18px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+}
+.perfil__btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.perfil__btn--primary {
+  background: var(--col-primary);
+  color: #fff;
+  border-color: var(--col-primary);
+}
+.perfil__btn--primary:hover:not(:disabled) {
+  background: #162d4a;
+}
+
+.perfil__btn--secondary {
+  background: #fff;
+  color: var(--col-primary);
+  border-color: #d1d5db;
+}
+.perfil__btn--secondary:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: var(--col-primary);
+}
+
+.perfil__btn--ghost {
+  background: transparent;
+  color: var(--perfil-muted);
+  border-color: transparent;
+  padding: 0 10px;
+}
+.perfil__btn--ghost:hover:not(:disabled) {
+  color: var(--perfil-text);
+  background: #f3f4f6;
+}
+
+/* ── Caja de cambiar password ── */
+.perfil__pass-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #f9fafb;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.perfil__pass-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.perfil__pass-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--perfil-text);
+}
+
+.perfil__pass-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .82rem;
+  color: var(--perfil-muted);
+  margin: 0;
+}
+
+.perfil__pass-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.perfil__pass-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.perfil__pass-wrapper .perfil__field-input { padding-right: 38px; }
+
+.perfil__eye {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--perfil-muted);
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.perfil__eye:hover { color: var(--perfil-text); }
+
+.perfil__pass-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.perfil__pass-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #16a34a;
+  font-size: .88rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+/* ── Botón Cerrar sesión ── */
+.perfil__logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 11px;
+  border: 1.5px solid #fecaca;
+  border-radius: 10px;
+  background: #fff;
+  color: #dc2626;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.perfil__logout:hover {
+  background: #fef2f2;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .perfil { padding: 16px 12px 32px; gap: 12px; }
+  .perfil__card { padding: 24px 16px 18px; }
+  .perfil__pass-actions { flex-direction: column; align-items: stretch; }
+  .perfil__btn--ghost { text-align: center; }
+}

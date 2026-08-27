@@ -1,4 +1,4 @@
-// Definición de rutas de la aplicación
+// src/routes/AppRouter.jsx
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ROLES } from '../utils/constants'
 import PrivateRoute from './PrivateRoute'
@@ -7,14 +7,21 @@ import PrivateRoute from './PrivateRoute'
 import LoginForm    from '../features/auth/components/LoginForm'
 import RegisterForm from '../features/auth/components/RegisterForm'
 
+// Perfiles
+import {
+  PerfilEstudiantePage,
+  PerfilEmpresaPage,
+  PerfilCoordinadorPage,
+} from '../features/auth/components/Perfiles'
+
 // Estudiante
 import EstudianteDashboard from '../features/estudiante/pages/EstudianteDashboard'
 import HorasPage           from '../features/estudiante/pages/HorasPage'
 import DocumentosPage      from '../features/estudiante/pages/DocumentosPage'
 
 // Empresa
-import EmpresaDashboard  from '../features/empresa/pages/EmpresaDashboard'
-import PracticantesPage  from '../features/empresa/pages/PracticantesPage'
+import EmpresaDashboard from '../features/empresa/pages/EmpresaDashboard'
+import PracticantesPage from '../features/empresa/pages/PracticantesPage'
 
 // Coordinador
 import CoordinadorDashboard from '../features/coordinador/pages/CoordinadorDashboard'
@@ -26,7 +33,7 @@ import EvaluacionesPage from '../features/evaluaciones/pages/EvaluacionesPage'
 import ReportesPage     from '../features/reportes/pages/ReportesPage'
 
 // Notificaciones
-import NotificacionesPage from '../features/notificaciones/pages/NotificacionesPage' 
+import NotificacionesPage from '../features/notificaciones/pages/NotificacionesPage'
 
 const AppRouter = () => (
   <BrowserRouter>
@@ -39,6 +46,11 @@ const AppRouter = () => (
       <Route path="/estudiante/dashboard" element={
         <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
           <EstudianteDashboard />
+        </PrivateRoute>
+      }/>
+      <Route path="/estudiante/perfil" element={
+        <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
+          <PerfilEstudiantePage />
         </PrivateRoute>
       }/>
       <Route path="/estudiante/solicitudes" element={
@@ -61,11 +73,21 @@ const AppRouter = () => (
           <EvaluacionesPage />
         </PrivateRoute>
       }/>
+      <Route path="/estudiante/notificaciones" element={
+        <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
+          <NotificacionesPage />
+        </PrivateRoute>
+      }/>
 
       {/* ── EMPRESA ── */}
       <Route path="/empresa/dashboard" element={
         <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
           <EmpresaDashboard />
+        </PrivateRoute>
+      }/>
+      <Route path="/empresa/perfil" element={
+        <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
+          <PerfilEmpresaPage />
         </PrivateRoute>
       }/>
       <Route path="/empresa/practicantes" element={
@@ -78,11 +100,21 @@ const AppRouter = () => (
           <EvaluacionesPage />
         </PrivateRoute>
       }/>
+      <Route path="/empresa/notificaciones" element={
+        <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
+          <NotificacionesPage />
+        </PrivateRoute>
+      }/>
 
       {/* ── COORDINADOR ── */}
       <Route path="/coordinador/dashboard" element={
         <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
           <CoordinadorDashboard />
+        </PrivateRoute>
+      }/>
+      <Route path="/coordinador/perfil" element={
+        <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
+          <PerfilCoordinadorPage />
         </PrivateRoute>
       }/>
       <Route path="/coordinador/solicitudes" element={
@@ -100,27 +132,15 @@ const AppRouter = () => (
           <ReportesPage />
         </PrivateRoute>
       }/>
-
-
-      {/* Notificaciones — todos los roles */}
-      <Route path="/estudiante/notificaciones" element={
-        <PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}>
-          <NotificacionesPage />
-        </PrivateRoute>
-      }/>
-      <Route path="/empresa/notificaciones" element={
-        <PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}>
-          <NotificacionesPage />
-        </PrivateRoute>
-      }/>
       <Route path="/coordinador/notificaciones" element={
         <PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}>
           <NotificacionesPage />
         </PrivateRoute>
       }/>
-      {/* Redirect */}
-      <Route path="/"  element={<Navigate to="/login" replace />} />
-      <Route path="*"  element={<Navigate to="/login" replace />} />
+
+      {/* Redirects */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   </BrowserRouter>
 )

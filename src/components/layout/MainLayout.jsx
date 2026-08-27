@@ -1,3 +1,4 @@
+// src/components/layout/MainLayout.jsx
 import Sidebar from './Sidebar/Sidebar'
 import Navbar  from './Navbar/Navbar'
 import './MainLayout.css'

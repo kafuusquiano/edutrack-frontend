@@ -1,8 +1,10 @@
-// Componente Input
+// src/components/common/Input/Input.jsx
+import './Input.css'
+
 const Input = ({
   label,
   name,
-  type      = 'text',
+  type        = 'text',
   value,
   onChange,
   placeholder = '',
@@ -10,10 +12,10 @@ const Input = ({
   disabled    = false,
   required    = false,
 }) => (
-  <div className="flex flex-col gap-1">
+  <div className="input-field">
     {label && (
-      <label className="text-sm font-medium text-slate-600">
-        {label} {required && <span className="text-red-500">*</span>}
+      <label className="input-field__label">
+        {label} {required && <span className="input-field__required">*</span>}
       </label>
     )}
     <input
@@ -23,14 +25,9 @@ const Input = ({
       onChange={onChange}
       placeholder={placeholder}
       disabled={disabled}
-      className={`
-        w-full border rounded-lg px-4 py-2.5 text-sm outline-none transition
-        focus:ring-2 focus:ring-blue-400
-        disabled:bg-slate-100 disabled:cursor-not-allowed
-        ${error ? 'border-red-400 bg-red-50' : 'border-slate-300'}
-      `}
+      className={`input-field__control ${error ? 'input-field__control--error' : ''}`}
     />
-    {error && <p className="text-red-500 text-xs">{error}</p>}
+    {error && <p className="input-field__error">{error}</p>}
   </div>
 )
 

@@ -1,1 +1,61 @@
 /* Estilos Loader */
+/* ══════════════════════════════════════════════
+   Loader.css
+   src/components/common/Loader/Loader.css
+   ══════════════════════════════════════════════ */
+
+/* ── Fullscreen ── */
+.loader--fullscreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+/* ── Inline (dentro de sección) ── */
+.loader--inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-4);
+}
+
+/* ── Spinner ── */
+.loader__spinner {
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--color-primary) var(--color-primary) transparent transparent;
+  animation: loader-spin 0.7s linear infinite;
+}
+
+.loader__spinner--lg {
+  width: 3rem;
+  height: 3rem;
+  border-width: 4px;
+  margin-bottom: var(--space-4);
+}
+
+.loader__spinner--sm {
+  width: 2rem;
+  height: 2rem;
+  border-width: 3px;
+  margin-bottom: var(--space-3);
+}
+
+/* ── Texto ── */
+.loader__text--lg {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.loader__text--sm {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}

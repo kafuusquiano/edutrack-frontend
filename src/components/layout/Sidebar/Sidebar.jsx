@@ -1,4 +1,4 @@
-// Componente Sidebar
+// src/components/layout/Sidebar/Sidebar.jsx
 import { NavLink } from 'react-router-dom'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
