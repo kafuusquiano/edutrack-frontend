@@ -1,14 +1,18 @@
 // src/features/auth/components/Perfiles.jsx
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import { useAuthContext } from '../AuthContext'
 import { useAuth } from '../hooks/useAuth'
-import { updatePerfil, solicitarCodigoPassword, cambiarPassword } from '../../../api/usuarioApi'
+import {
+  updatePerfil, solicitarCodigoPassword, cambiarPassword,
+  uploadFotoPerfil, eliminarFotoPerfil
+} from '../../../api/usuarioApi'
 import {
   Mail, BookOpen, Hash, GraduationCap, LogOut,
   ShieldCheck, Building2, Briefcase, Edit2, X,
   Check, KeyRound, Eye, EyeOff, Send, AlertCircle,
-  CheckCircle2, Clock, User as UserIcon, Calendar
+  CheckCircle2, Clock, User as UserIcon, Calendar,
+  Camera, Trash2, Upload, Loader
 } from 'lucide-react'
 import './Perfiles.css'
 
@@ -66,13 +70,136 @@ const Alert = ({ type, children }) => (
 )
 
 /* ─────────────────────────────────────────────
+   Avatar con foto + upload
+───────────────────────────────────────────── */
+const AvatarUpload = ({ user, avatarClass, onFotoUpdated }) => {
+  const fileRef        = useRef(null)
+  const [loading, setLoading]   = useState(false)
+  const [preview, setPreview]   = useState(null)
+  const [showMenu, setShowMenu] = useState(false)
+  const [error, setError]       = useState('')
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    // Validación frontend
+    if (file.size > 2 * 1024 * 1024) {
+      setError('La imagen no debe superar 2 MB'); return
+    }
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+      setError('Solo se permiten JPG, PNG o WEBP'); return
+    }
+
+    // Preview inmediato
+    const reader = new FileReader()
+    reader.onload = (ev) => setPreview(ev.target.result)
+    reader.readAsDataURL(file)
+
+    setLoading(true); setError(''); setShowMenu(false)
+    try {
+      const res = await uploadFotoPerfil(user.id, file)
+      onFotoUpdated(res.data.data.fotoPerfil)
+      setPreview(null)
+    } catch (err) {
+      setError(err.response?.data?.message || 'Error al subir la imagen')
+      setPreview(null)
+    } finally {
+      setLoading(false)
+      if (fileRef.current) fileRef.current.value = ''
+    }
+  }
+
+  const handleEliminar = async () => {
+    setLoading(true); setError(''); setShowMenu(false)
+    try {
+      await eliminarFotoPerfil(user.id)
+      onFotoUpdated(null)
+    } catch (err) {
+      setError('Error al eliminar la foto')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const fotoSrc = preview || user?.fotoPerfil
+
+  return (
+    <div className="perfil__avatar-wrap">
+      <div
+        className={`perfil__avatar ${!fotoSrc ? avatarClass : ''} perfil__avatar--clickable`}
+        onClick={() => !loading && setShowMenu(v => !v)}
+      >
+        {loading ? (
+          <Loader size={24} className="perfil__avatar-loader" />
+        ) : fotoSrc ? (
+          <img src={fotoSrc} alt="Foto de perfil" className="perfil__avatar-img" />
+        ) : (
+          getInitials(user?.nombre)
+        )}
+
+        {/* Overlay cámara */}
+        {!loading && (
+          <div className="perfil__avatar-overlay">
+            <Camera size={18} />
+          </div>
+        )}
+      </div>
+
+      {/* Menú contextual */}
+      {showMenu && (
+        <div className="perfil__avatar-menu">
+          <button
+            className="perfil__avatar-menu-item"
+            onClick={() => { setShowMenu(false); fileRef.current?.click() }}
+          >
+            <Upload size={14} />
+            {user?.fotoPerfil ? 'Cambiar foto' : 'Subir foto'}
+          </button>
+          {user?.fotoPerfil && (
+            <button
+              className="perfil__avatar-menu-item perfil__avatar-menu-item--danger"
+              onClick={handleEliminar}
+            >
+              <Trash2 size={14} />
+              Eliminar foto
+            </button>
+          )}
+          <button
+            className="perfil__avatar-menu-item perfil__avatar-menu-item--cancel"
+            onClick={() => setShowMenu(false)}
+          >
+            <X size={14} />
+            Cancelar
+          </button>
+        </div>
+      )}
+
+      {error && (
+        <div className="perfil__avatar-error">
+          <AlertCircle size={12} /> {error}
+        </div>
+      )}
+
+      {/* Input oculto */}
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        style={{ display: 'none' }}
+        onChange={handleFileChange}
+      />
+    </div>
+  )
+}
+
+/* ─────────────────────────────────────────────
    Sección: Cambiar contraseña (2 pasos)
 ───────────────────────────────────────────── */
 const CambiarPasswordSection = () => {
-  // step: 'idle' | 'confirm-send' | 'enter-code' | 'done'
-  const [step, setStep]       = useState('idle')
-  const [loading, setLoading] = useState(false)
-  const [error, setError]     = useState('')
+  const [step, setStep]         = useState('idle')
+  const [loading, setLoading]   = useState(false)
+  const [error, setError]       = useState('')
   const [showPass, setShowPass] = useState(false)
   const [form, setForm] = useState({
     codigo: '', nuevaPassword: '', confirmarPassword: ''
@@ -81,54 +208,43 @@ const CambiarPasswordSection = () => {
   const setField = (key) => (e) => setForm(f => ({ ...f, [key]: e.target.value }))
 
   const handleSolicitarCodigo = async () => {
-    setLoading(true)
-    setError('')
+    setLoading(true); setError('')
     try {
       await solicitarCodigoPassword()
       setStep('enter-code')
     } catch (e) {
       setError(e.response?.data?.message || 'Error al enviar el código')
-    } finally {
-      setLoading(false)
-    }
+    } finally { setLoading(false) }
   }
 
   const handleCambiarPassword = async () => {
     if (form.nuevaPassword !== form.confirmarPassword) {
-      setError('Las contraseñas no coinciden')
-      return
+      setError('Las contraseñas no coinciden'); return
     }
     if (form.nuevaPassword.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres')
-      return
+      setError('La contraseña debe tener al menos 6 caracteres'); return
     }
-    setLoading(true)
-    setError('')
+    setLoading(true); setError('')
     try {
       await cambiarPassword(form)
       setStep('done')
       setForm({ codigo: '', nuevaPassword: '', confirmarPassword: '' })
     } catch (e) {
       setError(e.response?.data?.message || 'Código incorrecto o expirado')
-    } finally {
-      setLoading(false)
-    }
+    } finally { setLoading(false) }
   }
 
   const handleReset = () => {
-    setStep('idle')
-    setError('')
+    setStep('idle'); setError('')
     setForm({ codigo: '', nuevaPassword: '', confirmarPassword: '' })
   }
 
-  /* Estado: idle */
   if (step === 'idle') return (
     <button className="perfil__btn perfil__btn--secondary" onClick={() => setStep('confirm-send')}>
       <KeyRound size={15} /> Cambiar contraseña
     </button>
   )
 
-  /* Estado: éxito */
   if (step === 'done') return (
     <div className="perfil__pass-success">
       <CheckCircle2 size={18} />
@@ -136,118 +252,85 @@ const CambiarPasswordSection = () => {
     </div>
   )
 
-  /* Estados: confirm-send / enter-code */
   return (
     <div className="perfil__pass-box">
       <div className="perfil__pass-header">
         <div className="perfil__pass-title">
-          <KeyRound size={15} />
-          <span>Cambiar contraseña</span>
+          <KeyRound size={15} /><span>Cambiar contraseña</span>
         </div>
         <button className="perfil__icon-btn" onClick={handleReset} title="Cancelar">
           <X size={15} />
         </button>
       </div>
 
-      {/* Paso 1: confirmar envío */}
-      {step === 'confirm-send' && (
-        <>
-          <p className="perfil__pass-hint">
-            <Clock size={13} />
-            Enviaremos un código de 6 dígitos a tu correo. Válido por 10 minutos.
-          </p>
-          {error && <Alert type="error">{error}</Alert>}
-          <button
-            className="perfil__btn perfil__btn--primary"
-            onClick={handleSolicitarCodigo}
-            disabled={loading}
-          >
-            <Send size={14} />
-            {loading ? 'Enviando...' : 'Enviar código al correo'}
-          </button>
-        </>
-      )}
+      {step === 'confirm-send' && (<>
+        <p className="perfil__pass-hint">
+          <Clock size={13} />
+          Enviaremos un código de 6 dígitos a tu correo. Válido por 10 minutos.
+        </p>
+        {error && <Alert type="error">{error}</Alert>}
+        <button
+          className="perfil__btn perfil__btn--primary"
+          onClick={handleSolicitarCodigo}
+          disabled={loading}
+        >
+          <Send size={14} />
+          {loading ? 'Enviando...' : 'Enviar código al correo'}
+        </button>
+      </>)}
 
-      {/* Paso 2: ingresar código + nueva password */}
-      {step === 'enter-code' && (
-        <>
-          <Alert type="success">
-            Código enviado. Revisa tu bandeja de entrada.
-          </Alert>
-
-          <div className="perfil__pass-fields">
-            <label className="perfil__field">
-              <span className="perfil__field-label">
-                <KeyRound size={13} /> Código de verificación
-              </span>
-              <input
-                className="perfil__field-input perfil__field-input--code"
-                placeholder="000000"
-                maxLength={6}
-                value={form.codigo}
-                onChange={setField('codigo')}
-                autoComplete="one-time-code"
-              />
-            </label>
-
-            <label className="perfil__field">
-              <span className="perfil__field-label">
-                <KeyRound size={13} /> Nueva contraseña
-              </span>
-              <div className="perfil__pass-wrapper">
-                <input
-                  className="perfil__field-input"
-                  type={showPass ? 'text' : 'password'}
-                  placeholder="Mínimo 6 caracteres"
-                  value={form.nuevaPassword}
-                  onChange={setField('nuevaPassword')}
-                />
-                <button
-                  className="perfil__eye"
-                  type="button"
-                  onClick={() => setShowPass(v => !v)}
-                  tabIndex={-1}
-                >
-                  {showPass ? <EyeOff size={14} /> : <Eye size={14} />}
-                </button>
-              </div>
-            </label>
-
-            <label className="perfil__field">
-              <span className="perfil__field-label">
-                <Check size={13} /> Confirmar contraseña
-              </span>
+      {step === 'enter-code' && (<>
+        <Alert type="success">Código enviado. Revisa tu bandeja de entrada.</Alert>
+        <div className="perfil__pass-fields">
+          <label className="perfil__field">
+            <span className="perfil__field-label"><KeyRound size={13} /> Código de verificación</span>
+            <input
+              className="perfil__field-input perfil__field-input--code"
+              placeholder="000000" maxLength={6}
+              value={form.codigo} onChange={setField('codigo')}
+              autoComplete="one-time-code"
+            />
+          </label>
+          <label className="perfil__field">
+            <span className="perfil__field-label"><KeyRound size={13} /> Nueva contraseña</span>
+            <div className="perfil__pass-wrapper">
               <input
                 className="perfil__field-input"
-                type="password"
-                placeholder="Repite la contraseña"
-                value={form.confirmarPassword}
-                onChange={setField('confirmarPassword')}
+                type={showPass ? 'text' : 'password'}
+                placeholder="Mínimo 6 caracteres"
+                value={form.nuevaPassword} onChange={setField('nuevaPassword')}
               />
-            </label>
-          </div>
-
-          {error && <Alert type="error">{error}</Alert>}
-
-          <div className="perfil__pass-actions">
-            <button
-              className="perfil__btn perfil__btn--ghost"
-              onClick={() => { setStep('confirm-send'); setError('') }}
-              disabled={loading}
-            >
-              Reenviar código
-            </button>
-            <button
-              className="perfil__btn perfil__btn--primary"
-              onClick={handleCambiarPassword}
-              disabled={loading || !form.codigo || !form.nuevaPassword}
-            >
-              <Check size={14} />
-              {loading ? 'Guardando...' : 'Confirmar cambio'}
-            </button>
-          </div>
-        </>
-      )}
+              <button className="perfil__eye" type="button"
+                onClick={() => setShowPass(v => !v)} tabIndex={-1}>
+                {showPass ? <EyeOff size={14} /> : <Eye size={14} />}
+              </button>
+            </div>
+          </label>
+          <label className="perfil__field">
+            <span className="perfil__field-label"><Check size={13} /> Confirmar contraseña</span>
+            <input
+              className="perfil__field-input" type="password"
+              placeholder="Repite la contraseña"
+              value={form.confirmarPassword} onChange={setField('confirmarPassword')}
+            />
+          </label>
+        </div>
+        {error && <Alert type="error">{error}</Alert>}
+        <div className="perfil__pass-actions">
+          <button className="perfil__btn perfil__btn--ghost"
+            onClick={() => { setStep('confirm-send'); setError('') }} disabled={loading}>
+            Reenviar código
+          </button>
+          <button
+            className="perfil__btn perfil__btn--primary"
+            onClick={handleCambiarPassword}
+            disabled={loading || !form.codigo || !form.nuevaPassword}
+          >
+            <Check size={14} />
+            {loading ? 'Guardando...' : 'Confirmar cambio'}
+          </button>
+        </div>
+      </>)}
     </div>
   )
 }
@@ -256,16 +339,15 @@ const CambiarPasswordSection = () => {
    Componente base compartido por los 3 roles
 ───────────────────────────────────────────── */
 const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, editFields }) => {
-  const { user: ctxUser }  = useAuthContext()
-  const { handleLogout }   = useAuth()
+  const { user: ctxUser } = useAuthContext()
+  const { handleLogout }  = useAuth()
 
-  // Copia local: permite actualizar la UI sin recargar la página
-  const [user, setUser]     = useState(ctxUser)
+  const [user, setUser]       = useState(ctxUser)
   const [editing, setEditing] = useState(false)
-  const [form, setForm]     = useState({})
+  const [form, setForm]       = useState({})
   const [loading, setLoading] = useState(false)
-  const [saveOk, setSaveOk] = useState(false)
-  const [error, setError]   = useState('')
+  const [saveOk, setSaveOk]   = useState(false)
+  const [error, setError]     = useState('')
 
   const openEdit = () => {
     setForm({
@@ -275,36 +357,32 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
       ruc:     user?.ruc     ?? '',
       sector:  user?.sector  ?? '',
     })
-    setEditing(true)
-    setSaveOk(false)
-    setError('')
+    setEditing(true); setSaveOk(false); setError('')
   }
 
   const handleChange = (e) =>
     setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
   const handleSave = async () => {
-    if (!form.nombre?.trim()) {
-      setError('El nombre es obligatorio')
-      return
-    }
-    setLoading(true)
-    setError('')
+    if (!form.nombre?.trim()) { setError('El nombre es obligatorio'); return }
+    setLoading(true); setError('')
     try {
-      const res = await updatePerfil(user.id, form)
-      const updated = res.data.data           // UsuarioDTO del backend
+      const res     = await updatePerfil(user.id, form)
+      const updated = res.data.data
       setUser(prev => ({ ...prev, ...updated }))
-      setEditing(false)
-      setSaveOk(true)
+      setEditing(false); setSaveOk(true)
       setTimeout(() => setSaveOk(false), 4000)
     } catch (e) {
       setError(e.response?.data?.message || 'Error al guardar los cambios')
-    } finally {
-      setLoading(false)
-    }
+    } finally { setLoading(false) }
   }
 
   const handleCancel = () => { setEditing(false); setError('') }
+
+  // Callback cuando se sube/elimina foto
+  const handleFotoUpdated = (nuevaUrl) => {
+    setUser(prev => ({ ...prev, fotoPerfil: nuevaUrl }))
+  }
 
   return (
     <MainLayout title={title}>
@@ -312,9 +390,11 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
 
         {/* ── Tarjeta de cabecera ── */}
         <div className="perfil__card">
-          <div className={`perfil__avatar ${avatarClass}`}>
-            {getInitials(user?.nombre)}
-          </div>
+          <AvatarUpload
+            user={user}
+            avatarClass={avatarClass}
+            onFotoUpdated={handleFotoUpdated}
+          />
           <div className="perfil__nombre">{user?.nombre}</div>
           <span className={`perfil__badge ${badgeClass}`}>{badgeLabel}</span>
           {user?.creadoEn && (
@@ -323,6 +403,7 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
               Miembro desde {formatDate(user.creadoEn)}
             </div>
           )}
+          <p className="perfil__avatar-tip">Toca la foto para cambiarla</p>
         </div>
 
         {/* ── Sección: Información personal ── */}
@@ -335,19 +416,12 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
               </button>
             ) : (
               <div className="perfil__action-row">
-                <button
-                  className="perfil__icon-btn perfil__icon-btn--cancel"
-                  onClick={handleCancel}
-                  title="Cancelar"
-                >
+                <button className="perfil__icon-btn perfil__icon-btn--cancel"
+                  onClick={handleCancel} title="Cancelar">
                   <X size={14} />
                 </button>
-                <button
-                  className="perfil__icon-btn perfil__icon-btn--save"
-                  onClick={handleSave}
-                  disabled={loading}
-                  title="Guardar"
-                >
+                <button className="perfil__icon-btn perfil__icon-btn--save"
+                  onClick={handleSave} disabled={loading} title="Guardar">
                   {loading ? '…' : <Check size={14} />}
                 </button>
               </div>
@@ -366,17 +440,9 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
           ) : (
             <div className="perfil__edit-form">
               {editFields.map(({ icon, label, name, disabled, type, placeholder }) => (
-                <EditField
-                  key={name}
-                  icon={icon}
-                  label={label}
-                  name={name}
-                  value={form[name]}
-                  onChange={handleChange}
-                  disabled={disabled}
-                  type={type}
-                  placeholder={placeholder}
-                />
+                <EditField key={name} icon={icon} label={label} name={name}
+                  value={form[name]} onChange={handleChange} disabled={disabled}
+                  type={type} placeholder={placeholder} />
               ))}
             </div>
           )}
