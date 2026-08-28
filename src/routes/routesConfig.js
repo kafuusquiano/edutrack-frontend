@@ -4,6 +4,7 @@ import { ROLES } from '../utils/constants'
 export const ROUTES = {
   LOGIN:    '/login',
   REGISTER: '/register',
+  RECUPERAR_PASSWORD:   '/recuperar-password', 
 
   ESTUDIANTE_DASHBOARD:  '/estudiante/dashboard',
   ESTUDIANTE_SOLICITUDES: '/estudiante/solicitudes',

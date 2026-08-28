@@ -94,6 +94,10 @@ const LoginForm = () => {
             ¿No tienes cuenta?{' '}
             <Link to="/register">Regístrate</Link>
           </p>
+
+          <p className="auth__footer" style={{ marginTop: '8px' }}>
+            <Link to="/recuperar-password">¿Olvidaste tu contraseña?</Link>
+          </p>
         </div>
       </div>
     </div>

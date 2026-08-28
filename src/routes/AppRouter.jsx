@@ -4,8 +4,9 @@ import { ROLES } from '../utils/constants'
 import PrivateRoute from './PrivateRoute'
 
 // Auth
-import LoginForm    from '../features/auth/components/LoginForm'
-import RegisterForm from '../features/auth/components/RegisterForm'
+import LoginForm         from '../features/auth/components/LoginForm'
+import RegisterForm      from '../features/auth/components/RegisterForm'
+import RecuperarPassword from '../features/auth/components/RecuperarPassword'
 
 // Perfiles
 import {
@@ -41,6 +42,7 @@ const AppRouter = () => (
       {/* Públicas */}
       <Route path="/login"    element={<LoginForm />} />
       <Route path="/register" element={<RegisterForm />} />
+      <Route path="/recuperar-password" element={<RecuperarPassword />} />
 
       {/* ── ESTUDIANTE ── */}
       <Route path="/estudiante/dashboard" element={

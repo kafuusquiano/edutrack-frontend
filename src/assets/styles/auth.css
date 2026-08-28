@@ -162,3 +162,58 @@
   font-weight: 500;
 }
 .auth__footer a:hover { text-decoration: underline; }
+
+/* ── Recuperar password ── */
+.auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .82rem;
+  color: #6b7280;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+.auth__back:hover { color: #1e3a5f; }
+
+.auth__alert {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.auth__alert--success { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+.auth__alert--error   { background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
+
+.auth__input--code {
+  letter-spacing: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.auth__link-btn {
+  background: none;
+  border: none;
+  color: #1e3a5f;
+  cursor: pointer;
+  font-size: .85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.auth__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 0;
+}
+.auth__success-icon { color: #16a34a; }

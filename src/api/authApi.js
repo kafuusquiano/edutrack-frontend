@@ -1,4 +1,4 @@
-// authApi
+// src/api/authApi.js
 import axiosInstance from './axiosInstance'
 
 export const login = (data) =>
@@ -9,3 +9,9 @@ export const register = (data) =>
 
 export const getMe = () =>
   axiosInstance.get('/auth/me')
+
+export const solicitarRecuperacion = (data) =>
+  axiosInstance.post('/auth/solicitar-recuperacion', data)
+
+export const confirmarRecuperacion = (data) =>
+  axiosInstance.post('/auth/confirmar-recuperacion', data)
