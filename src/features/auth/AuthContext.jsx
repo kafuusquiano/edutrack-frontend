@@ -1,4 +1,3 @@
-// Contexto de autenticación y estado del usuario
 import { createContext, useContext, useState, useEffect } from 'react'
 import { getMe } from '../../api/authApi'
 
@@ -9,19 +8,17 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const token = localStorage.getItem('token')
+    const token     = localStorage.getItem('token')
     const savedUser = localStorage.getItem('user')
 
     if (token && savedUser) {
-      // Cargar usuario desde localStorage inmediatamente (sin esperar al backend)
-      try {
-        setUser(JSON.parse(savedUser))
-      } catch {
-        localStorage.removeItem('user')
-      }
-      // Verificar en background que el token sigue válido
+      try { setUser(JSON.parse(savedUser)) } catch { localStorage.removeItem('user') }
+
       getMe()
-        .then(res => setUser(res.data.data))
+        .then(res => {
+          setUser(res.data.data)
+          localStorage.setItem('user', JSON.stringify(res.data.data))
+        })
         .catch(() => {
           localStorage.removeItem('token')
           localStorage.removeItem('user')
@@ -45,8 +42,17 @@ export const AuthProvider = ({ children }) => {
     setUser(null)
   }
 
+
+  const updateUser = (parcial) => {
+    setUser(prev => {
+      const next = { ...prev, ...parcial }
+      localStorage.setItem('user', JSON.stringify(next))
+      return next
+    })
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   )

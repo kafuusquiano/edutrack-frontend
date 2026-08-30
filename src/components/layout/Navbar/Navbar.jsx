@@ -1,7 +1,6 @@
-// src/components/layout/Navbar/Navbar.jsx
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut, User } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, User, Settings } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
 import { contarNoLeidas } from '../../../api/notificacionApi'
@@ -20,10 +19,10 @@ const PERFIL_ROUTE = {
 }
 
 const Navbar = ({ title = 'EduTrack' }) => {
-  const { user }          = useAuthContext()
-  const { handleLogout }  = useAuth()        // ← mismo handleLogout unificado
-  const [open, setOpen]   = useState(false)
-  const menuRef           = useRef(null)
+  const { user }         = useAuthContext()
+  const { handleLogout } = useAuth()
+  const [open, setOpen]  = useState(false)
+  const menuRef          = useRef(null)
 
   const { data: noLeidas } = useFetch(contarNoLeidas)
   const count = noLeidas || 0
@@ -40,6 +39,9 @@ const Navbar = ({ title = 'EduTrack' }) => {
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
+  const perfilRoute = PERFIL_ROUTE[user?.rol] || '#'
+  const notifRoute  = NOTIF_ROUTE[user?.rol]  || '#'
+
   return (
     <header className="navbar">
       <h2 className="navbar__title">{title}</h2>
@@ -47,7 +49,7 @@ const Navbar = ({ title = 'EduTrack' }) => {
       <div className="navbar__actions">
 
         {/* Notificaciones */}
-        <Link to={NOTIF_ROUTE[user?.rol] || '#'} className="navbar__notif">
+        <Link to={notifRoute} className="navbar__notif" title="Notificaciones">
           <Bell size={18} />
           {count > 0 && (
             <span className="navbar__badge">{count > 9 ? '9+' : count}</span>
@@ -61,7 +63,12 @@ const Navbar = ({ title = 'EduTrack' }) => {
             className="navbar__user-btn"
             onClick={() => setOpen(o => !o)}
           >
-            <div className="navbar__avatar">{initials}</div>
+            <div className="navbar__avatar">
+              {user?.fotoPerfil
+                ? <img src={user.fotoPerfil} alt="" className="navbar__avatar-img" />
+                : initials
+              }
+            </div>
             <span className="navbar__user-name">
               {user?.nombre?.split(' ')[0]}
             </span>
@@ -73,27 +80,48 @@ const Navbar = ({ title = 'EduTrack' }) => {
 
           {open && (
             <div className="navbar__dropdown">
+
+              {/* Header con foto grande */}
               <div className="navbar__dropdown-header">
-                <div className="navbar__dropdown-nombre">{user?.nombre}</div>
-                <div className="navbar__dropdown-email">{user?.email}</div>
+                <div className="navbar__dropdown-avatar">
+                  {user?.fotoPerfil
+                    ? <img src={user.fotoPerfil} alt="" className="navbar__dropdown-avatar-img" />
+                    : initials
+                  }
+                </div>
+                <div>
+                  <div className="navbar__dropdown-nombre">{user?.nombre}</div>
+                  <div className="navbar__dropdown-email">{user?.email}</div>
+                  <span className="navbar__dropdown-rol">{user?.rol}</span>
+                </div>
               </div>
 
+              <div className="navbar__dropdown-divider" />
+
               <Link
-                to={PERFIL_ROUTE[user?.rol] || '#'}
+                to={perfilRoute}
                 className="navbar__dropdown-item"
                 onClick={() => setOpen(false)}
               >
-                <User size={14} />
-                Mi perfil
+                <User size={14} /> Mi perfil
               </Link>
+
+              <Link
+                to={perfilRoute}
+                className="navbar__dropdown-item"
+                onClick={() => setOpen(false)}
+              >
+                <Settings size={14} /> Configuración
+              </Link>
+
+              <div className="navbar__dropdown-divider" />
 
               <button
                 type="button"
                 className="navbar__dropdown-item danger"
                 onClick={handleLogout}
               >
-                <LogOut size={14} />
-                Cerrar sesión
+                <LogOut size={14} /> Cerrar sesión
               </button>
             </div>
           )}

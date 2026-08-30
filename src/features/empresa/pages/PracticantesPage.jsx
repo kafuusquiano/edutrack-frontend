@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Users } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Table from '../../../components/common/Table/Table'
 import Modal from '../../../components/common/Modal/Modal'
@@ -20,12 +19,12 @@ const PracticantesPage = () => {
   const [detalle, setDetalle] = useState(null)
   const { data: solicitudes, loading, refetch } = useFetch(getSolicitudes)
 
-  const finalizarPractica = async (id) => {
+  const cambiarEstado = async (id, estado) => {
     try {
-      await updateEstadoSolicitud(id, { estado: 'FINALIZADA' })
-      success('Práctica finalizada correctamente')
+      await updateEstadoSolicitud(id, { estado })
+      success(`Práctica ${estado.toLowerCase()} correctamente`)
       setDetalle(null); refetch()
-    } catch { error('Error al finalizar la práctica') }
+    } catch { error('Error al actualizar la práctica') }
   }
 
   const columnas = [
@@ -54,12 +53,11 @@ const PracticantesPage = () => {
           </div>
         </div>
 
-        {/* Resumen */}
         <div className="kpi-grid kpi-grid--3">
           {[
-            { label:'Total practicantes', value: solicitudes?.length || 0,                                         icon:'👥', mod:'blue'  },
-            { label:'En curso',           value: solicitudes?.filter(s => s.estado==='EN_CURSO').length    || 0,  icon:'✅', mod:'green' },
-            { label:'Finalizados',        value: solicitudes?.filter(s => s.estado==='FINALIZADA').length  || 0,  icon:'🏁', mod:'gray'  },
+            { label:'Total practicantes', value: solicitudes?.length || 0,                                        icon:'👥', mod:'blue'  },
+            { label:'En curso',           value: solicitudes?.filter(s => s.estado==='EN_CURSO').length   || 0,   icon:'✅', mod:'green' },
+            { label:'Finalizados',        value: solicitudes?.filter(s => s.estado==='FINALIZADA').length || 0,   icon:'🏁', mod:'gray'  },
           ].map(k => (
             <div key={k.label} className={`kpi-card kpi-card--${k.mod}`}>
               <p className="kpi-card__icon">{k.icon}</p>
@@ -69,13 +67,11 @@ const PracticantesPage = () => {
           ))}
         </div>
 
-        {/* Tabla */}
         <div className="panel">
           <Table columns={columnas} data={solicitudes || []} loading={loading}
             emptyMessage="No hay practicantes registrados" />
         </div>
 
-        {/* Modal detalle */}
         <Modal isOpen={!!detalle} onClose={() => setDetalle(null)} title="Detalle del Practicante" size="lg">
           {detalle && (
             <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
@@ -93,8 +89,16 @@ const PracticantesPage = () => {
                   </div>
                 ))}
               </div>
+
+              {detalle.estado === 'APROBADA' && (
+                <Button variant="primary" fullWidth
+                  onClick={() => cambiarEstado(detalle.id, 'EN_CURSO')}>
+                  🚀 Iniciar práctica
+                </Button>
+              )}
               {detalle.estado === 'EN_CURSO' && (
-                <Button variant="success" fullWidth onClick={() => finalizarPractica(detalle.id)}>
+                <Button variant="success" fullWidth
+                  onClick={() => cambiarEstado(detalle.id, 'FINALIZADA')}>
                   ✅ Marcar práctica como finalizada
                 </Button>
               )}

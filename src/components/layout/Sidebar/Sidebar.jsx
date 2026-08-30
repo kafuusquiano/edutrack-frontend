@@ -1,4 +1,3 @@
-// src/components/layout/Sidebar/Sidebar.jsx
 import { NavLink } from 'react-router-dom'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
@@ -47,6 +46,7 @@ const PERFIL_ROUTE = {
 const Sidebar = () => {
   const { user } = useAuthContext()
   const items    = MENU[user?.rol] || []
+
   const initials = user?.nombre
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : '?'
@@ -60,8 +60,13 @@ const Sidebar = () => {
       </div>
 
       <NavLink to={PERFIL_ROUTE[user?.rol] || '#'} className="sidebar__profile">
-        <div className="sidebar__avatar">{initials}</div>
-        <div>
+        <div className="sidebar__avatar">
+          {user?.fotoPerfil
+            ? <img src={user.fotoPerfil} alt="" className="sidebar__avatar-img" />
+            : initials
+          }
+        </div>
+        <div className="sidebar__profile-info">
           <div className="sidebar__user-name">{user?.nombre}</div>
           <div className="sidebar__user-role">{ROL_LABEL[user?.rol]}</div>
         </div>

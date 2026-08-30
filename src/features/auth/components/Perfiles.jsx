@@ -1,10 +1,10 @@
 // src/features/auth/components/Perfiles.jsx
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import { useAuthContext } from '../AuthContext'
 import { useAuth } from '../hooks/useAuth'
 import {
-  updatePerfil, solicitarCodigoPassword, cambiarPassword,
+  getPerfil,updatePerfil, solicitarCodigoPassword, cambiarPassword,
   uploadFotoPerfil, eliminarFotoPerfil
 } from '../../../api/usuarioApi'
 import {
@@ -339,7 +339,7 @@ const CambiarPasswordSection = () => {
    Componente base compartido por los 3 roles
 ───────────────────────────────────────────── */
 const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, editFields }) => {
-  const { user: ctxUser } = useAuthContext()
+  const { user: ctxUser, updateUser } = useAuthContext()
   const { handleLogout }  = useAuth()
 
   const [user, setUser]       = useState(ctxUser)
@@ -348,6 +348,13 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
   const [loading, setLoading] = useState(false)
   const [saveOk, setSaveOk]   = useState(false)
   const [error, setError]     = useState('')
+
+
+    useEffect(() => {
+    getPerfil()
+      .then(res => setUser(res.data.data))
+      .catch(() => {}) // si falla usa el del contexto
+  }, [])
 
   const openEdit = () => {
     setForm({
@@ -370,6 +377,7 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
       const res     = await updatePerfil(user.id, form)
       const updated = res.data.data
       setUser(prev => ({ ...prev, ...updated }))
+      updateUser(updated)
       setEditing(false); setSaveOk(true)
       setTimeout(() => setSaveOk(false), 4000)
     } catch (e) {
@@ -382,6 +390,7 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
   // Callback cuando se sube/elimina foto
   const handleFotoUpdated = (nuevaUrl) => {
     setUser(prev => ({ ...prev, fotoPerfil: nuevaUrl }))
+    updateUser({ fotoPerfil: nuevaUrl }) 
   }
 
   return (

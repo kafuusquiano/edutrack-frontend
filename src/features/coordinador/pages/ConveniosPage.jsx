@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { PlusCircle, Trash2 } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Table from '../../../components/common/Table/Table'
@@ -9,29 +9,54 @@ import { getConvenios, createConvenio, deleteConvenio } from '../../../api/conve
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
 import { formatDate, diasRestantes } from '../../../utils/formatDate'
+import axiosInstance from '../../../api/axiosInstance'
 import '../../../assets/styles/dashboard.css'
+
+const toArray = (res) => {
+  if (!res) return []
+  if (Array.isArray(res)) return res
+  if (Array.isArray(res.data)) return res.data
+  if (Array.isArray(res.data?.content)) return res.data.content
+  if (Array.isArray(res.content)) return res.content
+  return []
+}
 
 const ConveniosPage = () => {
   const { success, error } = useNotification()
   const [modalOpen, setModalOpen] = useState(false)
   const [loading,   setLoading]   = useState(false)
-  const [form, setForm] = useState({ empresaId:'', descripcion:'', fechaInicio:'', fechaFin:'' })
+  const [form, setForm] = useState({ empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' })
+  const [empresas, setEmpresas]   = useState([])
 
   const { data: convenios, loading: loadC, refetch } = useFetch(getConvenios)
+
+  useEffect(() => {
+    axiosInstance.get('/usuarios/rol/EMPRESA')
+      .then(res => {
+        console.log('RAW empresas:', res)
+        setEmpresas(toArray(res))
+      })
+      .catch(() => {})
+  }, [])
 
   const onChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    if (!form.descripcion || !form.fechaInicio || !form.fechaFin) {
+    if (!form.empresaId || !form.descripcion || !form.fechaInicio || !form.fechaFin) {
       error('Completa todos los campos'); return
     }
     setLoading(true)
     try {
-      await createConvenio(form)
+      await createConvenio({
+        empresa:     { id: Number(form.empresaId) },
+        descripcion: form.descripcion,
+        fechaInicio: form.fechaInicio,
+        fechaFin:    form.fechaFin,
+      })
       success('Convenio creado correctamente')
       setModalOpen(false)
-      setForm({ empresaId:'', descripcion:'', fechaInicio:'', fechaFin:'' })
+      setForm({ empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' })
       refetch()
     } catch { error('Error al crear el convenio') }
     finally  { setLoading(false) }
@@ -59,16 +84,16 @@ const ConveniosPage = () => {
     { key: 'acciones', label: 'Acciones',
       render: r => (
         <Button size="sm" variant="danger" onClick={() => handleEliminar(r.id)}>
-          <Trash2 size={13} style={{ marginRight:'.25rem' }} /> Eliminar
+          <Trash2 size={13} style={{ marginRight: '.25rem' }} /> Eliminar
         </Button>
       )
     },
   ]
 
   const resumen = [
-    { label:'Total convenios',       value: convenios?.length || 0,                                    icon:'🤝', mod:'blue'   },
-    { label:'Vigentes',              value: convenios?.filter(c => diasRestantes(c.fechaFin) > 30).length  || 0, icon:'✅', mod:'green'  },
-    { label:'Por vencer / vencidos', value: convenios?.filter(c => diasRestantes(c.fechaFin) <= 30).length || 0, icon:'⚠️', mod:'yellow' },
+    { label: 'Total convenios',       value: convenios?.length || 0,                                              icon: '🤝', mod: 'blue'   },
+    { label: 'Vigentes',              value: convenios?.filter(c => diasRestantes(c.fechaFin) > 30).length  || 0, icon: '✅', mod: 'green'  },
+    { label: 'Por vencer / vencidos', value: convenios?.filter(c => diasRestantes(c.fechaFin) <= 30).length || 0, icon: '⚠️', mod: 'yellow' },
   ]
 
   return (
@@ -81,11 +106,10 @@ const ConveniosPage = () => {
             <p className="page-header__sub">Administra los convenios con empresas</p>
           </div>
           <Button onClick={() => setModalOpen(true)}>
-            <PlusCircle size={15} style={{ marginRight:'.4rem' }} /> Nuevo convenio
+            <PlusCircle size={15} style={{ marginRight: '.4rem' }} /> Nuevo convenio
           </Button>
         </div>
 
-        {/* Resumen */}
         <div className="kpi-grid kpi-grid--3">
           {resumen.map(k => (
             <div key={k.label} className={`kpi-card kpi-card--${k.mod}`}>
@@ -96,7 +120,6 @@ const ConveniosPage = () => {
           ))}
         </div>
 
-        {/* Tabla */}
         <div className="panel">
           <Table
             columns={columnas}
@@ -106,17 +129,41 @@ const ConveniosPage = () => {
           />
         </div>
 
-        {/* Modal */}
         <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Nuevo Convenio">
-          <form onSubmit={onSubmit} style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
-            <Input label="Descripción del convenio" name="descripcion" value={form.descripcion}
-              onChange={onChange} placeholder="Ej: Convenio marco de prácticas 2026" required />
+          <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+
+            <div className="input-group">
+              <label className="input-label">Empresa</label>
+              <select
+                name="empresaId"
+                value={form.empresaId}
+                onChange={onChange}
+                className="input"
+                required
+              >
+                <option value="">Selecciona una empresa</option>
+                {empresas.map(e => (
+                  <option key={e.id} value={e.id}>{e.nombre}</option>
+                ))}
+              </select>
+            </div>
+
+            <Input
+              label="Descripción del convenio"
+              name="descripcion"
+              value={form.descripcion}
+              onChange={onChange}
+              placeholder="Ej: Convenio marco de prácticas 2026"
+              required
+            />
+
             <div className="form-grid-2">
               <Input label="Fecha inicio" name="fechaInicio" type="date"
                 value={form.fechaInicio} onChange={onChange} required />
-              <Input label="Fecha fin" name="fechaFin" type="date"
-                value={form.fechaFin} onChange={onChange} required />
+              <Input label="Fecha fin"    name="fechaFin"    type="date"
+                value={form.fechaFin}    onChange={onChange} required />
             </div>
+
             <Button type="submit" fullWidth disabled={loading}>
               {loading ? 'Guardando...' : 'Crear convenio'}
             </Button>
