@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════
    auth.css — Login / Register / RecuperarPassword
-   Inspirado en UTP Class: imagen izquierda, form derecha
+   Layout: imagen limpia izquierda | logo+form derecha
    ══════════════════════════════════════════════ */
 
 /* ── Contenedor principal ── */
@@ -11,87 +11,34 @@
 }
 
 /* ════════════════════════════════
-   PANEL IZQUIERDO — imagen + logo
+   PANEL IZQUIERDO — solo imagen
    ════════════════════════════════ */
 .auth__panel {
   display: none;
-  width: 45%;
+  width: 54%;
   flex-shrink: 0;
-  position: relative;
-  overflow: hidden;
-  background: #1a56db;
+  background: #1a56db;        
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (min-width: 900px) {
-  .auth__panel { display: block; }
+  .auth__panel { display: flex; }
 }
 
-/* Imagen de fondo que ocupa todo el panel */
+/* Imagen ocupa el 100% del panel, sin nada encima */
 .auth__panel-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  width: auto;                
+  height: auto;                 
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;        
   display: block;
-}
-
-/* Overlay sutil para que el logo sea legible */
-.auth__panel-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(26, 86, 219, 0.18) 0%,
-    rgba(10, 30, 80, 0.32) 100%
-  );
-}
-
-/* Logo posicionado arriba a la izquierda */
-.auth__panel-logo {
-  position: absolute;
-  top: 36px;
-  left: 40px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.auth__panel-logo img {
-  height: 36px;
-  width: auto;
-  display: block;
-  /* Pequeña sombra para legibilidad sobre la imagen */
-  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.25));
-}
-
-/* Tagline opcional en la parte inferior del panel */
-.auth__panel-tagline {
-  position: absolute;
-  bottom: 36px;
-  left: 40px;
-  right: 40px;
-  z-index: 2;
-}
-
-.auth__panel-tagline-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.3;
-  margin-bottom: 6px;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.3);
-}
-
-.auth__panel-tagline-sub {
-  font-size: 13px;
-  color: rgba(255,255,255,0.80);
-  line-height: 1.55;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.25);
 }
 
 /* ════════════════════════════════
-   PANEL DERECHO — formulario
+   PANEL DERECHO — logo + formulario
    ════════════════════════════════ */
 .auth__form-wrap {
   flex: 1;
@@ -104,31 +51,60 @@
   background: #ffffff;
 }
 
-/* Logo visible en móvil (el panel izquierdo está oculto) */
-.auth__mobile-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.auth__mobile-logo img {
-  height: 32px;
-  width: auto;
-}
-
-@media (min-width: 900px) {
-  .auth__mobile-logo { display: none; }
-}
-
 .auth__form-inner {
   width: 100%;
   max-width: 380px;
 }
 
+/* ── Logo + tagline en la parte superior del formulario ── */
+.auth__brand {
+   margin-bottom: 32px;
+  text-align: center; 
+}
+
+.auth__brand-logo {
+  height: 56px;            
+  width: auto;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.auth__brand-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.2px;
+  margin-bottom: 2px;
+}
+
+.auth__brand-sub {
+  font-size: 14px;
+  color: #1a56db;   /* azul — el subtítulo de color como en UTP Class */
+  font-weight: 400;
+}
+
+/* ── Separador visual ── */
+.auth__brand-divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 20px 0 24px;
+}
+
+/* ── Instrucción de login ── */
+.auth__instruction {
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+.auth__instruction strong {
+  font-weight: 600;
+  color: #111827;
+}
+
 /* ── Cabecera del formulario ── */
 .auth__heading {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: #111827;
   letter-spacing: -0.3px;
@@ -136,25 +112,10 @@
 }
 
 .auth__sub {
-  font-size: 14px;
+  font-size: 13px;
   color: #6b7280;
   line-height: 1.5;
   margin-bottom: 0;
-}
-
-/* Hint tipo UTP Class (ej: "Ejemplo de usuario: U1533148") */
-.auth__hint {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: #6b7280;
-  margin-top: 5px;
-}
-
-.auth__hint svg {
-  flex-shrink: 0;
-  color: #9ca3af;
 }
 
 /* ── Error general ── */
@@ -165,7 +126,7 @@
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
-  margin: 20px 0 4px;
+  margin: 16px 0 4px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -173,10 +134,10 @@
 
 /* ── Formulario ── */
 .auth__form {
-  margin-top: 28px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .auth__field {
@@ -192,9 +153,7 @@
 }
 
 /* ── Input con ícono ── */
-.auth__input-wrap {
-  position: relative;
-}
+.auth__input-wrap { position: relative; }
 
 .auth__input-icon {
   position: absolute;
@@ -221,7 +180,6 @@
   transition: color 0.15s;
   z-index: 1;
 }
-
 .auth__input-eye:hover { color: #4b5563; }
 
 .auth__input {
@@ -237,38 +195,27 @@
   appearance: none;
   -webkit-appearance: none;
 }
-
-.auth__input::placeholder {
-  color: #9ca3af;
-}
-
+.auth__input::placeholder { color: #9ca3af; }
 .auth__input.has-icon-left  { padding-left: 38px; }
 .auth__input.has-icon-right { padding-right: 38px; }
-
 .auth__input:focus {
   border-color: #1a56db;
-  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.10);
+  box-shadow: 0 0 0 3px rgba(26,86,219,0.10);
 }
-
 .auth__input.error {
   border-color: #dc2626;
   background: #fef2f2;
 }
-
 .auth__input-error {
   font-size: 12px;
   color: #dc2626;
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
-/* ── Enlace "¿Olvidaste tu contraseña?" ── */
+/* ── Enlace "Restablecer contraseña" ── */
 .auth__forgot {
   text-align: right;
-  margin-top: -6px;
+  margin-top: -4px;
 }
-
 .auth__forgot a {
   font-size: 13px;
   color: #1a56db;
@@ -276,7 +223,6 @@
   text-decoration: none;
   transition: color 0.15s;
 }
-
 .auth__forgot a:hover {
   color: #1443b0;
   text-decoration: underline;
@@ -299,43 +245,30 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  letter-spacing: 0.01em;
 }
-
 .auth__submit:hover:not(:disabled) {
   background: #1443b0;
-  box-shadow: 0 2px 10px rgba(26, 86, 219, 0.28);
+  box-shadow: 0 2px 10px rgba(26,86,219,0.28);
 }
-
-.auth__submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+.auth__submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
 /* ── Footer del formulario ── */
 .auth__footer {
   text-align: center;
   font-size: 13px;
   color: #6b7280;
-  margin-top: 24px;
+  margin-top: 20px;
 }
-
 .auth__footer a {
   color: #1a56db;
   font-weight: 600;
   text-decoration: none;
-  transition: color 0.15s;
 }
-
 .auth__footer a:hover {
   color: #1443b0;
   text-decoration: underline;
 }
-
-/* ── Divider entre footers ── */
-.auth__footer + .auth__footer {
-  margin-top: 8px;
-}
+.auth__footer + .auth__footer { margin-top: 8px; }
 
 /* ════════════════════════════════
    RECUPERAR PASSWORD
@@ -347,11 +280,10 @@
   font-size: 13px;
   color: #6b7280;
   text-decoration: none;
-  margin-bottom: 24px;
-  transition: color 0.15s;
+  margin-bottom: 20px;
   font-weight: 500;
+  transition: color 0.15s;
 }
-
 .auth__back:hover { color: #1a56db; }
 
 .auth__alert {
@@ -364,26 +296,14 @@
   font-weight: 500;
   margin-bottom: 12px;
 }
+.auth__alert--success { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+.auth__alert--error   { background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
 
-.auth__alert--success {
-  background: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #bbf7d0;
-}
-
-.auth__alert--error {
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
-}
-
-/* Input código con spacing especial */
 .auth__input--code {
   letter-spacing: 10px;
   font-weight: 700;
   font-size: 18px;
   text-align: center;
-  padding-left: 38px;
 }
 
 .auth__link-btn {
@@ -400,10 +320,9 @@
   text-decoration: underline;
   font-family: inherit;
 }
-
 .auth__link-btn:hover { color: #1443b0; }
 
-/* Estado éxito */
+/* Éxito */
 .auth__success {
   display: flex;
   flex-direction: column;
@@ -412,19 +331,14 @@
   gap: 14px;
   padding: 24px 0;
 }
-
 .auth__success-icon { color: #16a34a; }
 
-/* ════════════════════════════════
-   PASOS (stepper visual)
-   ════════════════════════════════ */
+/* ── Stepper ── */
 .auth__steps {
   display: flex;
   align-items: center;
-  gap: 0;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
-
 .auth__step {
   display: flex;
   align-items: center;
@@ -432,8 +346,8 @@
   font-size: 12px;
   color: #9ca3af;
   font-weight: 500;
+  white-space: nowrap;
 }
-
 .auth__step-num {
   width: 22px;
   height: 22px;
@@ -448,38 +362,19 @@
   flex-shrink: 0;
   transition: background 0.2s, color 0.2s;
 }
-
-.auth__step--active .auth__step-num {
-  background: #1a56db;
-  color: #ffffff;
-}
-
-.auth__step--active {
-  color: #1a56db;
-}
-
-.auth__step--done .auth__step-num {
-  background: #dcfce7;
-  color: #16a34a;
-}
-
+.auth__step--active .auth__step-num { background: #1a56db; color: #fff; }
+.auth__step--active { color: #1a56db; }
+.auth__step--done .auth__step-num { background: #dcfce7; color: #16a34a; }
 .auth__step-line {
   flex: 1;
   height: 1px;
   background: #e5e7eb;
   margin: 0 8px;
-  min-width: 24px;
+  min-width: 20px;
 }
 
-/* ════════════════════════════════
-   RESPONSIVE MÓVIL
-   ════════════════════════════════ */
+/* ── Responsive móvil ── */
 @media (max-width: 899px) {
-  .auth__form-wrap {
-    padding: 32px 24px;
-    justify-content: flex-start;
-    padding-top: 40px;
-  }
-
-  .auth__heading { font-size: 20px; }
+  .auth__form-wrap { padding: 32px 24px; }
+  .auth__heading   { font-size: 20px; }
 }

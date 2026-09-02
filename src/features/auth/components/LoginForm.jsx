@@ -5,9 +5,9 @@ import { Eye, EyeOff, Mail, Lock } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import '../../../assets/styles/auth.css'
 
-// ── Importa tu logo e imagen aquí ──
-// import logoSrc    from '../../../assets/images/logo-edutrack.png'
-// import panelImage from '../../../assets/images/auth-panel.png'
+// ── Descomenta y ajusta la ruta de tu logo e imagen ──
+import logoSrc    from '../../../assets/images/logo-edutrack.png'
+import panelImage from '../../../assets/images/auth-panel.png'
 
 const LoginForm = () => {
   const { handleLogin, errors, loading } = useAuth()
@@ -22,58 +22,36 @@ const LoginForm = () => {
   return (
     <div className="auth">
 
-      {/* ── Panel izquierdo: imagen + logo ── */}
+      {/* ── Panel izquierdo: SOLO la imagen, limpia ── */}
       <div className="auth__panel">
-        {/*
-          Reemplaza el src con tu imagen real:
-          <img src={panelImage} alt="" className="auth__panel-image" />
-        */}
         <img
-          src="/src/assets/images/auth-panel.png"
+          src={panelImage}
           alt=""
           className="auth__panel-image"
           aria-hidden="true"
         />
-        <div className="auth__panel-overlay" />
-
-        {/* Logo encima de la imagen */}
-        <div className="auth__panel-logo">
-          {/*
-            Reemplaza el src con tu logo real:
-            <img src={logoSrc} alt="EduTrack" />
-          */}
-          <img
-            src="/src/assets/images/logo-edutrack.png"
-            alt="EduTrack"
-          />
-        </div>
-
-        {/* Tagline en la parte inferior */}
-        <div className="auth__panel-tagline">
-          <p className="auth__panel-tagline-title">
-            Gestiona tus prácticas<br />preprofesionales
-          </p>
-          <p className="auth__panel-tagline-sub">
-            Plataforma integral para estudiantes, empresas y coordinadores de la UTP.
-          </p>
-        </div>
       </div>
 
-      {/* ── Panel derecho: formulario ── */}
+      {/* ── Panel derecho: logo arriba + formulario ── */}
       <div className="auth__form-wrap">
-
-        {/* Logo visible solo en móvil */}
-        <div className="auth__mobile-logo">
-          <img
-            src="/src/assets/images/logo-edutrack.png"
-            alt="EduTrack"
-          />
-        </div>
-
         <div className="auth__form-inner">
 
-          <h1 className="auth__heading">Iniciar sesión</h1>
-          <p className="auth__sub">Ingresa tus datos para continuar</p>
+         
+          <div className="auth__brand">
+            <img
+              src={logoSrc}
+              alt="EduTrack"
+              className="auth__brand-logo"
+            />
+            <p className="auth__brand-title">La plataforma de prácticas </p>
+            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
+          </div>
+
+          <div className="auth__brand-divider" />
+
+          <p className="auth__instruction">
+            Ingresa tus datos para <strong>iniciar sesión.</strong>
+          </p>
 
           {errors.general && (
             <div className="auth__error">{errors.general}</div>
@@ -117,7 +95,7 @@ const LoginForm = () => {
                   name="password"
                   value={form.password}
                   onChange={onChange}
-                  placeholder="••••••••"
+                  placeholder="Ingresa tu contraseña"
                   autoComplete="current-password"
                   className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`}
                 />
@@ -135,7 +113,7 @@ const LoginForm = () => {
               )}
             </div>
 
-            {/* Enlace restablecer contraseña (al estilo UTP Class) */}
+            
             <div className="auth__forgot">
               <Link to="/recuperar-password">Restablecer contraseña</Link>
             </div>
@@ -149,6 +127,7 @@ const LoginForm = () => {
             ¿No tienes cuenta?{' '}
             <Link to="/register">Regístrate aquí</Link>
           </p>
+
         </div>
       </div>
     </div>
