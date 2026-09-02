@@ -88,7 +88,7 @@ const Sidebar = () => {
         ))}
       </nav>
 
-      <div className="sidebar__footer">© 2026 UTP</div>
+      <div className="sidebar__footer">© 2026 | EduTrack</div>
     </aside>
   )
 }

@@ -1,10 +1,14 @@
-// Formulario de registro con campos dinámicos por rol
+// src/features/auth/components/RegisterForm.jsx
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Eye, EyeOff, Mail, Lock, User, Building2, ChevronDown } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { ROLES } from '../../../utils/constants'
 import '../../../assets/styles/auth.css'
+
+// ── Importa tu logo e imagen aquí ──
+// import logoSrc    from '../../../assets/images/logo-edutrack.png'
+// import panelImage from '../../../assets/images/auth-panel.png'
 
 const CARRERAS = [
   'Ingeniería de Sistemas',
@@ -41,23 +45,46 @@ const RegisterForm = () => {
   return (
     <div className="auth">
 
-      {/* Panel izquierdo */}
+      {/* ── Panel izquierdo: imagen + logo ── */}
       <div className="auth__panel">
-        <span className="auth__panel-logo">EduTrack</span>
-        <div>
-          <h2 className="auth__panel-title">
+        <img
+          src="/src/assets/images/auth-panel.png"
+          alt=""
+          className="auth__panel-image"
+          aria-hidden="true"
+        />
+        <div className="auth__panel-overlay" />
+
+        <div className="auth__panel-logo">
+          <img
+            src="/src/assets/images/logo-edutrack.png"
+            alt="EduTrack"
+          />
+        </div>
+
+        <div className="auth__panel-tagline">
+          <p className="auth__panel-tagline-title">
             Crea tu cuenta<br />y empieza hoy
-          </h2>
-          <p className="auth__panel-sub">
+          </p>
+          <p className="auth__panel-tagline-sub">
             Estudiantes, empresas y coordinadores gestionan todo desde un solo lugar.
           </p>
         </div>
-        <span className="auth__panel-copy">© 2026 EduTrack · UTP</span>
       </div>
 
-      {/* Panel derecho */}
+      {/* ── Panel derecho: formulario ── */}
       <div className="auth__form-wrap">
+
+        {/* Logo visible solo en móvil */}
+        <div className="auth__mobile-logo">
+          <img
+            src="/src/assets/images/logo-edutrack.png"
+            alt="EduTrack"
+          />
+        </div>
+
         <div className="auth__form-inner">
+
           <h1 className="auth__heading">Crear cuenta</h1>
           <p className="auth__sub">Completa los campos para registrarte</p>
 
@@ -65,138 +92,186 @@ const RegisterForm = () => {
             <div className="auth__error">{errors.general}</div>
           )}
 
-          <form className="auth__form" onSubmit={onSubmit}>
+          <form className="auth__form" onSubmit={onSubmit} noValidate>
 
             {/* Nombre */}
             <div className="auth__field">
-              <label className="auth__label">Nombre completo</label>
+              <label className="auth__label" htmlFor="reg-nombre">
+                Nombre completo
+              </label>
               <div className="auth__input-wrap">
                 <span className="auth__input-icon"><User size={15} /></span>
                 <input
+                  id="reg-nombre"
                   type="text"
                   name="nombre"
                   value={form.nombre}
                   onChange={onChange}
                   placeholder="Ej: Juan Pérez"
+                  autoComplete="name"
                   className={`auth__input has-icon-left${errors.nombre ? ' error' : ''}`}
                 />
               </div>
-              {errors.nombre && <span className="auth__input-error">{errors.nombre}</span>}
+              {errors.nombre && (
+                <span className="auth__input-error">{errors.nombre}</span>
+              )}
             </div>
 
             {/* Email */}
             <div className="auth__field">
-              <label className="auth__label">Correo electrónico</label>
+              <label className="auth__label" htmlFor="reg-email">
+                Correo electrónico
+              </label>
               <div className="auth__input-wrap">
                 <span className="auth__input-icon"><Mail size={15} /></span>
                 <input
+                  id="reg-email"
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={onChange}
                   placeholder="correo@ejemplo.com"
+                  autoComplete="email"
                   className={`auth__input has-icon-left${errors.email ? ' error' : ''}`}
                 />
               </div>
-              {errors.email && <span className="auth__input-error">{errors.email}</span>}
+              {errors.email && (
+                <span className="auth__input-error">{errors.email}</span>
+              )}
             </div>
 
-            {/* Password */}
+            {/* Contraseña */}
             <div className="auth__field">
-              <label className="auth__label">Contraseña</label>
+              <label className="auth__label" htmlFor="reg-password">
+                Contraseña
+              </label>
               <div className="auth__input-wrap">
                 <span className="auth__input-icon"><Lock size={15} /></span>
                 <input
+                  id="reg-password"
                   type={showPass ? 'text' : 'password'}
                   name="password"
                   value={form.password}
                   onChange={onChange}
                   placeholder="Mínimo 6 caracteres"
+                  autoComplete="new-password"
                   className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`}
                 />
                 <button
                   type="button"
                   className="auth__input-eye"
                   onClick={() => setShowPass(s => !s)}
+                  aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                 >
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
-              {errors.password && <span className="auth__input-error">{errors.password}</span>}
+              {errors.password && (
+                <span className="auth__input-error">{errors.password}</span>
+              )}
             </div>
 
-            {/* Rol */}
+            {/* Tipo de cuenta */}
             <div className="auth__field">
-              <label className="auth__label">Tipo de cuenta</label>
+              <label className="auth__label" htmlFor="reg-rol">
+                Tipo de cuenta
+              </label>
               <div className="auth__input-wrap">
                 <select
+                  id="reg-rol"
                   name="rol"
                   value={form.rol}
                   onChange={onChange}
                   className={`auth__input has-icon-right${errors.rol ? ' error' : ''}`}
                 >
-                  <option value="">Selecciona un rol</option>
+                  <option value="">Selecciona un tipo</option>
                   <option value={ROLES.ESTUDIANTE}>Estudiante</option>
                   <option value={ROLES.EMPRESA}>Empresa</option>
                   <option value={ROLES.COORDINADOR}>Coordinador</option>
                 </select>
-                <span className="auth__input-icon" style={{left:'auto', right:'11px', pointerEvents:'none'}}>
+                <span
+                  className="auth__input-icon"
+                  style={{ left: 'auto', right: '12px', pointerEvents: 'none' }}
+                >
                   <ChevronDown size={15} />
                 </span>
               </div>
-              {errors.rol && <span className="auth__input-error">{errors.rol}</span>}
+              {errors.rol && (
+                <span className="auth__input-error">{errors.rol}</span>
+              )}
             </div>
 
-            {/* Campos Estudiante */}
+            {/* ── Campos Estudiante ── */}
             {isEstudiante && (<>
               <div className="auth__field">
-                <label className="auth__label">Carrera</label>
+                <label className="auth__label" htmlFor="reg-carrera">
+                  Carrera
+                </label>
                 <div className="auth__input-wrap">
                   <select
+                    id="reg-carrera"
                     name="carrera"
                     value={form.carrera}
                     onChange={onChange}
                     className={`auth__input has-icon-right${errors.carrera ? ' error' : ''}`}
                   >
                     <option value="">Selecciona tu carrera</option>
-                    {CARRERAS.map(c => <option key={c} value={c}>{c}</option>)}
+                    {CARRERAS.map(c => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto', right:'11px', pointerEvents:'none'}}>
+                  <span
+                    className="auth__input-icon"
+                    style={{ left: 'auto', right: '12px', pointerEvents: 'none' }}
+                  >
                     <ChevronDown size={15} />
                   </span>
                 </div>
-                {errors.carrera && <span className="auth__input-error">{errors.carrera}</span>}
+                {errors.carrera && (
+                  <span className="auth__input-error">{errors.carrera}</span>
+                )}
               </div>
 
               <div className="auth__field">
-                <label className="auth__label">Ciclo</label>
+                <label className="auth__label" htmlFor="reg-ciclo">
+                  Ciclo
+                </label>
                 <div className="auth__input-wrap">
                   <select
+                    id="reg-ciclo"
                     name="ciclo"
                     value={form.ciclo}
                     onChange={onChange}
                     className={`auth__input has-icon-right${errors.ciclo ? ' error' : ''}`}
                   >
                     <option value="">Selecciona tu ciclo</option>
-                    {[1,2,3,4,5,6,7,8,9,10].map(n =>
+                    {[1,2,3,4,5,6,7,8,9,10].map(n => (
                       <option key={n} value={n}>{n}° ciclo</option>
-                    )}
+                    ))}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto', right:'11px', pointerEvents:'none'}}>
+                  <span
+                    className="auth__input-icon"
+                    style={{ left: 'auto', right: '12px', pointerEvents: 'none' }}
+                  >
                     <ChevronDown size={15} />
                   </span>
                 </div>
-                {errors.ciclo && <span className="auth__input-error">{errors.ciclo}</span>}
+                {errors.ciclo && (
+                  <span className="auth__input-error">{errors.ciclo}</span>
+                )}
               </div>
             </>)}
 
-            {/* Campos Empresa */}
+            {/* ── Campos Empresa ── */}
             {isEmpresa && (<>
               <div className="auth__field">
-                <label className="auth__label">RUC</label>
+                <label className="auth__label" htmlFor="reg-ruc">
+                  RUC
+                </label>
                 <div className="auth__input-wrap">
                   <span className="auth__input-icon"><Building2 size={15} /></span>
                   <input
+                    id="reg-ruc"
                     type="text"
                     name="ruc"
                     value={form.ruc}
@@ -206,26 +281,38 @@ const RegisterForm = () => {
                     className={`auth__input has-icon-left${errors.ruc ? ' error' : ''}`}
                   />
                 </div>
-                {errors.ruc && <span className="auth__input-error">{errors.ruc}</span>}
+                {errors.ruc && (
+                  <span className="auth__input-error">{errors.ruc}</span>
+                )}
               </div>
 
               <div className="auth__field">
-                <label className="auth__label">Sector</label>
+                <label className="auth__label" htmlFor="reg-sector">
+                  Sector
+                </label>
                 <div className="auth__input-wrap">
                   <select
+                    id="reg-sector"
                     name="sector"
                     value={form.sector}
                     onChange={onChange}
                     className={`auth__input has-icon-right${errors.sector ? ' error' : ''}`}
                   >
                     <option value="">Selecciona el sector</option>
-                    {SECTORES.map(s => <option key={s} value={s}>{s}</option>)}
+                    {SECTORES.map(s => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto', right:'11px', pointerEvents:'none'}}>
+                  <span
+                    className="auth__input-icon"
+                    style={{ left: 'auto', right: '12px', pointerEvents: 'none' }}
+                  >
                     <ChevronDown size={15} />
                   </span>
                 </div>
-                {errors.sector && <span className="auth__input-error">{errors.sector}</span>}
+                {errors.sector && (
+                  <span className="auth__input-error">{errors.sector}</span>
+                )}
               </div>
             </>)}
 

@@ -3,7 +3,7 @@ import './Footer.css'
  
 const Footer = () => (
   <footer className="footer">
-    © 2026 EduTrack — Sistema de Gestión de Prácticas Preprofesionales · UTP
+    © 2026 EduTrack — Sistema de Gestión de Prácticas Preprofesionales· 
   </footer>
 )
  
