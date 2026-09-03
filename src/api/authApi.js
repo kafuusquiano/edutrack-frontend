@@ -15,3 +15,7 @@ export const solicitarRecuperacion = (data) =>
 
 export const confirmarRecuperacion = (data) =>
   axiosInstance.post('/auth/confirmar-recuperacion', data)
+
+// ── Google OAuth ──
+export const googleAuth = (data) =>
+  axiosInstance.post('/auth/google', data)
