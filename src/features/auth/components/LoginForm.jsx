@@ -14,22 +14,29 @@ import panelImage from '../../../assets/images/auth-panel.png'
 
 const LoginForm = () => {
   const { handleLogin, errors, loading } = useAuth()
-  const { login } = useAuthContext()
-  const navigate = useNavigate()
-  const [form, setForm]               = useState({ email: '', password: '' })
-  const [showPass, setShowPass]       = useState(false)
-  const [googleError, setGoogleError] = useState('')
+  const { login, updateUser }            = useAuthContext()
+  const navigate                         = useNavigate()
+  const [form, setForm]                  = useState({ email: '', password: '' })
+  const [showPass, setShowPass]          = useState(false)
+  const [googleError, setGoogleError]    = useState('')
 
-  const onChange = (e) =>
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
-
+  const onChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
   const onSubmit = (e) => { e.preventDefault(); handleLogin(form) }
 
   const handleGoogleSuccess = async (credentialResponse) => {
     setGoogleError('')
     try {
-      const res = await googleAuth({ token: credentialResponse.credential })
-      const { token, user } = res.data.data
+      const res  = await googleAuth({ token: credentialResponse.credential })
+      const data = res.data.data
+
+      // Usuario nuevo sin rol → completar perfil
+      if (data.perfilIncompleto) {
+        login(data.token, data.user)
+        navigate('/completar-perfil')
+        return
+      }
+
+      const { token, user } = data
       login(token, user)
       if (user.rol === ROLES.ESTUDIANTE)  navigate('/estudiante/dashboard')
       if (user.rol === ROLES.EMPRESA)     navigate('/empresa/dashboard')
@@ -41,7 +48,6 @@ const LoginForm = () => {
 
   return (
     <div className="auth">
-
       <div className="auth__panel">
         <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
       </div>
@@ -66,17 +72,13 @@ const LoginForm = () => {
           )}
 
           <form className="auth__form" onSubmit={onSubmit} noValidate>
-
             <div className="auth__field">
               <label className="auth__label" htmlFor="login-email">Correo electrónico</label>
               <div className="auth__input-wrap">
                 <span className="auth__input-icon"><Mail size={15} /></span>
-                <input
-                  id="login-email" type="email" name="email"
-                  value={form.email} onChange={onChange}
-                  placeholder="correo@ejemplo.com" autoComplete="email"
-                  className={`auth__input has-icon-left${errors.email ? ' error' : ''}`}
-                />
+                <input id="login-email" type="email" name="email" value={form.email}
+                  onChange={onChange} placeholder="correo@ejemplo.com" autoComplete="email"
+                  className={`auth__input has-icon-left${errors.email ? ' error' : ''}`} />
               </div>
               {errors.email && <span className="auth__input-error">{errors.email}</span>}
             </div>
@@ -85,16 +87,12 @@ const LoginForm = () => {
               <label className="auth__label" htmlFor="login-password">Contraseña</label>
               <div className="auth__input-wrap">
                 <span className="auth__input-icon"><Lock size={15} /></span>
-                <input
-                  id="login-password"
-                  type={showPass ? 'text' : 'password'}
+                <input id="login-password" type={showPass ? 'text' : 'password'}
                   name="password" value={form.password} onChange={onChange}
                   placeholder="Ingresa tu contraseña" autoComplete="current-password"
-                  className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`}
-                />
+                  className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`} />
                 <button type="button" className="auth__input-eye"
-                  onClick={() => setShowPass(s => !s)}
-                  aria-label={showPass ? 'Ocultar' : 'Mostrar'}>
+                  onClick={() => setShowPass(s => !s)}>
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -115,19 +113,15 @@ const LoginForm = () => {
           <div className="auth__google-wrap">
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
-              onError={() => setGoogleError('Error al conectar con Google. Intenta de nuevo.')}
-              width="380"
-              text="signin_with"
-              shape="rectangular"
-              logo_alignment="left"
-              locale="es"
+              onError={() => setGoogleError('Error al conectar con Google.')}
+              width="380" text="signin_with" shape="rectangular"
+              logo_alignment="left" locale="es"
             />
           </div>
 
           <p className="auth__footer">
             ¿No tienes cuenta? <Link to="/register">Regístrate aquí</Link>
           </p>
-
         </div>
       </div>
     </div>

@@ -13,46 +13,51 @@ export const useAuth = () => {
 
   const handleLogin = async (formData) => {
     const validationErrors = validateLogin(formData)
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors)
-      return
-    }
+    if (Object.keys(validationErrors).length > 0) { setErrors(validationErrors); return }
     setLoading(true)
     try {
       const res = await loginApi(formData)
-      const { token, user } = res.data.data
+      const data = res.data.data
+
+      // Email no verificado → redirigir a verificar
+      if (data?.requiere2FA) {
+        navigate('/verificar-2fa', { state: { email: data.emailPendiente2FA } })
+        return
+      }
+
+      const { token, user } = data
       login(token, user)
-      if (user.rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
-      if (user.rol === 'EMPRESA')     navigate('/empresa/dashboard')
-      if (user.rol === 'COORDINADOR') navigate('/coordinador/dashboard')
+      redirigirPorRol(user.rol)
     } catch (err) {
-      setErrors({ general: err.response?.data?.message || 'Credenciales incorrectas' })
-    } finally {
-      setLoading(false)
-    }
+      const msg = err.response?.data?.message || 'Credenciales incorrectas'
+      if (msg === 'EMAIL_NO_VERIFICADO') {
+        // Extraer email del form para pasarlo a la pantalla de verificación
+        navigate('/verificar-email', { state: { email: formData.email, desdeLogin: true } })
+        return
+      }
+      setErrors({ general: msg })
+    } finally { setLoading(false) }
   }
 
   const handleRegister = async (formData) => {
     const validationErrors = validateRegister(formData)
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors)
-      return
-    }
+    if (Object.keys(validationErrors).length > 0) { setErrors(validationErrors); return }
     setLoading(true)
     try {
       await registerApi(formData)
-      navigate('/login')
+      // Registro OK → ir a verificar email
+      navigate('/verificar-email', { state: { email: formData.email } })
     } catch (err) {
       setErrors({ general: err.response?.data?.message || 'Error al registrarse' })
-    } finally {
-      setLoading(false)
-    }
+    } finally { setLoading(false) }
   }
 
-  // ← Fix: logout unificado que limpia estado Y navega
-  const handleLogout = () => {
-    logout()
-    navigate('/login')
+  const handleLogout = () => { logout(); navigate('/login') }
+
+  const redirigirPorRol = (rol) => {
+    if (rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
+    if (rol === 'EMPRESA')     navigate('/empresa/dashboard')
+    if (rol === 'COORDINADOR') navigate('/coordinador/dashboard')
   }
 
   return { handleLogin, handleRegister, handleLogout, errors, loading, logout }
