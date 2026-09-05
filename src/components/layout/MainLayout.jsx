@@ -12,7 +12,7 @@ const MainLayout = ({ children, title }) => (
         {children}
       </main>
       <footer className="layout__footer">
-        © 2026 EduTrack — Sistema de Gestión de Prácticas Preprofesionales · UTP
+        © 2026 EduTrack — Sistema de Gestión de Prácticas Preprofesionales ·
       </footer>
     </div>
   </div>

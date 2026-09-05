@@ -35,10 +35,10 @@
 }
 
 /* ── Tamaños ── */
-.modal--sm  { max-width: 24rem;  }
-.modal--md  { max-width: 32rem;  }
-.modal--lg  { max-width: 42rem;  }
-.modal--xl  { max-width: 56rem;  }
+.modal--sm  { max-width: 24rem; }
+.modal--md  { max-width: 32rem; }
+.modal--lg  { max-width: 42rem; }
+.modal--xl  { max-width: 56rem; }
 
 /* ── Header ── */
 .modal__header {
@@ -54,6 +54,7 @@
   font-size: var(--text-lg);
   font-weight: 600;
   color: var(--color-text);
+  padding-right: var(--space-4);
 }
 
 .modal__close {
@@ -63,13 +64,96 @@
   line-height: 1;
   color: var(--color-text-muted);
   cursor: pointer;
-  padding: 0;
-  transition: color var(--transition);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+  flex-shrink: 0;
+  /* Área táctil cómoda */
+  min-width: 2rem;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.modal__close:hover { color: var(--color-text-soft); }
+.modal__close:hover {
+  color: var(--color-text);
+  background: var(--color-bg);
+}
 
 /* ── Body ── */
 .modal__body {
   padding: var(--space-5) var(--space-6);
   overflow-y: auto;
+  overscroll-behavior: contain; /* evita scroll propagation en iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Footer (opcional, para botones de acción) ── */
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — Tablet (< 768px)
+   ════════════════════════════════ */
+@media (max-width: 767px) {
+  .modal--lg,
+  .modal--xl {
+    max-width: calc(100vw - var(--space-8));
+  }
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — Mobile (< 640px)
+   Bottom sheet: el modal sube desde abajo
+   ════════════════════════════════ */
+@media (max-width: 639px) {
+  .modal-overlay {
+    align-items: flex-end;  /* ancla al fondo */
+  }
+
+  .modal {
+    margin: 0;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;  /* esquinas solo arriba */
+    max-height: 92vh;
+    /* Indicador de arrastre (pill) */
+  }
+
+  /* Pill visual de "swipe" encima del header */
+  .modal::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    margin: var(--space-3) auto 0;
+    flex-shrink: 0;
+  }
+
+  /* Todos los tamaños ocupan el ancho completo */
+  .modal--sm,
+  .modal--md,
+  .modal--lg,
+  .modal--xl {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .modal__header { padding: var(--space-3) var(--space-4); }
+  .modal__body   { padding: var(--space-4) var(--space-4); }
+  .modal__footer {
+    padding: var(--space-3) var(--space-4);
+    /* En mobile los botones van a full width apilados */
+    flex-direction: column;
+  }
+  .modal__footer > * { width: 100%; }
+
+  .modal__title { font-size: var(--text-base); }
 }

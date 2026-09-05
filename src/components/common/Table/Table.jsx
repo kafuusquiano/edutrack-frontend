@@ -26,7 +26,12 @@ const Table = ({ columns, data, loading, emptyMessage = 'No hay datos disponible
             data?.map((row, i) => (
               <tr key={i} className="table__row">
                 {columns.map(col => (
-                  <td key={col.key} className="table__td">
+                  <td
+                    key={col.key}
+                    className="table__td"
+                    // ↓ NUEVO: data-label habilita el card layout en mobile via CSS
+                    data-label={col.label}
+                  >
                     {col.render ? col.render(row) : row[col.key] ?? '—'}
                   </td>
                 ))}
