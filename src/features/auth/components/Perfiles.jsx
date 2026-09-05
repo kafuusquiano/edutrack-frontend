@@ -7,11 +7,11 @@ import { useAuth } from '../hooks/useAuth'
 import { useNotification } from '../../../context/NotificationContext'
 import {
   getPerfil, updatePerfil, solicitarCodigoPassword, cambiarPassword,
-  uploadFotoPerfil, eliminarFotoPerfil
+  uploadFotoPerfil, eliminarFotoPerfil, toggle2FA
 } from '../../../api/usuarioApi'
 import {
   Mail, BookOpen, Hash, GraduationCap, LogOut,
-  ShieldCheck, Building2, Briefcase, Edit2, X,
+  ShieldCheck, ShieldOff, Building2, Briefcase, Edit2, X,
   Check, KeyRound, Eye, EyeOff, Send, AlertCircle,
   CheckCircle2, Clock, User as UserIcon, Calendar,
   Camera, Trash2, Upload, Loader
@@ -328,6 +328,10 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
 
         <div className="perfil__section">
           <h3 className="perfil__section-title">Seguridad</h3>
+          <Toggle2FASection
+            user={user}
+            onToggle={(v) => updateUser({ dosFactores: v })}
+          />
           <CambiarPasswordSection />
         </div>
 
@@ -416,6 +420,51 @@ const SeccionContactoEmpresa = () => {
     </div>
   )
 }
+
+
+      const Toggle2FASection = ({ user, onToggle }) => {
+  const [loading, setLoading] = useState(false)
+  const [error,   setError]   = useState('')
+  const [activo,  setActivo]  = useState(user?.dosFactores ?? false)
+ 
+  const handleToggle = async () => {
+    setLoading(true); setError('')
+    try {
+      await toggle2FA(!activo)
+      setActivo(v => !v)
+      onToggle?.(!activo)
+    } catch (e) {
+      setError(e.response?.data?.message || 'Error al cambiar configuración')
+    } finally { setLoading(false) }
+  }
+ 
+  return (
+    <div className="perfil__2fa">
+      <div className="perfil__2fa-info">
+        {activo ? <ShieldCheck size={18} color="#16a34a" /> : <ShieldOff size={18} color="#9ca3af" />}
+        <div>
+          <p className="perfil__2fa-title">Verificación en 2 pasos</p>
+          <p className="perfil__2fa-desc">
+            {activo
+              ? 'Activa — recibirás un código por correo al iniciar sesión'
+              : 'Inactiva — solo necesitas tu contraseña'}
+          </p>
+        </div>
+      </div>
+      {error && <Alert type="error">{error}</Alert>}
+      <button
+        className={`perfil__2fa-btn ${activo ? 'perfil__2fa-btn--off' : 'perfil__2fa-btn--on'}`}
+        onClick={handleToggle}
+        disabled={loading}
+      >
+        {loading ? '...' : activo ? 'Desactivar' : 'Activar'}
+      </button>
+    </div>
+  )
+}
+
+
+
 
 /* ─────────────────────────────────────────────
    Exports por rol
