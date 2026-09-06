@@ -1,6 +1,7 @@
+// src/components/layout/Navbar/Navbar.jsx
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut, User, Settings } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, User, Settings, Menu } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
 import { contarNoLeidas } from '../../../api/notificacionApi'
@@ -18,7 +19,8 @@ const PERFIL_ROUTE = {
   COORDINADOR: '/coordinador/perfil',
 }
 
-const Navbar = ({ title = 'EduTrack' }) => {
+// onMenuClick viene de MainLayout — abre el drawer del sidebar en mobile
+const Navbar = ({ title = 'EduTrack', onMenuClick }) => {
   const { user }         = useAuthContext()
   const { handleLogout } = useAuth()
   const [open, setOpen]  = useState(false)
@@ -31,6 +33,7 @@ const Navbar = ({ title = 'EduTrack' }) => {
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : '?'
 
+  // Cierra el dropdown al hacer click fuera
   useEffect(() => {
     const handler = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false)
@@ -44,8 +47,21 @@ const Navbar = ({ title = 'EduTrack' }) => {
 
   return (
     <header className="navbar">
+
+      {/* ── Botón hamburguesa — solo visible en mobile (< 1024px) via CSS ── */}
+      <button
+        type="button"
+        className="navbar__hamburger"
+        onClick={onMenuClick}
+        aria-label="Abrir menú"
+      >
+        <Menu size={22} />
+      </button>
+
+      {/* ── Título de página ── */}
       <h2 className="navbar__title">{title}</h2>
 
+      {/* ── Acciones ── */}
       <div className="navbar__actions">
 
         {/* Notificaciones */}
@@ -69,6 +85,7 @@ const Navbar = ({ title = 'EduTrack' }) => {
                 : initials
               }
             </div>
+            {/* El nombre se oculta en mobile via CSS */}
             <span className="navbar__user-name">
               {user?.nombre?.split(' ')[0]}
             </span>
@@ -123,9 +140,11 @@ const Navbar = ({ title = 'EduTrack' }) => {
               >
                 <LogOut size={14} /> Cerrar sesión
               </button>
+
             </div>
           )}
         </div>
+
       </div>
     </header>
   )

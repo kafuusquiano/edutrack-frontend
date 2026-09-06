@@ -8,9 +8,20 @@
   display: flex;
   min-height: 100vh;
   background: var(--color-bg);
+  position: relative;
 }
 
-/* ── Columna derecha (navbar + main + footer) ── */
+/* ── Overlay oscuro — solo se monta en el DOM cuando el drawer está abierto ── */
+.layout__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  cursor: pointer;
+  /* Sin backdrop-filter para evitar bugs de captura de eventos en DevTools */
+}
+
+/* ── Columna derecha ── */
 .layout__body {
   flex: 1;
   display: flex;
@@ -25,7 +36,7 @@
   padding: var(--space-6);
 }
 
-/* ── Footer integrado ── */
+/* ── Footer ── */
 .layout__footer {
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -34,4 +45,16 @@
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   flex-shrink: 0;
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — Tablet / Mobile (< 1024px)
+   ════════════════════════════════ */
+@media (max-width: 1023px) {
+  .layout__main   { padding: var(--space-4); }
+  .layout__footer { padding: var(--space-3) var(--space-4); }
+}
+
+@media (max-width: 639px) {
+  .layout__main { padding: var(--space-3); }
 }

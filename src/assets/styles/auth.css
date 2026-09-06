@@ -6,6 +6,7 @@
 /* ── Contenedor principal ── */
 .auth {
   min-height: 100vh;
+  min-height: 100dvh;        /* dvh: respeta barras del browser en mobile */
   display: flex;
   background: #ffffff;
 }
@@ -14,11 +15,10 @@
    PANEL IZQUIERDO — solo imagen
    ════════════════════════════════ */
 .auth__panel {
-  display: none;
   width: 54%;
   flex-shrink: 0;
-  background: #1a56db;        
-  display: flex;
+  background: #1a56db;
+  display: none;             /* oculto en mobile */
   align-items: center;
   justify-content: center;
 }
@@ -27,15 +27,15 @@
   .auth__panel { display: flex; }
 }
 
-/* Imagen ocupa el 100% del panel, sin nada encima */
 .auth__panel-image {
-  width: auto;                  
-  height: auto;                 
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;          
+  object-fit: contain;
   display: block;
 }
+
 /* ════════════════════════════════
    PANEL DERECHO — logo + formulario
    ════════════════════════════════ */
@@ -48,6 +48,8 @@
   padding: 48px 32px;
   overflow-y: auto;
   background: #ffffff;
+  /* Scroll suave en iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
 .auth__form-inner {
@@ -55,17 +57,16 @@
   max-width: 380px;
 }
 
-/* ── Logo + tagline en la parte superior del formulario ── */
+/* ── Logo + tagline ── */
 .auth__brand {
   margin-bottom: 32px;
-  text-align: center; 
+  text-align: center;
 }
 
 .auth__brand-logo {
   height: 56px;
   width: auto;
   display: block;
-  margin-bottom: 10px;
   margin: 0 auto 12px;
 }
 
@@ -79,24 +80,23 @@
 
 .auth__brand-sub {
   font-size: 14px;
-  color: #1a56db;   /* azul — el subtítulo de color como en UTP Class */
+  color: #1a56db;
   font-weight: 400;
 }
 
-/* ── Separador visual ── */
+/* ── Separador ── */
 .auth__brand-divider {
   height: 1px;
   background: #f3f4f6;
   margin: 20px 0 24px;
 }
 
-/* ── Instrucción de login ── */
+/* ── Instrucción ── */
 .auth__instruction {
   font-size: 13px;
   color: #374151;
   margin-bottom: 20px;
 }
-
 .auth__instruction strong {
   font-weight: 600;
   color: #111827;
@@ -110,7 +110,6 @@
   letter-spacing: -0.3px;
   margin-bottom: 4px;
 }
-
 .auth__sub {
   font-size: 13px;
   color: #6b7280;
@@ -179,6 +178,11 @@
   padding: 0;
   transition: color 0.15s;
   z-index: 1;
+  /* Área táctil generosa en mobile */
+  min-width: 2rem;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
 }
 .auth__input-eye:hover { color: #4b5563; }
 
@@ -186,8 +190,10 @@
   width: 100%;
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
+  /* min-height 44px — estándar iOS para tap targets */
   padding: 10px 14px;
-  font-size: 14px;
+  min-height: 44px;
+  font-size: 16px;            /* 16px evita zoom automático en iOS */
   color: #111827;
   background: #ffffff;
   outline: none;
@@ -211,16 +217,16 @@
   color: #dc2626;
 }
 
-/* ── Enlace "Restablecer contraseña" ── */
-.auth__forgot {
-  text-align: right;
-  margin-top: -4px;
-}
+/* ── Olvidé contraseña ── */
+.auth__forgot { text-align: right; margin-top: -4px; }
 .auth__forgot a {
   font-size: 13px;
   color: #1a56db;
   font-weight: 500;
   text-decoration: none;
+  /* Tap target */
+  display: inline-block;
+  padding: 4px 0;
   transition: color 0.15s;
 }
 .auth__forgot a:hover {
@@ -235,7 +241,9 @@
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
-  padding: 11px 16px;
+  /* min-height 44px para tap targets */
+  padding: 12px 16px;
+  min-height: 44px;
   border-radius: 8px;
   border: none;
   cursor: pointer;
@@ -283,6 +291,8 @@
   margin-bottom: 20px;
   font-weight: 500;
   transition: color 0.15s;
+  /* Tap target */
+  padding: 6px 0;
 }
 .auth__back:hover { color: #1a56db; }
 
@@ -315,7 +325,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0;
+  padding: 4px 0;
   font-weight: 500;
   text-decoration: underline;
   font-family: inherit;
@@ -338,6 +348,7 @@
   display: flex;
   align-items: center;
   margin-bottom: 24px;
+  overflow-x: auto;           /* scroll si el stepper no cabe */
 }
 .auth__step {
   display: flex;
@@ -373,14 +384,8 @@
   min-width: 20px;
 }
 
-/* ── Responsive móvil ── */
-@media (max-width: 899px) {
-  .auth__form-wrap { padding: 32px 24px; }
-  .auth__heading   { font-size: 20px; }
-}
-
 /* ════════════════════════════════
-   GOOGLE OAUTH — Divider + Botón
+   GOOGLE OAUTH
    ════════════════════════════════ */
 .auth__divider {
   display: flex;
@@ -399,15 +404,45 @@
   background: #e5e7eb;
 }
 
-/* Centra el botón de Google y lo hace ancho completo */
 .auth__google-wrap {
   display: flex;
   justify-content: center;
   margin-bottom: 4px;
 }
-
-/* Fuerza el botón de Google a ancho completo */
 .auth__google-wrap > div,
-.auth__google-wrap iframe {
-  width: 100% !important;
+.auth__google-wrap iframe { width: 100% !important; }
+
+/* ════════════════════════════════
+   RESPONSIVE — Tablet (< 900px)
+   ════════════════════════════════ */
+@media (max-width: 899px) {
+  .auth__form-wrap { padding: 32px 24px; }
+  .auth__heading   { font-size: 20px; }
+  /* Panel izquierdo ya se oculta via el display:none arriba */
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — Mobile (< 480px)
+   ════════════════════════════════ */
+@media (max-width: 479px) {
+  .auth__form-wrap {
+    padding: 24px 20px;
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+
+  .auth__form-inner { max-width: 100%; }
+
+  .auth__brand { margin-bottom: 24px; }
+  .auth__brand-logo { height: 48px; }
+  .auth__brand-title { font-size: 18px; }
+
+  .auth__heading { font-size: 18px; }
+  .auth__sub     { font-size: 12px; }
+
+  /* Inputs más grandes para dedo */
+  .auth__input { min-height: 48px; }
+  .auth__submit { min-height: 48px; font-size: 15px; }
+
+  .auth__step { font-size: 11px; }
 }

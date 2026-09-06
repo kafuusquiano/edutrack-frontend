@@ -66,7 +66,7 @@ const RegisterForm = () => {
 
           <div className="auth__brand">
             <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas UTP</p>
+            <p className="auth__brand-title">La plataforma de prácticas</p>
             <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
           </div>
 

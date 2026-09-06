@@ -1,9 +1,11 @@
+// src/components/layout/Sidebar/Sidebar.jsx
 import { NavLink } from 'react-router-dom'
+import { X, UserCircle } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
 import {
   LayoutDashboard, FileText, Clock, FolderOpen,
-  Star, Bell, Users, Handshake, BarChart2, UserCircle
+  Star, Bell, Users, Handshake, BarChart2
 } from 'lucide-react'
 import './Sidebar.css'
 
@@ -43,7 +45,8 @@ const PERFIL_ROUTE = {
   [ROLES.COORDINADOR]: '/coordinador/perfil',
 }
 
-const Sidebar = () => {
+// isOpen y onClose vienen de MainLayout para controlar el drawer en mobile
+const Sidebar = ({ isOpen, onClose }) => {
   const { user } = useAuthContext()
   const items    = MENU[user?.rol] || []
 
@@ -52,14 +55,34 @@ const Sidebar = () => {
     : '?'
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${isOpen ? ' sidebar--open' : ''}`}>
 
-      <div className="sidebar__logo">
-        <div className="sidebar__logo-name">EduTrack</div>
-        <div className="sidebar__logo-sub">Prácticas Preprofesionales</div>
+      {/* ── Logo + botón cerrar (X aparece solo en mobile via CSS) ── */}
+      <div className="sidebar__logo-brand">
+        <img
+          src="/src/assets/images/logo-edutrack.png"
+          alt="EduTrack"
+          className="sidebar__logo-img"
+        />
+        <div>
+          <div className="sidebar__logo-name">EduTrack</div>
+          <div className="sidebar__logo-sub">Prácticas Preprofesionales</div>
+        </div>
+        <button
+          className="sidebar__close"
+          onClick={onClose}
+          aria-label="Cerrar menú"
+        >
+          <X size={18} />
+        </button>
       </div>
 
-      <NavLink to={PERFIL_ROUTE[user?.rol] || '#'} className="sidebar__profile">
+      {/* ── Perfil mini ── */}
+      <NavLink
+        to={PERFIL_ROUTE[user?.rol] || '#'}
+        className="sidebar__profile"
+        onClick={onClose}  /* cierra el drawer al navegar en mobile */
+      >
         <div className="sidebar__avatar">
           {user?.fotoPerfil
             ? <img src={user.fotoPerfil} alt="" className="sidebar__avatar-img" />
@@ -73,6 +96,7 @@ const Sidebar = () => {
         <UserCircle size={14} className="sidebar__profile-icon" />
       </NavLink>
 
+      {/* ── Navegación ── */}
       <nav className="sidebar__nav">
         {items.map(({ to, label, Icon }) => (
           <NavLink
@@ -81,6 +105,7 @@ const Sidebar = () => {
             className={({ isActive }) =>
               `sidebar__link${isActive ? ' active' : ''}`
             }
+            onClick={onClose}  /* cierra el drawer al navegar en mobile */
           >
             <Icon size={15} />
             <span>{label}</span>
