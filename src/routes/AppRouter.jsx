@@ -4,12 +4,12 @@ import { ROLES } from '../utils/constants'
 import PrivateRoute from './PrivateRoute'
 
 // Auth
-import LoginForm              from '../features/auth/components/LoginForm'
-import RegisterForm           from '../features/auth/components/RegisterForm'
-import RecuperarPassword      from '../features/auth/components/RecuperarPassword'
-import VerificarEmail         from '../features/auth/components/VerificarEmail'
-import Verificar2FA           from '../features/auth/components/Verificar2FA'
-import CompletarPerfilGoogle  from '../features/auth/components/CompletarPerfilGoogle'
+import LoginForm             from '../features/auth/components/LoginForm'
+import RegisterForm          from '../features/auth/components/RegisterForm'
+import RecuperarPassword     from '../features/auth/components/RecuperarPassword'
+import VerificarEmail        from '../features/auth/components/VerificarEmail'
+import Verificar2FA          from '../features/auth/components/Verificar2FA'
+import CompletarPerfilGoogle from '../features/auth/components/CompletarPerfilGoogle'
 
 // Perfiles
 import {
@@ -32,10 +32,13 @@ import CoordinadorDashboard from '../features/coordinador/pages/CoordinadorDashb
 import ConveniosPage        from '../features/coordinador/pages/ConveniosPage'
 
 // Compartidas
-import SolicitudesPage  from '../features/solicitudes/pages/SolicitudesPage'
-import EvaluacionesPage from '../features/evaluaciones/pages/EvaluacionesPage'
-import ReportesPage     from '../features/reportes/pages/ReportesPage'
+import SolicitudesPage    from '../features/solicitudes/pages/SolicitudesPage'
+import EvaluacionesPage   from '../features/evaluaciones/pages/EvaluacionesPage'
+import ReportesPage       from '../features/reportes/pages/ReportesPage'
 import NotificacionesPage from '../features/notificaciones/pages/NotificacionesPage'
+
+// Asistente IA ← nuevo
+import AsistentePage from '../features/asistente/pages/AsistentePage'
 
 const AppRouter = () => (
   <BrowserRouter>
@@ -49,13 +52,14 @@ const AppRouter = () => (
       <Route path="/completar-perfil"   element={<CompletarPerfilGoogle />} />
 
       {/* ── ESTUDIANTE ── */}
-      <Route path="/estudiante/dashboard"    element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><EstudianteDashboard /></PrivateRoute>} />
-      <Route path="/estudiante/perfil"       element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><PerfilEstudiantePage /></PrivateRoute>} />
-      <Route path="/estudiante/solicitudes"  element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><SolicitudesPage /></PrivateRoute>} />
-      <Route path="/estudiante/horas"        element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><HorasPage /></PrivateRoute>} />
-      <Route path="/estudiante/documentos"   element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><DocumentosPage /></PrivateRoute>} />
-      <Route path="/estudiante/evaluaciones" element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><EvaluacionesPage /></PrivateRoute>} />
+      <Route path="/estudiante/dashboard"      element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><EstudianteDashboard /></PrivateRoute>} />
+      <Route path="/estudiante/perfil"         element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><PerfilEstudiantePage /></PrivateRoute>} />
+      <Route path="/estudiante/solicitudes"    element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><SolicitudesPage /></PrivateRoute>} />
+      <Route path="/estudiante/horas"          element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><HorasPage /></PrivateRoute>} />
+      <Route path="/estudiante/documentos"     element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><DocumentosPage /></PrivateRoute>} />
+      <Route path="/estudiante/evaluaciones"   element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><EvaluacionesPage /></PrivateRoute>} />
       <Route path="/estudiante/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><NotificacionesPage /></PrivateRoute>} />
+      <Route path="/estudiante/asistente"      element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><AsistentePage /></PrivateRoute>} />
 
       {/* ── EMPRESA ── */}
       <Route path="/empresa/dashboard"      element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><EmpresaDashboard /></PrivateRoute>} />
@@ -63,6 +67,7 @@ const AppRouter = () => (
       <Route path="/empresa/practicantes"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><PracticantesPage /></PrivateRoute>} />
       <Route path="/empresa/evaluaciones"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><EvaluacionesPage /></PrivateRoute>} />
       <Route path="/empresa/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><NotificacionesPage /></PrivateRoute>} />
+      <Route path="/empresa/asistente"      element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><AsistentePage /></PrivateRoute>} />
 
       {/* ── COORDINADOR ── */}
       <Route path="/coordinador/dashboard"      element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><CoordinadorDashboard /></PrivateRoute>} />
@@ -71,6 +76,7 @@ const AppRouter = () => (
       <Route path="/coordinador/convenios"      element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><ConveniosPage /></PrivateRoute>} />
       <Route path="/coordinador/reportes"       element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><ReportesPage /></PrivateRoute>} />
       <Route path="/coordinador/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><NotificacionesPage /></PrivateRoute>} />
+      <Route path="/coordinador/asistente"      element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><AsistentePage /></PrivateRoute>} />
 
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />

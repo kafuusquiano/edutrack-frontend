@@ -1,13 +1,13 @@
 // src/components/layout/MainLayout.jsx
 import { useState, useEffect } from 'react'
-import Sidebar from './Sidebar/Sidebar'
-import Navbar  from './Navbar/Navbar'
+import Sidebar    from './Sidebar/Sidebar'
+import Navbar     from './Navbar/Navbar'
+import ChatWidget from '../chat/ChatWidget'
 import './MainLayout.css'
 
 const MainLayout = ({ children, title }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  // Cierra el sidebar al ampliar la ventana a desktop
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth >= 1024) setSidebarOpen(false)
@@ -16,7 +16,6 @@ const MainLayout = ({ children, title }) => {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Bloquea scroll del body mientras el drawer está abierto
   useEffect(() => {
     document.body.style.overflow = sidebarOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -30,8 +29,6 @@ const MainLayout = ({ children, title }) => {
         onClose={() => setSidebarOpen(false)}
       />
 
-      {/* El overlay SOLO existe en el DOM cuando el drawer está abierto.
-          Así es imposible que bloquee clicks cuando el sidebar está cerrado. */}
       {sidebarOpen && (
         <div
           className="layout__overlay"
@@ -52,6 +49,9 @@ const MainLayout = ({ children, title }) => {
           © 2026 EduTrack — Sistema de Gestión de Prácticas Preprofesionales ·
         </footer>
       </div>
+
+      {/* Asistente IA flotante — visible en todas las páginas */}
+      <ChatWidget />
 
     </div>
   )
