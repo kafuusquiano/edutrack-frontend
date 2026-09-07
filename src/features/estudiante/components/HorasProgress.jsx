@@ -1,14 +1,8 @@
-import { getTotalHoras } from '../../../api/horasApi'
-import useFetch from '../../../hooks/useFetch'
 import '../../../assets/styles/dashboard.css'
 
-const HorasProgress = ({ solicitudId, horasRequeridas = 480 }) => {
-  const { data, loading } = useFetch(() => getTotalHoras(solicitudId), [solicitudId])
-  if (loading) return null
-
-  const total = data?.total || 0
-  const pct   = Math.min(Math.round((total / horasRequeridas) * 100), 100)
-  const fill  = pct >= 100 ? 'green' : pct >= 50 ? 'blue' : 'yellow'
+const HorasProgress = ({ total = 0, horasRequeridas = 480 }) => {
+  const pct  = Math.min(Math.round((total / horasRequeridas) * 100), 100)
+  const fill = pct >= 100 ? 'green' : pct >= 50 ? 'blue' : 'yellow'
 
   return (
     <div className="progress-wrap">

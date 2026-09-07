@@ -6,7 +6,7 @@ import Modal from '../../../components/common/Modal/Modal'
 import Button from '../../../components/common/Button/Button'
 import Input from '../../../components/common/Input/Input'
 import HorasProgress from '../components/HorasProgress'
-import { getHorasBySolicitud, registrarHoras } from '../../../api/horasApi'
+import { getHorasBySolicitud, getTotalHoras, registrarHoras } from '../../../api/horasApi'
 import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
@@ -17,13 +17,18 @@ const HorasPage = () => {
   const { success, error } = useNotification()
   const [modalOpen, setModalOpen] = useState(false)
   const [loading,   setLoading]   = useState(false)
-  const [form, setForm] = useState({ fecha:'', horas:'', descripcion:'' })
+  const [form, setForm] = useState({ fecha: '', horas: '', descripcion: '' })
 
   const { data: solicitudes } = useFetch(getMisSolicitudes)
   const activa = solicitudes?.find(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA')
 
   const { data: registros, loading: loadR, refetch } = useFetch(
-    () => activa ? getHorasBySolicitud(activa.id) : Promise.resolve({ data:[] }),
+    () => activa ? getHorasBySolicitud(activa.id) : Promise.resolve({ data: [] }),
+    [activa?.id]
+  )
+
+  const { data: totalData, refetch: refetchTotal } = useFetch(
+    () => activa ? getTotalHoras(activa.id) : Promise.resolve({ data: { total: 0 } }),
     [activa?.id]
   )
 
@@ -37,15 +42,18 @@ const HorasPage = () => {
     try {
       await registrarHoras({ ...form, horas: Number(form.horas), solicitudId: activa.id })
       success('Horas registradas correctamente')
-      setModalOpen(false); setForm({ fecha:'', horas:'', descripcion:'' }); refetch()
+      setModalOpen(false)
+      setForm({ fecha: '', horas: '', descripcion: '' })
+      refetch()
+      refetchTotal()
     } catch { error('Error al registrar horas') }
     finally  { setLoading(false) }
   }
 
   const columnas = [
-    { key:'fecha',       label:'Fecha',       render: r => formatDate(r.fecha)  },
-    { key:'horas',       label:'Horas',       render: r => `${r.horas} hrs`     },
-    { key:'descripcion', label:'Descripción', render: r => r.descripcion || '—' },
+    { key: 'fecha',       label: 'Fecha',       render: r => formatDate(r.fecha)  },
+    { key: 'horas',       label: 'Horas',       render: r => `${r.horas} hrs`     },
+    { key: 'descripcion', label: 'Descripción', render: r => r.descripcion || '—' },
   ]
 
   return (
@@ -59,13 +67,16 @@ const HorasPage = () => {
           </div>
           {activa && (
             <Button onClick={() => setModalOpen(true)}>
-              <PlusCircle size={15} style={{ marginRight:'.4rem' }} /> Registrar horas
+              <PlusCircle size={15} style={{ marginRight: '.4rem' }} /> Registrar horas
             </Button>
           )}
         </div>
 
         {activa ? (
-          <HorasProgress solicitudId={activa.id} horasRequeridas={480} />
+          <HorasProgress
+            total={totalData?.total || 0}
+            horasRequeridas={480}
+          />
         ) : (
           <div className="alert-banner alert-banner--yellow">
             ⚠️ No tienes una práctica activa en este momento.
@@ -81,7 +92,7 @@ const HorasPage = () => {
         </div>
 
         <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Registrar Horas">
-          <form onSubmit={onSubmit} style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
+          <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <Input label="Fecha" name="fecha" type="date" value={form.fecha} onChange={onChange} required />
             <Input label="Cantidad de horas" name="horas" type="number"
               value={form.horas} onChange={onChange} placeholder="Ej: 8" required />
