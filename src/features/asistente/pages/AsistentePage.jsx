@@ -1,8 +1,9 @@
-import { useState, useRef, useEffect } from 'react'
-import { Send, Bot, Loader, Trash2 } from 'lucide-react'
+import { useState, useRef, useEffect, useCallback } from 'react'
+import { Send, Bot, Loader, Trash2, Mic, MicOff, Volume2, VolumeX } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Button from '../../../components/common/Button/Button'
 import { enviarMensaje } from '../../../api/asistenteApi'
+import useVoz from '../../../hooks/useVoz'
 import './AsistentePage.css'
 
 const SUGERENCIAS = [
@@ -13,15 +14,22 @@ const SUGERENCIAS = [
 ]
 
 const AsistentePage = () => {
-  const [mensajes, setMensajes]   = useState([{
+  const [mensajes,  setMensajes]  = useState([{
     rol: 'model',
     texto: '¡Hola! Soy EduBot 🤖, tu asistente de EduTrack.\n\nPuedo ayudarte a:\n• Consultar tus solicitudes y su estado\n• Ver tus horas registradas\n• Registrar nuevas horas\n• Responder preguntas sobre el sistema\n\n¿En qué te puedo ayudar hoy?'
   }])
-  const [input, setInput]         = useState('')
-  const [cargando, setCargando]   = useState(false)
+  const [input,     setInput]     = useState('')
+  const [cargando,  setCargando]  = useState(false)
   const [historial, setHistorial] = useState([])
   const bottomRef                 = useRef(null)
   const textareaRef               = useRef(null)
+
+  const { escuchando, hablando, soportado, modoVoz,
+          toggleEscucha, hablar, detenerVoz, toggleModoVoz } = useVoz({
+    onTranscripcion: useCallback((texto) => {
+      setInput(texto)
+    }, []),
+  })
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -46,6 +54,9 @@ const AsistentePage = () => {
         { rol: 'user',  texto },
         { rol: 'model', texto: respuesta },
       ])
+
+      if (modoVoz) hablar(respuesta)
+
     } catch {
       setMensajes(prev => [...prev, {
         rol: 'model',
@@ -58,10 +69,8 @@ const AsistentePage = () => {
   }
 
   const limpiarChat = () => {
-    setMensajes([{
-      rol: 'model',
-      texto: 'Chat reiniciado. ¿En qué te puedo ayudar?'
-    }])
+    detenerVoz()
+    setMensajes([{ rol: 'model', texto: 'Chat reiniciado. ¿En qué te puedo ayudar?' }])
     setHistorial([])
   }
 
@@ -79,17 +88,29 @@ const AsistentePage = () => {
         {/* Header */}
         <div className="asistente-header">
           <div className="asistente-header__info">
-            <div className="asistente-header__avatar">
-              <Bot size={24} />
-            </div>
+            <div className="asistente-header__avatar"><Bot size={24} /></div>
             <div>
               <h2 className="asistente-header__title">EduBot</h2>
-              <p className="asistente-header__sub">Asistente inteligente de EduTrack · Gemini AI</p>
+              <p className="asistente-header__sub">
+                {modoVoz ? '🎙 Modo voz activo — Gemini AI' : 'Asistente inteligente · Gemini AI'}
+              </p>
             </div>
           </div>
-          <Button variant="outline" size="sm" onClick={limpiarChat}>
-            <Trash2 size={14} style={{ marginRight: '.3rem' }} /> Limpiar chat
-          </Button>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            {soportado && (
+              <button
+                className={`asistente-voz-toggle ${modoVoz ? 'asistente-voz-toggle--on' : ''}`}
+                onClick={toggleModoVoz}
+                title={modoVoz ? 'Desactivar modo voz' : 'Activar modo voz'}
+              >
+                {modoVoz ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                {modoVoz ? 'Voz ON' : 'Voz OFF'}
+              </button>
+            )}
+            <Button variant="outline" size="sm" onClick={limpiarChat}>
+              <Trash2 size={14} style={{ marginRight: '.3rem' }} /> Limpiar
+            </Button>
+          </div>
         </div>
 
         {/* Chat */}
@@ -103,9 +124,7 @@ const AsistentePage = () => {
                 className={`asistente-msg ${m.rol === 'user' ? 'asistente-msg--user' : 'asistente-msg--bot'}`}
               >
                 {m.rol === 'model' && (
-                  <div className="asistente-msg__avatar">
-                    <Bot size={16} />
-                  </div>
+                  <div className="asistente-msg__avatar"><Bot size={16} /></div>
                 )}
                 <div className="asistente-msg__bubble">
                   <p className="asistente-msg__text">{m.texto}</p>
@@ -120,9 +139,7 @@ const AsistentePage = () => {
 
             {cargando && (
               <div className="asistente-msg asistente-msg--bot">
-                <div className="asistente-msg__avatar">
-                  <Bot size={16} />
-                </div>
+                <div className="asistente-msg__avatar"><Bot size={16} /></div>
                 <div className="asistente-msg__bubble asistente-msg__bubble--typing">
                   <Loader size={14} className="asistente-typing-icon" />
                   <span>EduBot está pensando...</span>
@@ -133,7 +150,7 @@ const AsistentePage = () => {
             <div ref={bottomRef} />
           </div>
 
-          {/* Sugerencias — solo si no hay historial */}
+          {/* Sugerencias */}
           {historial.length === 0 && (
             <div className="asistente-sugerencias">
               {SUGERENCIAS.map((s, i) => (
@@ -149,18 +166,41 @@ const AsistentePage = () => {
             </div>
           )}
 
-          {/* Input */}
+          {/* Footer con voz */}
           <div className="asistente-chat__footer">
+
+            {soportado && (
+              <button
+                className={`asistente-mic ${escuchando ? 'asistente-mic--active' : ''}`}
+                onClick={toggleEscucha}
+                title={escuchando ? 'Detener dictado' : 'Dictado por voz'}
+                disabled={cargando}
+              >
+                {escuchando ? <MicOff size={16} /> : <Mic size={16} />}
+              </button>
+            )}
+
             <textarea
               ref={textareaRef}
               className="asistente-chat__input"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder="Escribe tu mensaje... (Enter para enviar)"
+              placeholder={escuchando ? '🎙 Escuchando... habla ahora' : 'Escribe tu mensaje... (Enter para enviar)'}
               rows={2}
               disabled={cargando}
             />
+
+            {hablando && (
+              <button
+                className="asistente-stop-voz"
+                onClick={detenerVoz}
+                title="Detener voz"
+              >
+                <VolumeX size={16} />
+              </button>
+            )}
+
             <button
               className="asistente-chat__send"
               onClick={() => enviar()}

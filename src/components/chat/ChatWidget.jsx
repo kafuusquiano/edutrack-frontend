@@ -1,27 +1,35 @@
-import { useState, useRef, useEffect } from 'react'
-import { MessageCircle, X, Send, Bot, Loader } from 'lucide-react'
+import { useState, useRef, useEffect, useCallback } from 'react'
+import { MessageCircle, X, Send, Bot, Loader, Mic, MicOff, Volume2, VolumeX } from 'lucide-react'
 import { enviarMensaje } from '../../api/asistenteApi'
+import useVoz from '../../hooks/useVoz'
 import './ChatWidget.css'
 
 const ChatWidget = () => {
-  const [abierto, setAbierto]       = useState(false)
-  const [mensajes, setMensajes]     = useState([])
-  const [input, setInput]           = useState('')
-  const [cargando, setCargando]     = useState(false)
-  const [historial, setHistorial]   = useState([])
-  const bottomRef                   = useRef(null)
+  const [abierto,   setAbierto]   = useState(false)
+  const [mensajes,  setMensajes]  = useState([])
+  const [input,     setInput]     = useState('')
+  const [cargando,  setCargando]  = useState(false)
+  const [historial, setHistorial] = useState([])
+  const bottomRef                 = useRef(null)
+
+  const { escuchando, hablando, soportado, modoVoz,
+          toggleEscucha, hablar, detenerVoz, toggleModoVoz } = useVoz({
+    onTranscripcion: useCallback((texto) => {
+      setInput(texto)
+    }, []),
+  })
 
   // Mensaje de bienvenida
   useEffect(() => {
     if (abierto && mensajes.length === 0) {
       setMensajes([{
         rol: 'model',
-        texto: '¡Hola! Soy EduBot 🤖, tu asistente de EduTrack. Puedo ayudarte a consultar tus solicitudes, registrar horas y más. ¿En qué te puedo ayudar?'
+        texto: '¡Hola! Soy EduBot 🤖, tu asistente de EduTrack. ¿En qué te puedo ayudar?'
       }])
     }
   }, [abierto])
 
-  // Auto-scroll al último mensaje
+  // Auto-scroll
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [mensajes, cargando])
@@ -30,9 +38,7 @@ const ChatWidget = () => {
     const texto = input.trim()
     if (!texto || cargando) return
 
-    const nuevoMensajeUsuario = { rol: 'user', texto }
-    const nuevosMensajes = [...mensajes, nuevoMensajeUsuario]
-    setMensajes(nuevosMensajes)
+    setMensajes(prev => [...prev, { rol: 'user', texto }])
     setInput('')
     setCargando(true)
 
@@ -41,18 +47,16 @@ const ChatWidget = () => {
       const respuesta = res.data?.data?.respuesta || 'No pude procesar tu mensaje.'
       const accion    = res.data?.data?.accionEjecutada
 
-      const mensajeBot = {
-        rol: 'model',
-        texto: respuesta,
-        accion,
-      }
-
-      setMensajes(prev => [...prev, mensajeBot])
+      setMensajes(prev => [...prev, { rol: 'model', texto: respuesta, accion }])
       setHistorial(prev => [
         ...prev,
         { rol: 'user',  texto },
         { rol: 'model', texto: respuesta },
       ])
+
+      // Leer respuesta en voz alta si modo voz está activo
+      if (modoVoz) hablar(respuesta)
+
     } catch {
       setMensajes(prev => [...prev, {
         rol: 'model',
@@ -81,23 +85,31 @@ const ChatWidget = () => {
         {abierto ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
 
-      {/* Panel del chat */}
       {abierto && (
         <div className="chatwidget__panel">
 
           {/* Header */}
           <div className="chatwidget__header">
-            <div className="chatwidget__header-avatar">
-              <Bot size={18} />
-            </div>
+            <div className="chatwidget__header-avatar"><Bot size={18} /></div>
             <div>
               <p className="chatwidget__header-name">EduBot</p>
-              <p className="chatwidget__header-sub">Asistente de EduTrack</p>
+              <p className="chatwidget__header-sub">
+                {modoVoz ? '🎙 Modo voz activo' : 'Asistente de EduTrack'}
+              </p>
             </div>
-            <button
-              className="chatwidget__header-close"
-              onClick={() => setAbierto(false)}
-            >
+
+            {/* Toggle modo voz */}
+            {soportado && (
+              <button
+                className={`chatwidget__voz-toggle ${modoVoz ? 'chatwidget__voz-toggle--on' : ''}`}
+                onClick={toggleModoVoz}
+                title={modoVoz ? 'Desactivar modo voz' : 'Activar modo voz'}
+              >
+                {modoVoz ? <Volume2 size={15} /> : <VolumeX size={15} />}
+              </button>
+            )}
+
+            <button className="chatwidget__header-close" onClick={() => setAbierto(false)}>
               <X size={16} />
             </button>
           </div>
@@ -110,15 +122,13 @@ const ChatWidget = () => {
                 className={`chatwidget__msg ${m.rol === 'user' ? 'chatwidget__msg--user' : 'chatwidget__msg--bot'}`}
               >
                 {m.rol === 'model' && (
-                  <div className="chatwidget__msg-avatar">
-                    <Bot size={14} />
-                  </div>
+                  <div className="chatwidget__msg-avatar"><Bot size={14} /></div>
                 )}
                 <div className="chatwidget__msg-bubble">
                   <p className="chatwidget__msg-text">{m.texto}</p>
                   {m.accion && (
                     <span className="chatwidget__msg-accion">
-                      ✅ Acción ejecutada: {m.accion.replace('_', ' ')}
+                      ✅ {m.accion.replace(/_/g, ' ')}
                     </span>
                   )}
                 </div>
@@ -127,9 +137,7 @@ const ChatWidget = () => {
 
             {cargando && (
               <div className="chatwidget__msg chatwidget__msg--bot">
-                <div className="chatwidget__msg-avatar">
-                  <Bot size={14} />
-                </div>
+                <div className="chatwidget__msg-avatar"><Bot size={14} /></div>
                 <div className="chatwidget__msg-bubble chatwidget__msg-bubble--typing">
                   <Loader size={14} className="chatwidget__typing-icon" />
                   <span>EduBot está escribiendo...</span>
@@ -140,17 +148,42 @@ const ChatWidget = () => {
             <div ref={bottomRef} />
           </div>
 
-          {/* Input */}
+          {/* Footer */}
           <div className="chatwidget__footer">
+
+            {/* Botón micrófono */}
+            {soportado && (
+              <button
+                className={`chatwidget__mic ${escuchando ? 'chatwidget__mic--active' : ''}`}
+                onClick={toggleEscucha}
+                title={escuchando ? 'Detener dictado' : 'Hablar'}
+                disabled={cargando}
+              >
+                {escuchando ? <MicOff size={15} /> : <Mic size={15} />}
+              </button>
+            )}
+
             <textarea
               className="chatwidget__input"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder="Escribe tu mensaje..."
+              placeholder={escuchando ? '🎙 Escuchando...' : 'Escribe tu mensaje...'}
               rows={1}
               disabled={cargando}
             />
+
+            {/* Botón detener voz */}
+            {hablando && (
+              <button
+                className="chatwidget__stop-voz"
+                onClick={detenerVoz}
+                title="Detener voz"
+              >
+                <VolumeX size={15} />
+              </button>
+            )}
+
             <button
               className="chatwidget__send"
               onClick={enviar}

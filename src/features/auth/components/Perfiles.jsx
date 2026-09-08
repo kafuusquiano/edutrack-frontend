@@ -17,6 +17,7 @@ import {
   Camera, Trash2, Upload, Loader
 } from 'lucide-react'
 import './Perfiles.css'
+import SeccionAsistenteConfig from '../../asistente/components/SeccionAsistenteConfig'
 
 const getInitials = (nombre) =>
   nombre ? nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : '?'
@@ -103,7 +104,7 @@ const AvatarUpload = ({ user, avatarClass, onFotoUpdated }) => {
         onClick={() => !loading && setShowMenu(v => !v)}
       >
         {loading ? <Loader size={24} className="perfil__avatar-loader" />
-          : fotoSrc ? <img src={fotoSrc} alt="Foto de perfil" className="perfil__avatar-img" />
+          : fotoSrc ? <img src={fotoSrc} alt="Foto de perfil" className="perfil__avatar-img" referrerPolicy="no-referrer" />
           : getInitials(user?.nombre)}
         {!loading && <div className="perfil__avatar-overlay"><Camera size={18} /></div>}
       </div>
@@ -326,6 +327,7 @@ const PerfilBase = ({ title, avatarClass, badgeClass, badgeLabel, viewFields, ed
         {/* Sección extra opcional (solo empresa) */}
         {extraSection && extraSection}
 
+          <SeccionAsistenteConfig />
         <div className="perfil__section">
           <h3 className="perfil__section-title">Seguridad</h3>
           <Toggle2FASection
