@@ -178,6 +178,18 @@
   border-top: 1px solid rgba(255,255,255,0.05);
 }
 
+
+.sidebar__link--bot {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #93c5fd;
+}
+.sidebar__link--bot:hover,
+.sidebar__link--bot.active {
+  background: rgba(59, 130, 246, 0.2);
+  color: #bfdbfe;
+}
+
 /* ════════════════════════════════
    RESPONSIVE — Mobile (< 1024px)
    ════════════════════════════════ */

@@ -1,6 +1,5 @@
-// src/components/layout/Sidebar/Sidebar.jsx
 import { NavLink } from 'react-router-dom'
-import { X, UserCircle } from 'lucide-react'
+import { X, UserCircle, Bot } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
 import {
@@ -17,12 +16,14 @@ const MENU = {
     { to: '/estudiante/documentos',     label: 'Documentos',     Icon: FolderOpen      },
     { to: '/estudiante/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
     { to: '/estudiante/notificaciones', label: 'Notificaciones', Icon: Bell            },
+    { to: '/estudiante/asistente',      label: 'EduBot IA',      Icon: Bot             },
   ],
   [ROLES.EMPRESA]: [
     { to: '/empresa/dashboard',         label: 'Dashboard',      Icon: LayoutDashboard },
     { to: '/empresa/practicantes',      label: 'Practicantes',   Icon: Users           },
     { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
     { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell            },
+    { to: '/empresa/asistente',         label: 'EduBot IA',      Icon: Bot             },
   ],
   [ROLES.COORDINADOR]: [
     { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
@@ -30,6 +31,7 @@ const MENU = {
     { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
+    { to: '/coordinador/asistente',      label: 'EduBot IA',      Icon: Bot             },
   ],
 }
 
@@ -45,7 +47,6 @@ const PERFIL_ROUTE = {
   [ROLES.COORDINADOR]: '/coordinador/perfil',
 }
 
-// isOpen y onClose vienen de MainLayout para controlar el drawer en mobile
 const Sidebar = ({ isOpen, onClose }) => {
   const { user } = useAuthContext()
   const items    = MENU[user?.rol] || []
@@ -57,7 +58,6 @@ const Sidebar = ({ isOpen, onClose }) => {
   return (
     <aside className={`sidebar${isOpen ? ' sidebar--open' : ''}`}>
 
-      {/* ── Logo + botón cerrar (X aparece solo en mobile via CSS) ── */}
       <div className="sidebar__logo-brand">
         <img
           src="/src/assets/images/logo-edutrack.png"
@@ -68,24 +68,20 @@ const Sidebar = ({ isOpen, onClose }) => {
           <div className="sidebar__logo-name">EduTrack</div>
           <div className="sidebar__logo-sub">Prácticas Preprofesionales</div>
         </div>
-        <button
-          className="sidebar__close"
-          onClick={onClose}
-          aria-label="Cerrar menú"
-        >
+        <button className="sidebar__close" onClick={onClose} aria-label="Cerrar menú">
           <X size={18} />
         </button>
       </div>
 
-      {/* ── Perfil mini ── */}
       <NavLink
         to={PERFIL_ROUTE[user?.rol] || '#'}
         className="sidebar__profile"
-        onClick={onClose}  /* cierra el drawer al navegar en mobile */
+        onClick={onClose}
       >
         <div className="sidebar__avatar">
           {user?.fotoPerfil
-            ? <img src={user.fotoPerfil} alt="" className="sidebar__avatar-img" />
+            ? <img src={user.fotoPerfil} alt="" className="sidebar__avatar-img"
+                   referrerPolicy="no-referrer" />
             : initials
           }
         </div>
@@ -96,16 +92,15 @@ const Sidebar = ({ isOpen, onClose }) => {
         <UserCircle size={14} className="sidebar__profile-icon" />
       </NavLink>
 
-      {/* ── Navegación ── */}
       <nav className="sidebar__nav">
         {items.map(({ to, label, Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `sidebar__link${isActive ? ' active' : ''}`
+              `sidebar__link${isActive ? ' active' : ''}${label === 'EduBot IA' ? ' sidebar__link--bot' : ''}`
             }
-            onClick={onClose}  /* cierra el drawer al navegar en mobile */
+            onClick={onClose}
           >
             <Icon size={15} />
             <span>{label}</span>
