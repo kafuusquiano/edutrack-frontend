@@ -1,77 +1,139 @@
-/* =============================================
+/* ══════════════════════════════════════════════
    FormularioSolicitud.css
-   ============================================= */
+   ══════════════════════════════════════════════ */
 
 .solicitud-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 1.125rem;
 }
 
-/* ── Campo genérico (label + control) ────────── */
-.form-field {
+/* ── Campo ── */
+.sf-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: .35rem;
 }
 
-.form-field__label {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--clr-slate-600);
+.sf-label {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+.sf-label__icon { display: flex; align-items: center; color: var(--color-text-muted); }
+.sf-label__req  { color: #ef4444; font-weight: 700; }
+.sf-label__opt  {
+  margin-left: auto;
+  font-size: .6875rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: .1rem .5rem;
 }
 
-.form-field__required {
-  color: #ef4444;
+/* Separador de sección */
+.sf-section-label {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  padding-bottom: .25rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: -.25rem;
 }
+.sf-section-label svg { color: var(--color-text-muted); }
 
-/* ── Select ──────────────────────────────────── */
-.form-field__select {
+/* ── Controles base ── */
+.sf-select,
+.sf-input,
+.sf-textarea {
   width: 100%;
-  border: 1px solid var(--clr-slate-300, #cbd5e1);
-  border-radius: var(--radius-lg);
-  padding: 0.625rem var(--space-4);
-  font-size: var(--text-sm);
-  color: var(--clr-slate-800);
-  background: #fff;
-  outline: none;
-  transition: box-shadow var(--transition), border-color var(--transition);
-  box-sizing: border-box;
-  cursor: pointer;
-}
-
-.form-field__select:focus {
-  border-color: var(--clr-primary, #3b82f6);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-}
-
-/* ── Textarea ────────────────────────────────── */
-.form-field__textarea {
-  width: 100%;
-  border: 1px solid var(--clr-slate-300, #cbd5e1);
-  border-radius: var(--radius-lg);
-  padding: 0.625rem var(--space-4);
-  font-size: var(--text-sm);
-  color: var(--clr-slate-800);
-  outline: none;
-  resize: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: .575rem .875rem;
+  font-size: .875rem;
   font-family: inherit;
-  transition: box-shadow var(--transition), border-color var(--transition);
+  color: var(--color-text);
+  background: var(--color-surface);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
   box-sizing: border-box;
 }
+.sf-select  { cursor: pointer; }
+.sf-textarea { resize: vertical; min-height: 5rem; }
 
-.form-field__textarea::placeholder {
-  color: var(--clr-slate-400);
+.sf-select:focus,
+.sf-input:focus,
+.sf-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
 }
 
-.form-field__textarea:focus {
-  border-color: var(--clr-primary, #3b82f6);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+.sf-select-wrap { position: relative; }
+
+.sf-textarea::placeholder { color: var(--color-text-muted); }
+
+/* ── Hint ── */
+.sf-hint {
+  font-size: .75rem;
+  color: var(--color-text-muted);
+  margin: 0;
 }
 
-/* ── Grid fechas ─────────────────────────────── */
-.solicitud-form__fechas {
+/* ── Grid fechas ── */
+.sf-fechas {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
+  gap: .875rem;
+}
+
+/* ── Botón enviar ── */
+.sf-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .65rem 1rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: opacity .15s, box-shadow .15s;
+  margin-top: .25rem;
+}
+.sf-submit:hover:not(:disabled) {
+  opacity: .9;
+  box-shadow: 0 2px 8px rgba(37,99,235,.25);
+}
+.sf-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Spinner dentro del botón */
+.sf-spinner {
+  width: .875rem;
+  height: .875rem;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: sf-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes sf-spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .sf-fechas { grid-template-columns: 1fr; }
 }

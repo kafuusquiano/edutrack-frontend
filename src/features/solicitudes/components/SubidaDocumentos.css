@@ -1,84 +1,116 @@
-/* =============================================
+/* ══════════════════════════════════════════════
    SubidaDocumentos.css
-   ============================================= */
+   Reutiliza clases sf-* de FormularioSolicitud
+   ══════════════════════════════════════════════ */
 
 .subida-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 1.125rem;
 }
 
-/* ── Campo select (reutiliza .form-field de FormularioSolicitud
-      o puedes duplicar aquí si los CSS van separados) ── */
-.subida-field {
+/* ── Dropzone ── */
+.sd-dropzone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  align-items: center;
+  gap: .5rem;
+  background: var(--color-bg, #f8fafc);
 }
-
-.subida-field__label {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--clr-slate-600);
-}
-
-.subida-field__select {
-  width: 100%;
-  border: 1px solid var(--clr-slate-300, #cbd5e1);
-  border-radius: var(--radius-lg);
-  padding: 0.625rem var(--space-4);
-  font-size: var(--text-sm);
-  color: var(--clr-slate-800);
-  background: #fff;
-  outline: none;
-  transition: box-shadow var(--transition), border-color var(--transition);
-  box-sizing: border-box;
-  cursor: pointer;
-}
-
-.subida-field__select:focus {
-  border-color: var(--clr-primary, #3b82f6);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-}
-
-/* ── Zona drag & drop ────────────────────────── */
-.subida-dropzone {
-  border: 2px dashed var(--clr-slate-300, #cbd5e1);
-  border-radius: var(--radius-xl);
-  padding: var(--space-6, 1.5rem);
-  text-align: center;
-  transition: border-color var(--transition), background var(--transition);
-  cursor: pointer;
-}
-
-.subida-dropzone:hover {
-  border-color: var(--clr-primary, #3b82f6);
+.sd-dropzone:hover,
+.sd-dropzone--drag {
+  border-color: var(--color-primary);
   background: #eff6ff;
 }
 
-/* Input de archivo oculto */
-.subida-dropzone__input {
-  display: none;
-}
+.sd-input-hidden { display: none; }
 
-.subida-dropzone__label {
-  cursor: pointer;
-  display: block;
+.sd-dropzone__icon {
+  color: var(--color-text-muted);
+  margin-bottom: .25rem;
 }
+.sd-dropzone--drag .sd-dropzone__icon { color: var(--color-primary); }
 
-.subida-dropzone__icon {
-  font-size: 1.875rem;
-  margin-bottom: var(--space-2);
-  display: block;
+.sd-dropzone__title {
+  font-size: .875rem;
+  color: var(--color-text-soft);
+  margin: 0;
+  line-height: 1.5;
 }
-
-.subida-dropzone__text {
-  font-size: var(--text-sm);
-  color: var(--clr-slate-500);
+.sd-dropzone__link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sd-dropzone__hint {
+  font-size: .75rem;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
-.subida-dropzone__text--archivo {
-  color: var(--clr-primary, #3b82f6);
-  font-weight: 500;
+/* ── Preview de archivo seleccionado ── */
+.sd-preview {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: .875rem 1rem;
 }
+.sd-preview__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .5rem;
+  background: #dbeafe;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+.sd-preview__info {
+  flex: 1;
+  min-width: 0;
+}
+.sd-preview__name {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sd-preview__size {
+  font-size: .75rem;
+  color: var(--color-text-muted);
+  margin: .125rem 0 0;
+}
+.sd-preview__remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  border: 1px solid #bfdbfe;
+  background: #fff;
+  color: #1d4ed8;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .15s, color .15s;
+}
+.sd-preview__remove:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+

@@ -14,12 +14,96 @@ import { useNotification } from '../../../context/NotificationContext'
 import { ROLES } from '../../../utils/constants'
 import './SolicitudesPage.css'
 
-const BADGE_CLASS = {
-  PENDIENTE:  'badge badge--pendiente',
-  APROBADA:   'badge badge--aprobada',
-  EN_CURSO:   'badge badge--en-curso',
-  RECHAZADA:  'badge badge--rechazada',
-  FINALIZADA: 'badge badge--finalizada',
+/* ── Íconos SVG inline ── */
+const IconNueva = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+)
+const IconVer = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+)
+const IconAprobar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+)
+const IconRechazar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </svg>
+)
+const IconIniciar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="5 3 19 12 5 21 5 3"/>
+  </svg>
+)
+const IconFinalizar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+    <polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>
+)
+const IconEmpty = () => (
+  <svg width="44" height="44" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+    <rect x="9" y="3" width="6" height="4" rx="2"/>
+    <line x1="9" y1="12" x2="15" y2="12"/>
+    <line x1="9" y1="16" x2="13" y2="16"/>
+  </svg>
+)
+const IconEmpresa = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="7" width="20" height="14" rx="2"/>
+    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+  </svg>
+)
+const IconCalendario = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+    <line x1="16" y1="2" x2="16" y2="6"/>
+    <line x1="8" y1="2" x2="8" y2="6"/>
+    <line x1="3" y1="10" x2="21" y2="10"/>
+  </svg>
+)
+const IconEstudiante = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+    <circle cx="12" cy="7" r="4"/>
+  </svg>
+)
+const IconDescripcion = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="8" y1="6" x2="21" y2="6"/>
+    <line x1="8" y1="12" x2="21" y2="12"/>
+    <line x1="8" y1="18" x2="21" y2="18"/>
+    <line x1="3" y1="6" x2="3.01" y2="6"/>
+    <line x1="3" y1="12" x2="3.01" y2="12"/>
+    <line x1="3" y1="18" x2="3.01" y2="18"/>
+  </svg>
+)
+
+/* ── Config de badges ── */
+const BADGE_CFG = {
+  PENDIENTE:  { cls: 'badge--pendiente', label: 'Pendiente'  },
+  APROBADA:   { cls: 'badge--aprobada',  label: 'Aprobada'   },
+  EN_CURSO:   { cls: 'badge--en-curso',  label: 'En curso'   },
+  RECHAZADA:  { cls: 'badge--rechazada', label: 'Rechazada'  },
+  FINALIZADA: { cls: 'badge--finalizada',label: 'Finalizada' },
 }
 
 const SolicitudesPage = () => {
@@ -35,26 +119,60 @@ const SolicitudesPage = () => {
     try {
       await updateEstadoSolicitud(id, { estado })
       success(`Solicitud ${estado.toLowerCase()} correctamente`)
-      setDetalle(null); refetch()
-    } catch { error('Error al actualizar la solicitud') }
+      setDetalle(null)
+      refetch()
+    } catch {
+      error('Error al actualizar la solicitud')
+    }
   }
 
   const columnas = [
-    { key: 'empresa',     label: 'Empresa', render: r => r.empresa?.nombre || '—' },
-    { key: 'fechaInicio', label: 'Inicio',  render: r => formatDate(r.fechaInicio) },
-    { key: 'fechaFin',    label: 'Fin',     render: r => formatDate(r.fechaFin) },
+    {
+      key: 'empresa',
+      label: 'Empresa',
+      render: r => (
+        <div className="sp-cell-empresa">
+          <span className="sp-empresa-icon"><IconEmpresa /></span>
+          <span className="sp-empresa-name">{r.empresa?.nombre || '—'}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'fechaInicio',
+      label: 'Inicio',
+      render: r => (
+        <span className="sp-cell-date">
+          <IconCalendario />
+          {formatDate(r.fechaInicio)}
+        </span>
+      ),
+    },
+    {
+      key: 'fechaFin',
+      label: 'Fin',
+      render: r => (
+        <span className="sp-cell-date">
+          <IconCalendario />
+          {formatDate(r.fechaFin)}
+        </span>
+      ),
+    },
     {
       key: 'estado',
       label: 'Estado',
-      render: r => <span className={BADGE_CLASS[r.estado] || 'badge'}>{r.estado}</span>,
+      render: r => {
+        const cfg = BADGE_CFG[r.estado] || { cls: '', label: r.estado }
+        return <span className={`badge ${cfg.cls}`}>{cfg.label}</span>
+      },
     },
     {
       key: 'acciones',
       label: 'Acciones',
       render: r => (
-        <Button size="sm" variant="outline" onClick={() => setDetalle(r)}>
+        <button className="sp-btn-ver" onClick={() => setDetalle(r)}>
+          <IconVer />
           Ver detalle
-        </Button>
+        </button>
       ),
     },
   ]
@@ -63,85 +181,147 @@ const SolicitudesPage = () => {
     <MainLayout title="Solicitudes de Práctica">
       <div className="solicitudes-page">
 
+        {/* ── Encabezado ── */}
         <div className="solicitudes-header">
           <div className="solicitudes-header__text">
             <h2 className="solicitudes-header__title">Solicitudes</h2>
             <p className="solicitudes-header__subtitle">Gestiona tus solicitudes de prácticas</p>
           </div>
           {user?.rol === ROLES.ESTUDIANTE && (
-            <Button onClick={() => setModalNueva(true)}>+ Nueva solicitud</Button>
+            <button className="sp-btn-nueva" onClick={() => setModalNueva(true)}>
+              <IconNueva />
+              Nueva solicitud
+            </button>
           )}
         </div>
 
-        <Table
-          columns={columnas}
-          data={solicitudes || []}
-          loading={loading}
-          emptyMessage="No hay solicitudes registradas"
-        />
+        {/* ── Tabla ── */}
+        {!loading && !solicitudes?.length ? (
+          <div className="sp-empty">
+            <span className="sp-empty__icon"><IconEmpty /></span>
+            <p className="sp-empty__title">Sin solicitudes aún</p>
+            <p className="sp-empty__hint">
+              {user?.rol === ROLES.ESTUDIANTE
+                ? 'Crea tu primera solicitud con el botón de arriba.'
+                : 'Aquí aparecerán las solicitudes de los estudiantes.'}
+            </p>
+          </div>
+        ) : (
+          <div className="sp-table-wrap">
+            <Table
+              columns={columnas}
+              data={solicitudes || []}
+              loading={loading}
+              emptyMessage="No hay solicitudes registradas"
+            />
+          </div>
+        )}
 
-        {/* Modal nueva solicitud */}
-        <Modal isOpen={modalNueva} onClose={() => setModalNueva(false)} title="Nueva Solicitud de Práctica">
+        {/* ── Modal: nueva solicitud ── */}
+        <Modal
+          isOpen={modalNueva}
+          onClose={() => setModalNueva(false)}
+          title="Nueva solicitud de práctica"
+        >
           <FormularioSolicitud
             convenios={convenios || []}
             onSuccess={() => { setModalNueva(false); refetch() }}
           />
         </Modal>
 
-        {/* Modal detalle */}
-        <Modal isOpen={!!detalle} onClose={() => setDetalle(null)} title="Detalle de Solicitud" size="lg">
+        {/* ── Modal: detalle ── */}
+        <Modal
+          isOpen={!!detalle}
+          onClose={() => setDetalle(null)}
+          title="Detalle de solicitud"
+          size="lg"
+        >
           {detalle && (
             <div className="solicitud-detalle">
+
+              {/* Tracker de estado */}
               <EstadoSolicitud estadoActual={detalle.estado} />
 
+              {/* Datos */}
               <div className="solicitud-detalle__grid">
+
                 <div className="solicitud-detalle__card">
-                  <p className="solicitud-detalle__card-label">Empresa</p>
-                  <p className="solicitud-detalle__card-value">{detalle.empresa?.nombre}</p>
+                  <p className="solicitud-detalle__card-label">
+                    <IconEmpresa /> Empresa
+                  </p>
+                  <p className="solicitud-detalle__card-value">{detalle.empresa?.nombre || '—'}</p>
                 </div>
+
                 <div className="solicitud-detalle__card">
-                  <p className="solicitud-detalle__card-label">Período</p>
+                  <p className="solicitud-detalle__card-label">
+                    <IconCalendario /> Período
+                  </p>
                   <p className="solicitud-detalle__card-value">
                     {formatDate(detalle.fechaInicio)} — {formatDate(detalle.fechaFin)}
                   </p>
                 </div>
+
                 {detalle.estudiante && (
                   <div className="solicitud-detalle__card">
-                    <p className="solicitud-detalle__card-label">Estudiante</p>
+                    <p className="solicitud-detalle__card-label">
+                      <IconEstudiante /> Estudiante
+                    </p>
                     <p className="solicitud-detalle__card-value">{detalle.estudiante.nombre}</p>
                   </div>
                 )}
-                <div className="solicitud-detalle__card solicitud-detalle__card--full">
-                  <p className="solicitud-detalle__card-label">Descripción</p>
-                  <p className="solicitud-detalle__card-value">{detalle.descripcion || '—'}</p>
+
+                <div className={`solicitud-detalle__card ${detalle.estudiante ? 'solicitud-detalle__card--full' : ''}`}>
+                  <p className="solicitud-detalle__card-label">
+                    <IconDescripcion /> Descripción
+                  </p>
+                  <p className="solicitud-detalle__card-value">
+                    {detalle.descripcion || 'Sin descripción registrada.'}
+                  </p>
                 </div>
+
               </div>
 
-              {/* Acciones coordinador */}
+              {/* ── Acciones coordinador ── */}
               {user?.rol === ROLES.COORDINADOR && detalle.estado === 'PENDIENTE' && (
-                <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
-                  <Button variant="success" fullWidth onClick={() => cambiarEstado(detalle.id, 'APROBADA')}>
-                    ✅ Aprobar
-                  </Button>
-                  <Button variant="danger" fullWidth onClick={() => cambiarEstado(detalle.id, 'RECHAZADA')}>
-                    ❌ Rechazar
-                  </Button>
+                <div className="solicitud-detalle__actions">
+                  <button
+                    className="sp-action-btn sp-action-btn--approve"
+                    onClick={() => cambiarEstado(detalle.id, 'APROBADA')}
+                  >
+                    <IconAprobar /> Aprobar solicitud
+                  </button>
+                  <button
+                    className="sp-action-btn sp-action-btn--reject"
+                    onClick={() => cambiarEstado(detalle.id, 'RECHAZADA')}
+                  >
+                    <IconRechazar /> Rechazar solicitud
+                  </button>
                 </div>
               )}
 
-              {/* Acciones empresa */}
+              {/* ── Acciones empresa ── */}
               {user?.rol === ROLES.EMPRESA && detalle.estado === 'APROBADA' && (
-                <Button variant="primary" fullWidth style={{ marginTop: '1rem' }}
-                  onClick={() => cambiarEstado(detalle.id, 'EN_CURSO')}>
-                  🚀 Iniciar práctica
-                </Button>
+                <div className="solicitud-detalle__actions">
+                  <button
+                    className="sp-action-btn sp-action-btn--start"
+                    onClick={() => cambiarEstado(detalle.id, 'EN_CURSO')}
+                  >
+                    <IconIniciar /> Iniciar práctica
+                  </button>
+                </div>
               )}
+
               {user?.rol === ROLES.EMPRESA && detalle.estado === 'EN_CURSO' && (
-                <Button variant="success" fullWidth style={{ marginTop: '1rem' }}
-                  onClick={() => cambiarEstado(detalle.id, 'FINALIZADA')}>
-                  ✅ Finalizar práctica
-                </Button>
+                <div className="solicitud-detalle__actions">
+                  <button
+                    className="sp-action-btn sp-action-btn--finish"
+                    onClick={() => cambiarEstado(detalle.id, 'FINALIZADA')}
+                  >
+                    <IconFinalizar /> Finalizar práctica
+                  </button>
+                </div>
               )}
+
             </div>
           )}
         </Modal>

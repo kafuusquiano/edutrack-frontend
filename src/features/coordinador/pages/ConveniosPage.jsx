@@ -1,10 +1,7 @@
 import { useState, useEffect } from 'react'
-import { PlusCircle, Trash2, ToggleLeft, ToggleRight } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Table from '../../../components/common/Table/Table'
 import Modal from '../../../components/common/Modal/Modal'
-import Button from '../../../components/common/Button/Button'
-import Input from '../../../components/common/Input/Input'
 import { getConvenios, createConvenio, deleteConvenio, toggleConvenio } from '../../../api/convenioApi'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
@@ -12,6 +9,118 @@ import { formatDate, diasRestantes } from '../../../utils/formatDate'
 import axiosInstance from '../../../api/axiosInstance'
 import '../../../assets/styles/dashboard.css'
 
+
+/* ══════════════════════════════════════════════
+   Íconos SVG inline
+   ══════════════════════════════════════════════ */
+const IconNuevo = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+)
+const IconDoc = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <line x1="9" y1="13" x2="15" y2="13"/>
+    <line x1="9" y1="17" x2="13" y2="17"/>
+  </svg>
+)
+const IconActivos = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+    <polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>
+)
+const IconInactivos = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+  </svg>
+)
+const IconToggleOn = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="1" y="5" width="22" height="14" rx="7"/>
+    <circle cx="16" cy="12" r="3" fill="currentColor" stroke="none"/>
+  </svg>
+)
+const IconToggleOff = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="1" y="5" width="22" height="14" rx="7"/>
+    <circle cx="8" cy="12" r="3" fill="currentColor" stroke="none"/>
+  </svg>
+)
+const IconEliminar = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="3 6 5 6 21 6"/>
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+    <path d="M10 11v6"/><path d="M14 11v6"/>
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+  </svg>
+)
+const IconEmpresa = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="7" width="20" height="14" rx="2"/>
+    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+  </svg>
+)
+const IconCalendario = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2"/>
+    <line x1="16" y1="2" x2="16" y2="6"/>
+    <line x1="8" y1="2" x2="8" y2="6"/>
+    <line x1="3" y1="10" x2="21" y2="10"/>
+  </svg>
+)
+const IconTexto = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="8" y1="6" x2="21" y2="6"/>
+    <line x1="8" y1="12" x2="21" y2="12"/>
+    <line x1="8" y1="18" x2="21" y2="18"/>
+    <line x1="3" y1="6" x2="3.01" y2="6"/>
+    <line x1="3" y1="12" x2="3.01" y2="12"/>
+    <line x1="3" y1="18" x2="3.01" y2="18"/>
+  </svg>
+)
+const IconGuardar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+    <polyline points="17 21 17 13 7 13 7 21"/>
+    <polyline points="7 3 7 8 15 8"/>
+  </svg>
+)
+const IconEmpty = () => (
+  <svg width="44" height="44" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <line x1="9" y1="13" x2="15" y2="13"/>
+    <line x1="9" y1="17" x2="13" y2="17"/>
+  </svg>
+)
+const IconAlerta = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+    <line x1="12" y1="9" x2="12" y2="13"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>
+)
+
+/* ══════════════════════════════════════════════
+   Helpers
+   ══════════════════════════════════════════════ */
 const toArray = (res) => {
   if (!res) return []
   if (Array.isArray(res)) return res
@@ -21,33 +130,46 @@ const toArray = (res) => {
   return []
 }
 
+const estadoConvenio = (fechaFin) => {
+  const dias = diasRestantes(fechaFin)
+  if (dias <= 0)  return { badge: 'badge--red',    label: 'Vencido',   cls: 'cp-estado--vencido'  }
+  if (dias <= 30) return { badge: 'badge--yellow',  label: `${dias}d`,  cls: 'cp-estado--proximo'  }
+  return              { badge: 'badge--green',   label: 'Vigente',   cls: ''                    }
+}
+
+/* ══════════════════════════════════════════════
+   Componente
+   ══════════════════════════════════════════════ */
 const ConveniosPage = () => {
   const { success, error } = useNotification()
   const [modalOpen, setModalOpen] = useState(false)
   const [loading,   setLoading]   = useState(false)
-  const [form, setForm] = useState({ empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' })
-  const [empresas, setEmpresas] = useState([])
+  const [empresas,  setEmpresas]  = useState([])
+  const [form, setForm] = useState({
+    empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '',
+  })
 
   const { data: convenios, loading: loadC, refetch } = useFetch(getConvenios)
 
-useEffect(() => {
-  axiosInstance.get('/empresas')
-    .then(res => {
-      const payload = res.data?.data ?? res.data ?? res
-      const lista   = Array.isArray(payload) ? payload : []
-      setEmpresas(lista)
-    })
-    .catch(() => {})
-}, [])
-
-
+  useEffect(() => {
+    axiosInstance.get('/empresas')
+      .then(res => {
+        const payload = res.data?.data ?? res.data ?? res
+        setEmpresas(Array.isArray(payload) ? payload : [])
+      })
+      .catch(() => {})
+  }, [])
 
   const onChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
+
+  const resetForm = () =>
+    setForm({ empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' })
 
   const onSubmit = async (e) => {
     e.preventDefault()
     if (!form.empresaId || !form.descripcion || !form.fechaInicio || !form.fechaFin) {
-      error('Completa todos los campos'); return
+      error('Completa todos los campos obligatorios')
+      return
     }
     setLoading(true)
     try {
@@ -59,20 +181,25 @@ useEffect(() => {
       })
       success('Convenio creado correctamente')
       setModalOpen(false)
-      setForm({ empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' })
+      resetForm()
       refetch()
-    } catch { error('Error al crear el convenio') }
-    finally  { setLoading(false) }
+    } catch {
+      error('Error al crear el convenio')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleToggle = async (id, activoActual) => {
     const accion = activoActual ? 'desactivar' : 'activar'
-    if (!window.confirm(`¿${accion} este convenio?`)) return
+    if (!window.confirm(`¿${accion.charAt(0).toUpperCase() + accion.slice(1)} este convenio?`)) return
     try {
       await toggleConvenio(id)
-      success(`Convenio ${accion === 'activar' ? 'activado' : 'desactivado'} correctamente`)
+      success(`Convenio ${activoActual ? 'desactivado' : 'activado'} correctamente`)
       refetch()
-    } catch { error('Error al cambiar estado') }
+    } catch {
+      error('Error al cambiar estado del convenio')
+    }
   }
 
   const handleEliminar = async (id) => {
@@ -81,112 +208,246 @@ useEffect(() => {
       await deleteConvenio(id)
       success('Convenio eliminado')
       refetch()
-    } catch { error('No se puede eliminar: tiene solicitudes asociadas') }
+    } catch {
+      error('No se puede eliminar: tiene solicitudes asociadas')
+    }
   }
 
+  /* ── Columnas de la tabla ── */
   const columnas = [
-    { key: 'empresa',     label: 'Empresa',     render: r => r.empresa?.nombre || '—' },
-    { key: 'descripcion', label: 'Descripción', render: r => r.descripcion     || '—' },
-    { key: 'fechaInicio', label: 'Inicio',      render: r => formatDate(r.fechaInicio) },
-    { key: 'fechaFin',    label: 'Vencimiento', render: r => formatDate(r.fechaFin)    },
-    { key: 'estado', label: 'Estado',
-      render: r => {
-        const dias = diasRestantes(r.fechaFin)
-        const mod  = dias <= 0 ? 'red' : dias <= 30 ? 'yellow' : 'green'
-        const txt  = dias <= 0 ? 'VENCIDO' : dias <= 30 ? `${dias}d` : 'VIGENTE'
-        return <span className={`badge badge--${mod}`}>{txt}</span>
-      }
-    },
-    { key: 'activo', label: 'Activo',
+    {
+      key: 'empresa',
+      label: 'Empresa',
       render: r => (
-        <span className={`badge badge--${r.activo ? 'green' : 'red'}`}>
+        <div className="cp-cell-empresa">
+          <span className="cp-empresa-icon"><IconEmpresa /></span>
+          <span className="cp-empresa-name">{r.empresa?.nombre || '—'}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'descripcion',
+      label: 'Descripción',
+      render: r => (
+        <span className="cp-cell-desc">{r.descripcion || '—'}</span>
+      ),
+    },
+    {
+      key: 'fechaInicio',
+      label: 'Inicio',
+      render: r => (
+        <span className="cp-cell-date">
+          <IconCalendario />{formatDate(r.fechaInicio)}
+        </span>
+      ),
+    },
+    {
+      key: 'fechaFin',
+      label: 'Vencimiento',
+      render: r => {
+        const { cls } = estadoConvenio(r.fechaFin)
+        return (
+          <span className={`cp-cell-date ${cls}`}>
+            <IconCalendario />{formatDate(r.fechaFin)}
+          </span>
+        )
+      },
+    },
+    {
+      key: 'estado',
+      label: 'Estado',
+      render: r => {
+        const { badge, label } = estadoConvenio(r.fechaFin)
+        return <span className={`badge ${badge}`}>{label}</span>
+      },
+    },
+    {
+      key: 'activo',
+      label: 'Activo',
+      render: r => (
+        <span className={`badge ${r.activo ? 'badge--green' : 'badge--red'}`}>
           {r.activo ? 'Activo' : 'Inactivo'}
         </span>
-      )
+      ),
     },
-    { key: 'acciones', label: 'Acciones',
+    {
+      key: 'acciones',
+      label: 'Acciones',
       render: r => (
-        <div style={{ display: 'flex', gap: '.5rem' }}>
-          <Button size="sm" variant={r.activo ? 'warning' : 'success'}
-            onClick={() => handleToggle(r.id, r.activo)}>
-            {r.activo
-              ? <><ToggleLeft size={13} style={{ marginRight: '.25rem' }} /> Desactivar</>
-              : <><ToggleRight size={13} style={{ marginRight: '.25rem' }} /> Activar</>
-            }
-          </Button>
-          <Button size="sm" variant="danger" onClick={() => handleEliminar(r.id)}>
-            <Trash2 size={13} style={{ marginRight: '.25rem' }} /> Eliminar
-          </Button>
+        <div className="cp-actions">
+          <button
+            className={`cp-btn cp-btn--toggle ${r.activo ? 'cp-btn--deactivate' : 'cp-btn--activate'}`}
+            onClick={() => handleToggle(r.id, r.activo)}
+            title={r.activo ? 'Desactivar convenio' : 'Activar convenio'}
+          >
+            {r.activo ? <><IconToggleOn /> Desactivar</> : <><IconToggleOff /> Activar</>}
+          </button>
+          <button
+            className="cp-btn cp-btn--delete"
+            onClick={() => handleEliminar(r.id)}
+            title="Eliminar convenio"
+          >
+            <IconEliminar /> Eliminar
+          </button>
         </div>
-      )
+      ),
     },
   ]
 
-  const activos   = convenios?.filter(c => c.activo) || []
-  const inactivos = convenios?.filter(c => !c.activo) || []
+  /* ── Resumen KPIs ── */
+  const activos   = convenios?.filter(c => c.activo)  ?? []
+  const inactivos = convenios?.filter(c => !c.activo) ?? []
 
-  const resumen = [
-    { label: 'Total convenios', value: convenios?.length || 0,  icon: '🤝', mod: 'blue'   },
-    { label: 'Activos',         value: activos.length,           icon: '✅', mod: 'green'  },
-    { label: 'Inactivos',       value: inactivos.length,         icon: '⛔', mod: 'red'    },
+  const kpis = [
+    { label: 'Total convenios', value: convenios?.length ?? 0, mod: 'blue',  Icon: IconDoc      },
+    { label: 'Activos',         value: activos.length,          mod: 'green', Icon: IconActivos  },
+    { label: 'Inactivos',       value: inactivos.length,        mod: 'red',   Icon: IconInactivos},
   ]
 
   return (
     <MainLayout title="Gestión de Convenios">
       <div className="page">
 
+        {/* ── Encabezado ── */}
         <div className="page-header">
-          <div className="page-header__info">
+          <div>
             <h2 className="page-header__title">Convenios</h2>
             <p className="page-header__sub">Administra los convenios con empresas</p>
           </div>
-          <Button onClick={() => setModalOpen(true)}>
-            <PlusCircle size={15} style={{ marginRight: '.4rem' }} /> Nuevo convenio
-          </Button>
+          <button className="cp-btn-nuevo" onClick={() => setModalOpen(true)}>
+            <IconNuevo /> Nuevo convenio
+          </button>
         </div>
 
+        {/* ── KPIs ── */}
         <div className="kpi-grid kpi-grid--3">
-          {resumen.map(k => (
-            <div key={k.label} className={`kpi-card kpi-card--${k.mod}`}>
-              <p className="kpi-card__icon">{k.icon}</p>
-              <p className="kpi-card__value">{k.value}</p>
-              <p className="kpi-card__label">{k.label}</p>
+          {kpis.map(({ label, value, mod, Icon }) => (
+            <div key={label} className={`kpi-card kpi-card--${mod}`}>
+              <div className="kpi-card__icon"><Icon /></div>
+              <p className="kpi-card__value">{value}</p>
+              <p className="kpi-card__label">{label}</p>
             </div>
           ))}
         </div>
 
-        <div className="panel">
-          <Table
-            columns={columnas}
-            data={convenios || []}
-            loading={loadC}
-            emptyMessage="No hay convenios registrados"
-          />
-        </div>
+        {/* ── Tabla ── */}
+        {!loadC && !convenios?.length ? (
+          <div className="cp-empty">
+            <span className="cp-empty__icon"><IconEmpty /></span>
+            <p className="cp-empty__title">Sin convenios registrados</p>
+            <p className="cp-empty__hint">Crea el primer convenio con el botón de arriba.</p>
+          </div>
+        ) : (
+          <div className="panel cp-table-panel">
+            <Table
+              columns={columnas}
+              data={convenios ?? []}
+              loading={loadC}
+              emptyMessage="No hay convenios registrados"
+            />
+          </div>
+        )}
 
-        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Nuevo Convenio">
-          <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div className="input-group">
-              <label className="input-label">Empresa</label>
-              <select name="empresaId" value={form.empresaId} onChange={onChange}
-                className="input" required>
+        {/* ── Modal: nuevo convenio ── */}
+        <Modal
+          isOpen={modalOpen}
+          onClose={() => { setModalOpen(false); resetForm() }}
+          title="Nuevo convenio"
+        >
+          <form onSubmit={onSubmit} className="cp-form">
+
+            {/* Empresa */}
+            <div className="cp-field">
+              <label className="cp-label">
+                <span className="cp-label__icon"><IconEmpresa /></span>
+                Empresa
+                <span className="cp-label__req">*</span>
+              </label>
+              <select
+                name="empresaId"
+                value={form.empresaId}
+                onChange={onChange}
+                className="cp-select"
+                required
+              >
                 <option value="">Selecciona una empresa</option>
                 {empresas.map(e => (
                   <option key={e.id} value={e.id}>{e.nombre}</option>
                 ))}
               </select>
+              {empresas.length === 0 && (
+                <p className="cp-hint">No hay empresas disponibles en el sistema.</p>
+              )}
             </div>
-            <Input label="Descripción del convenio" name="descripcion" value={form.descripcion}
-              onChange={onChange} placeholder="Ej: Convenio marco de prácticas 2026" required />
-            <div className="form-grid-2">
-              <Input label="Fecha inicio" name="fechaInicio" type="date"
-                value={form.fechaInicio} onChange={onChange} required />
-              <Input label="Fecha fin" name="fechaFin" type="date"
-                value={form.fechaFin} onChange={onChange} required />
+
+            {/* Descripción */}
+            <div className="cp-field">
+              <label className="cp-label">
+                <span className="cp-label__icon"><IconTexto /></span>
+                Descripción del convenio
+                <span className="cp-label__req">*</span>
+              </label>
+              <input
+                name="descripcion"
+                value={form.descripcion}
+                onChange={onChange}
+                className="cp-input"
+                placeholder="Ej: Convenio marco de prácticas preprofesionales 2026"
+                required
+              />
             </div>
-            <Button type="submit" fullWidth disabled={loading}>
-              {loading ? 'Guardando...' : 'Crear convenio'}
-            </Button>
+
+            {/* Fechas */}
+            <div className="cp-field">
+              <label className="cp-label">
+                <span className="cp-label__icon"><IconCalendario /></span>
+                Período de vigencia
+                <span className="cp-label__req">*</span>
+              </label>
+              <div className="cp-fechas">
+                <div className="cp-subfield">
+                  <label className="cp-sublabel">Inicio</label>
+                  <input
+                    type="date"
+                    name="fechaInicio"
+                    value={form.fechaInicio}
+                    onChange={onChange}
+                    className="cp-input"
+                    required
+                  />
+                </div>
+                <div className="cp-subfield">
+                  <label className="cp-sublabel">Fin</label>
+                  <input
+                    type="date"
+                    name="fechaFin"
+                    value={form.fechaFin}
+                    min={form.fechaInicio || undefined}
+                    onChange={onChange}
+                    className="cp-input"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Aviso */}
+            <div className="cp-aviso">
+              <span className="cp-aviso__icon"><IconAlerta /></span>
+              <p className="cp-aviso__text">
+                El convenio quedará activo desde la fecha de inicio hasta la fecha de fin indicadas.
+              </p>
+            </div>
+
+            {/* Submit */}
+            <button type="submit" className="cp-submit" disabled={loading}>
+              {loading ? (
+                <><span className="cp-spinner" /> Guardando...</>
+              ) : (
+                <><IconGuardar /> Crear convenio</>
+              )}
+            </button>
+
           </form>
         </Modal>
 
