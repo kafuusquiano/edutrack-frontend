@@ -1,10 +1,14 @@
 // src/components/layout/Navbar/Navbar.jsx
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut, User, Settings, Menu } from 'lucide-react'
+import { ChevronDown, LogOut, User, Settings, Menu } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
-import { contarNoLeidas } from '../../../api/notificacionApi'
+import {
+  contarNoLeidas,
+  getMisNotificaciones,
+  marcarLeida,
+} from '../../../api/notificacionApi'
 import useFetch from '../../../hooks/useFetch'
 import './Navbar.css'
 
@@ -19,24 +23,121 @@ const PERFIL_ROUTE = {
   COORDINADOR: '/coordinador/perfil',
 }
 
-// onMenuClick viene de MainLayout — abre el drawer del sidebar en mobile
-const Navbar = ({ title = 'EduTrack', onMenuClick }) => {
+/* ── Íconos SVG ── */
+const IconBell = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+  </svg>
+)
+const IconInfo = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="8" x2="12" y2="12"/>
+    <line x1="12" y1="16" x2="12.01" y2="16"/>
+  </svg>
+)
+const IconAlerta = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+    <line x1="12" y1="9" x2="12" y2="13"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>
+)
+const IconExito = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+    <polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>
+)
+
+const TIPO_ICON = {
+  INFO:   { Icon: IconInfo,   cls: 'info' },
+  ALERTA: { Icon: IconAlerta, cls: 'alerta' },
+  EXITO:  { Icon: IconExito,  cls: 'exito' },
+}
+
+/* ── Dropdown de notificaciones ── */
+const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
+  const { data, refetch } = useFetch(getMisNotificaciones)
+  const preview = (data || []).filter(n => !n.leida).slice(0, 4)
+
+  const handleLeer = async (e, id) => {
+    e.preventDefault()
+    await marcarLeida(id)
+    refetch()
+    refetchCount()
+  }
+
+  return (
+    <div className="navbar__notif-dropdown">
+      <div className="navbar__notif-drop-head">
+        <span className="navbar__notif-drop-title">Notificaciones</span>
+        <Link to={notifRoute} className="navbar__notif-drop-all" onClick={onClose}>
+          Ver todas
+        </Link>
+      </div>
+
+      {preview.length === 0 ? (
+        <div className="navbar__notif-empty">
+          <IconBell />
+          <span>Sin notificaciones nuevas</span>
+        </div>
+      ) : (
+        <div className="navbar__notif-list">
+          {preview.map(n => {
+            const cfg = TIPO_ICON[n.tipo] || TIPO_ICON.INFO
+            return (
+              <div key={n.id} className="navbar__notif-item">
+                <span className={`navbar__notif-item-icon navbar__notif-item-icon--${cfg.cls}`}>
+                  <cfg.Icon />
+                </span>
+                <div className="navbar__notif-item-body">
+                  <p className="navbar__notif-item-titulo">{n.titulo}</p>
+                  <p className="navbar__notif-item-msg">{n.mensaje}</p>
+                </div>
+                <button
+                  className="navbar__notif-item-btn"
+                  onClick={(e) => handleLeer(e, n.id)}
+                  title="Marcar leída"
+                >✕</button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      <Link to={notifRoute} className="navbar__notif-drop-footer" onClick={onClose}>
+        Ir a notificaciones →
+      </Link>
+    </div>
+  )
+}
+
+
+const Navbar = ({ onMenuClick }) => {
   const { user }         = useAuthContext()
   const { handleLogout } = useAuth()
-  const [open, setOpen]  = useState(false)
-  const menuRef          = useRef(null)
+  const [menuOpen, setMenuOpen]   = useState(false)
+  const [notifOpen, setNotifOpen] = useState(false)
+  const menuRef  = useRef(null)
+  const notifRef = useRef(null)
 
-  const { data: noLeidas } = useFetch(contarNoLeidas)
+  const { data: noLeidas, refetch: refetchCount } = useFetch(contarNoLeidas)
   const count = noLeidas || 0
 
   const initials = user?.nombre
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : '?'
 
-  // Cierra el dropdown al hacer click fuera
   useEffect(() => {
     const handler = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false)
+      if (menuRef.current  && !menuRef.current.contains(e.target))  setMenuOpen(false)
+      if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false)
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
@@ -48,63 +149,61 @@ const Navbar = ({ title = 'EduTrack', onMenuClick }) => {
   return (
     <header className="navbar">
 
-      {/* ── Botón hamburguesa — solo visible en mobile (< 1024px) via CSS ── */}
-      <button
-        type="button"
-        className="navbar__hamburger"
-        onClick={onMenuClick}
-        aria-label="Abrir menú"
-      >
+      <button type="button" className="navbar__hamburger"
+        onClick={onMenuClick} aria-label="Abrir menú">
         <Menu size={22} />
       </button>
 
-      {/* ── Título de página ── */}
-      <h2 className="navbar__title">{title}</h2>
 
-      {/* ── Acciones ── */}
+
+      <div className="navbar__spacer" />
+
       <div className="navbar__actions">
 
-        {/* Notificaciones */}
-        <Link to={notifRoute} className="navbar__notif" title="Notificaciones">
-          <Bell size={18} />
-          {count > 0 && (
-            <span className="navbar__badge">{count > 9 ? '9+' : count}</span>
-          )}
-        </Link>
-
-        {/* Menú usuario */}
-        <div className="navbar__user" ref={menuRef}>
+        {/* ── Campana con dropdown ── */}
+        <div className="navbar__notif-wrap" ref={notifRef}>
           <button
             type="button"
-            className="navbar__user-btn"
-            onClick={() => setOpen(o => !o)}
+            className={`navbar__notif ${notifOpen ? 'navbar__notif--active' : ''}`}
+            onClick={() => setNotifOpen(o => !o)}
+            aria-label="Notificaciones"
           >
+            <IconBell />
+            {count > 0 && (
+              <span className="navbar__badge">{count > 9 ? '9+' : count}</span>
+            )}
+          </button>
+
+          {notifOpen && (
+            <NotifDropdown
+              notifRoute={notifRoute}
+              onClose={() => setNotifOpen(false)}
+              refetchCount={refetchCount}
+            />
+          )}
+        </div>
+
+        {/* ── Menú usuario ── */}
+        <div className="navbar__user" ref={menuRef}>
+          <button type="button" className="navbar__user-btn"
+            onClick={() => setMenuOpen(o => !o)}>
             <div className="navbar__avatar">
               {user?.fotoPerfil
                 ? <img src={user.fotoPerfil} alt="" className="navbar__avatar-img" />
-                : initials
-              }
+                : initials}
             </div>
-            {/* El nombre se oculta en mobile via CSS */}
-            <span className="navbar__user-name">
-              {user?.nombre?.split(' ')[0]}
-            </span>
-            <ChevronDown
-              size={14}
-              className={`navbar__chevron${open ? ' open' : ''}`}
-            />
+            <span className="navbar__user-name">{user?.nombre?.split(' ')[0]}</span>
+            <ChevronDown size={14}
+              className={`navbar__chevron${menuOpen ? ' open' : ''}`} />
           </button>
 
-          {open && (
+          {menuOpen && (
             <div className="navbar__dropdown">
-
-              {/* Header con foto grande */}
               <div className="navbar__dropdown-header">
                 <div className="navbar__dropdown-avatar">
                   {user?.fotoPerfil
                     ? <img src={user.fotoPerfil} alt="" className="navbar__dropdown-avatar-img" />
-                    : initials
-                  }
+                    : initials}
                 </div>
                 <div>
                   <div className="navbar__dropdown-nombre">{user?.nombre}</div>
@@ -115,32 +214,21 @@ const Navbar = ({ title = 'EduTrack', onMenuClick }) => {
 
               <div className="navbar__dropdown-divider" />
 
-              <Link
-                to={perfilRoute}
-                className="navbar__dropdown-item"
-                onClick={() => setOpen(false)}
-              >
+              <Link to={perfilRoute} className="navbar__dropdown-item"
+                onClick={() => setMenuOpen(false)}>
                 <User size={14} /> Mi perfil
               </Link>
-
-              <Link
-                to={perfilRoute}
-                className="navbar__dropdown-item"
-                onClick={() => setOpen(false)}
-              >
+              <Link to={perfilRoute} className="navbar__dropdown-item"
+                onClick={() => setMenuOpen(false)}>
                 <Settings size={14} /> Configuración
               </Link>
 
               <div className="navbar__dropdown-divider" />
 
-              <button
-                type="button"
-                className="navbar__dropdown-item danger"
-                onClick={handleLogout}
-              >
+              <button type="button" className="navbar__dropdown-item danger"
+                onClick={handleLogout}>
                 <LogOut size={14} /> Cerrar sesión
               </button>
-
             </div>
           )}
         </div>

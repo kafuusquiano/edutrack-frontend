@@ -1,46 +1,209 @@
-import { useState } from 'react'
-import { PlusCircle } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Table from '../../../components/common/Table/Table'
-import Modal from '../../../components/common/Modal/Modal'
-import Button from '../../../components/common/Button/Button'
-import Input from '../../../components/common/Input/Input'
+// src/features/estudiante/pages/HorasPage.jsx
+import { useState, useMemo, useEffect, useRef } from 'react'
+import MainLayout    from '../../../components/layout/MainLayout'
+import Table         from '../../../components/common/Table/Table'
+import Modal         from '../../../components/common/Modal/Modal'
 import HorasProgress from '../components/HorasProgress'
 import { getHorasBySolicitud, getTotalHoras, registrarHoras } from '../../../api/horasApi'
 import { getMisSolicitudes } from '../../../api/solicitudApi'
-import useFetch from '../../../hooks/useFetch'
+import useFetch      from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
 import { formatDate } from '../../../utils/formatDate'
 import '../../../assets/styles/dashboard.css'
+import './HorasPage.css'
+
+/* ── Íconos ── */
+const IconPlus = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+)
+const IconClock = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 3.5"/>
+  </svg>
+)
+const IconCalendar = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+    <line x1="3" y1="10" x2="21" y2="10"/>
+  </svg>
+)
+const IconAlert = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+    <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>
+)
+const IconStar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="#facc15"
+    stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+  </svg>
+)
+const IconChevron = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="6 9 12 15 18 9"/>
+  </svg>
+)
+
+/* ── Skeleton ── */
+const HorasSkeleton = () => (
+  <div className="hp-skeleton-list">
+    {[...Array(3)].map((_, i) => (
+      <div key={i} className="hp-skeleton-row" style={{ animationDelay: `${i * .08}s` }} />
+    ))}
+  </div>
+)
+
+/* ── Confetti canvas ── */
+const Confetti = ({ active }) => {
+  const canvasRef = useRef(null)
+  const animRef   = useRef(null)
+
+  useEffect(() => {
+    if (!active) return
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    canvas.width  = window.innerWidth
+    canvas.height = window.innerHeight
+
+    const COLORS = ['#1a56db','#facc15','#16a34a','#f97316','#ec4899','#8b5cf6']
+    const pieces = Array.from({ length: 150 }, () => ({
+      x:     Math.random() * canvas.width,
+      y:     Math.random() * -canvas.height,
+      w:     6 + Math.random() * 9,
+      h:     10 + Math.random() * 7,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      rot:   Math.random() * 360,
+      vx:    -2.5 + Math.random() * 5,
+      vy:    3 + Math.random() * 4,
+      vr:    -4 + Math.random() * 8,
+    }))
+
+    let frame = 0
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      pieces.forEach(p => {
+        ctx.save()
+        ctx.translate(p.x + p.w / 2, p.y + p.h / 2)
+        ctx.rotate((p.rot * Math.PI) / 180)
+        ctx.fillStyle = p.color
+        ctx.globalAlpha = Math.max(0, 1 - frame / 200)
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h)
+        ctx.restore()
+        p.x  += p.vx
+        p.y  += p.vy
+        p.rot += p.vr
+      })
+      frame++
+      if (frame < 260) animRef.current = requestAnimationFrame(draw)
+      else ctx.clearRect(0, 0, canvas.width, canvas.height)
+    }
+    animRef.current = requestAnimationFrame(draw)
+    return () => cancelAnimationFrame(animRef.current)
+  }, [active])
+
+  if (!active) return null
+  return (
+    <canvas ref={canvasRef} style={{
+      position: 'fixed', top: 0, left: 0,
+      width: '100vw', height: '100vh',
+      pointerEvents: 'none', zIndex: 9999,
+    }} />
+  )
+}
+
+/* ════════════════════════════════════════ */
+const HORAS_REQUERIDAS = 480
 
 const HorasPage = () => {
   const { success, error } = useNotification()
-  const [modalOpen, setModalOpen] = useState(false)
-  const [loading,   setLoading]   = useState(false)
+  const [modalOpen,    setModalOpen]    = useState(false)
+  const [loading,      setLoading]      = useState(false)
+  const [celebrating,  setCelebrating]  = useState(false)
+  const [selectedId,   setSelectedId]   = useState(null)
+  const [selectorOpen, setSelectorOpen] = useState(false)
+  const prevTotal = useRef(null)
   const [form, setForm] = useState({ fecha: '', horas: '', descripcion: '' })
 
   const { data: solicitudes } = useFetch(getMisSolicitudes)
-  const activa = solicitudes?.find(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA')
+
+  // Todas las prácticas activas (EN_CURSO o APROBADA)
+const todasSolicitudes = useMemo(
+  () => (solicitudes || []).filter(s =>
+    s.estado === 'EN_CURSO' || s.estado === 'APROBADA' || s.estado === 'FINALIZADA'
+  ).sort((a, b) => b.id - a.id),
+  [solicitudes]
+)
+
+const activas = useMemo(
+  () => todasSolicitudes.filter(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA'),
+  [todasSolicitudes]
+)
+
+// Seleccionar automáticamente la más reciente
+useEffect(() => {
+  if (todasSolicitudes.length > 0 && !selectedId) {
+    setSelectedId(todasSolicitudes[0].id)
+  }
+}, [todasSolicitudes, selectedId])
+
+const solicitudActiva = todasSolicitudes.find(s => s.id === selectedId) || todasSolicitudes[0]
+const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || solicitudActiva.estado === 'APROBADA')
+
+  // ¿Ya completó 480h en la seleccionada?
+  const { data: totalData, refetch: refetchTotal } = useFetch(
+    () => solicitudActiva
+      ? getTotalHoras(solicitudActiva.id)
+      : Promise.resolve({ data: { total: 0 } }),
+    [solicitudActiva?.id]
+  )
+  const total = totalData?.total || 0
+  const completada = total >= HORAS_REQUERIDAS
+
+  // Confetti al cruzar 480h
+  useEffect(() => {
+    if (
+      prevTotal.current !== null &&
+      prevTotal.current < HORAS_REQUERIDAS &&
+      total >= HORAS_REQUERIDAS
+    ) {
+      setCelebrating(true)
+      setTimeout(() => setCelebrating(false), 5000)
+    }
+    prevTotal.current = total
+  }, [total])
 
   const { data: registros, loading: loadR, refetch } = useFetch(
-    () => activa ? getHorasBySolicitud(activa.id) : Promise.resolve({ data: [] }),
-    [activa?.id]
+    () => solicitudActiva
+      ? getHorasBySolicitud(solicitudActiva.id)
+      : Promise.resolve({ data: [] }),
+    [solicitudActiva?.id]
   )
 
-  const { data: totalData, refetch: refetchTotal } = useFetch(
-    () => activa ? getTotalHoras(activa.id) : Promise.resolve({ data: { total: 0 } }),
-    [activa?.id]
-  )
+  const diasRegistrados = useMemo(() => {
+    if (!registros?.length) return 0
+    return new Set(registros.map(r => r.fecha?.split('T')[0])).size
+  }, [registros])
 
-  const onChange = e => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
+  const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }))
 
   const onSubmit = async (e) => {
     e.preventDefault()
     if (!form.fecha || !form.horas || !form.descripcion) { error('Completa todos los campos'); return }
-    if (!activa) { error('No tienes una práctica activa'); return }
+    if (!solicitudActiva) { error('No tienes una práctica activa'); return }
+    if (Number(form.horas) <= 0 || Number(form.horas) > 24) { error('Ingresa un valor de horas válido (1-24)'); return }
     setLoading(true)
     try {
-      await registrarHoras({ ...form, horas: Number(form.horas), solicitudId: activa.id })
+      await registrarHoras({ ...form, horas: Number(form.horas), solicitudId: solicitudActiva.id })
       success('Horas registradas correctamente')
       setModalOpen(false)
       setForm({ fecha: '', horas: '', descripcion: '' })
@@ -50,62 +213,177 @@ const HorasPage = () => {
     finally  { setLoading(false) }
   }
 
+  const handleOpenModal = () => {
+    const hoy = new Date().toISOString().split('T')[0]
+    setForm({ fecha: hoy, horas: '', descripcion: '' })
+    setModalOpen(true)
+  }
+
   const columnas = [
-    { key: 'fecha',       label: 'Fecha',       render: r => formatDate(r.fecha)  },
-    { key: 'horas',       label: 'Horas',       render: r => `${r.horas} hrs`     },
-    { key: 'descripcion', label: 'Descripción', render: r => r.descripcion || '—' },
+    {
+      key: 'fecha',
+      label: 'Fecha',
+      render: r => (
+        <span className="hp-table-fecha"><IconCalendar /> {formatDate(r.fecha)}</span>
+      ),
+    },
+    {
+      key: 'horas',
+      label: 'Horas',
+      render: r => (
+        <span className="hp-table-horas"><IconClock /> {r.horas} hrs</span>
+      ),
+    },
+    {
+      key: 'descripcion',
+      label: 'Descripción',
+      render: r => <span className="hp-table-desc">{r.descripcion || '—'}</span>,
+    },
   ]
+
+  const sinPractica = activas.length === 0
 
   return (
     <MainLayout title="Registro de Horas">
+
+      <Confetti active={celebrating} />
+
       <div className="page">
 
+        {/* ── Encabezado ── */}
         <div className="page-header">
           <div className="page-header__info">
             <h2 className="page-header__title">Mis Horas</h2>
             <p className="page-header__sub">Registra y controla tus horas de práctica</p>
           </div>
-          {activa && (
-            <Button onClick={() => setModalOpen(true)}>
-              <PlusCircle size={15} style={{ marginRight: '.4rem' }} /> Registrar horas
-            </Button>
+          {/* Botón registrar — solo si hay práctica activa Y no completó 480h */}
+          {estaActiva && !completada && (
+            <button className="hp-btn-registrar" onClick={handleOpenModal}>
+              <IconPlus /> Registrar horas
+            </button>
+          )}
+          {/* Banner completado */}
+         {estaActiva && completada && (
+            <span className="hp-badge-completada">🎉 ¡480 horas completadas!</span>
           )}
         </div>
+          {solicitudActiva?.estado === 'FINALIZADA' && (
+            <span className="hp-badge-finalizada">✓ Práctica finalizada</span>
+          )}
 
-        {activa ? (
-          <HorasProgress
-            total={totalData?.total || 0}
-            horasRequeridas={480}
-          />
-        ) : (
-          <div className="alert-banner alert-banner--yellow">
-            ⚠️ No tienes una práctica activa en este momento.
+        {/* ── Selector de práctica (si hay más de una activa) ── */}
+                {todasSolicitudes.length > 1 && (
+          <div className="hp-selector-wrap">
+            <p className="hp-selector-label">Selecciona la práctica:</p>
+            <div className="hp-selector-list">
+              {todasSolicitudes.map(s => (
+                <button
+                  key={s.id}
+                  className={`hp-selector-item${selectedId === s.id ? ' hp-selector-item--active' : ''}`}
+                  onClick={() => { setSelectedId(s.id); prevTotal.current = null }}
+                >
+                  <span className="hp-selector-empresa">{s.empresa?.nombre || '—'}</span>
+                  <span className="hp-selector-period">
+                    {formatDate(s.fechaInicio)} — {formatDate(s.fechaFin)}
+                  </span>
+                  <span className={`hp-selector-estado hp-selector-estado--${s.estado.toLowerCase()}`}>
+                    {s.estado.replace('_', ' ')}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
+        {/* ── Banner evaluación cuando completó 480h ── */}
+        {solicitudActiva && completada && (
+          <div className="hp-banner-eval">
+            <span className="hp-banner-eval__icon"><IconStar /></span>
+            <div>
+              <p className="hp-banner-eval__title">¡Práctica completada! Ahora evalúa tu experiencia</p>
+              <p className="hp-banner-eval__sub">
+                Completaste las 480 horas requeridas en <strong>{solicitudActiva.empresa?.nombre}</strong>.
+                Ve a la sección de Evaluaciones para calificar tu experiencia.
+              </p>
+            </div>
+            <a href="/estudiante/evaluaciones" className="hp-banner-eval__btn">
+              Ir a Evaluaciones →
+            </a>
+          </div>
+        )}
+
+        {/* ── Progreso o alerta ── */}
+        {solicitudActiva ? (
+          <HorasProgress
+            total={total}
+            horasRequeridas={HORAS_REQUERIDAS}
+            diasRegistrados={diasRegistrados}
+          />
+        ) : (
+          <div className="hp-alert">
+            <span className="hp-alert__icon"><IconAlert /></span>
+            <div>
+              <p className="hp-alert__title">Sin práctica activa</p>
+              <p className="hp-alert__sub">
+                No tienes una práctica activa. Tus registros aparecerán aquí una vez que inicies una.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ── Historial ── */}
         <div className="panel">
           <div className="panel__header">
             <h3 className="panel__title">Historial de registros</h3>
+            {registros?.length > 0 && (
+              <span className="hp-count-badge">{registros.length} registros</span>
+            )}
           </div>
-          <Table columns={columnas} data={registros || []} loading={loadR}
-            emptyMessage="Aún no has registrado horas" />
+          {loadR ? (
+            <HorasSkeleton />
+          ) : (
+            <Table
+              columns={columnas}
+              data={registros || []}
+              loading={false}
+              emptyMessage="Aún no has registrado horas."
+            />
+          )}
         </div>
 
+        {/* ── Modal ── */}
         <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Registrar Horas">
-          <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Input label="Fecha" name="fecha" type="date" value={form.fecha} onChange={onChange} required />
-            <Input label="Cantidad de horas" name="horas" type="number"
-              value={form.horas} onChange={onChange} placeholder="Ej: 8" required />
-            <div className="textarea-field">
-              <label className="textarea-label">
-                Descripción <span>*</span>
-              </label>
-              <textarea className="textarea" name="descripcion" value={form.descripcion}
-                onChange={onChange} rows={3} placeholder="¿Qué actividades realizaste?" />
+          <form onSubmit={onSubmit} className="hp-form">
+            <div className="hp-form-grid">
+              <div className="hp-field">
+                <label className="hp-label">Fecha <span>*</span></label>
+                <input className="hp-input" type="date" name="fecha"
+                  value={form.fecha} onChange={onChange}
+                  max={new Date().toISOString().split('T')[0]} required />
+              </div>
+              <div className="hp-field">
+                <label className="hp-label">Cantidad de horas <span>*</span></label>
+                <input className="hp-input" type="number" name="horas"
+                  value={form.horas} onChange={onChange}
+                  placeholder="Ej: 8" min="1" max="24" required />
+              </div>
             </div>
-            <Button type="submit" fullWidth disabled={loading}>
+            <div className="hp-field">
+              <label className="hp-label">Descripción <span>*</span></label>
+              <textarea className="hp-textarea" name="descripcion"
+                value={form.descripcion} onChange={onChange}
+                rows={4} placeholder="¿Qué actividades realizaste?" required />
+            </div>
+            {form.horas && (
+              <div className="hp-form-preview">
+                <span>Vas a registrar</span>
+                <strong>{form.horas} hora{form.horas != 1 ? 's' : ''}</strong>
+                {form.fecha && <span>el {formatDate(form.fecha)}</span>}
+              </div>
+            )}
+            <button type="submit" className="hp-btn-submit" disabled={loading}>
               {loading ? 'Guardando...' : 'Guardar registro'}
-            </Button>
+            </button>
           </form>
         </Modal>
 

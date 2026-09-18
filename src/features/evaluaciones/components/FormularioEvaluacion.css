@@ -1,85 +1,267 @@
-/* =============================================
+/* ══════════════════════════════════════════════
    FormularioEvaluacion.css
-   ============================================= */
+   ══════════════════════════════════════════════ */
 
 .evaluacion-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: 1.25rem;
 }
 
-/* ── Fila de criterio ────────────────────────── */
-.evaluacion-criterio {
+/* ── Contexto (empresa) ── */
+.ef-context {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: .625rem .875rem;
+}
+
+.ef-context__icon {
+  display: flex;
+  align-items: center;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.ef-context__name {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+/* ══════════════════════════════════════════════
+   Bloque de criterios
+   ══════════════════════════════════════════════ */
+.ef-criterios {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ef-criterio {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: 1rem;
+  padding: .875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transition: background .15s;
+}
+.ef-criterio:last-child { border-bottom: none; }
+.ef-criterio:hover { background: #f8fafc; }
+
+.ef-criterio__text {
+  min-width: 0;
 }
 
-.evaluacion-criterio__label {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--clr-slate-700);
+.ef-criterio__label {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 .15rem;
+}
+
+.ef-criterio__desc {
+  font-size: .75rem;
+  color: var(--color-text-muted);
   margin: 0;
+  line-height: 1.4;
 }
 
-/* ── Estrellas ───────────────────────────────── */
-.estrellas {
+/* ══════════════════════════════════════════════
+   Estrellas
+   ══════════════════════════════════════════════ */
+.ef-stars {
   display: flex;
-  gap: var(--space-1);
+  align-items: center;
+  gap: .15rem;
+  flex-shrink: 0;
 }
 
-.estrella-btn {
+.ef-star-btn {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.5rem;
-  padding: 0;
+  padding: .15rem;
+  display: flex;
+  align-items: center;
   line-height: 1;
-  color: var(--clr-slate-200, #e2e8f0);
-  transition: color var(--transition), transform var(--transition);
+  transition: transform .12s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.estrella-btn:hover {
-  transform: scale(1.15);
+.ef-star-btn:hover {
+  transform: scale(1.2);
 }
 
-.estrella-btn--activa {
-  color: #facc15;
+.ef-star-btn--on {
+  filter: drop-shadow(0 1px 2px rgba(234, 179, 8, .3));
 }
 
-/* ── Campo comentario ────────────────────────── */
-.evaluacion-comentario {
+/* Etiqueta de puntaje junto a las estrellas */
+.ef-score-label {
+  font-size: .6875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  min-width: 4.5rem;
+  margin-left: .375rem;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.ef-score-label--visible { opacity: 1; color: #92400e; }
+
+/* ══════════════════════════════════════════════
+   Barra de progreso / resumen
+   ══════════════════════════════════════════════ */
+.ef-resumen {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: .4rem;
 }
 
-.evaluacion-comentario__label {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--clr-slate-600);
+.ef-resumen__bar-track {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
 }
 
-.evaluacion-comentario__textarea {
+.ef-resumen__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), #60a5fa);
+  border-radius: var(--radius-full);
+  transition: width .3s ease;
+}
+
+.ef-resumen__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.ef-resumen__count {
+  font-size: .75rem;
+  color: var(--color-text-muted);
+}
+
+.ef-resumen__avg {
+  font-size: .75rem;
+  color: var(--color-text-soft);
+}
+.ef-resumen__avg strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════
+   Campo comentario
+   ══════════════════════════════════════════════ */
+.ef-field {
+  display: flex;
+  flex-direction: column;
+  gap: .375rem;
+}
+
+.ef-label {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.ef-label__opt {
+  margin-left: auto;
+  font-size: .6875rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: .1rem .5rem;
+}
+
+.ef-textarea {
   width: 100%;
-  border: 1px solid var(--clr-slate-300, #cbd5e1);
-  border-radius: var(--radius-lg);
-  padding: var(--space-2-5, 0.625rem) var(--space-4);
-  font-size: var(--text-sm);
-  color: var(--clr-slate-800);
-  outline: none;
-  resize: none;
-  transition: box-shadow var(--transition), border-color var(--transition);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: .6rem .9rem;
+  font-size: .875rem;
   font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  outline: none;
+  resize: vertical;
+  min-height: 5rem;
+  line-height: 1.55;
+  transition: border-color .15s, box-shadow .15s;
   box-sizing: border-box;
 }
-
-.evaluacion-comentario__textarea::placeholder {
-  color: var(--clr-slate-400);
+.ef-textarea::placeholder { color: var(--color-text-muted); }
+.ef-textarea:hover:not(:focus) { border-color: #cbd5e1; }
+.ef-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
 }
 
-.evaluacion-comentario__textarea:focus {
-  border-color: var(--clr-primary, #3b82f6);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+/* ══════════════════════════════════════════════
+   Botón submit
+   ══════════════════════════════════════════════ */
+.ef-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .7rem 1rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: opacity .15s, box-shadow .15s, transform .1s;
+}
+.ef-submit:hover:not(:disabled) {
+  opacity: .92;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, .28);
+  transform: translateY(-1px);
+}
+.ef-submit:active:not(:disabled) { transform: translateY(0); }
+.ef-submit:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.ef-spinner {
+  width: .875rem;
+  height: .875rem;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ef-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes ef-spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .ef-criterio {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .625rem;
+  }
+  .ef-score-label { display: none; }
 }

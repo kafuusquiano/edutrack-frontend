@@ -12,9 +12,10 @@
 .sf-field {
   display: flex;
   flex-direction: column;
-  gap: .35rem;
+  gap: .375rem;
 }
 
+/* ── Label ── */
 .sf-label {
   display: flex;
   align-items: center;
@@ -23,41 +24,54 @@
   font-weight: 600;
   color: var(--color-text-soft);
 }
-.sf-label__icon { display: flex; align-items: center; color: var(--color-text-muted); }
-.sf-label__req  { color: #ef4444; font-weight: 700; }
-.sf-label__opt  {
+
+.sf-label__icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+.sf-label__req {
+  color: #ef4444;
+  font-weight: 700;
+  margin-left: .1rem;
+}
+
+.sf-label__opt {
   margin-left: auto;
   font-size: .6875rem;
   font-weight: 400;
   color: var(--color-text-muted);
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   padding: .1rem .5rem;
 }
 
-/* Separador de sección */
+/* ── Separador de sección ── */
 .sf-section-label {
   display: flex;
   align-items: center;
-  gap: .35rem;
+  gap: .4rem;
   font-size: .8125rem;
   font-weight: 600;
   color: var(--color-text-soft);
-  padding-bottom: .25rem;
+  padding-bottom: .375rem;
   border-bottom: 1px solid var(--color-border);
-  margin-bottom: -.25rem;
+  margin-bottom: -.125rem;
 }
-.sf-section-label svg { color: var(--color-text-muted); }
+.sf-section-label svg {
+  color: var(--color-text-muted);
+}
 
-/* ── Controles base ── */
+/* ── Controles ── */
 .sf-select,
 .sf-input,
 .sf-textarea {
   width: 100%;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: .575rem .875rem;
+  padding: .6rem .9rem;
   font-size: .875rem;
   font-family: inherit;
   color: var(--color-text);
@@ -65,15 +79,27 @@
   outline: none;
   transition: border-color .15s, box-shadow .15s;
   box-sizing: border-box;
+  appearance: none;
 }
-.sf-select  { cursor: pointer; }
-.sf-textarea { resize: vertical; min-height: 5rem; }
+
+.sf-select { cursor: pointer; }
+.sf-textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+  line-height: 1.5;
+}
 
 .sf-select:focus,
 .sf-input:focus,
 .sf-textarea:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.sf-select:hover:not(:focus),
+.sf-input:hover:not(:focus),
+.sf-textarea:hover:not(:focus) {
+  border-color: #cbd5e1;
 }
 
 .sf-select-wrap { position: relative; }
@@ -105,27 +131,31 @@
   color: #fff;
   font-size: .875rem;
   font-weight: 600;
-  padding: .65rem 1rem;
+  padding: .7rem 1rem;
   border-radius: var(--radius);
   border: none;
   cursor: pointer;
-  transition: opacity .15s, box-shadow .15s;
+  transition: opacity .15s, box-shadow .15s, transform .1s;
   margin-top: .25rem;
 }
 .sf-submit:hover:not(:disabled) {
-  opacity: .9;
-  box-shadow: 0 2px 8px rgba(37,99,235,.25);
+  opacity: .92;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, .28);
+  transform: translateY(-1px);
+}
+.sf-submit:active:not(:disabled) {
+  transform: translateY(0);
 }
 .sf-submit:disabled {
-  opacity: .6;
+  opacity: .55;
   cursor: not-allowed;
 }
 
-/* Spinner dentro del botón */
+/* ── Spinner ── */
 .sf-spinner {
   width: .875rem;
   height: .875rem;
-  border: 2px solid rgba(255,255,255,.4);
+  border: 2px solid rgba(255, 255, 255, .35);
   border-top-color: #fff;
   border-radius: 50%;
   animation: sf-spin .7s linear infinite;

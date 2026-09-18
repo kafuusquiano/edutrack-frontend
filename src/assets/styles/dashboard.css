@@ -635,3 +635,179 @@
   .ls-actions { flex-direction: column; gap: .25rem; }
   .ls-btn { width: 100%; justify-content: center; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PATCH — Pega este bloque al FINAL de dashboard.css
+   Reemplaza el bloque "COORDINADOR — extensiones" si ya existe.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── KPI: ícono SVG con color contextual ── */
+.kpi-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: .5rem;
+}
+.kpi-card--blue   .kpi-card__icon { color: #1d4ed8; }
+.kpi-card--yellow .kpi-card__icon { color: #b45309; }
+.kpi-card--green  .kpi-card__icon { color: #15803d; }
+.kpi-card--red    .kpi-card__icon { color: #b91c1c; }
+.kpi-card--gray   .kpi-card__icon { color: var(--color-text-soft); }
+
+/* En mobile el ícono queda a la izquierda */
+@media (max-width: 639px) {
+  .kpi-card__icon { margin-bottom: 0; }
+}
+
+/* ── Títulos de panel con ícono ── */
+.cv-title {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.cv-title__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: .375rem;
+  flex-shrink: 0;
+}
+.cv-title__icon--warn   { background: #fef9c3; color: #b45309; }
+.cv-title__icon--danger { background: #fee2e2; color: #b91c1c; }
+
+/* ── Skeletons de carga ── */
+.cv-loading {
+  display: flex;
+  flex-direction: column;
+  gap: .625rem;
+  padding: .5rem 0;
+}
+.cv-skeleton {
+  height: 2.75rem;
+  border-radius: var(--radius);
+  background: var(--color-border);
+  animation: cv-pulse 1.4s ease-in-out infinite;
+}
+.cv-skeleton--short { width: 65%; height: 2.75rem; }
+
+@keyframes cv-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .45; }
+}
+
+/* ── Empty state mejorado ── */
+.empty-state__icon--success { color: #15803d; }
+.empty-state__hint {
+  font-size: .75rem;
+  color: var(--color-text-muted);
+  margin-top: -.25rem;
+}
+
+/* ── alert-item: leading con ícono de documento ── */
+.alert-item__leading {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-width: 0;
+}
+.alert-item__doc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: .375rem;
+  background: #fef9c3;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+/* ── alert-item urgente (borde izquierdo rojo) ── */
+.alert-item--urgent {
+  border-left: 3px solid var(--color-danger);
+  padding-left: .75rem;
+  margin-left: -.75rem;
+}
+
+/* ── EstudiantesRiesgo: avatar + barra ── */
+.er-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #b91c1c;
+  flex-shrink: 0;
+}
+.er-progress-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .25rem;
+  min-width: 5rem;
+}
+.er-pct {
+  font-size: .6875rem;
+  font-weight: 700;
+  color: var(--color-text-soft);
+}
+.er-bar { width: 5rem; height: .5rem; }
+.er-item { align-items: center; }
+
+/* ── ListaSolicitudes ── */
+.ls-cell-user {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.ls-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .6875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.ls-cell-name      { font-size: .875rem; font-weight: 500; color: var(--color-text); }
+.ls-cell-secondary { font-size: .8125rem; color: var(--color-text-soft); }
+.ls-cell-date      { font-size: .8125rem; color: var(--color-text-muted); white-space: nowrap; }
+.ls-no-action      { font-size: .8125rem; color: var(--color-text-muted); }
+
+.ls-actions {
+  display: flex;
+  gap: .375rem;
+  align-items: center;
+}
+.ls-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .3rem .65rem;
+  border-radius: .375rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity .15s, box-shadow .15s;
+  white-space: nowrap;
+}
+.ls-btn:hover { opacity: .85; }
+.ls-btn--approve { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+.ls-btn--reject  { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+/* ── Mobile ── */
+@media (max-width: 639px) {
+  .er-progress-col { min-width: 4rem; }
+  .er-bar          { width: 4rem; }
+  .ls-actions      { flex-direction: column; gap: .25rem; }
+  .ls-btn          { width: 100%; justify-content: center; }
+}

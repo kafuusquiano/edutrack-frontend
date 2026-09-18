@@ -1,80 +1,301 @@
-/* =============================================
+/* ══════════════════════════════════════════════
    EvaluacionesPage.css
-   ============================================= */
+   ══════════════════════════════════════════════ */
 
 .evaluaciones-page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: 1.5rem;
 }
 
-/* ── Header ─────────────────────────────────── */
-.evaluaciones-header__title {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  color: var(--clr-slate-800);
-  margin: 0 0 var(--space-1) 0;
-}
-
-.evaluaciones-header__subtitle {
-  font-size: var(--text-sm);
-  color: var(--clr-slate-500);
-  margin: 0;
-}
-
-/* ── Estados vacíos / carga ──────────────────── */
-.evaluaciones-loading {
-  font-size: var(--text-sm);
-  color: var(--clr-slate-400);
-}
-
-.evaluaciones-empty {
-  background: #fff;
-  border: 1px solid var(--clr-slate-200, #e2e8f0);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-12, 3rem);
-  text-align: center;
-}
-
-.evaluaciones-empty__icon {
-  font-size: 2.25rem;
-  margin-bottom: var(--space-3);
-  display: block;
-}
-
-.evaluaciones-empty__text {
-  font-size: var(--text-sm);
-  color: var(--clr-slate-500);
-  margin: 0;
-}
-
-/* ── Lista de prácticas ──────────────────────── */
-.evaluaciones-lista {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-/* ── Tarjeta individual ──────────────────────── */
-.evaluacion-card {
-  background: #fff;
-  border: 1px solid var(--clr-slate-200, #e2e8f0);
-  border-radius: var(--radius-xl);
-  padding: var(--space-5);
+/* ══════════════════════════════════════════════
+   Encabezado
+   ══════════════════════════════════════════════ */
+.ev-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.evaluacion-card__nombre {
-  font-weight: 500;
-  color: var(--clr-slate-800);
-  margin: 0 0 var(--space-1) 0;
+.ev-header__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 .2rem;
 }
 
-.evaluacion-card__sub {
-  font-size: var(--text-sm);
-  color: var(--clr-slate-500);
+.ev-header__subtitle {
+  font-size: .8125rem;
+  color: var(--color-text-soft);
   margin: 0;
+}
+
+/* ── Contador de stats ── */
+.ev-header__stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: .625rem 1.125rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ev-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+}
+
+.ev-stat__num {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ev-stat__num--pending { color: #d97706; }
+.ev-stat__num--done    { color: #16a34a; }
+
+.ev-stat__label {
+  font-size: .6875rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ev-stat-divider {
+  width: 1px;
+  height: 2rem;
+  background: var(--color-border);
+}
+
+/* ══════════════════════════════════════════════
+   Spinner de carga
+   ══════════════════════════════════════════════ */
+.ev-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 3rem 1rem;
+  font-size: .875rem;
+  color: var(--color-text-muted);
+}
+
+.ev-spinner {
+  animation: ev-spin .8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes ev-spin { to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════════════════
+   Estado vacío
+   ══════════════════════════════════════════════ */
+.ev-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem;
+  gap: .625rem;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-border);
+}
+
+.ev-empty__icon {
+  color: var(--color-text-muted);
+  margin-bottom: .25rem;
+}
+
+.ev-empty__title {
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ev-empty__hint {
+  font-size: .8125rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 26rem;
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════════
+   Secciones (pendientes / completadas)
+   ══════════════════════════════════════════════ */
+.ev-section {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.ev-section__title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin: 0;
+}
+
+.ev-section__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ev-section__dot--pending { background: #d97706; }
+.ev-section__dot--done    { background: #16a34a; }
+
+/* ── Lista ── */
+.ev-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .625rem;
+}
+
+/* ══════════════════════════════════════════════
+   Tarjeta de evaluación
+   ══════════════════════════════════════════════ */
+.ev-card {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.125rem;
+  border-left-width: 3px;
+  transition: box-shadow .15s, transform .15s;
+}
+.ev-card:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.ev-card--pending { border-left-color: #fbbf24; }
+.ev-card--done    { border-left-color: #34d399; }
+
+/* ── Ícono de empresa ── */
+.ev-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .5rem;
+  background: #eff6ff;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+.ev-card__icon-wrap--done {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* ── Info ── */
+.ev-card__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.ev-card__nombre {
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ev-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .75rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+.ev-card__period svg { opacity: .6; flex-shrink: 0; }
+
+/* Estrellas de resumen (tarjeta completada) */
+.ev-card__stars {
+  display: flex;
+  gap: .2rem;
+  align-items: center;
+}
+
+/* ── Derecha: badge + botón ── */
+.ev-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .5rem;
+  flex-shrink: 0;
+}
+
+/* ── Badges ── */
+.ev-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .6875rem;
+  font-weight: 600;
+  padding: .2rem .6rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.ev-badge--pending {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.ev-badge--done {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* ── Botón evaluar ── */
+.ev-btn-evaluar {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  padding: .45rem .875rem;
+  cursor: pointer;
+  transition: opacity .15s, box-shadow .15s, transform .1s;
+  white-space: nowrap;
+}
+.ev-btn-evaluar:hover {
+  opacity: .9;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, .28);
+  transform: translateY(-1px);
+}
+.ev-btn-evaluar:active { transform: translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 639px) {
+  .ev-header        { flex-direction: column; align-items: flex-start; }
+  .ev-card          { flex-wrap: wrap; }
+  .ev-card__right   { flex-direction: row; align-items: center; width: 100%;
+                      justify-content: space-between; padding-top: .5rem;
+                      border-top: 1px solid var(--color-border); }
 }

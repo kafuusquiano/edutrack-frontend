@@ -1,0 +1,322 @@
+/* ══════════════════════════════════════════════
+   EstudianteDashboard.css
+   Carrusel de banners PNG + tarjeta práctica activa
+   ══════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   CARRUSEL DE BANNERS
+   ───────────────────────────────────────── */
+.esd-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 5;
+  background: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+.esd-banner--fading {
+  opacity: 0;
+  transition: opacity .22s;
+}
+
+/* Imagen de fondo */
+.esd-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay de color semitransparente */
+.esd-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Texto superpuesto */
+.esd-banner__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  gap: .5rem;
+  max-width: 60%;
+}
+.esd-banner__destacado {
+  display: inline-block;
+  background: #fbbf24;
+  color: #000;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.esd-banner__titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0,0,0,.4);
+}
+.esd-banner__subtitulo {
+  font-size: .8125rem;
+  color: rgba(255,255,255,.85);
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.esd-banner__boton {
+  display: inline-block;
+  margin-top: .25rem;
+  padding: .4rem 1rem;
+  background: #fff;
+  color: #0f172a;
+  font-size: .8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.esd-banner__boton:hover { opacity: .9; }
+
+/* Clases legacy por compatibilidad */
+.esd-banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity .22s ease;
+}
+.esd-banner__img--fade { opacity: 0; }
+.esd-banner__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Flechas de navegación */
+.esd-banner__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .35);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .15);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s;
+  z-index: 3;
+}
+.esd-banner__arrow:hover { background: rgba(0, 0, 0, .55); }
+.esd-banner__arrow--l { left:  .75rem; }
+.esd-banner__arrow--r { right: .75rem; }
+
+/* Puntos */
+.esd-banner__dots {
+  position: absolute;
+  bottom: .6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: .35rem;
+  z-index: 3;
+}
+.esd-banner__dot {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s, transform .2s;
+}
+.esd-banner__dot--on {
+  background: #fff;
+  transform: scale(1.4);
+}
+
+/* ─────────────────────────────────────────
+   TARJETA PRÁCTICA ACTIVA
+   ───────────────────────────────────────── */
+.esd-activa {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.esd-activa__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.esd-activa__empresa-wrap {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+.esd-activa__empresa-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.esd-activa__empresa-name {
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.esd-activa__empresa-sub {
+  font-size: .75rem;
+  color: var(--color-text-soft);
+  margin-top: .1rem;
+}
+
+.esd-activa__periodo {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  font-size: .8125rem;
+  color: var(--color-text-muted);
+}
+
+.esd-activa__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: .125rem 0;
+}
+
+.esd-activa__kpis {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.esd-activa__kpi {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  flex: 1;
+}
+.esd-activa__kpi-icon            { flex-shrink: 0; }
+.esd-activa__kpi-icon--blue      { color: #2563eb; }
+.esd-activa__kpi-icon--orange    { color: #d97706; }
+.esd-activa__kpi-icon--green     { color: #059669; }
+
+.esd-activa__kpi-val {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1;
+}
+.esd-activa__kpi-unit {
+  font-size: .6875rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  margin-left: .1rem;
+}
+.esd-activa__kpi-label {
+  font-size: .6875rem;
+  color: var(--color-text-muted);
+}
+
+.esd-activa__kpi-sep {
+  width: 1px;
+  height: 2rem;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.esd-activa__bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.esd-activa__bar {
+  flex: 1;
+  height: .5rem;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.esd-activa__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+.esd-activa__bar-label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.esd-activa__caption {
+  font-size: .8125rem;
+  color: var(--color-text-muted);
+  margin-top: -.125rem;
+}
+.esd-activa__caption strong { color: var(--color-text-soft); }
+.esd-activa__caption--done {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  color: #15803d;
+  font-weight: 500;
+}
+
+.esd-activa__link {
+  font-size: .8125rem;
+  color: var(--color-primary);
+  font-weight: 500;
+  align-self: flex-end;
+  margin-top: -.25rem;
+}
+.esd-activa__link:hover { text-decoration: underline; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────── */
+@media (max-width: 767px) {
+  .esd-banner         { aspect-ratio: 16 / 6; }
+  .esd-banner__content { padding: 1.25rem 1.5rem; max-width: 75%; }
+  .esd-banner__titulo  { font-size: 1rem; }
+  .esd-activa          { padding: 1rem 1.25rem; }
+}
+
+@media (max-width: 639px) {
+  .esd-banner          { aspect-ratio: 4 / 3; }
+  .esd-banner__content { max-width: 90%; }
+  .esd-banner__titulo  { font-size: .9375rem; }
+
+  .esd-activa__kpis    { gap: .625rem; }
+  .esd-activa__kpi-val { font-size: .9375rem; }
+  .esd-activa__kpi-sep { height: 1.5rem; }
+  .esd-activa__kpi-label { display: none; }
+}

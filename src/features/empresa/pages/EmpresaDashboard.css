@@ -1,0 +1,279 @@
+/* ══════════════════════════════════════════════
+   EmpresaDashboard.css
+   ══════════════════════════════════════════════ */
+
+/* ── Section header ── */
+.edc-section { display: flex; flex-direction: column; gap: .625rem; }
+
+.edc-section__header {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.edc-section__icon  { color: var(--color-primary); flex-shrink: 0; }
+.edc-section__title {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+/* ── Carrusel ── */
+.edc-carousel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 420px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.18);
+  user-select: none;
+}
+
+.edc-carousel__bg {
+  position: absolute;
+  inset: 0;
+  transition: background .4s ease;
+}
+
+.edc-carousel__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: opacity .3s ease;
+  z-index: 1;
+}
+.edc-carousel__img--fade { opacity: 0; }
+
+.edc-carousel__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,.68) 0%,
+    rgba(0,0,0,.3) 60%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+.edc-carousel__body {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  max-width: 55%;
+  transition: opacity .22s ease;
+}
+.edc-carousel__body--fade { opacity: 0; }
+
+.edc-carousel__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  padding: .2rem .65rem;
+  font-size: .6875rem;
+  font-weight: 600;
+  color: #fff;
+  width: fit-content;
+  margin-bottom: .25rem;
+}
+.edc-carousel__name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+.edc-carousel__carrera {
+  font-size: .9375rem;
+  color: rgba(255,255,255,.8);
+  font-weight: 500;
+}
+.edc-carousel__logro {
+  font-size: .8125rem;
+  color: rgba(255,255,255,.6);
+  margin-top: .25rem;
+}
+
+/* Flechas */
+.edc-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.edc-carousel__arrow:hover {
+  background: rgba(255,255,255,.28);
+  transform: translateY(-50%) scale(1.08);
+}
+.edc-carousel__arrow--l { left: .75rem; }
+.edc-carousel__arrow--r { right: .75rem; }
+
+/* Dots */
+.edc-carousel__dots {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.25rem;
+  z-index: 4;
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+}
+.edc-carousel__dot {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  border: none;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  padding: 0;
+}
+.edc-carousel__dot--on {
+  background: #fff;
+  transform: scale(1.35);
+}
+
+/* ── KPI con ícono SVG ── */
+.kpi-card--svg .kpi-card__icon {
+  display: flex;
+  align-items: center;
+  margin-bottom: .35rem;
+}
+.kpi-card--blue.kpi-card--svg   .kpi-card__icon { color: #1d4ed8; }
+.kpi-card--yellow.kpi-card--svg .kpi-card__icon { color: #b45309; }
+.kpi-card--green.kpi-card--svg  .kpi-card__icon { color: #15803d; }
+.kpi-card--gray.kpi-card--svg   .kpi-card__icon { color: var(--color-text-soft); }
+
+/* ── Búsqueda y pills (copiado de CoordinadorDashboard) ── */
+.cdb-search-wrap {
+  position: relative;
+  margin-bottom: .75rem;
+}
+.cdb-search-icon {
+  position: absolute;
+  left: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  display: flex;
+  pointer-events: none;
+}
+.cdb-search {
+  width: 100%;
+  padding: .5rem .75rem .5rem 2.25rem;
+  font-size: .8125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color .15s;
+  box-sizing: border-box;
+}
+.cdb-search:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #3b82f620;
+}
+.cdb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin-bottom: 1rem;
+}
+.cdb-pill {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .3125rem .75rem;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.cdb-pill:hover {
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+.cdb-pill--active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+  font-weight: 600;
+}
+.cdb-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 .3rem;
+  background: var(--color-border);
+  border-radius: 999px;
+  font-size: .6875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.cdb-pill--active .cdb-pill__count {
+  background: #bfdbfe;
+  color: #1d4ed8;
+}
+.cdb-table__count {
+  font-size: .75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1023px) {
+  .edc-carousel        { height: 340px; }
+  .edc-carousel__name  { font-size: 1.5rem; }
+}
+
+@media (max-width: 767px) {
+  .edc-carousel        { height: 280px; }
+  .edc-carousel__name  { font-size: 1.25rem; }
+  .edc-carousel__body  { max-width: 70%; }
+}
+
+@media (max-width: 639px) {
+  .kpi-card--svg.kpi-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+  .kpi-card--svg .kpi-card__icon { margin-bottom: 0; flex-shrink: 0; }
+
+  .edc-carousel          { height: 220px; }
+  .edc-carousel__name    { font-size: 1.1rem; }
+  .edc-carousel__carrera { font-size: .8125rem; }
+  .edc-carousel__logro   { display: none; }
+  .edc-carousel__body    { left: 1.25rem; bottom: 1rem; max-width: 75%; }
+  .edc-carousel__arrow   { width: 1.65rem; height: 1.65rem; }
+}

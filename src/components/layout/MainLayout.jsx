@@ -5,6 +5,8 @@ import Navbar     from './Navbar/Navbar'
 import ChatWidget from '../chat/ChatWidget'
 import './MainLayout.css'
 
+// `title` se mantiene como prop opcional por compatibilidad hacia atrás,
+// pero Navbar ya lo deriva de la ruta — no es necesario pasarlo.
 const MainLayout = ({ children, title }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
@@ -50,7 +52,6 @@ const MainLayout = ({ children, title }) => {
         </footer>
       </div>
 
-      {/* Asistente IA flotante — visible en todas las páginas */}
       <ChatWidget />
 
     </div>
