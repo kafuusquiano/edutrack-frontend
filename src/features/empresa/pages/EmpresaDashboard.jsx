@@ -180,8 +180,10 @@ const EmpresaDashboard = () => {
   const { data: solicitudes, loading: loadS } = useFetch(getSolicitudes)
 
   const pendientes = solicitudes?.filter(s => s.estado === 'PENDIENTE').length || 0
-  const enCurso    = solicitudes?.filter(s => s.estado === 'EN_CURSO').length  || 0
-
+  const enCurso = solicitudes?.filter(
+    s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA'
+  ).length || 0
+  
   const [filtro,   setFiltro]   = useState('ALL')
   const [busqueda, setBusqueda] = useState('')
 

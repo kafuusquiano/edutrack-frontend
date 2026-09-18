@@ -214,7 +214,7 @@ const HORAS_REQ = 480
 const PracticaActivaCard = ({ solicitud }) => {
   const { data: horasData, loading } = useFetch(() => getTotalHoras(solicitud.id))
 
-  const total     = horasData?.total    || 0
+  const total = horasData?.total ?? 0
   const pct       = Math.min(Math.round((total / HORAS_REQ) * 100), 100)
   const restantes = Math.max(HORAS_REQ - total, 0)
   const fillColor = pct >= 100 ? '#10b981' : pct >= 50 ? '#3b82f6' : '#f59e0b'

@@ -46,12 +46,6 @@ const IconStar = () => (
     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
   </svg>
 )
-const IconChevron = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="6 9 12 15 18 9"/>
-  </svg>
-)
 
 /* ── Skeleton ── */
 const HorasSkeleton = () => (
@@ -121,6 +115,9 @@ const Confetti = ({ active }) => {
   )
 }
 
+/* ── Clave localStorage por práctica ── */
+const celebrationKey = (solicitudId) => `hp_celebrated_${solicitudId}`
+
 /* ════════════════════════════════════════ */
 const HORAS_REQUERIDAS = 480
 
@@ -130,36 +127,34 @@ const HorasPage = () => {
   const [loading,      setLoading]      = useState(false)
   const [celebrating,  setCelebrating]  = useState(false)
   const [selectedId,   setSelectedId]   = useState(null)
-  const [selectorOpen, setSelectorOpen] = useState(false)
-  const prevTotal = useRef(null)
   const [form, setForm] = useState({ fecha: '', horas: '', descripcion: '' })
+
+  // Ref para saber si el total ya fue cargado al menos una vez (evita falso disparo en mount)
+  const totalLoaded = useRef(false)
 
   const { data: solicitudes } = useFetch(getMisSolicitudes)
 
-  // Todas las prácticas activas (EN_CURSO o APROBADA)
-const todasSolicitudes = useMemo(
-  () => (solicitudes || []).filter(s =>
-    s.estado === 'EN_CURSO' || s.estado === 'APROBADA' || s.estado === 'FINALIZADA'
-  ).sort((a, b) => b.id - a.id),
-  [solicitudes]
-)
+  const todasSolicitudes = useMemo(
+    () => (solicitudes || []).filter(s =>
+      s.estado === 'EN_CURSO' || s.estado === 'APROBADA' || s.estado === 'FINALIZADA'
+    ).sort((a, b) => b.id - a.id),
+    [solicitudes]
+  )
 
-const activas = useMemo(
-  () => todasSolicitudes.filter(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA'),
-  [todasSolicitudes]
-)
+  const activas = useMemo(
+    () => todasSolicitudes.filter(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA'),
+    [todasSolicitudes]
+  )
 
-// Seleccionar automáticamente la más reciente
-useEffect(() => {
-  if (todasSolicitudes.length > 0 && !selectedId) {
-    setSelectedId(todasSolicitudes[0].id)
-  }
-}, [todasSolicitudes, selectedId])
+  useEffect(() => {
+    if (todasSolicitudes.length > 0 && !selectedId) {
+      setSelectedId(todasSolicitudes[0].id)
+    }
+  }, [todasSolicitudes, selectedId])
 
-const solicitudActiva = todasSolicitudes.find(s => s.id === selectedId) || todasSolicitudes[0]
-const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || solicitudActiva.estado === 'APROBADA')
+  const solicitudActiva = todasSolicitudes.find(s => s.id === selectedId) || todasSolicitudes[0]
+  const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || solicitudActiva.estado === 'APROBADA')
 
-  // ¿Ya completó 480h en la seleccionada?
   const { data: totalData, refetch: refetchTotal } = useFetch(
     () => solicitudActiva
       ? getTotalHoras(solicitudActiva.id)
@@ -169,18 +164,31 @@ const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || 
   const total = totalData?.total || 0
   const completada = total >= HORAS_REQUERIDAS
 
-  // Confetti al cruzar 480h
+  // Resetear flag de carga cuando cambia la práctica seleccionada
   useEffect(() => {
-    if (
-      prevTotal.current !== null &&
-      prevTotal.current < HORAS_REQUERIDAS &&
-      total >= HORAS_REQUERIDAS
-    ) {
+    totalLoaded.current = false
+  }, [solicitudActiva?.id])
+
+  // Confetti: solo la primera vez que el total llega a 480h en esta sesión
+  useEffect(() => {
+    // Esperar a que el dato real haya llegado (total > 0 o ya cargó al menos una vez)
+    if (totalData === undefined || totalData === null) return
+
+    const key = celebrationKey(solicitudActiva?.id)
+
+    if (!totalLoaded.current) {
+      // Primera carga de esta práctica: marcar como cargado, NO disparar confetti
+      totalLoaded.current = true
+      return
+    }
+
+    // El total cambió (el usuario acaba de registrar horas) y cruzó el umbral
+    if (total >= HORAS_REQUERIDAS && !localStorage.getItem(key)) {
+      localStorage.setItem(key, '1')
       setCelebrating(true)
       setTimeout(() => setCelebrating(false), 5000)
     }
-    prevTotal.current = total
-  }, [total])
+  }, [total, totalData, solicitudActiva?.id])
 
   const { data: registros, loading: loadR, refetch } = useFetch(
     () => solicitudActiva
@@ -241,8 +249,6 @@ const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || 
     },
   ]
 
-  const sinPractica = activas.length === 0
-
   return (
     <MainLayout title="Registro de Horas">
 
@@ -256,23 +262,21 @@ const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || 
             <h2 className="page-header__title">Mis Horas</h2>
             <p className="page-header__sub">Registra y controla tus horas de práctica</p>
           </div>
-          {/* Botón registrar — solo si hay práctica activa Y no completó 480h */}
           {estaActiva && !completada && (
             <button className="hp-btn-registrar" onClick={handleOpenModal}>
               <IconPlus /> Registrar horas
             </button>
           )}
-          {/* Banner completado */}
-         {estaActiva && completada && (
+          {estaActiva && completada && (
             <span className="hp-badge-completada">🎉 ¡480 horas completadas!</span>
           )}
         </div>
-          {solicitudActiva?.estado === 'FINALIZADA' && (
-            <span className="hp-badge-finalizada">✓ Práctica finalizada</span>
-          )}
+        {solicitudActiva?.estado === 'FINALIZADA' && (
+          <span className="hp-badge-finalizada">✓ Práctica finalizada</span>
+        )}
 
-        {/* ── Selector de práctica (si hay más de una activa) ── */}
-                {todasSolicitudes.length > 1 && (
+        {/* ── Selector de práctica ── */}
+        {todasSolicitudes.length > 1 && (
           <div className="hp-selector-wrap">
             <p className="hp-selector-label">Selecciona la práctica:</p>
             <div className="hp-selector-list">
@@ -280,7 +284,7 @@ const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || 
                 <button
                   key={s.id}
                   className={`hp-selector-item${selectedId === s.id ? ' hp-selector-item--active' : ''}`}
-                  onClick={() => { setSelectedId(s.id); prevTotal.current = null }}
+                  onClick={() => setSelectedId(s.id)}
                 >
                   <span className="hp-selector-empresa">{s.empresa?.nombre || '—'}</span>
                   <span className="hp-selector-period">
@@ -295,7 +299,7 @@ const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || 
           </div>
         )}
 
-        {/* ── Banner evaluación cuando completó 480h ── */}
+        {/* ── Banner evaluación ── */}
         {solicitudActiva && completada && (
           <div className="hp-banner-eval">
             <span className="hp-banner-eval__icon"><IconStar /></span>

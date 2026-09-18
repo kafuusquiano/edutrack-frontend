@@ -163,8 +163,8 @@ const cambiarEstado = async (id, estado) => {
   ]
 
   /* KPIs */
-  const total      = solicitudes?.length || 0
-  const enCurso    = solicitudes?.filter(s => s.estado === 'EN_CURSO').length   || 0
+  const total       = solicitudes?.length || 0
+  const enCurso     = solicitudes?.filter(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA').length || 0
   const finalizados = solicitudes?.filter(s => s.estado === 'FINALIZADA').length || 0
 
   return (
