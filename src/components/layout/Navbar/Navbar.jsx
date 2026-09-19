@@ -56,9 +56,9 @@ const IconExito = () => (
 )
 
 const TIPO_ICON = {
-  INFO:   { Icon: IconInfo,   cls: 'info' },
+  INFO:   { Icon: IconInfo,   cls: 'info'   },
   ALERTA: { Icon: IconAlerta, cls: 'alerta' },
-  EXITO:  { Icon: IconExito,  cls: 'exito' },
+  EXITO:  { Icon: IconExito,  cls: 'exito'  },
 }
 
 /* ── Dropdown de notificaciones ── */
@@ -66,11 +66,21 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
   const { data, refetch } = useFetch(getMisNotificaciones)
   const preview = (data || []).filter(n => !n.leida).slice(0, 4)
 
+  /* Solo marca leída sin navegar — usado por el botón ✕ */
   const handleLeer = async (e, id) => {
     e.preventDefault()
+    e.stopPropagation()   // evita que el click suba al Link padre
     await marcarLeida(id)
     refetch()
     refetchCount()
+  }
+
+  /* Click en la fila: marca leída + cierra dropdown (Link navega solo) */
+  const handleClickNotif = async (id) => {
+    await marcarLeida(id)
+    refetch()
+    refetchCount()
+    onClose()
   }
 
   return (
@@ -92,7 +102,13 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
           {preview.map(n => {
             const cfg = TIPO_ICON[n.tipo] || TIPO_ICON.INFO
             return (
-              <div key={n.id} className="navbar__notif-item">
+              /* Toda la fila es un Link → redirige al panel de notificaciones */
+              <Link
+                key={n.id}
+                to={notifRoute}
+                className="navbar__notif-item"
+                onClick={() => handleClickNotif(n.id)}
+              >
                 <span className={`navbar__notif-item-icon navbar__notif-item-icon--${cfg.cls}`}>
                   <cfg.Icon />
                 </span>
@@ -100,12 +116,15 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
                   <p className="navbar__notif-item-titulo">{n.titulo}</p>
                   <p className="navbar__notif-item-msg">{n.mensaje}</p>
                 </div>
+                {/* ✕ solo marca leída, no navega (stopPropagation en handleLeer) */}
                 <button
                   className="navbar__notif-item-btn"
                   onClick={(e) => handleLeer(e, n.id)}
                   title="Marcar leída"
-                >✕</button>
-              </div>
+                >
+                  ✕
+                </button>
+              </Link>
             )
           })}
         </div>
@@ -118,11 +137,11 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
   )
 }
 
-
+/* ── Navbar principal ── */
 const Navbar = ({ onMenuClick }) => {
   const { user }         = useAuthContext()
   const { handleLogout } = useAuth()
-  const [menuOpen, setMenuOpen]   = useState(false)
+  const [menuOpen,  setMenuOpen]  = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const menuRef  = useRef(null)
   const notifRef = useRef(null)
@@ -134,6 +153,7 @@ const Navbar = ({ onMenuClick }) => {
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : '?'
 
+  /* Cierra dropdowns al hacer click fuera */
   useEffect(() => {
     const handler = (e) => {
       if (menuRef.current  && !menuRef.current.contains(e.target))  setMenuOpen(false)
@@ -149,12 +169,15 @@ const Navbar = ({ onMenuClick }) => {
   return (
     <header className="navbar">
 
-      <button type="button" className="navbar__hamburger"
-        onClick={onMenuClick} aria-label="Abrir menú">
+      {/* Hamburguesa — visible solo en mobile/tablet */}
+      <button
+        type="button"
+        className="navbar__hamburger"
+        onClick={onMenuClick}
+        aria-label="Abrir menú"
+      >
         <Menu size={22} />
       </button>
-
-
 
       <div className="navbar__spacer" />
 
@@ -164,7 +187,7 @@ const Navbar = ({ onMenuClick }) => {
         <div className="navbar__notif-wrap" ref={notifRef}>
           <button
             type="button"
-            className={`navbar__notif ${notifOpen ? 'navbar__notif--active' : ''}`}
+            className={`navbar__notif${notifOpen ? ' navbar__notif--active' : ''}`}
             onClick={() => setNotifOpen(o => !o)}
             aria-label="Notificaciones"
           >
@@ -185,16 +208,21 @@ const Navbar = ({ onMenuClick }) => {
 
         {/* ── Menú usuario ── */}
         <div className="navbar__user" ref={menuRef}>
-          <button type="button" className="navbar__user-btn"
-            onClick={() => setMenuOpen(o => !o)}>
+          <button
+            type="button"
+            className="navbar__user-btn"
+            onClick={() => setMenuOpen(o => !o)}
+          >
             <div className="navbar__avatar">
               {user?.fotoPerfil
                 ? <img src={user.fotoPerfil} alt="" className="navbar__avatar-img" />
                 : initials}
             </div>
             <span className="navbar__user-name">{user?.nombre?.split(' ')[0]}</span>
-            <ChevronDown size={14}
-              className={`navbar__chevron${menuOpen ? ' open' : ''}`} />
+            <ChevronDown
+              size={14}
+              className={`navbar__chevron${menuOpen ? ' open' : ''}`}
+            />
           </button>
 
           {menuOpen && (
@@ -214,19 +242,28 @@ const Navbar = ({ onMenuClick }) => {
 
               <div className="navbar__dropdown-divider" />
 
-              <Link to={perfilRoute} className="navbar__dropdown-item"
-                onClick={() => setMenuOpen(false)}>
+              <Link
+                to={perfilRoute}
+                className="navbar__dropdown-item"
+                onClick={() => setMenuOpen(false)}
+              >
                 <User size={14} /> Mi perfil
               </Link>
-              <Link to={perfilRoute} className="navbar__dropdown-item"
-                onClick={() => setMenuOpen(false)}>
+              <Link
+                to={perfilRoute}
+                className="navbar__dropdown-item"
+                onClick={() => setMenuOpen(false)}
+              >
                 <Settings size={14} /> Configuración
               </Link>
 
               <div className="navbar__dropdown-divider" />
 
-              <button type="button" className="navbar__dropdown-item danger"
-                onClick={handleLogout}>
+              <button
+                type="button"
+                className="navbar__dropdown-item danger"
+                onClick={handleLogout}
+              >
                 <LogOut size={14} /> Cerrar sesión
               </button>
             </div>

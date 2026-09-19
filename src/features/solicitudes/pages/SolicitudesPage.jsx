@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import Table from '../../../components/common/Table/Table'
 import Modal from '../../../components/common/Modal/Modal'
@@ -96,6 +96,19 @@ const IconDescripcion = () => (
     <line x1="3" y1="18" x2="3.01" y2="18"/>
   </svg>
 )
+const IconBuscar = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="11" cy="11" r="8"/>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  </svg>
+)
+const IconLimpiar = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </svg>
+)
 
 /* ── Config de badges ── */
 const BADGE_CFG = {
@@ -106,14 +119,56 @@ const BADGE_CFG = {
   FINALIZADA: { cls: 'badge--finalizada',label: 'Finalizada' },
 }
 
+/* ── Pills del filtro de estado ── */
+const FILTRO_ESTADOS = [
+  { key: 'TODOS',     label: 'Todos'     },
+  { key: 'PENDIENTE', label: 'Pendiente' },
+  { key: 'APROBADA',  label: 'Aprobada'  },
+  { key: 'EN_CURSO',  label: 'En curso'  },
+  { key: 'RECHAZADA', label: 'Rechazada' },
+  { key: 'FINALIZADA',label: 'Finalizada'},
+]
+
 const SolicitudesPage = () => {
   const { user } = useAuthContext()
   const { success, error } = useNotification()
+
   const [modalNueva, setModalNueva] = useState(false)
   const [detalle,    setDetalle]    = useState(null)
 
+  /* ── Estado del filtro ── */
+  const [filtroEstado, setFiltroEstado] = useState('TODOS')
+  const [busqueda,     setBusqueda]     = useState('')
+
   const { data: solicitudes, loading, refetch } = useFetch(getSolicitudes)
   const { data: convenios }                      = useFetch(getConvenios)
+
+  /* ── Solicitudes filtradas (client-side) ── */
+  const solicitudesFiltradas = useMemo(() => {
+    if (!solicitudes) return []
+    return solicitudes.filter(s => {
+      const matchEstado  = filtroEstado === 'TODOS' || s.estado === filtroEstado
+      const matchBusqueda = busqueda.trim() === ''
+        || s.empresa?.nombre?.toLowerCase().includes(busqueda.trim().toLowerCase())
+      return matchEstado && matchBusqueda
+    })
+  }, [solicitudes, filtroEstado, busqueda])
+
+  /* ── Conteo por estado para las pills ── */
+  const conteoEstados = useMemo(() => {
+    if (!solicitudes) return {}
+    return solicitudes.reduce((acc, s) => {
+      acc[s.estado] = (acc[s.estado] || 0) + 1
+      return acc
+    }, {})
+  }, [solicitudes])
+
+  const hayFiltrosActivos = filtroEstado !== 'TODOS' || busqueda.trim() !== ''
+
+  const limpiarFiltros = () => {
+    setFiltroEstado('TODOS')
+    setBusqueda('')
+  }
 
   const cambiarEstado = async (id, estado) => {
     try {
@@ -195,22 +250,82 @@ const SolicitudesPage = () => {
           )}
         </div>
 
-        {/* ── Tabla ── */}
-        {!loading && !solicitudes?.length ? (
+        {/* ── Barra de filtros ── */}
+        <div className="sp-filtros">
+
+          {/* Pills de estado */}
+          <div className="sp-filtros__pills">
+            {FILTRO_ESTADOS.map(({ key, label }) => {
+              const count = key === 'TODOS'
+                ? solicitudes?.length ?? 0
+                : conteoEstados[key] ?? 0
+              return (
+                <button
+                  key={key}
+                  className={`sp-pill ${filtroEstado === key ? 'sp-pill--active' : ''} sp-pill--${key.toLowerCase().replace('_', '-')}`}
+                  onClick={() => setFiltroEstado(key)}
+                >
+                  {label}
+                  {!loading && (
+                    <span className="sp-pill__count">{count}</span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Buscador por empresa */}
+          <div className="sp-filtros__search">
+            <span className="sp-search__icon"><IconBuscar /></span>
+            <input
+              type="text"
+              className="sp-search__input"
+              placeholder="Buscar por empresa…"
+              value={busqueda}
+              onChange={e => setBusqueda(e.target.value)}
+            />
+            {busqueda && (
+              <button className="sp-search__clear" onClick={() => setBusqueda('')} aria-label="Limpiar búsqueda">
+                <IconLimpiar />
+              </button>
+            )}
+          </div>
+
+        </div>
+
+        {/* ── Contador de resultados + limpiar filtros ── */}
+        {!loading && hayFiltrosActivos && (
+          <div className="sp-filtros__meta">
+            <span className="sp-filtros__meta-count">
+              {solicitudesFiltradas.length} resultado{solicitudesFiltradas.length !== 1 ? 's' : ''}
+            </span>
+            <button className="sp-filtros__meta-clear" onClick={limpiarFiltros}>
+              <IconLimpiar />
+              Limpiar filtros
+            </button>
+          </div>
+        )}
+
+        {/* ── Tabla / Empty state ── */}
+        {!loading && !solicitudesFiltradas.length ? (
           <div className="sp-empty">
             <span className="sp-empty__icon"><IconEmpty /></span>
-            <p className="sp-empty__title">Sin solicitudes aún</p>
+            <p className="sp-empty__title">
+              {hayFiltrosActivos ? 'Sin resultados' : 'Sin solicitudes aún'}
+            </p>
             <p className="sp-empty__hint">
-              {user?.rol === ROLES.ESTUDIANTE
-                ? 'Crea tu primera solicitud con el botón de arriba.'
-                : 'Aquí aparecerán las solicitudes de los estudiantes.'}
+              {hayFiltrosActivos
+                ? 'Prueba cambiando los filtros o limpiándolos.'
+                : user?.rol === ROLES.ESTUDIANTE
+                  ? 'Crea tu primera solicitud con el botón de arriba.'
+                  : 'Aquí aparecerán las solicitudes de los estudiantes.'}
             </p>
           </div>
         ) : (
           <div className="sp-table-wrap">
             <Table
               columns={columnas}
-              data={solicitudes || []}
+              data={solicitudesFiltradas}
               loading={loading}
               emptyMessage="No hay solicitudes registradas"
             />
@@ -239,12 +354,9 @@ const SolicitudesPage = () => {
           {detalle && (
             <div className="solicitud-detalle">
 
-              {/* Tracker de estado */}
               <EstadoSolicitud estadoActual={detalle.estado} />
 
-              {/* Datos */}
               <div className="solicitud-detalle__grid">
-
                 <div className="solicitud-detalle__card">
                   <p className="solicitud-detalle__card-label">
                     <IconEmpresa /> Empresa
@@ -278,10 +390,9 @@ const SolicitudesPage = () => {
                     {detalle.descripcion || 'Sin descripción registrada.'}
                   </p>
                 </div>
-
               </div>
 
-              {/* ── Acciones coordinador ── */}
+              {/* Acciones coordinador */}
               {user?.rol === ROLES.COORDINADOR && detalle.estado === 'PENDIENTE' && (
                 <div className="solicitud-detalle__actions">
                   <button
@@ -299,7 +410,7 @@ const SolicitudesPage = () => {
                 </div>
               )}
 
-              {/* ── Acciones empresa ── */}
+              {/* Acciones empresa */}
               {user?.rol === ROLES.EMPRESA && detalle.estado === 'APROBADA' && (
                 <div className="solicitud-detalle__actions">
                   <button

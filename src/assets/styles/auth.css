@@ -3,12 +3,29 @@
    Layout: imagen limpia izquierda | logo+form derecha
    ══════════════════════════════════════════════ */
 
+/*
+   VARIABLES REQUERIDAS EN :root
+   ─────────────────────────────
+   Las siguientes ya existen en dashboard.css:
+     --color-primary, --color-surface, --color-bg,
+     --color-border, --color-text, --color-text-soft,
+     --color-text-muted, --color-danger, --color-danger-lt,
+     --color-success, --radius
+
+   Añade estas nuevas a tu :root si aún no las tienes:
+   ─────────────────────────────────────────────────────
+     --color-primary-h:   #1443b0;
+     --color-danger-border:  #fecaca;
+     --color-success-lt:     #f0fdf4;
+     --color-success-border: #bbf7d0;
+*/
+
 /* ── Contenedor principal ── */
 .auth {
   min-height: 100vh;
-  min-height: 100dvh;        /* dvh: respeta barras del browser en mobile */
+  min-height: 100dvh;
   display: flex;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* ════════════════════════════════
@@ -17,8 +34,8 @@
 .auth__panel {
   width: 54%;
   flex-shrink: 0;
-  background: #1a56db;
-  display: none;             /* oculto en mobile */
+  background: var(--color-primary);
+  display: none;
   align-items: center;
   justify-content: center;
 }
@@ -47,8 +64,7 @@
   justify-content: center;
   padding: 48px 32px;
   overflow-y: auto;
-  background: #ffffff;
-  /* Scroll suave en iOS */
+  background: var(--color-surface);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -73,56 +89,56 @@
 .auth__brand-title {
   font-size: 20px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text);
   letter-spacing: -0.2px;
   margin-bottom: 2px;
 }
 
 .auth__brand-sub {
   font-size: 14px;
-  color: #1a56db;
+  color: var(--color-primary);
   font-weight: 400;
 }
 
 /* ── Separador ── */
 .auth__brand-divider {
   height: 1px;
-  background: #f3f4f6;
+  background: var(--color-bg);
   margin: 20px 0 24px;
 }
 
 /* ── Instrucción ── */
 .auth__instruction {
   font-size: 13px;
-  color: #374151;
+  color: var(--color-text-soft);
   margin-bottom: 20px;
 }
 .auth__instruction strong {
   font-weight: 600;
-  color: #111827;
+  color: var(--color-text);
 }
 
 /* ── Cabecera del formulario ── */
 .auth__heading {
   font-size: 22px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text);
   letter-spacing: -0.3px;
   margin-bottom: 4px;
 }
 .auth__sub {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   line-height: 1.5;
   margin-bottom: 0;
 }
 
 /* ── Error general ── */
 .auth__error {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #dc2626;
-  border-radius: 8px;
+  background: var(--color-danger-lt);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
+  border-radius: var(--radius);
   padding: 10px 14px;
   font-size: 13px;
   margin: 16px 0 4px;
@@ -148,7 +164,7 @@
 .auth__label {
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text-soft);
 }
 
 /* ── Input con ícono ── */
@@ -159,7 +175,7 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: var(--color-text-muted);
   display: flex;
   pointer-events: none;
   z-index: 1;
@@ -170,7 +186,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: var(--color-text-muted);
   display: flex;
   background: none;
   border: none;
@@ -178,73 +194,69 @@
   padding: 0;
   transition: color 0.15s;
   z-index: 1;
-  /* Área táctil generosa en mobile */
   min-width: 2rem;
   min-height: 2rem;
   align-items: center;
   justify-content: center;
 }
-.auth__input-eye:hover { color: #4b5563; }
+.auth__input-eye:hover { color: var(--color-text-soft); }
 
 .auth__input {
   width: 100%;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 8px;
-  /* min-height 44px — estándar iOS para tap targets */
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
   padding: 10px 14px;
   min-height: 44px;
-  font-size: 16px;            /* 16px evita zoom automático en iOS */
-  color: #111827;
-  background: #ffffff;
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
   appearance: none;
   -webkit-appearance: none;
 }
-.auth__input::placeholder { color: #9ca3af; }
+.auth__input::placeholder { color: var(--color-text-muted); }
 .auth__input.has-icon-left  { padding-left: 38px; }
 .auth__input.has-icon-right { padding-right: 38px; }
 .auth__input:focus {
-  border-color: #1a56db;
-  box-shadow: 0 0 0 3px rgba(26,86,219,0.10);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.10);
 }
 .auth__input.error {
-  border-color: #dc2626;
-  background: #fef2f2;
+  border-color: var(--color-danger);
+  background: var(--color-danger-lt);
 }
 .auth__input-error {
   font-size: 12px;
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 /* ── Olvidé contraseña ── */
 .auth__forgot { text-align: right; margin-top: -4px; }
 .auth__forgot a {
   font-size: 13px;
-  color: #1a56db;
+  color: var(--color-primary);
   font-weight: 500;
   text-decoration: none;
-  /* Tap target */
   display: inline-block;
   padding: 4px 0;
   transition: color 0.15s;
 }
 .auth__forgot a:hover {
-  color: #1443b0;
+  color: var(--color-primary-h);
   text-decoration: underline;
 }
 
 /* ── Botón submit ── */
 .auth__submit {
   width: 100%;
-  background: #1a56db;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font-size: 14px;
   font-weight: 600;
-  /* min-height 44px para tap targets */
   padding: 12px 16px;
   min-height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   border: none;
   cursor: pointer;
   transition: background 0.15s, box-shadow 0.15s;
@@ -255,8 +267,8 @@
   gap: 7px;
 }
 .auth__submit:hover:not(:disabled) {
-  background: #1443b0;
-  box-shadow: 0 2px 10px rgba(26,86,219,0.28);
+  background: var(--color-primary-h);
+  box-shadow: 0 2px 10px rgba(26, 86, 219, 0.28);
 }
 .auth__submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -264,16 +276,16 @@
 .auth__footer {
   text-align: center;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-top: 20px;
 }
 .auth__footer a {
-  color: #1a56db;
+  color: var(--color-primary);
   font-weight: 600;
   text-decoration: none;
 }
 .auth__footer a:hover {
-  color: #1443b0;
+  color: var(--color-primary-h);
   text-decoration: underline;
 }
 .auth__footer + .auth__footer { margin-top: 8px; }
@@ -286,28 +298,35 @@
   align-items: center;
   gap: 5px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-decoration: none;
   margin-bottom: 20px;
   font-weight: 500;
   transition: color 0.15s;
-  /* Tap target */
   padding: 6px 0;
 }
-.auth__back:hover { color: #1a56db; }
+.auth__back:hover { color: var(--color-primary); }
 
 .auth__alert {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 13px;
   font-weight: 500;
   margin-bottom: 12px;
 }
-.auth__alert--success { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
-.auth__alert--error   { background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
+.auth__alert--success {
+  background: var(--color-success-lt);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
+}
+.auth__alert--error {
+  background: var(--color-danger-lt);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+}
 
 .auth__input--code {
   letter-spacing: 10px;
@@ -319,7 +338,7 @@
 .auth__link-btn {
   background: none;
   border: none;
-  color: #1a56db;
+  color: var(--color-primary);
   cursor: pointer;
   font-size: 13px;
   display: inline-flex;
@@ -328,9 +347,9 @@
   padding: 4px 0;
   font-weight: 500;
   text-decoration: underline;
-  font-family: inherit;
+  font-family: var(--font);
 }
-.auth__link-btn:hover { color: #1443b0; }
+.auth__link-btn:hover { color: var(--color-primary-h); }
 
 /* Éxito */
 .auth__success {
@@ -341,21 +360,21 @@
   gap: 14px;
   padding: 24px 0;
 }
-.auth__success-icon { color: #16a34a; }
+.auth__success-icon { color: var(--color-success); }
 
 /* ── Stepper ── */
 .auth__steps {
   display: flex;
   align-items: center;
   margin-bottom: 24px;
-  overflow-x: auto;           /* scroll si el stepper no cabe */
+  overflow-x: auto;
 }
 .auth__step {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -363,8 +382,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #e5e7eb;
-  color: #9ca3af;
+  background: var(--color-border);
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 700;
   display: flex;
@@ -373,13 +392,13 @@
   flex-shrink: 0;
   transition: background 0.2s, color 0.2s;
 }
-.auth__step--active .auth__step-num { background: #1a56db; color: #fff; }
-.auth__step--active { color: #1a56db; }
-.auth__step--done .auth__step-num { background: #dcfce7; color: #16a34a; }
+.auth__step--active .auth__step-num { background: var(--color-primary); color: var(--color-surface); }
+.auth__step--active                  { color: var(--color-primary); }
+.auth__step--done .auth__step-num   { background: var(--color-success-lt); color: var(--color-success); }
 .auth__step-line {
   flex: 1;
   height: 1px;
-  background: #e5e7eb;
+  background: var(--color-border);
   margin: 0 8px;
   min-width: 20px;
 }
@@ -392,7 +411,7 @@
   align-items: center;
   gap: 12px;
   margin: 20px 0 16px;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 500;
 }
@@ -401,7 +420,7 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: #e5e7eb;
+  background: var(--color-border);
 }
 
 .auth__google-wrap {
@@ -418,7 +437,6 @@
 @media (max-width: 899px) {
   .auth__form-wrap { padding: 32px 24px; }
   .auth__heading   { font-size: 20px; }
-  /* Panel izquierdo ya se oculta via el display:none arriba */
 }
 
 /* ════════════════════════════════
@@ -431,17 +449,16 @@
     padding-top: 40px;
   }
 
-  .auth__form-inner { max-width: 100%; }
+  .auth__form-inner  { max-width: 100%; }
 
-  .auth__brand { margin-bottom: 24px; }
-  .auth__brand-logo { height: 48px; }
+  .auth__brand       { margin-bottom: 24px; }
+  .auth__brand-logo  { height: 48px; }
   .auth__brand-title { font-size: 18px; }
 
   .auth__heading { font-size: 18px; }
   .auth__sub     { font-size: 12px; }
 
-  /* Inputs más grandes para dedo */
-  .auth__input { min-height: 48px; }
+  .auth__input  { min-height: 48px; }
   .auth__submit { min-height: 48px; font-size: 15px; }
 
   .auth__step { font-size: 11px; }
