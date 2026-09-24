@@ -14,26 +14,26 @@
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              width    0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ── Logo ── */
-.sidebar__logo {
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
 .sidebar__logo-brand {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;  
+  gap: 10px;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
 
+.sidebar__logo-text {
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
 }
 
 .sidebar__logo-name {
@@ -56,6 +56,27 @@
   flex-shrink: 0;
   object-fit: contain;
   filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Botón toggle desktop ── */
+.sidebar__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.07);
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition);
+  margin-left: auto;
+}
+.sidebar__toggle:hover {
+  background: rgba(255,255,255,0.14);
+  color: #f1f5f9;
 }
 
 /* Botón X — oculto en desktop */
@@ -178,7 +199,6 @@
   border-top: 1px solid rgba(255,255,255,0.05);
 }
 
-
 .sidebar__link--bot {
   margin-top: auto;
   border-top: 1px solid rgba(255,255,255,0.08);
@@ -190,10 +210,61 @@
   color: #bfdbfe;
 }
 
+/* ════════════════════════════
+   COLLAPSED — solo desktop
+   ════════════════════════════ */
+.sidebar--collapsed {
+  width: 64px;
+  cursor: pointer; 
+}
+
+.sidebar--collapsed .sidebar__logo-text,
+.sidebar--collapsed .sidebar__profile-info,
+.sidebar--collapsed .sidebar__profile-icon,
+.sidebar--collapsed .sidebar__link span,
+.sidebar--collapsed .sidebar__footer {
+  display: none;
+}
+
+.sidebar--collapsed .sidebar__logo-brand {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+}
+
+.sidebar--collapsed .sidebar__logo-img {
+  width: 32px;
+  height: 32px;
+}
+
+.sidebar--collapsed .sidebar__toggle {
+  margin-left: 0;
+}
+
+.sidebar--collapsed .sidebar__profile {
+  justify-content: center;
+  padding: var(--space-2);
+  margin: var(--space-2);
+}
+
+.sidebar--collapsed .sidebar__link {
+  justify-content: center;
+  padding: var(--space-2);
+  gap: 0;
+}
+
+.sidebar--collapsed:hover {
+  background: #111827;    
+}
 /* ════════════════════════════════
    RESPONSIVE — Mobile (< 1024px)
    ════════════════════════════════ */
 @media (max-width: 1023px) {
+  /* Toggle solo existe en desktop */
+  .sidebar__toggle { display: none; }
+
   .sidebar {
     position: fixed;
     top: 0;
@@ -203,14 +274,14 @@
     z-index: 50;
     transform: translateX(-100%);
     pointer-events: none;
-    box-shadow: none;        
+    box-shadow: none;
     min-height: unset;
   }
 
-    .sidebar--open {
+  .sidebar--open {
     transform: translateX(0);
     pointer-events: all;
-    box-shadow: 4px 0 32px rgba(0,0,0,0.4);  /* sombra solo al abrir */
+    box-shadow: 4px 0 32px rgba(0,0,0,0.4);
   }
 
   .sidebar__close { display: flex; }
@@ -219,6 +290,38 @@
     min-height: 3rem;
     font-size: var(--text-base);
     padding: var(--space-3) var(--space-3);
+  }
+
+  /* collapsed no aplica en mobile — restaurar todo */
+  .sidebar--collapsed {
+    width: var(--sidebar-w-mobile);
+  }
+  .sidebar--collapsed .sidebar__logo-text,
+  .sidebar--collapsed .sidebar__profile-info,
+  .sidebar--collapsed .sidebar__profile-icon,
+  .sidebar--collapsed .sidebar__link span,
+  .sidebar--collapsed .sidebar__footer {
+    display: revert;
+  }
+  .sidebar--collapsed .sidebar__logo-brand {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .sidebar--collapsed .sidebar__logo-img {
+    width: 42px;
+    height: 42px;
+  }
+  .sidebar--collapsed .sidebar__profile {
+    justify-content: flex-start;
+    padding: var(--space-3) var(--space-5);
+    margin: var(--space-3);
+  }
+  .sidebar--collapsed .sidebar__link {
+    justify-content: flex-start;
+    padding: var(--space-3) var(--space-3);
+    gap: var(--space-3);
   }
 }
 

@@ -1,3 +1,4 @@
+// src/components/layout/Sidebar/Sidebar.jsx
 import { NavLink } from 'react-router-dom'
 import { X, UserCircle, Bot } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
@@ -47,7 +48,7 @@ const PERFIL_ROUTE = {
   [ROLES.COORDINADOR]: '/coordinador/perfil',
 }
 
-const Sidebar = ({ isOpen, onClose }) => {
+const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) => {
   const { user } = useAuthContext()
   const items    = MENU[user?.rol] || []
 
@@ -55,8 +56,20 @@ const Sidebar = ({ isOpen, onClose }) => {
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : '?'
 
+  const handleAsideClick = () => {
+    if (collapsed) onToggleCollapse()
+  }
+
+  const handleNavClick = (e) => {
+    e.stopPropagation()
+    onNavClick()
+  }
+
   return (
-    <aside className={`sidebar${isOpen ? ' sidebar--open' : ''}`}>
+    <aside
+      className={`sidebar${isOpen ? ' sidebar--open' : ''}${collapsed ? ' sidebar--collapsed' : ''}`}
+      onClick={handleAsideClick}
+    >
 
       <div className="sidebar__logo-brand">
         <img
@@ -64,7 +77,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           alt="EduTrack"
           className="sidebar__logo-img"
         />
-        <div>
+        <div className="sidebar__logo-text">
           <div className="sidebar__logo-name">EduTrack</div>
           <div className="sidebar__logo-sub">Prácticas Preprofesionales</div>
         </div>
@@ -76,7 +89,8 @@ const Sidebar = ({ isOpen, onClose }) => {
       <NavLink
         to={PERFIL_ROUTE[user?.rol] || '#'}
         className="sidebar__profile"
-        onClick={onClose}
+        onClick={handleNavClick}
+        title={collapsed ? user?.nombre : undefined}
       >
         <div className="sidebar__avatar">
           {user?.fotoPerfil
@@ -100,7 +114,8 @@ const Sidebar = ({ isOpen, onClose }) => {
             className={({ isActive }) =>
               `sidebar__link${isActive ? ' active' : ''}${label === 'EduBot IA' ? ' sidebar__link--bot' : ''}`
             }
-            onClick={onClose}
+            onClick={handleNavClick}
+            title={collapsed ? label : undefined}
           >
             <Icon size={15} />
             <span>{label}</span>

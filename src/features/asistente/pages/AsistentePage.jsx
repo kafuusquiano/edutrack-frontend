@@ -1,3 +1,4 @@
+// src/features/asistente/pages/AsistentePage.jsx
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Send, Bot, Loader, Trash2, Mic, MicOff, Volume2, VolumeX } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
@@ -16,7 +17,7 @@ const SUGERENCIAS = [
 const AsistentePage = () => {
   const [mensajes,  setMensajes]  = useState([{
     rol: 'model',
-    texto: '¡Hola! Soy EduBot 🤖, tu asistente de EduTrack.\n\nPuedo ayudarte a:\n• Consultar tus solicitudes y su estado\n• Ver tus horas registradas\n• Registrar nuevas horas\n• Responder preguntas sobre el sistema\n\n¿En qué te puedo ayudar hoy?'
+    texto: '¡Hola! Soy EduBot, tu asistente de EduTrack.\n\nPuedo ayudarte a:\n• Consultar tus solicitudes y su estado\n• Ver tus horas registradas\n• Registrar nuevas horas\n• Responder preguntas sobre el sistema\n\n¿En qué te puedo ayudar hoy?'
   }])
   const [input,     setInput]     = useState('')
   const [cargando,  setCargando]  = useState(false)
@@ -92,7 +93,7 @@ const AsistentePage = () => {
             <div>
               <h2 className="asistente-header__title">EduBot</h2>
               <p className="asistente-header__sub">
-                {modoVoz ? '🎙 Modo voz activo — Gemini AI' : 'Asistente inteligente · Gemini AI'}
+                {modoVoz ? 'Modo voz activo — Gemini AI' : 'Asistente inteligente · Gemini AI'}
               </p>
             </div>
           </div>
@@ -116,7 +117,6 @@ const AsistentePage = () => {
         {/* Chat */}
         <div className="asistente-chat">
 
-          {/* Mensajes */}
           <div className="asistente-chat__body">
             {mensajes.map((m, i) => (
               <div
@@ -130,7 +130,7 @@ const AsistentePage = () => {
                   <p className="asistente-msg__text">{m.texto}</p>
                   {m.accion && (
                     <span className="asistente-msg__accion">
-                      ✅ Acción ejecutada: {m.accion.replace(/_/g, ' ')}
+                      Acción ejecutada: {m.accion.replace(/_/g, ' ')}
                     </span>
                   )}
                 </div>
@@ -166,9 +166,8 @@ const AsistentePage = () => {
             </div>
           )}
 
-          {/* Footer con voz */}
+          {/* Footer */}
           <div className="asistente-chat__footer">
-
             {soportado && (
               <button
                 className={`asistente-mic ${escuchando ? 'asistente-mic--active' : ''}`}
@@ -186,7 +185,7 @@ const AsistentePage = () => {
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder={escuchando ? '🎙 Escuchando... habla ahora' : 'Escribe tu mensaje... (Enter para enviar)'}
+              placeholder={escuchando ? 'Escuchando... habla ahora' : 'Escribe tu mensaje... (Enter para enviar)'}
               rows={2}
               disabled={cargando}
             />

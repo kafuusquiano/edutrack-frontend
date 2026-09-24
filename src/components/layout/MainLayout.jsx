@@ -5,10 +5,9 @@ import Navbar     from './Navbar/Navbar'
 import ChatWidget from '../chat/ChatWidget'
 import './MainLayout.css'
 
-// `title` se mantiene como prop opcional por compatibilidad hacia atrás,
-// pero Navbar ya lo deriva de la ruta — no es necesario pasarlo.
 const MainLayout = ({ children, title }) => {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarOpen,      setSidebarOpen]      = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   useEffect(() => {
     const onResize = () => {
@@ -23,12 +22,20 @@ const MainLayout = ({ children, title }) => {
     return () => { document.body.style.overflow = '' }
   }, [sidebarOpen])
 
+  const handleNavClick = () => {
+    setSidebarOpen(false)
+    if (window.innerWidth >= 1024) setSidebarCollapsed(true)
+  }
+
   return (
     <div className="layout">
 
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed(c => !c)}
+        onNavClick={handleNavClick}
       />
 
       {sidebarOpen && (

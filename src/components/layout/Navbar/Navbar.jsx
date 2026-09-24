@@ -22,6 +22,11 @@ const PERFIL_ROUTE = {
   EMPRESA:     '/empresa/perfil',
   COORDINADOR: '/coordinador/perfil',
 }
+const CONFIG_ROUTE = {
+  ESTUDIANTE:  '/estudiante/configuracion',
+  EMPRESA:     '/empresa/configuracion',
+  COORDINADOR: '/coordinador/configuracion',
+}
 
 /* ── Íconos SVG ── */
 const IconBell = () => (
@@ -66,16 +71,14 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
   const { data, refetch } = useFetch(getMisNotificaciones)
   const preview = (data || []).filter(n => !n.leida).slice(0, 4)
 
-  /* Solo marca leída sin navegar — usado por el botón ✕ */
   const handleLeer = async (e, id) => {
     e.preventDefault()
-    e.stopPropagation()   // evita que el click suba al Link padre
+    e.stopPropagation()
     await marcarLeida(id)
     refetch()
     refetchCount()
   }
 
-  /* Click en la fila: marca leída + cierra dropdown (Link navega solo) */
   const handleClickNotif = async (id) => {
     await marcarLeida(id)
     refetch()
@@ -102,7 +105,6 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
           {preview.map(n => {
             const cfg = TIPO_ICON[n.tipo] || TIPO_ICON.INFO
             return (
-              /* Toda la fila es un Link → redirige al panel de notificaciones */
               <Link
                 key={n.id}
                 to={notifRoute}
@@ -116,7 +118,6 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
                   <p className="navbar__notif-item-titulo">{n.titulo}</p>
                   <p className="navbar__notif-item-msg">{n.mensaje}</p>
                 </div>
-                {/* ✕ solo marca leída, no navega (stopPropagation en handleLeer) */}
                 <button
                   className="navbar__notif-item-btn"
                   onClick={(e) => handleLeer(e, n.id)}
@@ -153,7 +154,6 @@ const Navbar = ({ onMenuClick }) => {
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
     : '?'
 
-  /* Cierra dropdowns al hacer click fuera */
   useEffect(() => {
     const handler = (e) => {
       if (menuRef.current  && !menuRef.current.contains(e.target))  setMenuOpen(false)
@@ -163,13 +163,13 @@ const Navbar = ({ onMenuClick }) => {
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const perfilRoute = PERFIL_ROUTE[user?.rol] || '#'
-  const notifRoute  = NOTIF_ROUTE[user?.rol]  || '#'
+  const perfilRoute  = PERFIL_ROUTE[user?.rol]  || '#'
+  const notifRoute   = NOTIF_ROUTE[user?.rol]   || '#'
+  const configRoute  = CONFIG_ROUTE[user?.rol]  || '#'   // ← nuevo
 
   return (
     <header className="navbar">
 
-      {/* Hamburguesa — visible solo en mobile/tablet */}
       <button
         type="button"
         className="navbar__hamburger"
@@ -183,7 +183,7 @@ const Navbar = ({ onMenuClick }) => {
 
       <div className="navbar__actions">
 
-        {/* ── Campana con dropdown ── */}
+        {/* ── Campana ── */}
         <div className="navbar__notif-wrap" ref={notifRef}>
           <button
             type="button"
@@ -249,8 +249,9 @@ const Navbar = ({ onMenuClick }) => {
               >
                 <User size={14} /> Mi perfil
               </Link>
+
               <Link
-                to={perfilRoute}
+                to={configRoute}
                 className="navbar__dropdown-item"
                 onClick={() => setMenuOpen(false)}
               >
