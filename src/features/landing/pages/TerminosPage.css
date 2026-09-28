@@ -1,0 +1,82 @@
+/* ════════════════════════════════════════
+   src/features/landing/pages/TerminosPage.css
+   Estilos exclusivos de los Términos de Uso
+════════════════════════════════════════ */
+
+.terminos-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.terminos-page__body {
+  flex: 1;
+  padding-top: calc(var(--nav-h) + 56px);
+  padding-bottom: 80px;
+  padding-left: 5%;
+  padding-right: 5%;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.terminos-page__title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+
+.terminos-page__date {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.terminos-section {
+  margin-bottom: 32px;
+}
+
+.terminos-section h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.terminos-section p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.terminos-section ul {
+  margin-left: 20px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  list-style: disc;
+}
+
+.terminos-section li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.terminos-link {
+  color: var(--accent);
+  transition: opacity 0.14s;
+}
+.terminos-link:hover { opacity: 0.75; }
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .terminos-page__body  { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 56px; }
+  .terminos-page__title { font-size: 1.6rem; }
+}

@@ -1,0 +1,118 @@
+/* ════════════════════════════════════════
+   src/features/landing/pages/ContactoPage.css
+   Estilos exclusivos de la página de Contacto
+════════════════════════════════════════ */
+
+.contacto-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.contacto-page__body {
+  flex: 1;
+  padding-top: calc(var(--nav-h) + 56px);
+  padding-bottom: 80px;
+  padding-left: 5%;
+  padding-right: 5%;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.contacto-page__title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+
+.contacto-page__subtitle {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Formulario */
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contacto-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contacto-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contacto-input,
+.contacto-textarea {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.16s, box-shadow 0.16s;
+  width: 100%;
+}
+.contacto-input:focus,
+.contacto-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26,86,219,.08);
+}
+.contacto-textarea { resize: vertical; min-height: 130px; }
+
+.contacto-submit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+.contacto-submit:hover { background: #162d4a; }
+
+/* Estado de éxito */
+.contacto-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .contacto-page__body  { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 56px; }
+  .contacto-page__title { font-size: 1.6rem; }
+  .contacto-submit      { width: 100%; justify-content: center; }
+}

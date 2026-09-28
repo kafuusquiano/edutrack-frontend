@@ -3,6 +3,7 @@ import { useState } from 'react'
 import MainLayout from '../../../components/layout/MainLayout'
 import { useAuthContext } from '../AuthContext'
 import { useAuth } from '../hooks/useAuth'
+import { ROLES } from '../../../utils/constants'
 import { toggle2FA, solicitarCodigoPassword, cambiarPassword } from '../../../api/usuarioApi'
 import SeccionAsistenteConfig from '../../asistente/components/SeccionAsistenteConfig'
 import {
@@ -174,15 +175,16 @@ const CambiarPasswordSection = () => {
 /* ── Página ── */
 const ConfiguracionPage = () => {
   const { user, updateUser } = useAuthContext()
-  const { handleLogout } = useAuth()
+  const { handleLogout }     = useAuth()
+  const esEstudiante         = user?.rol === ROLES.ESTUDIANTE
 
   return (
     <MainLayout title="Configuración">
       <div className="config">
 
-        <div className="config__grid">
+        <div className={`config__grid ${!esEstudiante ? 'config__grid--single' : ''}`}>
 
-          {/* Seguridad */}
+          {/* Seguridad — visible para todos los roles */}
           <section className="config__card">
             <div className="config__card-header">
               <h2 className="config__card-title">Seguridad</h2>
@@ -197,22 +199,18 @@ const ConfiguracionPage = () => {
             </div>
           </section>
 
-          {/* Asistente IA */}
-          <section className="config__card">
-            <div className="config__card-header config__card-header--ia">
-              <h2 className="config__card-title">Asistente IA</h2>
-            </div>
-            <div className="config__card-body">
-              <SeccionAsistenteConfig embedded />
-            </div>
-          </section>
+          {/* Asistente IA — solo para estudiantes */}
+          {esEstudiante && (
+            <section className="config__card">
+              <div className="config__card-header config__card-header--ia">
+                <h2 className="config__card-title">Asistente IA</h2>
+              </div>
+              <div className="config__card-body">
+                <SeccionAsistenteConfig embedded />
+              </div>
+            </section>
+          )}
 
-        </div>
-
-        <div className="config__footer">
-          <button className="config__logout" type="button" onClick={handleLogout}>
-            <LogOut size={15} /> Cerrar sesión
-          </button>
         </div>
 
       </div>

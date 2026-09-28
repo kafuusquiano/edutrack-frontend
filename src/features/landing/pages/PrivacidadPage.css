@@ -1,0 +1,96 @@
+/* ════════════════════════════════════════
+   src/features/landing/pages/PrivacidadPage.css
+   Estilos exclusivos de la Política de Privacidad
+════════════════════════════════════════ */
+
+/* Wrapper de página completa */
+.privacy-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+/* Cuerpo desplazado por debajo de la navbar */
+.privacy-page__body {
+  flex: 1;
+  padding-top: calc(var(--nav-h) + 56px);
+  padding-bottom: 80px;
+  padding-left: 5%;
+  padding-right: 5%;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Cabecera */
+.privacy-page__title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+
+.privacy-page__date {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Secciones de contenido */
+.privacy-section {
+  margin-bottom: 32px;
+}
+
+.privacy-section h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.privacy-section p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.privacy-section p + p {
+  margin-top: 12px;
+}
+
+.privacy-section ul {
+  margin-left: 20px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  list-style: disc;
+}
+
+.privacy-section li {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.privacy-section li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Link inline dentro del contenido */
+.privacy-link {
+  color: var(--accent);
+  transition: opacity 0.14s;
+}
+.privacy-link:hover { opacity: 0.75; }
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .privacy-page__body { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 56px; }
+  .privacy-page__title { font-size: 1.6rem; }
+}

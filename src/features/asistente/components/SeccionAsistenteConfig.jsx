@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { Save, Loader, CheckCircle2, AlertCircle } from 'lucide-react'
 import { getAsistenteConfig, updateAsistenteConfig } from '../../../api/asistenteConfigApi'
 import { useAuthContext } from '../../auth/AuthContext'
+import './SeccionAsistenteConfig.css'   // ← faltaba esto
 
 const Toggle = ({ label, descripcion, value, onChange, disabled }) => (
   <div className="asist-config__toggle-row">
@@ -12,11 +13,11 @@ const Toggle = ({ label, descripcion, value, onChange, disabled }) => (
     </div>
     <button
       type="button"
+      role="switch"
+      aria-checked={value}
       className={`asist-config__toggle-btn ${value ? 'asist-config__toggle-btn--on' : ''}`}
       onClick={() => !disabled && onChange(!value)}
       disabled={disabled}
-      aria-checked={value}
-      role="switch"
     >
       <span className="asist-config__toggle-thumb" />
     </button>
@@ -28,43 +29,22 @@ const PERMISOS_POR_ROL = {
   ESTUDIANTE: {
     lectura: [
       { key: 'puedeVerSolicitudes', label: 'Ver mis solicitudes',  descripcion: 'EduBot puede consultar tus solicitudes y su estado' },
-      { key: 'puedeVerHoras',       label: 'Ver mis horas',        descripcion: 'EduBot puede ver tu progreso y horas registradas' },
+      { key: 'puedeVerHoras',       label: 'Ver mis horas',        descripcion: 'EduBot puede ver tu progreso y horas registradas'   },
       { key: 'puedeVerDocumentos',  label: 'Ver mis documentos',   descripcion: 'EduBot puede consultar los documentos que has subido' },
     ],
     accion: [
       { key: 'puedeCrearRegistros', label: 'Registrar horas', descripcion: 'EduBot puede registrar horas de práctica en tu nombre' },
     ],
   },
-  EMPRESA: {
-    lectura: [
-      { key: 'puedeVerSolicitudes', label: 'Ver practicantes',          descripcion: 'EduBot puede consultar la lista de practicantes activos' },
-      { key: 'puedeVerHoras',       label: 'Ver horas de practicantes', descripcion: 'EduBot puede ver las horas registradas de tus practicantes' },
-    ],
-    accion: [
-      { key: 'puedeCambiarEstados', label: 'Cambiar estado de solicitudes', descripcion: 'EduBot puede aprobar, rechazar o actualizar solicitudes' },
-    ],
-  },
-  COORDINADOR: {
-    lectura: [
-      { key: 'puedeVerSolicitudes', label: 'Ver todas las solicitudes', descripcion: 'EduBot puede consultar y filtrar solicitudes del sistema' },
-      { key: 'puedeVerHoras',       label: 'Ver horas de estudiantes',  descripcion: 'EduBot puede ver el progreso de horas de los estudiantes' },
-      { key: 'puedeVerDocumentos',  label: 'Ver documentos',            descripcion: 'EduBot puede consultar documentos subidos al sistema' },
-      { key: 'puedeVerUsuarios',    label: 'Ver usuarios del sistema',  descripcion: 'EduBot puede consultar información de estudiantes y empresas' },
-    ],
-    accion: [
-      { key: 'puedeCambiarEstados', label: 'Cambiar estado de solicitudes', descripcion: 'EduBot puede aprobar, rechazar o finalizar solicitudes' },
-      { key: 'puedeEliminar',       label: 'Eliminar registros',            descripcion: 'EduBot puede eliminar registros en tu nombre' },
-    ],
-  },
 }
 
 /* ── Componente ── */
-const SeccionAsistenteConfig = () => {
-  const { user }                = useAuthContext()
-  const [config,  setConfig]    = useState(null)
-  const [loading, setLoading]   = useState(true)
-  const [saving,  setSaving]    = useState(false)
-  const [status,  setStatus]    = useState(null) // 'ok' | 'error' | null
+const SeccionAsistenteConfig = ({ embedded = false }) => {
+  const { user }             = useAuthContext()
+  const [config,  setConfig] = useState(null)
+  const [loading, setLoading]= useState(true)
+  const [saving,  setSaving] = useState(false)
+  const [status,  setStatus] = useState(null) // 'ok' | 'error' | null
 
   const rol      = user?.rol || 'ESTUDIANTE'
   const permisos = PERMISOS_POR_ROL[rol] || PERMISOS_POR_ROL.ESTUDIANTE
@@ -72,7 +52,7 @@ const SeccionAsistenteConfig = () => {
   useEffect(() => {
     getAsistenteConfig()
       .then(res => setConfig(res.data.data))
-      .catch(() => {})
+      .catch(() => setConfig({}))
       .finally(() => setLoading(false))
   }, [])
 
@@ -93,20 +73,14 @@ const SeccionAsistenteConfig = () => {
   }
 
   if (loading) return (
-    <div className="perfil__section">
-      <h3 className="perfil__section-title">Asistente IA</h3>
-      <div className="asist-config__loading">
-        <Loader size={14} className="asist-config__spin" />
-        <span>Cargando configuración...</span>
-      </div>
+    <div className="asist-config__loading">
+      <Loader size={14} className="asist-config__spin" />
+      <span>Cargando configuración...</span>
     </div>
   )
 
   return (
-    <div className="perfil__section">
-      <div className="perfil__section-header">
-        <h3 className="perfil__section-title">Asistente IA — Permisos</h3>
-      </div>
+    <div className={`asist-config ${embedded ? 'asist-config--embedded' : ''}`}>
 
       <p className="asist-config__hint">
         Controla qué puede ver y hacer EduBot en tu nombre.
@@ -156,7 +130,7 @@ const SeccionAsistenteConfig = () => {
       )}
 
       <button
-        className="perfil__btn perfil__btn--primary asist-config__save-btn"
+        className="asist-config__save-btn"
         onClick={handleSave}
         disabled={saving}
       >
@@ -165,6 +139,7 @@ const SeccionAsistenteConfig = () => {
           : <><Save size={14} /> Guardar configuración</>
         }
       </button>
+
     </div>
   )
 }

@@ -24,7 +24,7 @@ const MENU = {
     { to: '/empresa/practicantes',      label: 'Practicantes',   Icon: Users           },
     { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
     { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell            },
-    { to: '/empresa/asistente',         label: 'EduBot IA',      Icon: Bot             },
+    // EduBot IA no disponible para Empresa
   ],
   [ROLES.COORDINADOR]: [
     { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
@@ -32,7 +32,7 @@ const MENU = {
     { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
-    { to: '/coordinador/asistente',      label: 'EduBot IA',      Icon: Bot             },
+    // EduBot IA no disponible para Coordinador
   ],
 }
 
@@ -70,7 +70,6 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) =
       className={`sidebar${isOpen ? ' sidebar--open' : ''}${collapsed ? ' sidebar--collapsed' : ''}`}
       onClick={handleAsideClick}
     >
-
       <div className="sidebar__logo-brand">
         <img
           src="/src/assets/images/logo-edutrack.png"

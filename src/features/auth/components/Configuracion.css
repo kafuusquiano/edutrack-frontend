@@ -260,27 +260,6 @@
 .config__alert--success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
 .config__alert--error   { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
 
-/* ── Footer / Logout ── */
-.config__footer {
-  display: flex;
-  justify-content: flex-start;
-}
-
-.config__logout {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 20px;
-  border: 1.5px solid #fecaca;
-  border-radius: 9px;
-  background: #fff;
-  color: #dc2626;
-  font-size: .84rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .16s;
-}
-.config__logout:hover { background: #fef2f2; border-color: #f87171; }
 
 /* ══ Responsive ══ */
 @media (max-width: 700px) {
@@ -294,4 +273,10 @@
   .config { padding: 16px 14px 36px; gap: 14px; }
   .config__pass-actions { flex-direction: column; }
   .config__pass-actions .config__btn--ghost { width: 100%; }
+}
+
+/* ── Grid single (empresa / coordinador: solo card de seguridad) ── */
+.config__grid--single {
+  grid-template-columns: 1fr;
+  max-width: 480px;   /* la card de seguridad sola no debe estirarse a todo el ancho */
 }
