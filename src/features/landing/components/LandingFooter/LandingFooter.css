@@ -1,0 +1,106 @@
+/* src/features/landing/components/LandingFooter/LandingFooter.css */
+
+.lfooter {
+  background: var(--ln-dark);
+  padding: 64px 5% 28px;
+  color: #475569;
+}
+
+.lfooter__inner {
+  max-width: var(--ln-max-w);
+  margin: 0 auto;
+}
+
+/* ── Grid ── */
+.lfooter__grid {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ── Marca ── */
+.lfooter__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+.lfooter__logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.lfooter__brand-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fff;
+}
+.lfooter__brand-name em {
+  font-style: normal;
+  color: #60a5fa;
+}
+.lfooter__desc {
+  font-size: 0.8rem;
+  line-height: 1.68;
+  max-width: 270px;
+  color: #334155;
+}
+
+/* ── Columnas ── */
+.lfooter__col-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 16px;
+}
+.lfooter__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+.lfooter__links a {
+  font-size: 0.82rem;
+  color: #334155;
+  text-decoration: none;
+  transition: color 0.13s;
+}
+.lfooter__links a:hover { color: #94a3b8; }
+.lfooter__links a:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Bottom ── */
+.lfooter__bottom {
+  padding-top: 22px;
+  text-align: center;
+}
+.lfooter__copy {
+  font-size: 0.72rem;
+  color: #1e293b;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .lfooter__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .lfooter__brand-col {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .lfooter__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

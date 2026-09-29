@@ -1,82 +1,121 @@
-/* ════════════════════════════════════════
-   src/features/landing/pages/TerminosPage.css
-   Estilos exclusivos de los Términos de Uso
-════════════════════════════════════════ */
+/* src/features/landing/pages/TerminosPage.css
+   Reutiliza la estructura base de PrivacidadPage.css.
+   Los estilos .legal-* están definidos en PrivacidadPage.css.
+   Este archivo agrega los estilos específicos de la página de términos. */
 
 .terminos-page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--white);
+  background: var(--ln-white);
 }
 
 .terminos-page__body {
   flex: 1;
-  padding-top: calc(var(--nav-h) + 56px);
-  padding-bottom: 80px;
+  padding-top: calc(var(--ln-nav-h) + 60px);
+  padding-bottom: 88px;
   padding-left: 5%;
   padding-right: 5%;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   width: 100%;
 }
 
-.terminos-page__title {
-  font-size: 2rem;
+/* ── Reutiliza .legal-* de PrivacidadPage.css ──
+   Si los estilos .legal-header, .legal-section, etc. no están disponibles
+   globalmente, se puede @import PrivacidadPage.css aquí.
+   Por ahora se replican mínimamente para independencia. */
+
+.terminos-page .legal-header {
+  margin-bottom: 40px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--ln-border);
+}
+.terminos-page .legal-header__title {
+  font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 800;
-  color: var(--text);
+  color: var(--ln-text);
   letter-spacing: -0.3px;
   margin-bottom: 8px;
 }
-
-.terminos-page__date {
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin-bottom: 36px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
+.terminos-page .legal-header__date {
+  font-size: 0.8rem;
+  color: var(--ln-muted);
+  margin-bottom: 14px;
+}
+.terminos-page .legal-header__intro {
+  font-size: 0.92rem;
+  color: var(--ln-muted);
+  line-height: 1.68;
 }
 
-.terminos-section {
-  margin-bottom: 32px;
+.terminos-page .legal-toc {
+  background: var(--ln-surface);
+  border: 1px solid var(--ln-border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 44px;
 }
-
-.terminos-section h2 {
-  font-size: 1.05rem;
+.terminos-page .legal-toc__title {
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ln-muted);
+  margin-bottom: 12px;
+}
+.terminos-page .legal-toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-left: 16px;
+}
+.terminos-page .legal-toc__list li {
+  font-size: 0.83rem;
+  color: var(--ln-muted);
+  list-style: decimal;
+}
+.terminos-page .legal-toc__link {
+  color: var(--ln-accent);
+  text-decoration: none;
+  transition: opacity 0.13s;
+}
+.terminos-page .legal-toc__link:hover { opacity: 0.75; }
+
+.terminos-page .legal-section {
+  margin-bottom: 36px;
+  scroll-margin-top: calc(var(--ln-nav-h) + 20px);
+}
+.terminos-page .legal-section__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ln-text);
   margin-bottom: 10px;
 }
-
-.terminos-section p {
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.7;
+.terminos-page .legal-section__text {
+  font-size: 0.885rem;
+  color: var(--ln-muted);
+  line-height: 1.72;
+  white-space: pre-line;
 }
-
-.terminos-section ul {
-  margin-left: 20px;
+.terminos-page .legal-section__list {
+  margin-left: 18px;
   margin-top: 10px;
   display: flex;
   flex-direction: column;
   gap: 7px;
   list-style: disc;
 }
-
-.terminos-section li {
-  font-size: 0.9rem;
-  color: var(--muted);
+.terminos-page .legal-section__list li {
+  font-size: 0.875rem;
+  color: var(--ln-muted);
   line-height: 1.6;
 }
 
-.terminos-link {
-  color: var(--accent);
-  transition: opacity 0.14s;
-}
-.terminos-link:hover { opacity: 0.75; }
-
-/* ─── Responsive ─── */
 @media (max-width: 640px) {
-  .terminos-page__body  { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 56px; }
-  .terminos-page__title { font-size: 1.6rem; }
+  .terminos-page__body {
+    padding-top: calc(var(--ln-nav-h) + 40px);
+    padding-bottom: 64px;
+  }
+  .terminos-page .legal-header__title { font-size: 1.5rem; }
 }
