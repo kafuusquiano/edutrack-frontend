@@ -1,120 +1,134 @@
 // src/features/landing/components/RoleSection/RoleSection.jsx
-import { useState } from 'react'
+//
+// ── CÓMO AGREGAR LAS FOTOS DE PERSONAS ──────────────────────────────────
+// 1. Genera las imágenes con los prompts entregados (ChatGPT / DALL-E)
+// 2. Guárdalas en: src/assets/images/landing/roles/
+//    - rol-estudiante.webp
+//    - rol-empresa.webp
+//    - rol-coordinador.webp
+// 3. Descomenta los imports de abajo
+// ─────────────────────────────────────────────────────────────────────────
+
 import './RoleSection.css'
 
-const roles = [
+// import imgEstudiante  from '../../../../assets/images/landing/roles/rol-estudiante.webp'
+// import imgEmpresa     from '../../../../assets/images/landing/roles/rol-empresa.webp'
+// import imgCoordinador from '../../../../assets/images/landing/roles/rol-coordinador.webp'
+
+const ROLES = [
   {
-    id: 'estudiante',
+    id:    'estudiante',
     label: 'Estudiante',
-    tagline: 'Sigue tu proceso de práctica desde un solo lugar.',
-    features: [
-      { title: 'Solicitudes',       desc: 'Envía y consulta el estado de tus solicitudes de práctica en tiempo real.' },
-      { title: 'Registro de horas', desc: 'Registra tus horas y visualiza el progreso acumulado hacia tu meta.' },
-      { title: 'Documentos',        desc: 'Sube y gestiona cartas, informes y certificados de forma segura.' },
-      { title: 'Evaluaciones',      desc: 'Accede a los resultados de evaluación de desempeño emitidos por la empresa.' },
-      { title: 'Notificaciones',    desc: 'Recibe alertas sobre cambios de estado, vencimientos y mensajes.' },
-      { title: 'Asistente IA',      desc: 'Consulta EduBot para revisar horas, solicitudes y documentos por chat.' },
+    // img:   imgEstudiante,
+    img:   null,
+    alt:   'Estudiante universitario trabajando con su laptop en una biblioteca',
+    color: 'var(--et-accent)',
+    items: [
+      'Envía y sigue solicitudes de práctica en tiempo real',
+      'Registra tus horas y visualiza el progreso acumulado',
+      'Sube y gestiona documentos desde la plataforma',
+      'Consulta evaluaciones de desempeño de la empresa',
+      'Recibe notificaciones de cambios y vencimientos',
+      'Accede a EduBot, el asistente IA de EduTrack',
     ],
-    accentColor: '#2563eb',
   },
   {
-    id: 'empresa',
+    id:    'empresa',
     label: 'Empresa',
-    tagline: 'Gestiona practicantes y convenios sin papelería.',
-    features: [
-      { title: 'Practicantes',      desc: 'Visualiza la lista de estudiantes asignados y su estado en cada proceso.' },
-      { title: 'Evaluaciones',      desc: 'Completa evaluaciones de desempeño directamente en la plataforma.' },
-      { title: 'Convenios',         desc: 'Accede a la información del convenio vigente con la institución académica.' },
-      { title: 'Perfil de empresa', desc: 'Mantén actualizada la información organizacional visible para los actores.' },
-      { title: 'Notificaciones',    desc: 'Recibe alertas sobre solicitudes, vencimientos y actualizaciones del sistema.' },
+    // img:   imgEmpresa,
+    img:   null,
+    alt:   'Profesional de recursos humanos en oficina revisando información en laptop',
+    color: 'var(--et-primary)',
+    items: [
+      'Supervisa el avance de tus practicantes asignados',
+      'Completa evaluaciones de desempeño digitalmente',
+      'Accede al convenio vigente con la institución académica',
+      'Mantén actualizado el perfil de tu organización',
+      'Recibe alertas sobre solicitudes y actualizaciones',
     ],
-    accentColor: '#0d9488',
   },
   {
-    id: 'coordinador',
+    id:    'coordinador',
     label: 'Coordinador',
-    tagline: 'Supervisa y reporta todo el proceso académico.',
-    features: [
-      { title: 'Convenios',         desc: 'Administra convenios con empresas, fechas de vigencia y vencimientos próximos.' },
-      { title: 'Solicitudes',       desc: 'Revisa, aprueba o rechaza solicitudes de práctica de los estudiantes.' },
-      { title: 'Reportes',          desc: 'Genera reportes de avance, horas y estado general de los estudiantes.' },
-      { title: 'Seguimiento',       desc: 'Identifica estudiantes en riesgo de no cumplir sus horas requeridas.' },
-      { title: 'Notificaciones',    desc: 'Recibe alertas sobre convenios por vencer y actividad del sistema.' },
+    // img:   imgCoordinador,
+    img:   null,
+    alt:   'Coordinador académico universitario revisando documentos en su oficina',
+    color: '#5b21b6',
+    items: [
+      'Administra convenios y alertas de vencimiento',
+      'Revisa, aprueba o rechaza solicitudes de práctica',
+      'Genera reportes de avance y exporta datos',
+      'Identifica estudiantes en riesgo de no completar horas',
+      'Recibe notificaciones del sistema en tiempo real',
     ],
-    accentColor: '#7c3aed',
   },
 ]
 
-const RoleSection = () => {
-  const [active, setActive] = useState('estudiante')
-  const current = roles.find(r => r.id === active)
-
-  return (
-    <section className="roles-sec" id="roles" aria-labelledby="roles-title">
-      <div className="roles-sec__inner">
-
-        <header className="roles-sec__header">
-          <p className="roles-sec__eyebrow">Un mismo sistema</p>
-          <h2 className="roles-sec__title" id="roles-title">
-            Tres actores, una plataforma
-          </h2>
-          <p className="roles-sec__sub">
-            Cada rol tiene su propio espacio de trabajo adaptado al proceso que gestiona.
-          </p>
-        </header>
-
-        {/* Tabs de rol */}
-        <div className="roles-sec__tabs" role="tablist" aria-label="Seleccionar rol">
-          {roles.map(r => (
-            <button
-              key={r.id}
-              role="tab"
-              aria-selected={active === r.id}
-              aria-controls={`roles-panel-${r.id}`}
-              id={`roles-tab-${r.id}`}
-              className={`roles-sec__tab${active === r.id ? ' roles-sec__tab--active' : ''}`}
-              onClick={() => setActive(r.id)}
-              style={active === r.id ? { '--tab-accent': r.accentColor } : {}}
-            >
-              {r.label}
-            </button>
-          ))}
+const RoleCard = ({ role }) => (
+  <article className="role-card" aria-labelledby={`role-title-${role.id}`}>
+    {/* Foto de persona */}
+    <div className="role-card__img-wrap">
+      {role.img ? (
+        <img
+          src={role.img}
+          alt={role.alt}
+          className="role-card__img"
+          loading="lazy"
+        />
+      ) : (
+        /* Placeholder hasta tener la imagen real */
+        <div className="role-card__img-placeholder" aria-hidden="true">
+          <span className="role-card__placeholder-text">
+            Foto: {role.alt}
+          </span>
         </div>
+      )}
+      <span
+        className="role-card__label-badge"
+        style={{ background: role.color }}
+      >
+        {role.label}
+      </span>
+    </div>
 
-        {/* Panel de contenido */}
-        {roles.map(r => (
-          <div
-            key={r.id}
-            role="tabpanel"
-            id={`roles-panel-${r.id}`}
-            aria-labelledby={`roles-tab-${r.id}`}
-            hidden={active !== r.id}
-            className="roles-sec__panel"
-          >
-            <p className="roles-sec__panel-tagline" style={{ color: r.accentColor }}>
-              {r.tagline}
-            </p>
-            <ul className="roles-sec__features" aria-label={`Funcionalidades para ${r.label}`}>
-              {r.features.map(f => (
-                <li key={f.title} className="roles-sec__feature">
-                  <span
-                    className="roles-sec__feature-dot"
-                    aria-hidden="true"
-                    style={{ background: r.accentColor }}
-                  />
-                  <div>
-                    <strong className="roles-sec__feature-title">{f.title}</strong>
-                    <p className="roles-sec__feature-desc">{f.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+    {/* Funcionalidades */}
+    <div className="role-card__body">
+      <h3
+        className="role-card__title"
+        id={`role-title-${role.id}`}
+        style={{ color: role.color }}
+      >
+        {role.label}
+      </h3>
+      <ul className="role-card__list" aria-label={`Funcionalidades para ${role.label}`}>
+        {role.items.map(item => (
+          <li key={item} className="role-card__item">
+            <span className="role-card__item-dot" style={{ background: role.color }} aria-hidden="true" />
+            {item}
+          </li>
         ))}
+      </ul>
+    </div>
+  </article>
+)
 
+const RoleSection = () => (
+  <section className="roles-sec" id="roles" aria-labelledby="roles-title">
+    <div className="et-inner roles-sec__inner">
+      <header className="roles-sec__header">
+        <p className="et-eyebrow">Tres actores, un sistema</p>
+        <h2 className="et-section-title" id="roles-title" style={{ color: 'var(--et-white)' }}>
+          Diseñado para cada rol<br />del proceso
+        </h2>
+        <p className="et-section-sub" style={{ color: 'rgba(255,255,255,0.55)' }}>
+          Cada actor tiene su propio espacio de trabajo con las herramientas que realmente necesita.
+        </p>
+      </header>
+      <div className="roles-sec__grid">
+        {ROLES.map(r => <RoleCard key={r.id} role={r} />)}
       </div>
-    </section>
-  )
-}
+    </div>
+  </section>
+)
 
 export default RoleSection

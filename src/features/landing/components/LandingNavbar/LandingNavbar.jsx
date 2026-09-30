@@ -5,38 +5,36 @@ import { Menu, X } from 'lucide-react'
 import logo from '../../../../assets/images/logo-edutrack.png'
 import './LandingNavbar.css'
 
-const navLinks = [
-  { label: 'Cómo funciona', hash: '#como-funciona' },
-  { label: 'Estudiantes',   hash: '#roles' },
-  { label: 'Empresas',      hash: '#roles' },
-  { label: 'Funcionalidades', hash: '#funcionalidades' },
+const NAV_LINKS = [
+  { label: 'Cómo funciona',   hash: '#como-funciona'   },
+  { label: 'Estudiantes',     hash: '#roles'            },
+  { label: 'Empresas',        hash: '#roles'            },
+  { label: 'Funcionalidades', hash: '#funcionalidades'  },
+  { label: 'Contacto',        to:   '/contacto'         },
 ]
 
 const LandingNavbar = () => {
-  const [open,     setOpen]     = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const panelRef   = useRef(null)
-  const location   = useLocation()
-  const isLanding  = location.pathname === '/'
+  const [open,      setOpen]      = useState(false)
+  const [scrolled,  setScrolled]  = useState(false)
+  const panelRef  = useRef(null)
+  const location  = useLocation()
+  const isLanding = location.pathname === '/'
 
-  /* scroll effect */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const fn = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', fn, { passive: true })
+    return () => window.removeEventListener('scroll', fn)
   }, [])
 
-  /* cerrar panel al click afuera */
   useEffect(() => {
-    const handler = (e) => {
+    const fn = (e) => {
       if (open && panelRef.current && !panelRef.current.contains(e.target))
         setOpen(false)
     }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
+    document.addEventListener('mousedown', fn)
+    return () => document.removeEventListener('mousedown', fn)
   }, [open])
 
-  /* bloquear scroll cuando panel abierto */
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -46,47 +44,46 @@ const LandingNavbar = () => {
 
   return (
     <>
-      <nav className={`lnav${scrolled ? ' lnav--scrolled' : ''}`} role="navigation" aria-label="Navegación principal">
-        <div className="lnav__inner">
-
-          {/* Marca */}
-          <Link to="/" className="lnav__brand" aria-label="EduTrack — Inicio">
-            <img src={logo} alt="" className="lnav__logo" aria-hidden="true" />
-            <span className="lnav__name">Edu<em>Track</em></span>
+      <nav
+        className={`et-nav${scrolled ? ' et-nav--scrolled' : ''}`}
+        role="navigation"
+        aria-label="Navegación principal"
+      >
+        <div className="et-nav__inner">
+          <Link to="/" className="et-nav__brand" aria-label="EduTrack — Inicio">
+            <img src={logo} alt="" className="et-nav__logo" aria-hidden="true" />
+            <span className="et-nav__name">Edu<em>Track</em></span>
           </Link>
 
-          {/* Links desktop */}
-          <ul className="lnav__links" role="list">
-            {navLinks.map(l => (
+          <ul className="et-nav__links" role="list">
+            {NAV_LINKS.map(l => (
               <li key={l.label}>
-                <a href={href(l.hash)} className="lnav__link">{l.label}</a>
+                {l.to
+                  ? <Link to={l.to} className="et-nav__link">{l.label}</Link>
+                  : <a href={href(l.hash)} className="et-nav__link">{l.label}</a>
+                }
               </li>
             ))}
-            <li>
-              <Link to="/contacto" className="lnav__link">Contacto</Link>
-            </li>
           </ul>
 
-          {/* Acciones desktop */}
-          <div className="lnav__actions">
-            <Link to="/login"    className="lnav__btn lnav__btn--ghost">Iniciar sesión</Link>
-            <Link to="/register" className="lnav__btn lnav__btn--solid">Registrarse</Link>
+          <div className="et-nav__actions">
+            <Link to="/login"    className="et-nav__btn et-nav__btn--ghost">Iniciar sesión</Link>
+            <Link to="/register" className="et-nav__btn et-nav__btn--solid">Registrarse</Link>
             <button
-              className="lnav__hamburger"
+              className="et-nav__hamburger"
               onClick={() => setOpen(true)}
-              aria-label="Abrir menú de navegación"
+              aria-label="Abrir menú"
               aria-expanded={open}
             >
-              <Menu size={20} aria-hidden="true" />
+              <Menu size={20} />
             </button>
           </div>
-
         </div>
       </nav>
 
       {/* Overlay */}
       <div
-        className={`lnav__overlay${open ? ' lnav__overlay--show' : ''}`}
+        className={`et-nav__overlay${open ? ' et-nav__overlay--show' : ''}`}
         onClick={() => setOpen(false)}
         aria-hidden="true"
       />
@@ -94,54 +91,30 @@ const LandingNavbar = () => {
       {/* Panel móvil */}
       <div
         ref={panelRef}
-        className={`lnav__panel${open ? ' lnav__panel--open' : ''}`}
+        className={`et-nav__panel${open ? ' et-nav__panel--open' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación"
       >
-        <div className="lnav__panel-head">
-          <span className="lnav__name lnav__name--panel">Edu<em>Track</em></span>
-          <button
-            className="lnav__panel-close"
-            onClick={() => setOpen(false)}
-            aria-label="Cerrar menú"
-          >
-            <X size={18} aria-hidden="true" />
+        <div className="et-nav__panel-head">
+          <span className="et-nav__name">Edu<em>Track</em></span>
+          <button className="et-nav__panel-close" onClick={() => setOpen(false)} aria-label="Cerrar menú">
+            <X size={18} />
           </button>
         </div>
-
-        <nav aria-label="Navegación móvil">
-          <ul className="lnav__panel-links" role="list">
-            {navLinks.map(l => (
-              <li key={l.label}>
-                <a
-                  href={href(l.hash)}
-                  className="lnav__panel-link"
-                  onClick={() => setOpen(false)}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link
-                to="/contacto"
-                className="lnav__panel-link"
-                onClick={() => setOpen(false)}
-              >
-                Contacto
-              </Link>
+        <ul className="et-nav__panel-links" role="list">
+          {NAV_LINKS.map(l => (
+            <li key={l.label}>
+              {l.to
+                ? <Link to={l.to} className="et-nav__panel-link" onClick={() => setOpen(false)}>{l.label}</Link>
+                : <a href={href(l.hash)} className="et-nav__panel-link" onClick={() => setOpen(false)}>{l.label}</a>
+              }
             </li>
-          </ul>
-        </nav>
-
-        <div className="lnav__panel-foot">
-          <Link to="/login"    className="lnav__btn lnav__btn--ghost lnav__btn--full" onClick={() => setOpen(false)}>
-            Iniciar sesión
-          </Link>
-          <Link to="/register" className="lnav__btn lnav__btn--solid lnav__btn--full" onClick={() => setOpen(false)}>
-            Registrarse
-          </Link>
+          ))}
+        </ul>
+        <div className="et-nav__panel-foot">
+          <Link to="/login"    className="et-btn et-btn--ghost-dark et-btn--full" onClick={() => setOpen(false)}>Iniciar sesión</Link>
+          <Link to="/register" className="et-btn et-btn--primary et-btn--full"    onClick={() => setOpen(false)}>Registrarse</Link>
         </div>
       </div>
     </>

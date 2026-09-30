@@ -1,15 +1,11 @@
 /* src/features/landing/components/CTASection/CTASection.css */
 
 .cta-sec {
-  background: var(--ln-primary);
-  padding: 88px 5%;
+  background: var(--et-primary);
+  padding: 88px 0;
   text-align: center;
 }
-
-.cta-sec__inner {
-  max-width: 600px;
-  margin: 0 auto;
-}
+.cta-sec__inner { display: flex; flex-direction: column; align-items: center; }
 
 .cta-sec__title {
   font-size: clamp(1.5rem, 2.8vw, 2rem);
@@ -19,60 +15,20 @@
   line-height: 1.2;
   margin-bottom: 12px;
 }
-
 .cta-sec__sub {
   font-size: 0.95rem;
   color: rgba(255,255,255,0.7);
   margin-bottom: 36px;
   line-height: 1.65;
+  max-width: 440px;
 }
-
 .cta-sec__actions {
   display: flex;
-  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.cta-sec__btn {
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  padding: 0 30px;
-  border-radius: 9px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1.5px solid transparent;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-  white-space: nowrap;
-}
-
-.cta-sec__btn--primary {
-  background: #fff;
-  color: var(--ln-primary);
-  border-color: #fff;
-}
-.cta-sec__btn--primary:hover {
-  background: #f0f9ff;
-}
-
-.cta-sec__btn--ghost {
-  background: transparent;
-  color: rgba(255,255,255,0.82);
-  border-color: rgba(255,255,255,0.3);
-}
-.cta-sec__btn--ghost:hover {
-  background: rgba(255,255,255,0.1);
-  color: #fff;
-}
-
-.cta-sec__btn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+  justify-content: center;
 }
 
 @media (max-width: 480px) {
-  .cta-sec__actions { flex-direction: column; align-items: center; }
-  .cta-sec__btn     { width: 100%; justify-content: center; }
+  .cta-sec__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 280px; }
 }

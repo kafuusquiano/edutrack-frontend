@@ -1,73 +1,68 @@
 // src/features/landing/components/EduBotSection/EduBotSection.jsx
-// Referencia al asistente IA existente en features/asistente/ y components/chat/ChatWidget
-// NO duplica ChatWidget ni crea otro chatbot
+//
+// ── CÓMO AGREGAR LA FOTO ─────────────────────────────────────────────────
+// 1. Genera la imagen con el prompt entregado (ChatGPT / DALL-E)
+// 2. Guárdala en: src/assets/images/landing/edubot/edubot-estudiante.webp
+// 3. Descomenta el import de abajo
+// ─────────────────────────────────────────────────────────────────────────
 import { Link } from 'react-router-dom'
 import './EduBotSection.css'
 
-const capabilities = [
+// import imgEduBot from '../../../../assets/images/landing/edubot/edubot-estudiante.webp'
+
+const CAPS = [
   'Consulta el estado de tus solicitudes por chat',
-  'Revisa las horas acumuladas en tu práctica',
+  'Revisa las horas acumuladas en tu práctica actual',
   'Accede a tus documentos y últimos movimientos',
   'Registra horas mediante conversación natural',
 ]
 
 const EduBotSection = () => (
   <section className="edubot-sec" aria-labelledby="edubot-title">
-    <div className="edubot-sec__inner">
+    <div className="et-inner edubot-sec__inner">
 
-      {/* Ilustración del chat — HTML/CSS, sin imágenes externas */}
-      <div className="edubot-sec__visual" aria-hidden="true">
-        <div className="edubot-mock">
-          <div className="edubot-mock__header">
-            <div className="edubot-mock__avatar">ET</div>
-            <div>
-              <p className="edubot-mock__name">EduBot</p>
-              <p className="edubot-mock__status">● En línea</p>
-            </div>
-          </div>
-          <div className="edubot-mock__body">
-            <div className="edubot-mock__msg edubot-mock__msg--bot">
-              ¡Hola! Soy EduBot. ¿En qué te puedo ayudar hoy?
-            </div>
-            <div className="edubot-mock__msg edubot-mock__msg--user">
-              ¿Cuántas horas llevo registradas?
-            </div>
-            <div className="edubot-mock__msg edubot-mock__msg--bot">
-              Llevas <strong>240 de 480 horas</strong> registradas en tu práctica actual. Vas al 50% de tu meta.
-            </div>
-          </div>
-          <div className="edubot-mock__footer">
-            <span className="edubot-mock__input">Escribe tu consulta...</span>
-          </div>
+      {/* Foto de persona real */}
+      <div className="edubot-sec__visual">
+        {/* imgEduBot ? (
+          <img
+            src={imgEduBot}
+            alt="Estudiante universitario interactuando con EduBot en su laptop"
+            className="edubot-sec__img"
+            loading="lazy"
+          />
+        ) : ( */}
+        <div className="edubot-sec__img-placeholder" aria-hidden="true">
+          <span>Foto: Estudiante usando EduBot en laptop</span>
+          <small>Genera con el prompt entregado y reemplaza aquí</small>
         </div>
+        {/* ) */}
       </div>
 
       {/* Contenido */}
       <div className="edubot-sec__content">
         <span className="edubot-sec__badge">Solo para estudiantes</span>
 
-        <h2 className="edubot-sec__title" id="edubot-title">
-          EduBot, tu asistente de prácticas
+        <h2 className="et-section-title edubot-sec__title" id="edubot-title">
+          EduBot, tu asistente<br />de prácticas con IA
         </h2>
         <p className="edubot-sec__desc">
-          EduBot usa inteligencia artificial para responder consultas sobre tu proceso
-          de práctica mediante conversación natural, sin necesidad de navegar por menús.
+          EduBot usa inteligencia artificial para responder tus consultas sobre el proceso
+          de práctica mediante conversación natural, sin necesidad de navegar entre menús.
         </p>
 
         <ul className="edubot-sec__caps" aria-label="Capacidades de EduBot">
-          {capabilities.map(c => (
+          {CAPS.map(c => (
             <li key={c} className="edubot-sec__cap">
-              <span className="edubot-sec__cap-dot" aria-hidden="true" />
+              <span className="edubot-sec__cap-marker" aria-hidden="true" />
               {c}
             </li>
           ))}
         </ul>
 
-        <Link to="/register" className="edubot-sec__btn">
+        <Link to="/register" className="et-btn et-btn--primary edubot-sec__cta">
           Acceder a EduBot
         </Link>
       </div>
-
     </div>
   </section>
 )

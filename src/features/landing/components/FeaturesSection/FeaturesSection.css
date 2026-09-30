@@ -1,94 +1,58 @@
 /* src/features/landing/components/FeaturesSection/FeaturesSection.css */
 
 .feat-sec {
-  background: var(--ln-dark);
-  padding: 96px 5%;
+  background: var(--et-navy);
+  padding: 96px 0;
 }
+.feat-sec__inner { display: flex; flex-direction: column; }
 
-.feat-sec__inner {
-  max-width: var(--ln-max-w);
-  margin: 0 auto;
-}
+.feat-sec__header { margin-bottom: 56px; }
 
-/* ── Header ── */
-.feat-sec__header {
-  text-align: center;
-  margin-bottom: 56px;
-}
-.feat-sec__eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--ln-accent-lt);
-  margin-bottom: 10px;
-}
-.feat-sec__title {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.4px;
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-.feat-sec__sub {
-  font-size: 0.93rem;
-  color: #64748b;
-  max-width: 480px;
-  margin: 0 auto;
-  line-height: 1.68;
-}
-
-/* ── Grid masonry-ish ── */
+/* ── Grid 3 columnas con cards grandes en span 2 ── */
 .feat-sec__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto;
-  gap: 16px;
+  gap: 14px;
   list-style: none;
 }
 
-/* Tarjeta base */
+/* Card base */
 .feat-card {
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 14px;
-  padding: 28px 26px 30px;
-  transition: background 0.18s, border-color 0.18s;
+  border-radius: var(--et-r-lg);
+  padding: 26px 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
+  transition: background 0.18s, border-color 0.18s;
 }
 .feat-card:hover {
-  background: rgba(255,255,255,0.055);
-  border-color: rgba(96, 165, 250, 0.2);
+  background: rgba(0,153,255,0.06);
+  border-color: rgba(0,153,255,0.18);
 }
 
-/* Cards grandes — ocupan 2 columnas */
-.feat-card--large {
-  grid-column: span 2;
-}
+/* Cards grandes */
+.feat-card--large { grid-column: span 2; }
 
 .feat-card__tag {
-  font-size: 0.68rem;
+  font-size: 0.63rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--ln-accent-lt);
-  opacity: 0.65;
-  margin-bottom: 2px;
+  letter-spacing: 0.9px;
+  color: var(--et-cyan);
+  opacity: 0.6;
 }
 .feat-card__title {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #e2e8f0;
   line-height: 1.3;
 }
 .feat-card__desc {
-  font-size: 0.83rem;
-  color: #475569;
-  line-height: 1.6;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.42);
+  line-height: 1.62;
   flex: 1;
 }
 
@@ -97,8 +61,8 @@
   .feat-sec__grid { grid-template-columns: repeat(2, 1fr); }
   .feat-card--large { grid-column: span 2; }
 }
-@media (max-width: 640px) {
-  .feat-sec { padding: 72px 5%; }
+@media (max-width: 600px) {
+  .feat-sec { padding: 72px 0; }
   .feat-sec__grid { grid-template-columns: 1fr; }
   .feat-card--large { grid-column: span 1; }
 }

@@ -1,61 +1,133 @@
 /*
   src/features/landing/landing-tokens.css
-  ──────────────────────────────────────────
-  Tokens de diseño EXCLUSIVOS de la experiencia pública (landing).
-  Uso de prefijo --ln- para evitar colisiones con los tokens
-  del sistema autenticado definidos en globals.css.
-  
-  Este archivo se importa SOLO desde LandingPage.jsx.
-  No afecta a MainLayout ni a ningún módulo autenticado.
+  ─────────────────────────────────────────
+  Tokens EXCLUSIVOS de la landing pública.
+  Prefijo --et- para evitar colisiones con globals.css del sistema.
+  Solo se importa desde LandingPage.jsx — no afecta al sistema autenticado.
 */
 
 :root {
-  /* ── Paleta base landing ── */
-  --ln-dark:        #0a1224;   /* fondo oscuro hero / features */
-  --ln-primary:     #1e3a5f;   /* azul institución */
-  --ln-accent:      #2563eb;   /* azul interactivo */
-  --ln-accent-dark: #1d4ed8;   /* hover del acento */
-  --ln-accent-lt:   #60a5fa;   /* acento claro (sobre oscuro) */
-  --ln-white:       #ffffff;
-  --ln-surface:     #f8fafc;   /* fondo secciones claras */
-  --ln-text:        #0f172a;
-  --ln-muted:       #64748b;
-  --ln-border:      #e2e8f0;
+  /* ── Paleta EduTrack ── */
+  --et-dark:      #060e2b;
+  --et-navy:      #0a1a6b;
+  --et-primary:   #0055cc;
+  --et-accent:    #0099ff;
+  --et-cyan:      #00d4ff;
+  --et-surface:   #f0f5ff;
+  --et-surface-2: #e8f0fe;
+  --et-text:      #0d1117;
+  --et-muted:     #4a5568;
+  --et-border:    #d0dff5;
+  --et-white:     #ffffff;
 
-  /* ── Layout landing ── */
-  --ln-nav-h: 62px;
-  --ln-max-w: 1100px;
+  /* ── Layout ── */
+  --et-nav-h:  62px;
+  --et-max-w:  1100px;
+
+  /* ── Tipografía ── */
+  --et-font: 'Inter', system-ui, sans-serif;
 
   /* ── Radios ── */
-  --ln-r-sm:  7px;
-  --ln-r-md:  11px;
-  --ln-r-lg:  16px;
+  --et-r-sm:  6px;
+  --et-r-md:  10px;
+  --et-r-lg:  16px;
+
+  /* ── Transición ── */
+  --et-transition: 0.18s ease;
 }
 
-/* ── Reset mínimo para la landing ── */
-/* Solo afecta a elementos dentro de .landing-root */
-.landing-root {
-  font-family: 'Inter', system-ui, sans-serif;
-  color: var(--ln-text);
+/* ── Scope de reset mínimo ── */
+.et-landing {
+  font-family: var(--et-font);
+  color: var(--et-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-.landing-root *, .landing-root *::before, .landing-root *::after {
+.et-landing *, .et-landing *::before, .et-landing *::after {
   box-sizing: border-box;
 }
-.landing-root img  { display: block; max-width: 100%; }
-.landing-root a    { text-decoration: none; }
-.landing-root ul   { list-style: none; padding: 0; margin: 0; }
-.landing-root ol   { padding: 0; margin: 0; }
+.et-landing img  { display: block; max-width: 100%; }
+.et-landing a    { text-decoration: none; color: inherit; }
+.et-landing ul, .et-landing ol { list-style: none; padding: 0; margin: 0; }
+.et-landing button { cursor: pointer; font-family: inherit; border: none; background: none; }
 
-/* ── Scroll suave solo en landing ── */
-.landing-root { scroll-behavior: smooth; }
+/* ── Utilidades compartidas ── */
+.et-inner {
+  max-width: var(--et-max-w);
+  margin: 0 auto;
+  padding: 0 5%;
+}
+.et-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--et-accent);
+  margin-bottom: 12px;
+}
+.et-section-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.et-section-sub {
+  font-size: 0.93rem;
+  color: var(--et-muted);
+  line-height: 1.68;
+  max-width: 480px;
+}
+
+/* ── Botones base ── */
+.et-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: var(--et-r-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--et-transition), border-color var(--et-transition), color var(--et-transition);
+  border: 1.5px solid transparent;
+  text-decoration: none;
+}
+.et-btn--primary {
+  background: var(--et-accent);
+  color: var(--et-white);
+  border-color: var(--et-accent);
+}
+.et-btn--primary:hover { background: #007acc; border-color: #007acc; }
+
+.et-btn--ghost-dark {
+  background: transparent;
+  color: var(--et-white);
+  border-color: rgba(255,255,255,0.25);
+}
+.et-btn--ghost-dark:hover { background: rgba(255,255,255,0.08); color: var(--et-white); }
+
+.et-btn--ghost-light {
+  background: transparent;
+  color: var(--et-primary);
+  border-color: var(--et-border);
+}
+.et-btn--ghost-light:hover { background: var(--et-surface-2); }
+
+.et-btn:focus-visible {
+  outline: 2px solid var(--et-cyan);
+  outline-offset: 3px;
+}
+.et-btn--full { width: 100%; }
 
 /* ── prefers-reduced-motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .landing-root *, .landing-root *::before, .landing-root *::after {
+  .et-landing *, .et-landing *::before, .et-landing *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
