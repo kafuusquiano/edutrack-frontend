@@ -399,13 +399,13 @@ const SolicitudesPage = () => {
                     className="sp-action-btn sp-action-btn--approve"
                     onClick={() => cambiarEstado(detalle.id, 'APROBADA')}
                   >
-                    <IconAprobar /> Aprobar solicitud
+                     Aprobar solicitud
                   </button>
                   <button
                     className="sp-action-btn sp-action-btn--reject"
                     onClick={() => cambiarEstado(detalle.id, 'RECHAZADA')}
                   >
-                    <IconRechazar /> Rechazar solicitud
+                     Rechazar solicitud
                   </button>
                 </div>
               )}
