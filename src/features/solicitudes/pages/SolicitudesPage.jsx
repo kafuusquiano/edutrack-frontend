@@ -5,7 +5,7 @@ import Modal from '../../../components/common/Modal/Modal'
 import Button from '../../../components/common/Button/Button'
 import FormularioSolicitud from '../components/FormularioSolicitud'
 import EstadoSolicitud from '../components/EstadoSolicitud'
-import { getSolicitudes, updateEstadoSolicitud } from '../../../api/solicitudApi'
+import { getMisSolicitudes, updateEstadoSolicitud } from '../../../api/solicitudApi'
 import { getConvenios } from '../../../api/convenioApi'
 import useFetch from '../../../hooks/useFetch'
 import { formatDate } from '../../../utils/formatDate'
@@ -117,6 +117,7 @@ const BADGE_CFG = {
   EN_CURSO:   { cls: 'badge--en-curso',  label: 'En curso'   },
   RECHAZADA:  { cls: 'badge--rechazada', label: 'Rechazada'  },
   FINALIZADA: { cls: 'badge--finalizada',label: 'Finalizada' },
+  CANCELADA:  { cls: 'badge--rechazada', label: 'Cancelada'  },
 }
 
 /* ── Pills del filtro de estado ── */
@@ -127,6 +128,7 @@ const FILTRO_ESTADOS = [
   { key: 'EN_CURSO',  label: 'En curso'  },
   { key: 'RECHAZADA', label: 'Rechazada' },
   { key: 'FINALIZADA',label: 'Finalizada'},
+  { key: 'CANCELADA', label: 'Cancelada' },
 ]
 
 const SolicitudesPage = () => {
@@ -140,7 +142,8 @@ const SolicitudesPage = () => {
   const [filtroEstado, setFiltroEstado] = useState('TODOS')
   const [busqueda,     setBusqueda]     = useState('')
 
-  const { data: solicitudes, loading, refetch } = useFetch(getSolicitudes)
+  // El backend devuelve según el rol: estudiante = las suyas, empresa = las de su empresa, coordinador = todas
+  const { data: solicitudes, loading, refetch } = useFetch(getMisSolicitudes)
   const { data: convenios }                      = useFetch(getConvenios)
 
   /* ── Solicitudes filtradas (client-side) ── */
@@ -170,14 +173,19 @@ const SolicitudesPage = () => {
     setBusqueda('')
   }
 
+  // Acciones irreversibles: pedir confirmación antes de cambiar el estado
+  const confirmarYCambiar = (id, estado, mensaje) => {
+    if (window.confirm(mensaje)) cambiarEstado(id, estado)
+  }
+
   const cambiarEstado = async (id, estado) => {
     try {
       await updateEstadoSolicitud(id, { estado })
       success(`Solicitud ${estado.toLowerCase()} correctamente`)
       setDetalle(null)
       refetch()
-    } catch {
-      error('Error al actualizar la solicitud')
+    } catch (err) {
+      error(err.response?.data?.message || 'Error al actualizar la solicitud')
     }
   }
 
@@ -410,6 +418,18 @@ const SolicitudesPage = () => {
                 </div>
               )}
 
+              {user?.rol === ROLES.COORDINADOR && (detalle.estado === 'APROBADA' || detalle.estado === 'EN_CURSO') && (
+                <div className="solicitud-detalle__actions">
+                  <button
+                    className="sp-action-btn sp-action-btn--reject"
+                    onClick={() => confirmarYCambiar(detalle.id, 'CANCELADA',
+                      '¿Cancelar esta práctica? Quedará cerrada sin completar las horas y no se puede deshacer.')}
+                  >
+                     Cancelar práctica
+                  </button>
+                </div>
+              )}
+
               {/* Acciones empresa */}
               {user?.rol === ROLES.EMPRESA && detalle.estado === 'APROBADA' && (
                 <div className="solicitud-detalle__actions">
@@ -418,6 +438,13 @@ const SolicitudesPage = () => {
                     onClick={() => cambiarEstado(detalle.id, 'EN_CURSO')}
                   >
                     <IconIniciar /> Iniciar práctica
+                  </button>
+                  <button
+                    className="sp-action-btn sp-action-btn--reject"
+                    onClick={() => confirmarYCambiar(detalle.id, 'RECHAZADA',
+                      '¿Rechazar a este practicante? La solicitud quedará cerrada y no se puede deshacer.')}
+                  >
+                     Rechazar
                   </button>
                 </div>
               )}

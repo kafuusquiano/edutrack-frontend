@@ -8,7 +8,7 @@ import Table from '../../../components/common/Table/Table'
 import Modal from '../../../components/common/Modal/Modal'
 import Button from '../../../components/common/Button/Button'
 import EstadoSolicitud from '../../solicitudes/components/EstadoSolicitud'
-import { getSolicitudes, updateEstadoSolicitud } from '../../../api/solicitudApi'
+import { getMisSolicitudes, updateEstadoSolicitud } from '../../../api/solicitudApi'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
 import { formatDate } from '../../../utils/formatDate'
@@ -22,6 +22,7 @@ const BADGE_MOD = {
   EN_CURSO:   'green',
   RECHAZADA:  'red',
   FINALIZADA: 'gray',
+  CANCELADA:  'red',
 }
 
 const ESTADO_OPTS = [
@@ -31,6 +32,7 @@ const ESTADO_OPTS = [
   { value: 'EN_CURSO',   label: 'En curso'   },
   { value: 'RECHAZADA',  label: 'Rechazada'  },
   { value: 'FINALIZADA', label: 'Finalizada' },
+  { value: 'CANCELADA',  label: 'Cancelada'  },
 ]
 
 /* ── Selector con ícono de flecha ── */
@@ -73,7 +75,8 @@ const PracticantesPage = () => {
   const [filterCarrera, setFilterCarrera] = useState('')
 
   /* Datos */
-  const { data: solicitudes, loading, refetch } = useFetch(getSolicitudes)
+  // Solo las solicitudes de esta empresa (el backend filtra por rol)
+  const { data: solicitudes, loading, refetch } = useFetch(getMisSolicitudes)
 
   /* Carreras únicas para el selector */
   const carreraOpts = useMemo(() => {
@@ -342,6 +345,19 @@ const cambiarEstado = async (id, estado) => {
                 >
                   <Play size={15} style={{ marginRight: '.35rem' }} />
                   Iniciar práctica
+                </Button>
+              )}
+              {detalle.estado === 'APROBADA' && (
+                <Button
+                  variant="danger"
+                  fullWidth
+                  onClick={() => {
+                    if (window.confirm('¿Rechazar a este practicante? La solicitud quedará cerrada y no se puede deshacer.')) {
+                      cambiarEstado(detalle.id, 'RECHAZADA')
+                    }
+                  }}
+                >
+                  Rechazar practicante
                 </Button>
               )}
               {detalle.estado === 'EN_CURSO' && (

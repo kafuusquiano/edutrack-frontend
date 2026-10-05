@@ -102,7 +102,6 @@ const CompletarPerfilGoogle = () => {
                   <option value="">Selecciona un tipo</option>
                   <option value={ROLES.ESTUDIANTE}>Estudiante</option>
                   <option value={ROLES.EMPRESA}>Empresa</option>
-                  <option value={ROLES.COORDINADOR}>Coordinador</option>
                 </select>
                 <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
                   <ChevronDown size={15} />

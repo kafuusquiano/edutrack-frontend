@@ -23,6 +23,7 @@ const BADGE_MOD = {
   EN_CURSO:   'green',
   RECHAZADA:  'red',
   FINALIZADA: 'gray',
+  CANCELADA:  'red',
 }
 
 const ESTADO_LABEL = {
@@ -31,6 +32,7 @@ const ESTADO_LABEL = {
   EN_CURSO:   'En curso',
   RECHAZADA:  'Rechazada',
   FINALIZADA: 'Finalizada',
+  CANCELADA:  'Cancelada',
 }
 
 const QUICK_LINKS = [

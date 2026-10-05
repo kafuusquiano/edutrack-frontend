@@ -8,7 +8,7 @@ import MainLayout from '../../../components/layout/MainLayout'
 import PerfilEmpresa from '../components/PerfilEmpresa'
 import ConvenioCard from '../components/ConvenioCard'
 import { getConvenios } from '../../../api/convenioApi'
-import { getSolicitudes } from '../../../api/solicitudApi'
+import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch from '../../../hooks/useFetch'
 import '../../../assets/styles/dashboard.css'
 import './EmpresaDashboard.css'
@@ -177,7 +177,7 @@ const FILTROS_CONV = [
 /* ── Dashboard ── */
 const EmpresaDashboard = () => {
   const { data: convenios,   loading: loadC } = useFetch(getConvenios)
-  const { data: solicitudes, loading: loadS } = useFetch(getSolicitudes)
+  const { data: solicitudes, loading: loadS } = useFetch(getMisSolicitudes)
 
   const pendientes = solicitudes?.filter(s => s.estado === 'PENDIENTE').length || 0
   const enCurso = solicitudes?.filter(

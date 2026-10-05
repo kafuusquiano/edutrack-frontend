@@ -68,6 +68,7 @@ const BADGE_MOD = {
   EN_CURSO:   { mod: 'green',  label: 'En curso'   },
   RECHAZADA:  { mod: 'red',    label: 'Rechazada'  },
   FINALIZADA: { mod: 'gray',   label: 'Finalizada' },
+  CANCELADA:  { mod: 'red',    label: 'Cancelada'  },
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -140,6 +141,7 @@ const FILTROS = [
   { key: 'EN_CURSO',   label: 'En curso'  },
   { key: 'FINALIZADA', label: 'Finalizadas'},
   { key: 'RECHAZADA',  label: 'Rechazadas'},
+  { key: 'CANCELADA',  label: 'Canceladas'},
 ]
 
 const TabSolicitudes = ({ solicitudes, loading }) => {

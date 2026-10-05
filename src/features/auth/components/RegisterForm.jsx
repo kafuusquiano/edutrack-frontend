@@ -46,9 +46,10 @@ const RegisterForm = () => {
         token: credentialResponse.credential,
         codigoInstitucion: form.codigoInstitucion.trim() || undefined,
       })
-      const { token, user } = res.data.data
+      const { token, user, perfilIncompleto } = res.data.data
       login(token, user)
-      // Si es nuevo usuario de Google → rol ESTUDIANTE por defecto → su dashboard
+      // Usuario nuevo de Google sin rol → elegir tipo de cuenta
+      if (perfilIncompleto) { navigate('/completar-perfil'); return }
       if (user.rol === ROLES.ESTUDIANTE)  navigate('/estudiante/dashboard')
       if (user.rol === ROLES.EMPRESA)     navigate('/empresa/dashboard')
       if (user.rol === ROLES.COORDINADOR) navigate('/coordinador/dashboard')
@@ -132,7 +133,6 @@ const RegisterForm = () => {
                   <option value="">Selecciona un tipo</option>
                   <option value={ROLES.ESTUDIANTE}>Estudiante</option>
                   <option value={ROLES.EMPRESA}>Empresa</option>
-                  <option value={ROLES.COORDINADOR}>Coordinador</option>
                 </select>
                 <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
                   <ChevronDown size={15} />

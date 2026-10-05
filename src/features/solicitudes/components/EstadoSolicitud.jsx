@@ -45,26 +45,35 @@ const ESTADOS_FLUJO = [
   { key: 'FINALIZADA', label: 'Finalizada', Icon: IconFinalizada,color: 'gray'   },
 ]
 
+const ESTADOS_TERMINALES = {
+  RECHAZADA: {
+    titulo:  'Solicitud rechazada',
+    detalle: 'Esta solicitud no fue aceptada por la coordinación o por la empresa.',
+  },
+  CANCELADA: {
+    titulo:  'Práctica cancelada',
+    detalle: 'La coordinación cerró esta práctica antes de completar las horas requeridas.',
+  },
+}
+
 const EstadoSolicitud = ({ estadoActual }) => {
-  /* Rechazada es estado terminal fuera del flujo lineal */
-  const esRechazada = estadoActual === 'RECHAZADA'
-  const idxActual   = ESTADOS_FLUJO.findIndex(e => e.key === estadoActual)
+  /* Rechazada y cancelada son estados terminales fuera del flujo lineal */
+  const terminal  = ESTADOS_TERMINALES[estadoActual]
+  const idxActual = ESTADOS_FLUJO.findIndex(e => e.key === estadoActual)
 
   return (
     <div className="estado-solicitud">
       <p className="estado-titulo">Estado de la solicitud</p>
 
-      {esRechazada ? (
-        /* ── Estado rechazado (banner especial) ── */
+      {terminal ? (
+        /* ── Estado terminal (banner especial) ── */
         <div className="estado-rechazado">
           <span className="estado-rechazado__icon">
             <IconRechazada />
           </span>
           <div>
-            <p className="estado-rechazado__title">Solicitud rechazada</p>
-            <p className="estado-rechazado__sub">
-              Esta solicitud no fue aprobada por el coordinador.
-            </p>
+            <p className="estado-rechazado__title">{terminal.titulo}</p>
+            <p className="estado-rechazado__sub">{terminal.detalle}</p>
           </div>
         </div>
       ) : (
