@@ -1,6 +1,7 @@
 // src/features/auth/components/LoginForm.jsx
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { rutaInicio } from '../../../utils/rutasPorRol'
 import { Eye, EyeOff, Mail, Lock } from 'lucide-react'
 import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../hooks/useAuth'
@@ -38,9 +39,7 @@ const LoginForm = () => {
 
       const { token, user } = data
       login(token, user)
-      if (user.rol === ROLES.ESTUDIANTE)  navigate('/estudiante/dashboard')
-      if (user.rol === ROLES.EMPRESA)     navigate('/empresa/dashboard')
-      if (user.rol === ROLES.COORDINADOR) navigate('/coordinador/dashboard')
+      navigate(rutaInicio(user.rol))
     } catch (err) {
       setGoogleError(err.response?.data?.message || 'No se pudo iniciar sesión con Google')
     }

@@ -1,6 +1,7 @@
 // src/features/auth/components/CompletarPerfilGoogle.jsx
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { rutaInicio } from '../../../utils/rutasPorRol'
 import { ChevronDown, Building2, BookOpen, Hash, ShieldCheck } from 'lucide-react'
 import { completarPerfil } from '../../../api/authApi'
 import { useAuthContext } from '../AuthContext'
@@ -56,9 +57,7 @@ const CompletarPerfilGoogle = () => {
       const res = await completarPerfil(user.id, form)
       const { token, user: updatedUser } = res.data.data
       login(token, updatedUser)
-      if (updatedUser.rol === ROLES.ESTUDIANTE)  navigate('/estudiante/dashboard')
-      if (updatedUser.rol === ROLES.EMPRESA)     navigate('/empresa/dashboard')
-      if (updatedUser.rol === ROLES.COORDINADOR) navigate('/coordinador/dashboard')
+      navigate(rutaInicio(updatedUser.rol))
     } catch (err) {
       setErrors({ general: err.response?.data?.message || 'Error al guardar' })
     } finally { setLoading(false) }

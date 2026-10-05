@@ -1,6 +1,7 @@
 // src/features/auth/components/VerificarEmail.jsx
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { rutaInicio } from '../../../utils/rutasPorRol'
 import { CheckCircle2, AlertCircle, KeyRound, Clock, Send } from 'lucide-react'
 import { verificarEmail, reenviarVerificacion } from '../../../api/authApi'
 import { useAuthContext } from '../AuthContext'
@@ -45,9 +46,7 @@ const VerificarEmail = () => {
       const res = await verificarEmail({ email, codigo })
       const { token, user } = res.data.data
       login(token, user)
-      if (user.rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
-      if (user.rol === 'EMPRESA')     navigate('/empresa/dashboard')
-      if (user.rol === 'COORDINADOR') navigate('/coordinador/dashboard')
+      navigate(rutaInicio(user.rol))
     } catch (err) {
       setError(err.response?.data?.message || 'Código incorrecto o expirado')
     } finally { setLoading(false) }

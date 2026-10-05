@@ -1,6 +1,7 @@
 // src/features/auth/hooks/useAuth.js
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { rutaInicio } from '../../../utils/rutasPorRol'
 import { login as loginApi, register as registerApi } from '../../../api/authApi'
 import { useAuthContext } from '../AuthContext'
 import { validateLogin, validateRegister } from '../../../utils/validators'
@@ -54,11 +55,7 @@ export const useAuth = () => {
 
   const handleLogout = () => { logout(); navigate('/login') }
 
-  const redirigirPorRol = (rol) => {
-    if (rol === 'ESTUDIANTE')  navigate('/estudiante/dashboard')
-    if (rol === 'EMPRESA')     navigate('/empresa/dashboard')
-    if (rol === 'COORDINADOR') navigate('/coordinador/dashboard')
-  }
+  const redirigirPorRol = (rol) => navigate(rutaInicio(rol))
 
   return { handleLogin, handleRegister, handleLogout, errors, loading, logout }
 }

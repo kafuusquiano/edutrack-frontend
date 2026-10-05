@@ -5,8 +5,9 @@ import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
 import {
   LayoutDashboard, FileText, Clock, FolderOpen,
-  Star, Bell, Users, Handshake, BarChart2
+  Star, Bell, Users, Handshake, BarChart2, UserCog
 } from 'lucide-react'
+import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
 import './Sidebar.css'
 
 const MENU = {
@@ -22,9 +23,15 @@ const MENU = {
   [ROLES.EMPRESA]: [
     { to: '/empresa/dashboard',         label: 'Dashboard',      Icon: LayoutDashboard },
     { to: '/empresa/practicantes',      label: 'Practicantes',   Icon: Users           },
+    { to: '/empresa/supervisores',      label: 'Supervisores',   Icon: UserCog         },
     { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
     { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell            },
     // EduBot IA no disponible para Empresa
+  ],
+  [ROLES.SUPERVISOR_EMPRESA]: [
+    { to: '/supervisor/practicantes',   label: 'Mis practicantes', Icon: Users         },
+    { to: '/supervisor/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/supervisor/notificaciones', label: 'Notificaciones', Icon: Bell            },
   ],
   [ROLES.COORDINADOR]: [
     { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
@@ -40,13 +47,12 @@ const ROL_LABEL = {
   [ROLES.ESTUDIANTE]:  'Estudiante',
   [ROLES.EMPRESA]:     'Empresa',
   [ROLES.COORDINADOR]: 'Coordinador',
+  [ROLES.SUPERVISOR_EMPRESA]: 'Supervisor',
 }
 
-const PERFIL_ROUTE = {
-  [ROLES.ESTUDIANTE]:  '/estudiante/perfil',
-  [ROLES.EMPRESA]:     '/empresa/perfil',
-  [ROLES.COORDINADOR]: '/coordinador/perfil',
-}
+const PERFIL_ROUTE = Object.fromEntries(
+  Object.entries(RUTAS_POR_ROL).map(([rol, rutas]) => [rol, rutas.perfil])
+)
 
 const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) => {
   const { user } = useAuthContext()

@@ -18,3 +18,6 @@ export const verificar2FA         = (data) => axiosInstance.post('/auth/verifica
 // ── Completar perfil Google ──
 export const completarPerfil      = (usuarioId, data) =>
   axiosInstance.post(`/auth/completar-perfil?usuarioId=${usuarioId}`, data)
+
+// ── Activar cuenta invitada (supervisores, coordinadores) ──
+export const activarInvitacion    = (data) => axiosInstance.post('/auth/activar-invitacion', data)

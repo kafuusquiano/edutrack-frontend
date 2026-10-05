@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, LogOut, User, Settings, Menu } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
+import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
 import {
   contarNoLeidas,
@@ -12,21 +13,6 @@ import {
 import useFetch from '../../../hooks/useFetch'
 import './Navbar.css'
 
-const NOTIF_ROUTE = {
-  ESTUDIANTE:  '/estudiante/notificaciones',
-  EMPRESA:     '/empresa/notificaciones',
-  COORDINADOR: '/coordinador/notificaciones',
-}
-const PERFIL_ROUTE = {
-  ESTUDIANTE:  '/estudiante/perfil',
-  EMPRESA:     '/empresa/perfil',
-  COORDINADOR: '/coordinador/perfil',
-}
-const CONFIG_ROUTE = {
-  ESTUDIANTE:  '/estudiante/configuracion',
-  EMPRESA:     '/empresa/configuracion',
-  COORDINADOR: '/coordinador/configuracion',
-}
 
 /* ── Íconos SVG ── */
 const IconBell = () => (
@@ -163,9 +149,10 @@ const Navbar = ({ onMenuClick }) => {
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const perfilRoute  = PERFIL_ROUTE[user?.rol]  || '#'
-  const notifRoute   = NOTIF_ROUTE[user?.rol]   || '#'
-  const configRoute  = CONFIG_ROUTE[user?.rol]  || '#'   // ← nuevo
+  const rutas        = RUTAS_POR_ROL[user?.rol] || {}
+  const perfilRoute  = rutas.perfil         || '#'
+  const notifRoute   = rutas.notificaciones || '#'
+  const configRoute  = rutas.configuracion  || '#'
 
   return (
     <header className="navbar">

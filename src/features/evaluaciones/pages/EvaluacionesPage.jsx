@@ -99,7 +99,8 @@ const EvaluacionesPage = () => {
     return finalizadas
   })()
 
-  const isEmpresa = user?.rol === ROLES.EMPRESA
+  // El supervisor evalúa al practicante en nombre de la empresa
+  const isEmpresa = user?.rol === ROLES.EMPRESA || user?.rol === ROLES.SUPERVISOR_EMPRESA
 
   return (
     <MainLayout title="Evaluaciones">

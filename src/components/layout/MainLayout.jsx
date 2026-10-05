@@ -3,9 +3,12 @@ import { useState, useEffect } from 'react'
 import Sidebar    from './Sidebar/Sidebar'
 import Navbar     from './Navbar/Navbar'
 import ChatWidget from '../chat/ChatWidget'
+import { useAuthContext } from '../../features/auth/AuthContext'
+import { ROLES } from '../../utils/constants'
 import './MainLayout.css'
 
 const MainLayout = ({ children, title }) => {
+  const { user } = useAuthContext()
   const [sidebarOpen,      setSidebarOpen]      = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
@@ -59,7 +62,8 @@ const MainLayout = ({ children, title }) => {
         </footer>
       </div>
 
-      <ChatWidget />
+      {/* EduBot solo está disponible para estudiantes (el backend lo restringe igual) */}
+      {user?.rol === ROLES.ESTUDIANTE && <ChatWidget />}
 
     </div>
   )

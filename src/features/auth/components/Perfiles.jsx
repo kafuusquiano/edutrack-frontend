@@ -363,6 +363,23 @@ export const PerfilEmpresaPage = () => (
   />
 )
 
+export const PerfilSupervisorPage = () => (
+  <PerfilBase
+    title="Mi Perfil"
+    avatarClass="perfil__avatar--empresa"
+    badgeClass="perfil__badge--empresa"
+    badgeLabel="Supervisor"
+    viewFields={(u) => [
+      { icon: Mail,      label: 'Correo', value: u?.email },
+      { icon: Briefcase, label: 'Rol',    value: 'Supervisor de prácticas' },
+    ]}
+    editFields={[
+      { icon: UserIcon, label: 'Nombre completo', name: 'nombre', disabled: false },
+      { icon: Mail,     label: 'Correo',           name: 'email',  disabled: true  },
+    ]}
+  />
+)
+
 export const PerfilCoordinadorPage = () => (
   <PerfilBase
     title="Mi Perfil"

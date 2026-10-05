@@ -8,7 +8,10 @@ import Table from '../../../components/common/Table/Table'
 import Modal from '../../../components/common/Modal/Modal'
 import Button from '../../../components/common/Button/Button'
 import EstadoSolicitud from '../../solicitudes/components/EstadoSolicitud'
-import { getMisSolicitudes, updateEstadoSolicitud } from '../../../api/solicitudApi'
+import { getMisSolicitudes, updateEstadoSolicitud, asignarSupervisor } from '../../../api/solicitudApi'
+import { getSupervisores } from '../../../api/empresaApi'
+import { useAuthContext } from '../../auth/AuthContext'
+import { ROLES } from '../../../utils/constants'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
 import { formatDate } from '../../../utils/formatDate'
@@ -65,6 +68,27 @@ const CeldaEstudiante = ({ row }) => {
 /* ── Página principal ── */
 const PracticantesPage = () => {
   const { success, error } = useNotification()
+  const { user } = useAuthContext()
+  // La empresa (administrador) asigna supervisores y puede rechazar; el supervisor solo ve sus asignadas
+  const esEmpresa = user?.rol === ROLES.EMPRESA
+  const { data: supervisores } = useFetch(
+    esEmpresa ? getSupervisores : () => Promise.resolve({ data: [] })
+  )
+  const supervisorOpts = [
+    { value: '', label: 'Sin supervisor asignado' },
+    ...(supervisores || []).filter(s => s.activo).map(s => ({ value: String(s.id), label: s.nombre })),
+  ]
+
+  const cambiarSupervisor = async (valor) => {
+    try {
+      const res = await asignarSupervisor(detalle.id, valor ? Number(valor) : null)
+      setDetalle(res.data.data)
+      success(valor ? 'Supervisor asignado' : 'Supervisor quitado')
+      refetch()
+    } catch (err) {
+      error(err.response?.data?.message || 'No se pudo asignar el supervisor')
+    }
+  }
 
   /* Estado de UI */
   const [detalle,       setDetalle]       = useState(null)
@@ -329,6 +353,7 @@ const cambiarEstado = async (id, estado) => {
                     label: 'Período',
                     val: `${formatDate(detalle.fechaInicio)} — ${formatDate(detalle.fechaFin)}`,
                   },
+                  ...(esEmpresa ? [] : [{ label: 'Supervisor', val: detalle.supervisor?.nombre || '—' }]),
                 ].map(f => (
                   <div key={f.label} className="detail-cell">
                     <p className="detail-cell__label">{f.label}</p>
@@ -336,6 +361,17 @@ const cambiarEstado = async (id, estado) => {
                   </div>
                 ))}
               </div>
+
+              {esEmpresa && ['APROBADA', 'EN_CURSO'].includes(detalle.estado) && (
+                <div className="detail-cell">
+                  <p className="detail-cell__label">Supervisor asignado</p>
+                  <FilterSelect
+                    value={detalle.supervisor ? String(detalle.supervisor.id) : ''}
+                    onChange={cambiarSupervisor}
+                    options={supervisorOpts}
+                  />
+                </div>
+              )}
 
               {detalle.estado === 'APROBADA' && (
                 <Button
@@ -347,7 +383,7 @@ const cambiarEstado = async (id, estado) => {
                   Iniciar práctica
                 </Button>
               )}
-              {detalle.estado === 'APROBADA' && (
+              {esEmpresa && detalle.estado === 'APROBADA' && (
                 <Button
                   variant="danger"
                   fullWidth
