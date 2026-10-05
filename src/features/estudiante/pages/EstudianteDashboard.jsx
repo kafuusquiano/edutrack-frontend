@@ -9,6 +9,7 @@ import MainLayout from '../../../components/layout/MainLayout'
 import { getMisSolicitudes } from '../../../api/solicitudApi'
 import { getTotalHoras } from '../../../api/horasApi'
 import useFetch from '../../../hooks/useFetch'
+import { useAuthContext } from '../../auth/AuthContext'
 import { formatDate } from '../../../utils/formatDate'
 import '../../../assets/styles/dashboard.css'
 import './EstudianteDashboard.css'
@@ -209,10 +210,11 @@ const BannerCarousel = () => {
 /* ─────────────────────────────────────────────────────────────
    TARJETA DE PRÁCTICA ACTIVA
    ───────────────────────────────────────────────────────────── */
-const HORAS_REQ = 480
-
 const PracticaActivaCard = ({ solicitud }) => {
   const { data: horasData, loading } = useFetch(() => getTotalHoras(solicitud.id))
+  const { user } = useAuthContext()
+  // Horas mínimas definidas por la institución del estudiante
+  const HORAS_REQ = user?.horasRequeridas ?? 480
 
   const total = horasData?.total ?? 0
   const pct       = Math.min(Math.round((total / HORAS_REQ) * 100), 100)

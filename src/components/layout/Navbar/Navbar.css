@@ -19,7 +19,7 @@
   z-index: 20;
   flex-shrink: 0;
   gap: var(--space-3);
-  .navbar__spacer { flex: 1; }
+  .navbar__spacer { flex: 1; min-width: 0; }
 }
 
 /* ── Botón hamburguesa — oculto en desktop, visible en mobile ── */
@@ -135,6 +135,16 @@
 }
 
 /* El nombre de usuario se oculta en mobile via media query */
+/* Nombre de la institución del usuario */
+.navbar__institucion {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .navbar__user-name {
   font-size: var(--text-sm);
   font-weight: 500;
@@ -270,6 +280,7 @@
 
   /* Solo mostrar el avatar, sin nombre ni chevron */
   .navbar__user-name { display: none; }
+  .navbar__institucion { display: none; }
   .navbar__chevron   { display: none; }
 
   /* Dropdown más ancho para no salirse de pantalla */

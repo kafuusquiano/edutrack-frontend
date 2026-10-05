@@ -179,7 +179,11 @@ const Navbar = ({ onMenuClick }) => {
         <Menu size={22} />
       </button>
 
-      <div className="navbar__spacer" />
+      <div className="navbar__spacer">
+        {user?.institucionNombre && (
+          <span className="navbar__institucion">{user.institucionNombre}</span>
+        )}
+      </div>
 
       <div className="navbar__actions">
 

@@ -1,7 +1,7 @@
 // src/features/auth/components/RegisterForm.jsx
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, Mail, Lock, User, Building2, ChevronDown } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock, User, Building2, ChevronDown, School } from 'lucide-react'
 import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../hooks/useAuth'
 import { useAuthContext } from '../AuthContext'
@@ -29,7 +29,7 @@ const RegisterForm = () => {
   const [googleError, setGoogleError] = useState('')
   const [form, setForm] = useState({
     nombre:'', email:'', password:'', rol:'',
-    carrera:'', ciclo:'', ruc:'', sector:'',
+    carrera:'', ciclo:'', ruc:'', sector:'', codigoInstitucion:'',
   })
 
   const onChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -42,7 +42,10 @@ const RegisterForm = () => {
   const handleGoogleSuccess = async (credentialResponse) => {
     setGoogleError('')
     try {
-      const res = await googleAuth({ token: credentialResponse.credential })
+      const res = await googleAuth({
+        token: credentialResponse.credential,
+        codigoInstitucion: form.codigoInstitucion.trim() || undefined,
+      })
       const { token, user } = res.data.data
       login(token, user)
       // Si es nuevo usuario de Google → rol ESTUDIANTE por defecto → su dashboard
@@ -198,6 +201,19 @@ const RegisterForm = () => {
                 {errors.sector && <span className="auth__input-error">{errors.sector}</span>}
               </div>
             </>)}
+
+            <div className="auth__field">
+              <label className="auth__label" htmlFor="reg-institucion">
+                Código de institución <span style={{ fontWeight: 400, opacity: 0.7 }}>(opcional)</span>
+              </label>
+              <div className="auth__input-wrap">
+                <span className="auth__input-icon"><School size={15} /></span>
+                <input id="reg-institucion" type="text" name="codigoInstitucion"
+                  value={form.codigoInstitucion} onChange={onChange}
+                  placeholder="Te lo entrega tu institución" maxLength={50} autoComplete="off"
+                  className="auth__input has-icon-left" />
+              </div>
+            </div>
 
             <button type="submit" disabled={loading} className="auth__submit">
               {loading ? 'Registrando...' : 'Crear cuenta'}

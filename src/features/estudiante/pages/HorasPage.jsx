@@ -8,6 +8,7 @@ import { getHorasBySolicitud, getTotalHoras, registrarHoras } from '../../../api
 import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch      from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
+import { useAuthContext } from '../../auth/AuthContext'
 import { formatDate } from '../../../utils/formatDate'
 import '../../../assets/styles/dashboard.css'
 import './HorasPage.css'
@@ -119,10 +120,11 @@ const Confetti = ({ active }) => {
 const celebrationKey = (solicitudId) => `hp_celebrated_${solicitudId}`
 
 /* ════════════════════════════════════════ */
-const HORAS_REQUERIDAS = 480
-
 const HorasPage = () => {
   const { success, error } = useNotification()
+  const { user } = useAuthContext()
+  // Horas mínimas definidas por la institución del estudiante
+  const HORAS_REQUERIDAS = user?.horasRequeridas ?? 480
   const [modalOpen,    setModalOpen]    = useState(false)
   const [loading,      setLoading]      = useState(false)
   const [celebrating,  setCelebrating]  = useState(false)
@@ -188,7 +190,7 @@ const HorasPage = () => {
       setCelebrating(true)
       setTimeout(() => setCelebrating(false), 5000)
     }
-  }, [total, totalData, solicitudActiva?.id])
+  }, [total, totalData, solicitudActiva?.id, HORAS_REQUERIDAS])
 
   const { data: registros, loading: loadR, refetch } = useFetch(
     () => solicitudActiva
