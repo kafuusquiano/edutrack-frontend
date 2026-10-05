@@ -24,6 +24,7 @@ import {
   PerfilEmpresaPage,
   PerfilCoordinadorPage,
   PerfilSupervisorPage,
+  PerfilAdminPage,
 } from '../features/auth/components/Perfiles'
 import ConfiguracionPage from '../features/auth/components/ConfiguracionPage'
 
@@ -41,6 +42,10 @@ import SupervisoresPage from '../features/empresa/pages/SupervisoresPage'
 import CoordinadorDashboard from '../features/coordinador/pages/CoordinadorDashboard'
 import ConveniosPage        from '../features/coordinador/pages/ConveniosPage'
 
+// Administrador de institución
+import AdminUsuariosPage    from '../features/admin/pages/AdminUsuariosPage'
+import AdminInstitucionPage from '../features/admin/pages/AdminInstitucionPage'
+
 // Compartidas
 import SolicitudesPage    from '../features/solicitudes/pages/SolicitudesPage'
 import EvaluacionesPage   from '../features/evaluaciones/pages/EvaluacionesPage'
@@ -49,6 +54,9 @@ import NotificacionesPage from '../features/notificaciones/pages/NotificacionesP
 
 // Asistente IA — solo ESTUDIANTE
 import AsistentePage from '../features/asistente/pages/AsistentePage'
+
+// Coordinador y administrador de institución comparten las pantallas de coordinación
+const COORDINACION = [ROLES.COORDINADOR, ROLES.ADMIN_INSTITUCION]
 
 const AppRouter = () => (
   <BrowserRouter>
@@ -97,13 +105,18 @@ const AppRouter = () => (
       <Route path="/supervisor/configuracion"  element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><ConfiguracionPage /></PrivateRoute>} />
 
       {/* ── COORDINADOR ── */}
-      <Route path="/coordinador/dashboard"      element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><CoordinadorDashboard /></PrivateRoute>} />
-      <Route path="/coordinador/perfil"         element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><PerfilCoordinadorPage /></PrivateRoute>} />
-      <Route path="/coordinador/solicitudes"    element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><SolicitudesPage /></PrivateRoute>} />
-      <Route path="/coordinador/convenios"      element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><ConveniosPage /></PrivateRoute>} />
-      <Route path="/coordinador/reportes"       element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><ReportesPage /></PrivateRoute>} />
-      <Route path="/coordinador/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><NotificacionesPage /></PrivateRoute>} />
-      <Route path="/coordinador/configuracion"  element={<PrivateRoute rolesPermitidos={[ROLES.COORDINADOR]}><ConfiguracionPage /></PrivateRoute>} />
+      <Route path="/coordinador/dashboard"      element={<PrivateRoute rolesPermitidos={COORDINACION}><CoordinadorDashboard /></PrivateRoute>} />
+      <Route path="/coordinador/perfil"         element={<PrivateRoute rolesPermitidos={COORDINACION}><PerfilCoordinadorPage /></PrivateRoute>} />
+      <Route path="/coordinador/solicitudes"    element={<PrivateRoute rolesPermitidos={COORDINACION}><SolicitudesPage /></PrivateRoute>} />
+      <Route path="/coordinador/convenios"      element={<PrivateRoute rolesPermitidos={COORDINACION}><ConveniosPage /></PrivateRoute>} />
+      <Route path="/coordinador/reportes"       element={<PrivateRoute rolesPermitidos={COORDINACION}><ReportesPage /></PrivateRoute>} />
+      <Route path="/coordinador/notificaciones" element={<PrivateRoute rolesPermitidos={COORDINACION}><NotificacionesPage /></PrivateRoute>} />
+      <Route path="/coordinador/configuracion"  element={<PrivateRoute rolesPermitidos={COORDINACION}><ConfiguracionPage /></PrivateRoute>} />
+
+      {/* ── ADMINISTRADOR DE INSTITUCIÓN ── */}
+      <Route path="/admin/usuarios"    element={<PrivateRoute rolesPermitidos={[ROLES.ADMIN_INSTITUCION]}><AdminUsuariosPage /></PrivateRoute>} />
+      <Route path="/admin/institucion" element={<PrivateRoute rolesPermitidos={[ROLES.ADMIN_INSTITUCION]}><AdminInstitucionPage /></PrivateRoute>} />
+      <Route path="/admin/perfil"      element={<PrivateRoute rolesPermitidos={[ROLES.ADMIN_INSTITUCION]}><PerfilAdminPage /></PrivateRoute>} />
 
       {/* Cualquier ruta desconocida → Landing */}
       <Route path="*" element={<Navigate to="/" replace />} />

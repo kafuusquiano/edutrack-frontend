@@ -173,6 +173,9 @@ const SolicitudesPage = () => {
     setBusqueda('')
   }
 
+  // Coordinador y administrador de institución aprueban, rechazan y cancelan
+  const esCoordinacion = user?.rol === ROLES.COORDINADOR || user?.rol === ROLES.ADMIN_INSTITUCION
+
   // Acciones irreversibles: pedir confirmación antes de cambiar el estado
   const confirmarYCambiar = (id, estado, mensaje) => {
     if (window.confirm(mensaje)) cambiarEstado(id, estado)
@@ -401,7 +404,7 @@ const SolicitudesPage = () => {
               </div>
 
               {/* Acciones coordinador */}
-              {user?.rol === ROLES.COORDINADOR && detalle.estado === 'PENDIENTE' && (
+              {esCoordinacion && detalle.estado === 'PENDIENTE' && (
                 <div className="solicitud-detalle__actions">
                   <button
                     className="sp-action-btn sp-action-btn--approve"
@@ -418,7 +421,7 @@ const SolicitudesPage = () => {
                 </div>
               )}
 
-              {user?.rol === ROLES.COORDINADOR && (detalle.estado === 'APROBADA' || detalle.estado === 'EN_CURSO') && (
+              {esCoordinacion && (detalle.estado === 'APROBADA' || detalle.estado === 'EN_CURSO') && (
                 <div className="solicitud-detalle__actions">
                   <button
                     className="sp-action-btn sp-action-btn--reject"

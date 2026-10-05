@@ -26,6 +26,13 @@ export const RUTAS_POR_ROL = {
     notificaciones: '/coordinador/notificaciones',
     configuracion:  '/coordinador/configuracion',
   },
+  // El administrador usa las pantallas de coordinación + Usuarios e Institución
+  [ROLES.ADMIN_INSTITUCION]: {
+    inicio:         '/coordinador/dashboard',
+    perfil:         '/admin/perfil',
+    notificaciones: '/coordinador/notificaciones',
+    configuracion:  '/coordinador/configuracion',
+  },
 }
 
 /** Ruta de inicio tras iniciar sesión; '/' si el rol no tiene rutas (no debería ocurrir). */

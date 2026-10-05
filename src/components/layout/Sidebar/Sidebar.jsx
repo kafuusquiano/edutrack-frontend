@@ -5,7 +5,7 @@ import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
 import {
   LayoutDashboard, FileText, Clock, FolderOpen,
-  Star, Bell, Users, Handshake, BarChart2, UserCog
+  Star, Bell, Users, Handshake, BarChart2, UserCog, Building
 } from 'lucide-react'
 import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
 import './Sidebar.css'
@@ -41,6 +41,15 @@ const MENU = {
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
     // EduBot IA no disponible para Coordinador
   ],
+  [ROLES.ADMIN_INSTITUCION]: [
+    { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
+    { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
+    { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
+    { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
+    { to: '/admin/usuarios',             label: 'Usuarios',       Icon: UserCog         },
+    { to: '/admin/institucion',          label: 'Institución',    Icon: Building        },
+    { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
+  ],
 }
 
 const ROL_LABEL = {
@@ -48,6 +57,7 @@ const ROL_LABEL = {
   [ROLES.EMPRESA]:     'Empresa',
   [ROLES.COORDINADOR]: 'Coordinador',
   [ROLES.SUPERVISOR_EMPRESA]: 'Supervisor',
+  [ROLES.ADMIN_INSTITUCION]:  'Administrador',
 }
 
 const PERFIL_ROUTE = Object.fromEntries(
