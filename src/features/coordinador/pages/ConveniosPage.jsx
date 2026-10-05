@@ -96,7 +96,7 @@ const ConveniosPage = () => {
     setLoading(true)
     try {
       await createConvenio({
-        empresa:     { id: Number(form.empresaId) },
+        empresaId:   Number(form.empresaId),
         descripcion: form.descripcion,
         fechaInicio: form.fechaInicio,
         fechaFin:    form.fechaFin,
