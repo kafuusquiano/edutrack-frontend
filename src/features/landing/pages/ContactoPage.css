@@ -175,3 +175,26 @@
   }
   .contacto-submit { width: 100%; justify-content: center; }
 }
+
+/* ── Consentimiento de privacidad ── */
+.contacto-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--ln-text);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.contacto-check input { margin-top: 3px; cursor: pointer; }
+.contacto-check a { color: var(--ln-accent); text-decoration: underline; }
+.contacto-check span[aria-hidden="true"] { color: var(--ln-accent); }
+
+/* ── Campo trampa (honeypot): fuera de la vista pero no display:none, que algunos bots detectan ── */
+.contacto-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

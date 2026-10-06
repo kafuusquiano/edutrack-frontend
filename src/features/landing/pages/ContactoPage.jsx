@@ -1,12 +1,14 @@
 // src/features/landing/pages/ContactoPage.jsx
-// El formulario valida campos y muestra estados correctos.
-// NO finge envío si no hay endpoint. Muestra un aviso honesto.
+// Formulario de contacto público: guarda el mensaje en el backend y avisa al buzón de la plataforma.
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { enviarMensajeContacto } from '../../../api/contactoApi'
 import { LandingNavbar, LandingFooter } from '../LandingPage'
 import '../landing-tokens.css'
 import './ContactoPage.css'
 
-const INITIAL = { nombre: '', email: '', asunto: '', mensaje: '' }
+// website: campo trampa (honeypot), invisible para personas; los bots suelen rellenarlo
+const INITIAL = { nombre: '', email: '', asunto: '', mensaje: '', aceptaPrivacidad: false, website: '' }
 const ASUNTOS = [
   'Consulta general',
   'Soporte técnico',
@@ -25,6 +27,8 @@ const validate = (form) => {
   if (!form.asunto)                              errors.asunto  = 'Selecciona un asunto.'
   if (!form.mensaje.trim())                      errors.mensaje = 'El mensaje es requerido.'
   else if (form.mensaje.trim().length < 20)      errors.mensaje = 'El mensaje debe tener al menos 20 caracteres.'
+  else if (form.mensaje.trim().length > 2000)    errors.mensaje = 'El mensaje no puede superar 2000 caracteres.'
+  if (!form.aceptaPrivacidad)                    errors.aceptaPrivacidad = 'Debes aceptar la política de privacidad.'
   return errors
 }
 
@@ -32,9 +36,11 @@ const ContactoPage = () => {
   const [form,    setForm]    = useState(INITIAL)
   const [errors,  setErrors]  = useState({})
   const [status,  setStatus]  = useState('idle') // idle | submitting | success | error
+  const [errorMsg, setErrorMsg] = useState('')
 
   const handleChange = (e) => {
-    const { name, value } = e.target
+    const { name, type, checked } = e.target
+    const value = type === 'checkbox' ? checked : e.target.value
     setForm(f => ({ ...f, [name]: value }))
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: undefined }))
   }
@@ -45,23 +51,15 @@ const ContactoPage = () => {
     if (Object.keys(v).length) { setErrors(v); return }
 
     setStatus('submitting')
-
-    /*
-      NOTA TÉCNICA:
-      No existe un endpoint /contacto en axiosInstance.
-      Si el equipo lo implementa, aquí va la llamada:
-        await axiosInstance.post('/contacto', form)
-      Por ahora se simula el estado para no generar una confirmación falsa
-      al usuario. Reemplazar este timeout con la llamada real al backend.
-    */
+    setErrorMsg('')
     try {
-      // TODO: conectar a endpoint real cuando esté disponible
-      await new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Sin endpoint')), 100)
-      )
+      await enviarMensajeContacto(form)
       setStatus('success')
       setForm(INITIAL)
-    } catch {
+    } catch (err) {
+      // 429: demasiados mensajes; 400: validación del servidor; sin respuesta: servicio caído
+      setErrorMsg(err.response?.data?.message
+        || 'No pudimos enviar tu mensaje en este momento. Inténtalo nuevamente más tarde.')
       setStatus('error')
     }
   }
@@ -88,9 +86,7 @@ const ContactoPage = () => {
         {status === 'error' && (
           <div className="contacto-feedback contacto-feedback--error" role="alert">
             <span className="contacto-feedback__icon" aria-hidden="true">!</span>
-            El servicio de contacto no está disponible en este momento.
-            Intenta nuevamente más tarde o escríbenos directamente a{' '}
-            <strong>[CORREO DE CONTACTO]</strong>.
+            {errorMsg}
           </div>
         )}
 
@@ -189,6 +185,36 @@ const ContactoPage = () => {
               />
               {errors.mensaje && (
                 <p id="err-mensaje" className="contacto-error" role="alert">{errors.mensaje}</p>
+              )}
+            </div>
+
+            {/* Campo trampa: fuera de la vista, sin foco y sin autocompletar */}
+            <div className="contacto-hp" aria-hidden="true">
+              <label htmlFor="website">No completes este campo</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off"
+                value={form.website} onChange={handleChange} />
+            </div>
+
+            {/* Consentimiento (Ley 29733) */}
+            <div className="contacto-field">
+              <label className="contacto-check" htmlFor="aceptaPrivacidad">
+                <input
+                  id="aceptaPrivacidad"
+                  name="aceptaPrivacidad"
+                  type="checkbox"
+                  checked={form.aceptaPrivacidad}
+                  onChange={handleChange}
+                  aria-describedby={errors.aceptaPrivacidad ? 'err-privacidad' : undefined}
+                  aria-invalid={!!errors.aceptaPrivacidad}
+                  disabled={status === 'submitting'}
+                />
+                <span>
+                  Acepto la <Link to="/privacidad" target="_blank">política de privacidad</Link> y
+                  que EduTrack use estos datos para responder mi consulta. <span aria-hidden="true">*</span>
+                </span>
+              </label>
+              {errors.aceptaPrivacidad && (
+                <p id="err-privacidad" className="contacto-error" role="alert">{errors.aceptaPrivacidad}</p>
               )}
             </div>
 
