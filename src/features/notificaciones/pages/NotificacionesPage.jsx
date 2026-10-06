@@ -1,5 +1,6 @@
 // src/features/notificaciones/pages/NotificacionesPage.jsx
 import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import MainLayout from '../../../components/layout/MainLayout'
 import {
   getMisNotificaciones,
@@ -8,6 +9,9 @@ import {
 } from '../../../api/notificacionApi'
 import useFetch from '../../../hooks/useFetch'
 import { formatDateTime } from '../../../utils/formatDate'
+import { useAuthContext } from '../../auth/AuthContext'
+import { useEventosTiempoReal, useTiempoReal } from '../../../context/TiempoRealContext'
+import { rutaDeEnlace } from '../../../utils/rutasPorRol'
 import './NotificacionesPage.css'
 
 /* ── Íconos SVG ── */
@@ -72,7 +76,7 @@ const NotifSkeleton = () => (
 )
 
 /* ── Tarjeta individual ── */
-const NotifCard = ({ n, onLeer }) => {
+const NotifCard = ({ n, onLeer, ruta }) => {
   const cfg = TIPO_CONFIG[n.tipo] || TIPO_CONFIG.INFO
   return (
     <div className={`np-card ${!n.leida ? 'np-card--nueva' : ''}`}>
@@ -92,11 +96,18 @@ const NotifCard = ({ n, onLeer }) => {
         <p className="np-card__mensaje">{n.mensaje}</p>
         <div className="np-card__footer">
           <span className="np-card__fecha">{formatDateTime(n.creadoEn)}</span>
-          {!n.leida && (
-            <button className="np-btn-leer" onClick={() => onLeer(n.id)}>
-              <IconCheck /> Marcar leída
-            </button>
-          )}
+          <div className="np-card__acciones">
+            {ruta && (
+              <Link className="np-btn-abrir" to={ruta} onClick={() => !n.leida && onLeer(n.id)}>
+                Abrir
+              </Link>
+            )}
+            {!n.leida && (
+              <button className="np-btn-leer" onClick={() => onLeer(n.id)}>
+                <IconCheck /> Marcar leída
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -112,18 +123,23 @@ const TABS = [
 
 const NotificacionesPage = () => {
   const { data: notificaciones, loading, refetch } = useFetch(getMisNotificaciones)
+  const { user } = useAuthContext()
+  const { refrescarContadores } = useTiempoReal()
+  useEventosTiempoReal(['NOTIFICACION'], refetch)
   const [tab, setTab]         = useState('todas')
   const [loadingAll, setLoadingAll] = useState(false)
 
   const handleLeer = async (id) => {
     await marcarLeida(id)
     refetch()
+    refrescarContadores()
   }
 
   const handleLeerTodas = async () => {
     setLoadingAll(true)
     await marcarTodasLeidas()
     refetch()
+    refrescarContadores()
     setLoadingAll(false)
   }
 
@@ -199,7 +215,7 @@ const NotificacionesPage = () => {
         ) : (
           <div className="np-lista">
             {lista.map(n => (
-              <NotifCard key={n.id} n={n} onLeer={handleLeer} />
+              <NotifCard key={n.id} n={n} onLeer={handleLeer} ruta={rutaDeEnlace(user?.rol, n.enlace)} />
             ))}
           </div>
         )}

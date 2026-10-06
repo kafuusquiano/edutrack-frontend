@@ -274,3 +274,12 @@
   .np-tabs    { overflow-x: auto; }
   .np-card    { padding: .875rem 1rem; }
 }
+/* ── Abrir el aviso o chat de la notificación ── */
+.np-card__acciones { display: flex; align-items: center; gap: .5rem; }
+.np-btn-abrir {
+  display: inline-flex; align-items: center;
+  padding: .3rem .75rem; border-radius: var(--radius);
+  background: var(--color-primary); color: #fff;
+  font-size: .75rem; font-weight: 600; text-decoration: none;
+}
+.np-btn-abrir:hover { background: var(--color-primary-h); }

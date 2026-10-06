@@ -1,0 +1,116 @@
+/* =============================================
+   Piezas compartidas de avisos y mensajes
+   ============================================= */
+
+/* ── Avatar ── */
+.com-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-lt);
+  color: var(--color-primary);
+  font-weight: 700;
+  overflow: hidden;
+}
+.com-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Adjuntos ── */
+.adj-lista { display: flex; flex-direction: column; gap: .4rem; margin-top: .5rem; }
+.adj-imagenes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.adj-miniatura {
+  width: 112px;
+  height: 84px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-bg);
+  cursor: zoom-in;
+}
+.adj-lista--compacta .adj-miniatura { width: 96px; height: 72px; }
+.adj-miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.adj-miniatura__carga {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; color: var(--color-text-muted);
+}
+.adj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-width: 100%;
+  align-self: flex-start;
+  padding: .4rem .65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.adj-chip:hover { border-color: var(--color-primary); background: var(--color-primary-lt); }
+.adj-chip svg { color: var(--color-primary); flex-shrink: 0; }
+.adj-chip__nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adj-chip__peso { color: var(--color-text-muted); font-size: .75rem; white-space: nowrap; }
+
+/* ── Selector de archivos ── */
+.sel-archivos { display: flex; flex-direction: column; gap: .5rem; }
+.sel-archivos__zona {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text-soft);
+  font: inherit;
+  font-size: .8125rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.sel-archivos__zona span { display: flex; flex-direction: column; gap: .1rem; }
+.sel-archivos__zona strong { color: var(--color-primary); font-weight: 600; }
+.sel-archivos__zona small { color: var(--color-text-muted); font-size: .75rem; }
+.sel-archivos__zona:hover:not(:disabled),
+.sel-archivos__zona--activa { border-color: var(--color-primary); background: var(--color-primary-lt); }
+.sel-archivos__zona:disabled { opacity: .55; cursor: not-allowed; }
+.sel-archivos__errores {
+  margin: 0; padding: .5rem .75rem; list-style: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-lt); color: var(--color-danger); font-size: .78rem;
+}
+.sel-archivos__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+.sel-archivos__item {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .35rem .5rem .35rem .75rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-size: .8125rem; background: var(--color-surface);
+}
+.sel-archivos__nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-archivos__peso { color: var(--color-text-muted); font-size: .75rem; }
+.sel-archivos__quitar {
+  display: inline-flex; padding: .25rem; border: none; border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-text-soft); cursor: pointer;
+}
+.sel-archivos__quitar:hover { background: var(--color-danger-lt); color: var(--color-danger); }
+
+/* ── Insignia de contador (menú lateral) ── */
+.com-insignia {
+  margin-left: auto;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 .35rem;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: #fff;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}

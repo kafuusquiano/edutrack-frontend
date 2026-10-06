@@ -7,24 +7,32 @@ export const RUTAS_POR_ROL = {
     perfil:         '/estudiante/perfil',
     notificaciones: '/estudiante/notificaciones',
     configuracion:  '/estudiante/configuracion',
+    avisos:         '/estudiante/avisos',
+    mensajes:       '/estudiante/mensajes',
   },
   [ROLES.EMPRESA]: {
     inicio:         '/empresa/dashboard',
     perfil:         '/empresa/perfil',
     notificaciones: '/empresa/notificaciones',
     configuracion:  '/empresa/configuracion',
+    avisos:         '/empresa/avisos',
+    mensajes:       '/empresa/mensajes',
   },
   [ROLES.SUPERVISOR_EMPRESA]: {
     inicio:         '/supervisor/practicantes',
     perfil:         '/supervisor/perfil',
     notificaciones: '/supervisor/notificaciones',
     configuracion:  '/supervisor/configuracion',
+    avisos:         '/supervisor/avisos',
+    mensajes:       '/supervisor/mensajes',
   },
   [ROLES.COORDINADOR]: {
     inicio:         '/coordinador/dashboard',
     perfil:         '/coordinador/perfil',
     notificaciones: '/coordinador/notificaciones',
     configuracion:  '/coordinador/configuracion',
+    avisos:         '/coordinador/avisos',
+    mensajes:       '/coordinador/mensajes',
   },
   // El administrador usa las pantallas de coordinación + Usuarios e Institución
   [ROLES.ADMIN_INSTITUCION]: {
@@ -32,8 +40,22 @@ export const RUTAS_POR_ROL = {
     perfil:         '/admin/perfil',
     notificaciones: '/coordinador/notificaciones',
     configuracion:  '/coordinador/configuracion',
+    avisos:         '/coordinador/avisos',
+    mensajes:       '/coordinador/mensajes',
   },
 }
 
 /** Ruta de inicio tras iniciar sesión; '/' si el rol no tiene rutas (no debería ocurrir). */
 export const rutaInicio = (rol) => RUTAS_POR_ROL[rol]?.inicio || '/'
+
+
+/**
+ * Ruta de una notificación: el backend guarda un enlace por sección ("avisos?aviso=3",
+ * "mensajes?solicitud=2&canal=EMPRESA") y aquí se antepone la ruta del rol de quien la abre.
+ */
+export const rutaDeEnlace = (rol, enlace) => {
+  if (!enlace) return null
+  const [seccion, consulta] = enlace.split('?')
+  const base = RUTAS_POR_ROL[rol]?.[seccion]
+  return base ? (consulta ? `${base}?${consulta}` : base) : null
+}

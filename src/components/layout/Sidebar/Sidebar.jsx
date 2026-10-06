@@ -5,9 +5,11 @@ import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
 import {
   LayoutDashboard, FileText, Clock, FolderOpen,
-  Star, Bell, Users, Handshake, BarChart2, UserCog, Building, Sparkles
+  Star, Bell, Users, Handshake, BarChart2, UserCog, Building, Sparkles, Megaphone, MessagesSquare
 } from 'lucide-react'
+import { useTiempoReal } from '../../../context/TiempoRealContext'
 import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
+import '../../../features/comunicacion/components/comunicacion.css'
 import './Sidebar.css'
 
 const MENU = {
@@ -17,6 +19,8 @@ const MENU = {
     { to: '/estudiante/horas',          label: 'Mis Horas',      Icon: Clock           },
     { to: '/estudiante/documentos',     label: 'Documentos',     Icon: FolderOpen      },
     { to: '/estudiante/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/estudiante/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
+    { to: '/estudiante/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/estudiante/notificaciones', label: 'Notificaciones', Icon: Bell            },
     { to: '/estudiante/asistente',      label: 'EduBot IA',      Icon: Bot             },
   ],
@@ -26,12 +30,16 @@ const MENU = {
     { to: '/empresa/supervisores',      label: 'Supervisores',   Icon: UserCog         },
     { to: '/empresa/talento',           label: 'Talento',        Icon: Sparkles        },
     { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
+    { to: '/empresa/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
+    { to: '/empresa/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell            },
     // EduBot IA no disponible para Empresa
   ],
   [ROLES.SUPERVISOR_EMPRESA]: [
     { to: '/supervisor/practicantes',   label: 'Mis practicantes', Icon: Users         },
     { to: '/supervisor/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/supervisor/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
+    { to: '/supervisor/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/supervisor/notificaciones', label: 'Notificaciones', Icon: Bell            },
   ],
   [ROLES.COORDINADOR]: [
@@ -39,6 +47,8 @@ const MENU = {
     { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
     { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
+    { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
+    { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
     // EduBot IA no disponible para Coordinador
   ],
@@ -49,6 +59,8 @@ const MENU = {
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
     { to: '/admin/usuarios',             label: 'Usuarios',       Icon: UserCog         },
     { to: '/admin/institucion',          label: 'Institución',    Icon: Building        },
+    { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
+    { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
   ],
 }
@@ -67,6 +79,7 @@ const PERFIL_ROUTE = Object.fromEntries(
 
 const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) => {
   const { user } = useAuthContext()
+  const { contadores } = useTiempoReal()
   const items    = MENU[user?.rol] || []
 
   const initials = user?.nombre
@@ -123,7 +136,7 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) =
       </NavLink>
 
       <nav className="sidebar__nav">
-        {items.map(({ to, label, Icon }) => (
+        {items.map(({ to, label, Icon, contador }) => (
           <NavLink
             key={to}
             to={to}
@@ -135,6 +148,11 @@ const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) =
           >
             <Icon size={15} />
             <span>{label}</span>
+            {contador && contadores[contador] > 0 && (
+              <span className="com-insignia" aria-label={`${contadores[contador]} sin leer`}>
+                {contadores[contador] > 99 ? '99+' : contadores[contador]}
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>

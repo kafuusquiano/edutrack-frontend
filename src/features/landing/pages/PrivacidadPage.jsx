@@ -24,6 +24,8 @@ const sections = [
       El responsable del tratamiento de los datos personales recabados a través de EduTrack es
       [RAZÓN SOCIAL], identificada con RUC N.° [RUC], con domicilio en [DOMICILIO], Lima, Perú.
       Para consultas relacionadas con el tratamiento de sus datos, puede escribir a [CORREO LEGAL].
+      Cuando EduTrack se presta a una institución educativa, esa institución decide sobre los datos
+      de sus estudiantes y EduTrack los trata por su encargo.
     `,
   },
   {
@@ -33,10 +35,14 @@ const sections = [
       Recopilamos únicamente la información necesaria para prestar el servicio:
     `,
     list: [
-      'Datos de identificación: nombre completo y correo electrónico.',
+      'Datos de identificación: nombre completo, correo electrónico y, si la sube, foto de perfil.',
       'Datos académicos: institución, carrera y ciclo (solo estudiantes).',
-      'Datos organizacionales: nombre de empresa y área de contacto (solo empresas).',
-      'Datos de uso: solicitudes enviadas, horas registradas, documentos subidos y registros de actividad en la plataforma.',
+      'Datos organizacionales: nombre de la empresa, RUC, sector y datos de contacto (solo empresas).',
+      'Currículum (CV): el archivo que el estudiante decide subir. Solo las empresas de su institución pueden verlo, y únicamente si el estudiante lo autoriza o si postuló a esa empresa.',
+      'Datos de la práctica: solicitudes, horas registradas, evaluaciones y documentos (carta de presentación, convenio, informe final).',
+      'Comunicaciones: avisos recibidos, mensajes del chat de cada práctica y los archivos adjuntos a ellos.',
+      'Formulario de contacto: nombre, correo, asunto y mensaje de quien nos escribe.',
+      'Datos técnicos y de seguridad: registros de actividad, dirección IP y fecha de los accesos, usados para proteger las cuentas.',
     ],
   },
   {
@@ -45,61 +51,91 @@ const sections = [
     content: 'Sus datos se utilizan exclusivamente para:',
     list: [
       'Gestionar el proceso de prácticas preprofesionales entre estudiantes, empresas y coordinadores.',
-      'Enviar notificaciones sobre el estado de solicitudes y vencimientos de convenios.',
+      'Permitir la comunicación entre el estudiante, su coordinación y su empresa (avisos y chat de la práctica).',
+      'Enviar notificaciones y correos sobre solicitudes, documentos pedidos, mensajes sin leer y vencimientos de convenios.',
       'Generar reportes de seguimiento para coordinadores académicos.',
-      'Mantener la seguridad e integridad de la plataforma.',
+      'Responder las consultas enviadas por el formulario de contacto.',
+      'Mantener la seguridad de la plataforma: limitar intentos de acceso y detectar usos indebidos.',
     ],
   },
   {
     id: 'comparticion',
-    title: '4. Compartición de datos',
+    title: '4. Quién puede ver sus datos',
     content: `
       EduTrack no vende ni cede datos personales a terceros con fines comerciales ni publicitarios.
-      Los datos son compartidos entre los actores del mismo proceso de práctica (estudiante, empresa
-      y coordinador) en la medida estrictamente necesaria para ejecutar dicho proceso.
-      No se realizan transferencias internacionales de datos.
+      Cada institución solo ve los datos de sus propios usuarios. Dentro de una práctica, los datos se
+      comparten solo con quienes participan en ella y en la medida necesaria:
     `,
+    list: [
+      'El chat de cada práctica tiene dos conversaciones separadas: la del estudiante con su coordinación y la del estudiante con su empresa y su supervisor. La empresa no puede leer la conversación con la coordinación.',
+      'Los avisos y sus archivos solo los ven quien los envió y los estudiantes que los recibieron.',
+      'Los documentos y archivos adjuntos se guardan de forma privada: no tienen enlaces públicos y solo se pueden abrir con una sesión autorizada.',
+    ],
+  },
+  {
+    id: 'proveedores',
+    title: '5. Proveedores que tratan datos por encargo',
+    content: `
+      Para funcionar, EduTrack se apoya en proveedores que tratan datos en nuestro nombre y con
+      medidas de seguridad propias. Algunos están fuera del Perú, por lo que existe transferencia
+      internacional de datos, realizada solo para prestar el servicio:
+    `,
+    list: [
+      'Alojamiento de la aplicación y la base de datos: Railway y Vercel (Estados Unidos).',
+      'Almacenamiento privado de archivos (CV, documentos, adjuntos): Cloudinary (Estados Unidos).',
+      'Inicio de sesión con Google y envío de correos: Google (Estados Unidos).',
+      'Asistente de inteligencia artificial EduBot (solo estudiantes, si lo usan): Google Gemini (Estados Unidos). Recibe las preguntas que el estudiante le escribe.',
+    ],
   },
   {
     id: 'conservacion',
-    title: '5. Plazo de conservación',
+    title: '6. Plazo de conservación',
     content: `
       Los datos se conservan mientras el usuario mantenga una cuenta activa en EduTrack y,
       una vez desactivada la cuenta, durante el plazo que exija la normativa aplicable o
-      que sea razonable para atender reclamaciones. Transcurrido ese plazo, los datos
-      son eliminados o anonimizados.
+      que sea razonable para atender reclamaciones. Además, EduTrack elimina de forma automática:
     `,
+    list: [
+      'Las conversaciones de una práctica, con sus archivos, un año después de su último mensaje si la práctica ya terminó.',
+      'Los avisos y sus archivos, un año después de enviados.',
+      'Las notificaciones ya leídas, seis meses después.',
+      'Las cuentas registradas que nunca verificaron su correo, a los siete días.',
+    ],
+    note: 'Transcurridos los plazos, los datos se eliminan o anonimizan, incluidos los archivos guardados en el almacenamiento.',
   },
   {
     id: 'seguridad',
-    title: '6. Seguridad de la información',
+    title: '7. Seguridad de la información',
     content: `
       EduTrack aplica medidas técnicas y organizativas proporcionales al nivel de riesgo:
     `,
     list: [
-      'Cifrado de contraseñas mediante algoritmos de hash seguros.',
+      'Contraseñas cifradas mediante algoritmos de hash seguros y requisitos de contraseña robusta.',
       'Autenticación en dos pasos disponible para todos los usuarios.',
+      'Límite de intentos de inicio de sesión y de códigos de verificación para impedir ataques de fuerza bruta.',
+      'Cierre de todas las sesiones abiertas al cambiar o recuperar la contraseña.',
       'Transmisión de datos cifrada mediante HTTPS.',
-      'Acceso a datos restringido por rol dentro del sistema.',
+      'Acceso a datos restringido por rol y por institución dentro del sistema.',
+      'Archivos privados verificados por su contenido real (no solo por su extensión).',
     ],
   },
   {
     id: 'derechos',
-    title: '7. Derechos del titular de datos',
+    title: '8. Derechos del titular de datos',
     content: `
-      De conformidad con la normativa peruana aplicable, usted tiene derecho a acceder,
-      rectificar, cancelar u oponerse al tratamiento de sus datos personales.
+      De conformidad con la Ley N.° 29733, Ley de Protección de Datos Personales, usted tiene derecho
+      a acceder, rectificar, cancelar u oponerse al tratamiento de sus datos personales.
       Para ejercer cualquiera de estos derechos, puede:
     `,
     list: [
       'Escribir al correo [CORREO LEGAL] indicando el derecho que desea ejercer.',
       'Usar el formulario disponible en la página de contacto de EduTrack.',
     ],
-    note: 'EduTrack dará respuesta dentro del plazo establecido por la normativa aplicable.',
+    note: 'EduTrack dará respuesta dentro del plazo establecido por la normativa aplicable. Si no está conforme con la respuesta, puede acudir a la Autoridad Nacional de Protección de Datos Personales.',
   },
   {
     id: 'cookies',
-    title: '8. Cookies y almacenamiento local',
+    title: '9. Cookies y almacenamiento local',
     content: `
       EduTrack utiliza almacenamiento local (localStorage) para mantener la sesión activa
       del usuario autenticado. No se utilizan cookies de seguimiento publicitario ni
@@ -114,7 +150,7 @@ const sections = [
   },
   {
     id: 'modificaciones',
-    title: '9. Modificaciones a esta política',
+    title: '10. Modificaciones a esta política',
     content: `
       EduTrack puede actualizar esta Política de Privacidad para reflejar cambios en el
       servicio o en la normativa aplicable. Las modificaciones relevantes serán comunicadas
@@ -124,7 +160,7 @@ const sections = [
   },
   {
     id: 'contacto',
-    title: '10. Contacto',
+    title: '11. Contacto',
     content: `
       Para cualquier consulta relacionada con el tratamiento de sus datos personales:
     `,

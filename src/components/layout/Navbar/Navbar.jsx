@@ -1,12 +1,12 @@
 // src/components/layout/Navbar/Navbar.jsx
 import { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, LogOut, User, Settings, Menu } from 'lucide-react'
 import { useAuthContext } from '../../../features/auth/AuthContext'
-import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
+import { RUTAS_POR_ROL, rutaDeEnlace } from '../../../utils/rutasPorRol'
+import { useEventosTiempoReal, useTiempoReal } from '../../../context/TiempoRealContext'
 import { useAuth } from '../../../features/auth/hooks/useAuth'
 import {
-  contarNoLeidas,
   getMisNotificaciones,
   marcarLeida,
 } from '../../../api/notificacionApi'
@@ -53,9 +53,11 @@ const TIPO_ICON = {
 }
 
 /* ── Dropdown de notificaciones ── */
-const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
+const NotifDropdown = ({ notifRoute, onClose, refetchCount, rol }) => {
+  const navigate = useNavigate()
   const { data, refetch } = useFetch(getMisNotificaciones)
   const preview = (data || []).filter(n => !n.leida).slice(0, 4)
+  useEventosTiempoReal(['NOTIFICACION'], refetch)
 
   const handleLeer = async (e, id) => {
     e.preventDefault()
@@ -65,11 +67,13 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
     refetchCount()
   }
 
-  const handleClickNotif = async (id) => {
-    await marcarLeida(id)
-    refetch()
-    refetchCount()
+  // Lleva al aviso o chat de la notificación (o a la lista si no tiene enlace)
+  const handleClickNotif = async (e, n) => {
+    e.preventDefault()
     onClose()
+    navigate(rutaDeEnlace(rol, n.enlace) || notifRoute)
+    await marcarLeida(n.id)
+    refetchCount()
   }
 
   return (
@@ -95,7 +99,7 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount }) => {
                 key={n.id}
                 to={notifRoute}
                 className="navbar__notif-item"
-                onClick={() => handleClickNotif(n.id)}
+                onClick={(e) => handleClickNotif(e, n)}
               >
                 <span className={`navbar__notif-item-icon navbar__notif-item-icon--${cfg.cls}`}>
                   <cfg.Icon />
@@ -133,8 +137,9 @@ const Navbar = ({ onMenuClick }) => {
   const menuRef  = useRef(null)
   const notifRef = useRef(null)
 
-  const { data: noLeidas, refetch: refetchCount } = useFetch(contarNoLeidas)
-  const count = noLeidas || 0
+  // El contador lo mantiene al día el WebSocket (TiempoRealContext)
+  const { contadores, refrescarContadores: refetchCount } = useTiempoReal()
+  const count = contadores.notificaciones
 
   const initials = user?.nombre
     ? user.nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
@@ -193,6 +198,7 @@ const Navbar = ({ onMenuClick }) => {
               notifRoute={notifRoute}
               onClose={() => setNotifOpen(false)}
               refetchCount={refetchCount}
+              rol={user?.rol}
             />
           )}
         </div>
