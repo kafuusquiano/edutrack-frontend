@@ -1,0 +1,73 @@
+/* TalentoPage */
+.talento-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.talento-buscar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 24rem;
+  padding: 0 var(--space-3);
+  height: 2.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+}
+.talento-buscar:focus-within { border-color: var(--color-primary); }
+.talento-buscar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.talento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-4);
+}
+
+.talento-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.talento-card__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-lt);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  overflow: hidden;
+}
+.talento-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.talento-card__info { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; width: 100%; }
+.talento-card__nombre {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.talento-card__carrera { font-size: var(--text-sm); color: var(--color-text-soft); }
+.talento-card__fecha { font-size: var(--text-xs); color: var(--color-text-muted); }

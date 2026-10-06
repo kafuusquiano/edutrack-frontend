@@ -353,6 +353,66 @@
 }
 
 /* ══ Responsive ══ */
+/* ── Sección Mi CV ── */
+.perfil-cv__nota {
+  font-size: .78rem;
+  color: var(--perfil-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.perfil-cv__vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 10px;
+  text-align: center;
+}
+.perfil-cv__vacio-icono { color: var(--perfil-label); }
+.perfil-cv__vacio-texto { font-size: .85rem; color: var(--perfil-muted); margin: 0; max-width: 32rem; }
+
+.perfil-cv__archivo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.perfil-cv__archivo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.perfil-cv__archivo-info .perfil__row-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-cv__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.perfil-cv__eliminar:hover:not(:disabled) { color: #dc2626; background: #fef2f2; }
+
+.perfil-cv__visibilidad {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: .88rem;
+  color: var(--perfil-text);
+}
+.perfil-cv__visibilidad input { margin-top: 3px; accent-color: var(--col-primary); cursor: pointer; }
+.perfil-cv__visibilidad > span { display: flex; flex-direction: column; gap: 3px; }
+
 @media (max-width: 720px) {
   .perfil {
     grid-template-columns: 1fr;

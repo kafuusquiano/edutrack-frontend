@@ -5,6 +5,7 @@ import Modal from '../../../components/common/Modal/Modal'
 import Button from '../../../components/common/Button/Button'
 import FormularioSolicitud from '../components/FormularioSolicitud'
 import EstadoSolicitud from '../components/EstadoSolicitud'
+import BotonVerCv from '../../talento/components/BotonVerCv'
 import { getMisSolicitudes, updateEstadoSolicitud } from '../../../api/solicitudApi'
 import { getConvenios } from '../../../api/convenioApi'
 import useFetch from '../../../hooks/useFetch'
@@ -390,6 +391,11 @@ const SolicitudesPage = () => {
                       <IconEstudiante /> Estudiante
                     </p>
                     <p className="solicitud-detalle__card-value">{detalle.estudiante.nombre}</p>
+                    {user?.rol !== ROLES.ESTUDIANTE && detalle.estudiante.tieneCv && (
+                      <div style={{ marginTop: '.5rem' }}>
+                        <BotonVerCv estudianteId={detalle.estudiante.id} />
+                      </div>
+                    )}
                   </div>
                 )}
 

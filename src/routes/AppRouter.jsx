@@ -35,6 +35,7 @@ import DocumentosPage      from '../features/estudiante/pages/DocumentosPage'
 import EmpresaDashboard from '../features/empresa/pages/EmpresaDashboard'
 import PracticantesPage from '../features/empresa/pages/PracticantesPage'
 import SupervisoresPage from '../features/empresa/pages/SupervisoresPage'
+import TalentoPage      from '../features/talento/pages/TalentoPage'
 
 // Coordinador
 import CoordinadorDashboard from '../features/coordinador/pages/CoordinadorDashboard'
@@ -91,6 +92,7 @@ const AppRouter = () => (
       <Route path="/empresa/perfil"         element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><PerfilEmpresaPage /></PrivateRoute>} />
       <Route path="/empresa/practicantes"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><PracticantesPage /></PrivateRoute>} />
       <Route path="/empresa/supervisores"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><SupervisoresPage /></PrivateRoute>} />
+      <Route path="/empresa/talento"        element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><TalentoPage /></PrivateRoute>} />
       <Route path="/empresa/evaluaciones"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><EvaluacionesPage /></PrivateRoute>} />
       <Route path="/empresa/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><NotificacionesPage /></PrivateRoute>} />
       <Route path="/empresa/configuracion"  element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><ConfiguracionPage /></PrivateRoute>} />

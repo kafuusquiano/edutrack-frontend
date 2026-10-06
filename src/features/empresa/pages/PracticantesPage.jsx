@@ -11,6 +11,7 @@ import EstadoSolicitud from '../../solicitudes/components/EstadoSolicitud'
 import { getMisSolicitudes, updateEstadoSolicitud, asignarSupervisor } from '../../../api/solicitudApi'
 import { getSupervisores } from '../../../api/empresaApi'
 import { useAuthContext } from '../../auth/AuthContext'
+import BotonVerCv from '../../talento/components/BotonVerCv'
 import { ROLES } from '../../../utils/constants'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
@@ -361,6 +362,10 @@ const cambiarEstado = async (id, estado) => {
                   </div>
                 ))}
               </div>
+
+              {detalle.estudiante?.tieneCv && (
+                <BotonVerCv estudianteId={detalle.estudiante.id} size="md" fullWidth />
+              )}
 
               {esEmpresa && ['APROBADA', 'EN_CURSO'].includes(detalle.estado) && (
                 <div className="detail-cell">
