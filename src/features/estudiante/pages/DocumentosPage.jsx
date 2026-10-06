@@ -3,7 +3,8 @@ import MainLayout from '../../../components/layout/MainLayout'
 import Modal from '../../../components/common/Modal/Modal'
 import Button from '../../../components/common/Button/Button'
 import SubidaDocumentos from '../../solicitudes/components/SubidaDocumentos'
-import { getDocumentosBySolicitud, deleteDocumento } from '../../../api/documentoApi'
+import { getDocumentosBySolicitud, deleteDocumento, getArchivoDocumento } from '../../../api/documentoApi'
+import { abrirArchivo } from '../../../utils/abrirArchivo'
 import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
@@ -85,6 +86,15 @@ const DocumentosPage = () => {
     [activa?.id]
   )
 
+  // Los documentos son privados: se piden al backend con la sesión en lugar de abrir una URL pública
+  const handleVer = async (doc) => {
+    try {
+      await abrirArchivo(() => getArchivoDocumento(doc.id))
+    } catch (err) {
+      error(err.response?.data?.message || 'No se pudo abrir el documento')
+    }
+  }
+
   const handleEliminar = async (id) => {
     if (!window.confirm('¿Eliminar este documento?')) return
     try {
@@ -163,15 +173,14 @@ const DocumentosPage = () => {
                     </div>
                   </div>
                   <div className="doc-card__actions">
-                    <a
-                      href={doc.url}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
                       className="doc-btn-ver"
+                      onClick={() => handleVer(doc)}
                     >
                       <IconView />
                       Ver
-                    </a>
+                    </button>
                     <button
                       className="doc-btn-delete"
                       onClick={() => handleEliminar(doc.id)}

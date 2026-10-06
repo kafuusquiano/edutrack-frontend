@@ -11,3 +11,7 @@ export const subirDocumento = (formData) =>
 
 export const deleteDocumento = (id) =>
   axiosInstance.delete(`/documentos/${id}`)
+
+// Contenido del documento (privado): se pide con el token y se abre como blob
+export const getArchivoDocumento = (id) =>
+  axiosInstance.get(`/documentos/${id}/archivo`, { responseType: 'blob' })

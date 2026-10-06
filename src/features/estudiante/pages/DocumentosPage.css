@@ -248,6 +248,8 @@
   border-radius: var(--radius-sm);
   padding: .3rem .7rem;
   text-decoration: none;
+  font-family: inherit;   /* es un <button>: sin esto usaría la fuente del sistema */
+  cursor: pointer;
   transition: background .15s, box-shadow .15s;
   white-space: nowrap;
 }
