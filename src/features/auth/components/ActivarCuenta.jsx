@@ -6,6 +6,8 @@ import { Mail, KeyRound, Eye, EyeOff, Check, AlertCircle, ArrowLeft } from 'luci
 import { activarInvitacion } from '../../../api/authApi'
 import { useAuthContext } from '../AuthContext'
 import { rutaInicio } from '../../../utils/rutasPorRol'
+import { passwordSegura } from '../../../utils/politicaPassword'
+import RequisitosPassword from '../../../components/common/RequisitosPassword/RequisitosPassword'
 import '../../../assets/styles/auth.css'
 
 import logoSrc    from '../../../assets/images/logo-edutrack.png'
@@ -27,7 +29,7 @@ const ActivarCuenta = () => {
   const onSubmit = async (e) => {
     e.preventDefault()
     if (form.password !== form.confirmar) { setError('Las contraseñas no coinciden'); return }
-    if (form.password.length < 6)         { setError('La contraseña debe tener al menos 6 caracteres'); return }
+    if (!passwordSegura(form.password))   { setError('La contraseña no cumple todos los requisitos'); return }
     setLoading(true); setError('')
     try {
       const res = await activarInvitacion({
@@ -98,13 +100,15 @@ const ActivarCuenta = () => {
                 <span className="auth__input-icon"><KeyRound size={15} /></span>
                 <input id="act-password" type={showPass ? 'text' : 'password'}
                   value={form.password} onChange={setField('password')}
-                  placeholder="Mínimo 6 caracteres" autoComplete="new-password"
+                  placeholder="Crea una contraseña segura" autoComplete="new-password"
+                  aria-describedby="act-requisitos" maxLength={64}
                   className="auth__input has-icon-left has-icon-right" />
                 <button type="button" className="auth__input-eye"
                   onClick={() => setShowPass(v => !v)} aria-label={showPass ? 'Ocultar' : 'Mostrar'}>
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
+              <RequisitosPassword password={form.password} id="act-requisitos" />
             </div>
 
             <div className="auth__field">
@@ -118,7 +122,7 @@ const ActivarCuenta = () => {
             </div>
 
             <button type="submit" className="auth__submit"
-              disabled={loading || !form.email || !form.codigo || !form.password}>
+              disabled={loading || !form.email || !form.codigo || !passwordSegura(form.password)}>
               <Check size={15} />
               {loading ? 'Activando...' : 'Activar cuenta'}
             </button>

@@ -6,6 +6,8 @@ import {
   CheckCircle2, AlertCircle, Clock, ArrowLeft,
 } from 'lucide-react'
 import { solicitarRecuperacion, confirmarRecuperacion } from '../../../api/authApi'
+import { passwordSegura } from '../../../utils/politicaPassword'
+import RequisitosPassword from '../../../components/common/RequisitosPassword/RequisitosPassword'
 import '../../../assets/styles/auth.css'
 
 import logoSrc    from '../../../assets/images/logo-edutrack.png'
@@ -63,7 +65,7 @@ const RecuperarPassword = () => {
       await solicitarRecuperacion({ email })
       setStep(2)
     } catch (err) {
-      setError(err.response?.data?.message || 'No se encontró esa cuenta')
+      setError(err.response?.data?.message || 'No se pudo enviar el código. Inténtalo de nuevo.')
     } finally { setLoading(false) }
   }
 
@@ -72,8 +74,8 @@ const RecuperarPassword = () => {
     if (form.nuevaPassword !== form.confirmarPassword) {
       setError('Las contraseñas no coinciden'); return
     }
-    if (form.nuevaPassword.length < 6) {
-      setError('Mínimo 6 caracteres'); return
+    if (!passwordSegura(form.nuevaPassword)) {
+      setError('La contraseña no cumple todos los requisitos'); return
     }
     setLoading(true); setError('')
     try {
@@ -149,9 +151,10 @@ const RecuperarPassword = () => {
             <Steps current={2} />
             <h1 className="auth__heading">Ingresa el código</h1>
             <p className="auth__sub">
-              Enviamos un código de 6 dígitos a <strong>{email}</strong>. Válido por 10 minutos.
+              Si <strong>{email}</strong> tiene una cuenta en EduTrack, te enviamos un código de 6 dígitos.
+              Es válido por 10 minutos.
             </p>
-            <Alert type="success">Código enviado. Revisa tu bandeja.</Alert>
+            <Alert type="success">Revisa tu bandeja de entrada y la carpeta de spam.</Alert>
             {error && <Alert type="error">{error}</Alert>}
             <form className="auth__form" onSubmit={handleConfirmar} noValidate>
               <div className="auth__field">
@@ -178,10 +181,12 @@ const RecuperarPassword = () => {
                     id="rec-nueva"
                     type={showPass ? 'text' : 'password'}
                     className="auth__input has-icon-left has-icon-right"
-                    placeholder="Mínimo 6 caracteres"
+                    placeholder="Crea una contraseña segura"
                     value={form.nuevaPassword}
                     onChange={setField('nuevaPassword')}
                     autoComplete="new-password"
+                    aria-describedby="rec-requisitos"
+                    maxLength={64}
                   />
                   <button
                     type="button"
@@ -192,6 +197,7 @@ const RecuperarPassword = () => {
                     {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
                 </div>
+                <RequisitosPassword password={form.nuevaPassword} id="rec-requisitos" />
               </div>
               <div className="auth__field">
                 <label className="auth__label" htmlFor="rec-confirmar">Confirmar contraseña</label>
@@ -210,7 +216,7 @@ const RecuperarPassword = () => {
               </div>
               <button
                 type="submit"
-                disabled={loading || !form.codigo || !form.nuevaPassword}
+                disabled={loading || !form.codigo || !passwordSegura(form.nuevaPassword)}
                 className="auth__submit"
               >
                 <Check size={15} />

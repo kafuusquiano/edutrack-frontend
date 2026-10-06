@@ -6,6 +6,8 @@ import { useAuth } from '../hooks/useAuth'
 import { ROLES } from '../../../utils/constants'
 import { toggle2FA, solicitarCodigoPassword, cambiarPassword } from '../../../api/usuarioApi'
 import SeccionAsistenteConfig from '../../asistente/components/SeccionAsistenteConfig'
+import { passwordSegura } from '../../../utils/politicaPassword'
+import RequisitosPassword from '../../../components/common/RequisitosPassword/RequisitosPassword'
 import {
   ShieldCheck, ShieldOff, KeyRound, Eye, EyeOff,
   Send, Check, X, LogOut, AlertCircle, CheckCircle2, Clock
@@ -67,6 +69,7 @@ const Toggle2FASection = ({ user, onToggle }) => {
 
 /* ── Cambiar contraseña ── */
 const CambiarPasswordSection = () => {
+  const { user, login } = useAuthContext()
   const [step,     setStep]     = useState('idle')
   const [loading,  setLoading]  = useState(false)
   const [error,    setError]    = useState('')
@@ -83,10 +86,13 @@ const CambiarPasswordSection = () => {
 
   const handleCambiarPassword = async () => {
     if (form.nuevaPassword !== form.confirmarPassword) { setError('Las contraseñas no coinciden'); return }
-    if (form.nuevaPassword.length < 6) { setError('Mínimo 6 caracteres'); return }
+    if (!passwordSegura(form.nuevaPassword)) { setError('La contraseña no cumple todos los requisitos'); return }
     setLoading(true); setError('')
     try {
-      await cambiarPassword(form)
+      const res = await cambiarPassword(form)
+      // El backend cierra las demás sesiones y devuelve un token nuevo para seguir conectado aquí
+      const token = res.data?.data?.token
+      if (token) login(token, user)
       setStep('done')
       setForm({ codigo: '', nuevaPassword: '', confirmarPassword: '' })
     } catch (e) { setError(e.response?.data?.message || 'Código incorrecto o expirado') }
@@ -106,7 +112,7 @@ const CambiarPasswordSection = () => {
 
   if (step === 'done') return (
     <div className="config__pass-success">
-      <CheckCircle2 size={16} /><span>Contraseña actualizada correctamente</span>
+      <CheckCircle2 size={16} /><span>Contraseña actualizada. Cerramos tu sesión en los demás dispositivos.</span>
     </div>
   )
 
@@ -135,19 +141,21 @@ const CambiarPasswordSection = () => {
               placeholder="000000" maxLength={6}
               value={form.codigo} onChange={setField('codigo')} autoComplete="one-time-code" />
           </label>
-          <label className="config__field">
-            <span className="config__field-label">Nueva contraseña</span>
+          <div className="config__field">
+            <label className="config__field-label" htmlFor="config-nueva">Nueva contraseña</label>
             <div className="config__pass-wrap">
-              <input className="config__input"
+              <input className="config__input" id="config-nueva"
                 type={showPass ? 'text' : 'password'}
-                placeholder="Mínimo 6 caracteres"
+                placeholder="Crea una contraseña segura" autoComplete="new-password"
+                maxLength={64} aria-describedby="config-requisitos"
                 value={form.nuevaPassword} onChange={setField('nuevaPassword')} />
               <button className="config__eye" type="button"
                 onClick={() => setShowPass(v => !v)} tabIndex={-1}>
                 {showPass ? <EyeOff size={14} /> : <Eye size={14} />}
               </button>
             </div>
-          </label>
+            <RequisitosPassword password={form.nuevaPassword} id="config-requisitos" />
+          </div>
           <label className="config__field">
             <span className="config__field-label">Confirmar contraseña</span>
             <input className="config__input" type="password"
@@ -163,7 +171,7 @@ const CambiarPasswordSection = () => {
           </button>
           <button className="config__btn config__btn--primary"
             onClick={handleCambiarPassword}
-            disabled={loading || !form.codigo || !form.nuevaPassword}>
+            disabled={loading || !form.codigo || !passwordSegura(form.nuevaPassword)}>
             <Check size={14} />{loading ? 'Guardando...' : 'Confirmar cambio'}
           </button>
         </div>

@@ -8,6 +8,8 @@ import { useAuth } from '../hooks/useAuth'
 import { useAuthContext } from '../AuthContext'
 import { googleAuth } from '../../../api/authApi'
 import { ROLES } from '../../../utils/constants'
+import { passwordSegura } from '../../../utils/politicaPassword'
+import RequisitosPassword from '../../../components/common/RequisitosPassword/RequisitosPassword'
 import '../../../assets/styles/auth.css'
 
 import logoSrc    from '../../../assets/images/logo-edutrack.png'
@@ -36,6 +38,7 @@ const RegisterForm = () => {
   const onChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
   const onSubmit = (e) => { e.preventDefault(); handleRegister(form) }
 
+  const passwordOk   = passwordSegura(form.password)
   const isEstudiante = form.rol === ROLES.ESTUDIANTE
   const isEmpresa    = form.rol === ROLES.EMPRESA
 
@@ -113,7 +116,8 @@ const RegisterForm = () => {
                 <span className="auth__input-icon"><Lock size={15} /></span>
                 <input id="reg-password" type={showPass ? 'text' : 'password'}
                   name="password" value={form.password} onChange={onChange}
-                  placeholder="Mínimo 6 caracteres" autoComplete="new-password"
+                  placeholder="Crea una contraseña segura" autoComplete="new-password"
+                  aria-describedby="reg-password-requisitos" maxLength={64}
                   className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`} />
                 <button type="button" className="auth__input-eye"
                   onClick={() => setShowPass(s => !s)}
@@ -121,6 +125,7 @@ const RegisterForm = () => {
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
+              <RequisitosPassword password={form.password} id="reg-password-requisitos" />
               {errors.password && <span className="auth__input-error">{errors.password}</span>}
             </div>
 
@@ -214,7 +219,8 @@ const RegisterForm = () => {
               </div>
             </div>
 
-            <button type="submit" disabled={loading} className="auth__submit">
+            <button type="submit" disabled={loading || !passwordOk} className="auth__submit"
+              title={passwordOk ? undefined : 'Completa los requisitos de la contraseña'}>
               {loading ? 'Registrando...' : 'Crear cuenta'}
             </button>
           </form>
