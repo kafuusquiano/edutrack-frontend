@@ -1,0 +1,12 @@
+// Utilidades de presentación del perfil
+
+export const getInitials = (nombre) =>
+  nombre ? nombre.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : '?'
+
+/** Fecha larga en español: "5 de octubre de 2026". */
+export const formatFechaLarga = (dateStr) => {
+  if (!dateStr) return null
+  return new Date(dateStr).toLocaleDateString('es-PE', {
+    year: 'numeric', month: 'long', day: 'numeric'
+  })
+}

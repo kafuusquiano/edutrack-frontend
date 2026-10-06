@@ -19,13 +19,11 @@ import TerminosPage   from '../features/landing/pages/TerminosPage'
 import ContactoPage   from '../features/landing/pages/ContactoPage'
 
 // Perfiles
-import {
-  PerfilEstudiantePage,
-  PerfilEmpresaPage,
-  PerfilCoordinadorPage,
-  PerfilSupervisorPage,
-  PerfilAdminPage,
-} from '../features/auth/components/Perfiles'
+import PerfilEstudiantePage  from '../features/perfil/pages/PerfilEstudiantePage'
+import PerfilEmpresaPage     from '../features/perfil/pages/PerfilEmpresaPage'
+import PerfilSupervisorPage  from '../features/perfil/pages/PerfilSupervisorPage'
+import PerfilCoordinadorPage from '../features/perfil/pages/PerfilCoordinadorPage'
+import PerfilAdminPage       from '../features/perfil/pages/PerfilAdminPage'
 import ConfiguracionPage from '../features/auth/components/ConfiguracionPage'
 
 // Estudiante

@@ -5,7 +5,6 @@ import {
   Award, Briefcase, CheckCircle2,
 } from 'lucide-react'
 import MainLayout from '../../../components/layout/MainLayout'
-import PerfilEmpresa from '../components/PerfilEmpresa'
 import ConvenioCard from '../components/ConvenioCard'
 import { getConvenios } from '../../../api/convenioApi'
 import { getMisSolicitudes } from '../../../api/solicitudApi'
