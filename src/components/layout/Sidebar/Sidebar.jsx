@@ -60,6 +60,10 @@ const MENU = {
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
     // EduBot IA no disponible para Coordinador
   ],
+  [ROLES.PLATAFORMA]: [
+    { to: '/plataforma/instituciones',   label: 'Instituciones',  Icon: Building        },
+    { to: '/plataforma/configuracion',   label: 'Configuración',  Icon: UserCog         },
+  ],
   [ROLES.ADMIN_INSTITUCION]: [
     { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
     { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
@@ -81,6 +85,7 @@ const ROL_LABEL = {
   [ROLES.COORDINADOR]: 'Coordinador',
   [ROLES.SUPERVISOR_EMPRESA]: 'Supervisor',
   [ROLES.ADMIN_INSTITUCION]:  'Administrador',
+  [ROLES.PLATAFORMA]:         'Plataforma',
 }
 
 const PERFIL_ROUTE = Object.fromEntries(

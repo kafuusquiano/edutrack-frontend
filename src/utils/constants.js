@@ -7,6 +7,7 @@ export const ROLES = {
   COORDINADOR:  'COORDINADOR',
   SUPERVISOR_EMPRESA: 'SUPERVISOR_EMPRESA',
   ADMIN_INSTITUCION:  'ADMIN_INSTITUCION',
+  PLATAFORMA:         'PLATAFORMA',   // dueño del servicio: administra instituciones
 }
 
 export const ESTADO_SOLICITUD = {

@@ -128,8 +128,11 @@ const sections = [
       Para ejercer cualquiera de estos derechos, puede:
     `,
     list: [
-      'Escribir al correo [CORREO LEGAL] indicando el derecho que desea ejercer.',
-      'Usar el formulario disponible en la página de contacto de EduTrack.',
+      'Acceso: desde Configuración → Privacidad y datos puede descargar una copia de sus datos personales en cualquier momento.',
+      'Rectificación: puede corregir sus datos desde su perfil.',
+      'Cancelación: desde Configuración → Privacidad y datos puede eliminar su cuenta. Sus datos personales (nombre, correo, foto y CV) se borran; los registros académicos de sus prácticas los conserva su institución de forma anónima durante los plazos indicados.',
+      'Oposición: puede ocultar su CV a las empresas en cualquier momento.',
+      'También puede escribir al correo [CORREO LEGAL] o usar el formulario de la página de contacto de EduTrack.',
     ],
     note: 'EduTrack dará respuesta dentro del plazo establecido por la normativa aplicable. Si no está conforme con la respuesta, puede acudir a la Autoridad Nacional de Protección de Datos Personales.',
   },

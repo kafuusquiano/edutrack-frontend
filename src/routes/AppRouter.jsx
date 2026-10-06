@@ -55,6 +55,7 @@ import MensajesPage       from '../features/mensajes/pages/MensajesPage'
 import SeguimientoPage    from '../features/seguimiento/pages/SeguimientoPage'
 import RevisionPage       from '../features/seguimiento/pages/RevisionPage'
 import VerificarConstanciaPage from '../features/seguimiento/pages/VerificarConstanciaPage'
+import PlataformaPage     from '../features/plataforma/pages/PlataformaPage'
 
 // Asistente IA — solo ESTUDIANTE
 import AsistentePage from '../features/asistente/pages/AsistentePage'
@@ -141,6 +142,10 @@ const AppRouter = () => (
       <Route path="/admin/perfil"      element={<PrivateRoute rolesPermitidos={[ROLES.ADMIN_INSTITUCION]}><PerfilAdminPage /></PrivateRoute>} />
 
       {/* Cualquier ruta desconocida → Landing */}
+      {/* Plataforma (dueño del servicio) */}
+      <Route path="/plataforma/instituciones" element={<PrivateRoute rolesPermitidos={[ROLES.PLATAFORMA]}><PlataformaPage /></PrivateRoute>} />
+      <Route path="/plataforma/configuracion" element={<PrivateRoute rolesPermitidos={[ROLES.PLATAFORMA]}><ConfiguracionPage /></PrivateRoute>} />
+
       <Route path="*" element={<Navigate to="/" replace />} />
 
     </Routes>

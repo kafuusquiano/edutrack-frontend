@@ -6,6 +6,7 @@ import { useAuth } from '../hooks/useAuth'
 import { ROLES } from '../../../utils/constants'
 import { toggle2FA, solicitarCodigoPassword, cambiarPassword } from '../../../api/usuarioApi'
 import SeccionAsistenteConfig from '../../asistente/components/SeccionAsistenteConfig'
+import SeccionPrivacidad from './SeccionPrivacidad'
 import { passwordSegura } from '../../../utils/politicaPassword'
 import RequisitosPassword from '../../../components/common/RequisitosPassword/RequisitosPassword'
 import {
@@ -204,6 +205,16 @@ const ConfiguracionPage = () => {
               />
               <div className="config__divider" />
               <CambiarPasswordSection />
+            </div>
+          </section>
+
+          {/* Privacidad (derechos ARCO) — visible para todos los roles */}
+          <section className="config__card">
+            <div className="config__card-header">
+              <h2 className="config__card-title">Privacidad y datos</h2>
+            </div>
+            <div className="config__card-body">
+              <SeccionPrivacidad onCuentaEliminada={handleLogout} />
             </div>
           </section>
 

@@ -29,9 +29,10 @@ export const TiempoRealProvider = ({ children }) => {
 
   const refrescarContadores = useCallback(async () => {
     if (!user) return
+    const sinComunicacion = user.rol === ROLES.PLATAFORMA
     const [n, m, a] = await Promise.allSettled([
       contarNoLeidas(),
-      contarMensajesNoLeidos(),
+      sinComunicacion ? Promise.resolve({ data: { data: 0 } }) : contarMensajesNoLeidos(),
       user.rol === ROLES.ESTUDIANTE ? contarAvisosNoLeidos() : Promise.resolve({ data: { data: 0 } }),
     ])
     setContadores(prev => ({

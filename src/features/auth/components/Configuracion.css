@@ -280,3 +280,15 @@
   grid-template-columns: 1fr;
   max-width: 480px;   /* la card de seguridad sola no debe estirarse a todo el ancho */
 }
+/* ── Privacidad y datos (derechos ARCO) ── */
+.config__btn--danger { background: #fff; color: #dc2626; border-color: #fecaca; }
+.config__btn--danger:hover:not(:disabled) { background: #fef2f2; border-color: #f87171; }
+.config__privacidad { display: flex; flex-direction: column; gap: .25rem; }
+.config__privacidad-fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.config__privacidad-titulo { margin: 0 0 .15rem; font-size: .875rem; font-weight: 600; color: var(--config-text); }
+.config__privacidad-fila .config__btn { width: auto; }
+.config__eliminar { display: flex; flex-direction: column; gap: .75rem; font-size: .875rem; line-height: 1.55; color: var(--config-text); }
+.config__eliminar p { margin: 0; }
+.config__eliminar ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .35rem; color: var(--config-muted); }
+.config__eliminar-acciones { display: flex; justify-content: flex-end; gap: .5rem; }
+.config__eliminar-acciones .config__btn { width: auto; }

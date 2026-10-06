@@ -62,6 +62,13 @@ export const RUTAS_POR_ROL = {
     horas:          '/coordinador/revision',
     revision:       '/coordinador/revision',
   },
+  // Dueño del servicio: solo el panel de instituciones y su cuenta
+  [ROLES.PLATAFORMA]: {
+    inicio:         '/plataforma/instituciones',
+    perfil:         '/plataforma/configuracion',
+    notificaciones: '/plataforma/configuracion',
+    configuracion:  '/plataforma/configuracion',
+  },
 }
 
 /** Ruta de inicio tras iniciar sesión; '/' si el rol no tiene rutas (no debería ocurrir). */
