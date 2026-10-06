@@ -6,7 +6,7 @@ import { ROLES } from '../../../utils/constants'
 import {
   LayoutDashboard, FileText, Clock, FolderOpen,
   Star, Bell, Users, Handshake, BarChart2, UserCog, Building, Sparkles, Megaphone, MessagesSquare,
-  ClipboardCheck, ListChecks
+  ClipboardCheck, ListChecks, Briefcase, CalendarDays
 } from 'lucide-react'
 import { useTiempoReal } from '../../../context/TiempoRealContext'
 import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
@@ -20,6 +20,8 @@ const MENU = {
     { to: '/estudiante/horas',          label: 'Mis Horas',      Icon: Clock           },
     { to: '/estudiante/documentos',     label: 'Documentos',     Icon: FolderOpen      },
     { to: '/estudiante/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/estudiante/ofertas',        label: 'Ofertas',        Icon: Briefcase      },
+    { to: '/estudiante/calendario',     label: 'Calendario',     Icon: CalendarDays   },
     { to: '/estudiante/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
     { to: '/estudiante/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
     { to: '/estudiante/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
@@ -32,6 +34,8 @@ const MENU = {
     { to: '/empresa/supervisores',      label: 'Supervisores',   Icon: UserCog         },
     { to: '/empresa/talento',           label: 'Talento',        Icon: Sparkles        },
     { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
+    { to: '/empresa/ofertas',        label: 'Ofertas',        Icon: Briefcase      },
+    { to: '/empresa/calendario',     label: 'Calendario',     Icon: CalendarDays   },
     { to: '/empresa/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
     { to: '/empresa/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/empresa/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
@@ -42,6 +46,7 @@ const MENU = {
   [ROLES.SUPERVISOR_EMPRESA]: [
     { to: '/supervisor/practicantes',   label: 'Mis practicantes', Icon: Users         },
     { to: '/supervisor/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/supervisor/calendario',     label: 'Calendario',     Icon: CalendarDays   },
     { to: '/supervisor/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
     { to: '/supervisor/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/supervisor/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
@@ -53,6 +58,8 @@ const MENU = {
     { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
     { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
+    { to: '/coordinador/ofertas',        label: 'Ofertas',        Icon: Briefcase      },
+    { to: '/coordinador/calendario',     label: 'Calendario',     Icon: CalendarDays   },
     { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
     { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
@@ -71,6 +78,8 @@ const MENU = {
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
     { to: '/admin/usuarios',             label: 'Usuarios',       Icon: UserCog         },
     { to: '/admin/institucion',          label: 'Institución',    Icon: Building        },
+    { to: '/coordinador/ofertas',        label: 'Ofertas',        Icon: Briefcase      },
+    { to: '/coordinador/calendario',     label: 'Calendario',     Icon: CalendarDays   },
     { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
     { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },

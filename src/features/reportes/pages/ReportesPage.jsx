@@ -9,6 +9,7 @@ import MainLayout       from '../../../components/layout/MainLayout'
 import IndicadoresCard  from '../components/IndicadoresCard'
 import { getKPIs, exportarReporte } from '../../../api/reporteApi'
 import useFetch         from '../../../hooks/useFetch'
+import ReportesDetalle  from '../components/ReportesDetalle'
 import { useNotification } from '../../../context/NotificationContext'
 import './ReportesPage.css'
 
@@ -311,6 +312,9 @@ const ReportesPage = () => {
 
           </div>
         )}
+
+        {/* Riesgo con motivo, por carrera y por empresa (NPS) */}
+        <ReportesDetalle />
       </div>
     </MainLayout>
   )

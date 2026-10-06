@@ -88,6 +88,11 @@ const FormularioEvaluacion = ({ solicitudId, empresaNombre, tipo, onSuccess }) =
     Object.fromEntries(CRITERIOS.map(c => [c.key, 0]))
   )
   const [comentario, setComentario] = useState('')
+  // Encuesta opcional (0 a 10): alimenta el NPS por empresa de los reportes de la coordinación
+  const [recomendaria, setRecomendaria] = useState(null)
+  const preguntaRecomendacion = tipo === 'ESTUDIANTE_A_EMPRESA'
+    ? '¿Recomendarías esta empresa a otros estudiantes?'
+    : '¿Volverías a recibir practicantes de esta institución?'
 
   const calificados = Object.values(puntajes).filter(v => v > 0).length
   const promedio    = calcPromedio(puntajes)
@@ -102,7 +107,7 @@ const FormularioEvaluacion = ({ solicitudId, empresaNombre, tipo, onSuccess }) =
     setSubmitted(true)
     setLoading(true)
     try {
-      await createEvaluacion({ solicitudId, tipo, puntajes, comentario })
+      await createEvaluacion({ solicitudId, tipo, puntajes, comentario, recomendaria })
       success('Evaluación enviada correctamente')
       onSuccess?.()
     } catch (err) {
@@ -166,6 +171,23 @@ const FormularioEvaluacion = ({ solicitudId, empresaNombre, tipo, onSuccess }) =
           )}
         </div>
       </div>
+
+      {/* ── Encuesta de recomendación ── */}
+      <fieldset className="ef-field ef-nps">
+        <legend className="ef-label">
+          {preguntaRecomendacion}
+          <span className="ef-label__opt">Opcional · 0 = nada probable, 10 = muy probable</span>
+        </legend>
+        <div className="ef-nps__escala" role="radiogroup" aria-label={preguntaRecomendacion}>
+          {[...Array(11)].map((_, n) => (
+            <button key={n} type="button" role="radio" aria-checked={recomendaria === n}
+              className={`ef-nps__opcion${recomendaria === n ? ' ef-nps__opcion--activa' : ''}`}
+              onClick={() => setRecomendaria(recomendaria === n ? null : n)}>
+              {n}
+            </button>
+          ))}
+        </div>
+      </fieldset>
 
       {/* ── Comentario ── */}
       <div className="ef-field">

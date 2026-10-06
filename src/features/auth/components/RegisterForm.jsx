@@ -7,7 +7,7 @@ import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../hooks/useAuth'
 import { useAuthContext } from '../AuthContext'
 import { googleAuth } from '../../../api/authApi'
-import { ROLES } from '../../../utils/constants'
+import { ROLES, CARRERAS } from '../../../utils/constants'
 import { passwordSegura } from '../../../utils/politicaPassword'
 import RequisitosPassword from '../../../components/common/RequisitosPassword/RequisitosPassword'
 import '../../../assets/styles/auth.css'
@@ -15,10 +15,6 @@ import '../../../assets/styles/auth.css'
 import logoSrc    from '../../../assets/images/logo-edutrack.png'
 import panelImage from '../../../assets/images/auth-panel.png'
 
-const CARRERAS = [
-  'Ingeniería de Sistemas','Ingeniería Industrial','Administración de Empresas',
-  'Contabilidad','Derecho','Psicología','Enfermería','Arquitectura',
-]
 const SECTORES = [
   'Tecnología','Salud','Educación','Finanzas',
   'Manufactura','Comercio','Construcción','Servicios',

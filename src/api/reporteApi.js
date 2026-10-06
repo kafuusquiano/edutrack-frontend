@@ -6,3 +6,6 @@ export const getEstudiantesRiesgo = () => axiosInstance.get('/reportes/estudiant
 export const exportarReporte      = () => axiosInstance.get('/reportes/exportar', {
   responseType: 'blob'
 })
+
+export const getReportePorCarrera = () => axiosInstance.get('/reportes/por-carrera')
+export const getReportePorEmpresa = () => axiosInstance.get('/reportes/por-empresa')

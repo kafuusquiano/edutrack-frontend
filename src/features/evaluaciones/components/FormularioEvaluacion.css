@@ -265,3 +265,12 @@
   }
   .ef-score-label { display: none; }
 }
+/* ── Encuesta de recomendación (NPS) ── */
+.ef-nps { border: none; padding: 0; margin: 0; }
+.ef-nps__escala { display: grid; grid-template-columns: repeat(11, 1fr); gap: .25rem; margin-top: .4rem; }
+.ef-nps__opcion {
+  padding: .45rem 0; border: 1.5px solid var(--color-border); border-radius: 8px;
+  background: var(--color-surface); color: var(--color-text-soft); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer;
+}
+.ef-nps__opcion:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.ef-nps__opcion--activa { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }

@@ -1,0 +1,58 @@
+.cal-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; align-items: start; }
+.cal-mes, .cal-proximos {
+  padding: 1rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+}
+.cal-mes__cabecera { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.cal-mes__cabecera h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--color-text); text-transform: capitalize; }
+.cal-mes__cabecera button {
+  display: inline-flex; padding: .35rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-text-soft); cursor: pointer;
+}
+.cal-mes__cabecera button:hover { color: var(--color-primary); border-color: var(--color-primary); }
+
+.cal-grilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+.cal-grilla__dia-semana { padding: .4rem; background: var(--color-bg); font-size: .7rem; font-weight: 700; color: var(--color-text-soft); text-align: center; }
+.cal-celda { display: flex; flex-direction: column; gap: .15rem; min-height: 5.5rem; padding: .3rem; background: var(--color-surface); min-width: 0; }
+.cal-celda--fuera { background: #fafbfc; }
+.cal-celda--fuera .cal-celda__numero { color: var(--color-text-muted); }
+.cal-celda__numero { font-size: .75rem; font-weight: 600; color: var(--color-text); }
+.cal-celda--hoy .cal-celda__numero {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem;
+  border-radius: 50%; background: var(--color-primary); color: #fff;
+}
+.cal-celda__mas { font-size: .68rem; color: var(--color-text-muted); }
+.cal-evento {
+  display: block; width: 100%; padding: .1rem .3rem; border: none; border-radius: 4px;
+  font: inherit; font-size: .66rem; font-weight: 600; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.cal-evento--aviso    { background: #fff7ed; color: #c2410c; }
+.cal-evento--inicio   { background: var(--color-success-lt); color: #047857; }
+.cal-evento--fin      { background: var(--color-primary-lt); color: var(--color-primary); }
+.cal-evento--informe  { background: #f5f3ff; color: #6d28d9; }
+.cal-evento--convenio { background: var(--color-danger-lt); color: #b91c1c; }
+.cal-evento--oferta   { background: #ecfeff; color: #0e7490; }
+
+.cal-proximos h3 { margin: 0 0 .6rem; font-size: .9rem; font-weight: 700; color: var(--color-text); }
+.cal-proximos ul { list-style: none; margin: 0; padding: 0; }
+.cal-proximo {
+  display: flex; gap: .6rem; width: 100%; padding: .5rem .4rem; border: none; border-radius: var(--radius-sm);
+  background: none; font: inherit; text-align: left; cursor: pointer;
+}
+.cal-proximo:hover:not(:disabled) { background: var(--color-bg); }
+.cal-proximo:disabled { cursor: default; }
+.cal-proximo__texto { display: flex; flex-direction: column; min-width: 0; }
+.cal-proximo__texto strong { font-size: .8125rem; color: var(--color-text); }
+.cal-proximo__texto span { font-size: .72rem; color: var(--color-text-soft); }
+.cal-punto { display: inline-block; flex-shrink: 0; width: .6rem; height: .6rem; margin-top: .3rem; border-radius: 50%; }
+.cal-leyenda { margin-top: 1rem !important; padding-top: .75rem !important; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.cal-leyenda li { display: flex; align-items: center; gap: .4rem; font-size: .7rem; color: var(--color-text-soft); }
+.cal-leyenda .cal-punto { margin-top: 0; }
+.cal-vacio { margin: 0; font-size: .8rem; color: var(--color-text-soft); }
+
+@media (max-width: 960px) {
+  .cal-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cal-celda { min-height: 3.6rem; }
+  .cal-evento { font-size: 0; padding: 0; height: .4rem; }
+}

@@ -25,3 +25,9 @@ export const TIPO_DOCUMENTO = {
   INFORME_FINAL:      'INFORME_FINAL',
   OTRO:               'OTRO',
 }
+
+// Carreras para el registro y para dirigir ofertas de prácticas
+export const CARRERAS = [
+  'Ingeniería de Sistemas', 'Ingeniería de Software', 'Ingeniería de Computación', 'Ingeniería Industrial',
+  'Administración de Empresas', 'Contabilidad', 'Derecho', 'Psicología', 'Enfermería', 'Arquitectura',
+]
