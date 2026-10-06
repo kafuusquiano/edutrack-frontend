@@ -183,8 +183,14 @@ const SolicitudesPage = () => {
   }
 
   const cambiarEstado = async (id, estado) => {
+    // Rechazar o cancelar exige un motivo: se le comunica al estudiante
+    let motivo
+    if (estado === 'RECHAZADA' || estado === 'CANCELADA') {
+      motivo = window.prompt('Indica el motivo (se le comunicará al estudiante):')
+      if (!motivo || !motivo.trim()) return
+    }
     try {
-      await updateEstadoSolicitud(id, { estado })
+      await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim() })
       success(`Solicitud ${estado.toLowerCase()} correctamente`)
       setDetalle(null)
       refetch()
@@ -407,6 +413,15 @@ const SolicitudesPage = () => {
                     {detalle.descripcion || 'Sin descripción registrada.'}
                   </p>
                 </div>
+
+                {detalle.motivoEstado && (detalle.estado === 'RECHAZADA' || detalle.estado === 'CANCELADA') && (
+                  <div className="solicitud-detalle__card solicitud-detalle__card--full">
+                    <p className="solicitud-detalle__card-label">
+                      Motivo {detalle.estado === 'RECHAZADA' ? 'del rechazo' : 'de la cancelación'}
+                    </p>
+                    <p className="solicitud-detalle__card-value">{detalle.motivoEstado}</p>
+                  </div>
+                )}
               </div>
 
               {/* Acciones coordinador */}

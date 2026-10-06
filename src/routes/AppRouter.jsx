@@ -52,6 +52,9 @@ import ReportesPage       from '../features/reportes/pages/ReportesPage'
 import NotificacionesPage from '../features/notificaciones/pages/NotificacionesPage'
 import AvisosPage         from '../features/avisos/pages/AvisosPage'
 import MensajesPage       from '../features/mensajes/pages/MensajesPage'
+import SeguimientoPage    from '../features/seguimiento/pages/SeguimientoPage'
+import RevisionPage       from '../features/seguimiento/pages/RevisionPage'
+import VerificarConstanciaPage from '../features/seguimiento/pages/VerificarConstanciaPage'
 
 // Asistente IA — solo ESTUDIANTE
 import AsistentePage from '../features/asistente/pages/AsistentePage'
@@ -68,6 +71,8 @@ const AppRouter = () => (
       <Route path="/privacidad" element={<PrivacidadPage />} />
       <Route path="/terminos"   element={<TerminosPage />} />
       <Route path="/contacto"   element={<ContactoPage />} />
+      <Route path="/verificar"         element={<VerificarConstanciaPage />} />
+      <Route path="/verificar/:codigo" element={<VerificarConstanciaPage />} />
 
       {/* ── Auth ── */}
       <Route path="/login"              element={<LoginForm />} />
@@ -85,6 +90,7 @@ const AppRouter = () => (
       <Route path="/estudiante/horas"          element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><HorasPage /></PrivateRoute>} />
       <Route path="/estudiante/documentos"     element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><DocumentosPage /></PrivateRoute>} />
       <Route path="/estudiante/evaluaciones"   element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><EvaluacionesPage /></PrivateRoute>} />
+      <Route path="/estudiante/seguimiento" element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><SeguimientoPage /></PrivateRoute>} />
       <Route path="/estudiante/avisos"   element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><AvisosPage /></PrivateRoute>} />
       <Route path="/estudiante/mensajes" element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><MensajesPage /></PrivateRoute>} />
       <Route path="/estudiante/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.ESTUDIANTE]}><NotificacionesPage /></PrivateRoute>} />
@@ -98,6 +104,8 @@ const AppRouter = () => (
       <Route path="/empresa/supervisores"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><SupervisoresPage /></PrivateRoute>} />
       <Route path="/empresa/talento"        element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><TalentoPage /></PrivateRoute>} />
       <Route path="/empresa/evaluaciones"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><EvaluacionesPage /></PrivateRoute>} />
+      <Route path="/empresa/seguimiento" element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><SeguimientoPage /></PrivateRoute>} />
+      <Route path="/empresa/revision"    element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><RevisionPage /></PrivateRoute>} />
       <Route path="/empresa/avisos"   element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><AvisosPage /></PrivateRoute>} />
       <Route path="/empresa/mensajes" element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><MensajesPage /></PrivateRoute>} />
       <Route path="/empresa/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.EMPRESA]}><NotificacionesPage /></PrivateRoute>} />
@@ -106,6 +114,8 @@ const AppRouter = () => (
       {/* ── SUPERVISOR DE EMPRESA ── */}
       <Route path="/supervisor/practicantes"   element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><PracticantesPage /></PrivateRoute>} />
       <Route path="/supervisor/evaluaciones"   element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><EvaluacionesPage /></PrivateRoute>} />
+      <Route path="/supervisor/seguimiento" element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><SeguimientoPage /></PrivateRoute>} />
+      <Route path="/supervisor/revision"    element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><RevisionPage /></PrivateRoute>} />
       <Route path="/supervisor/avisos"   element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><AvisosPage /></PrivateRoute>} />
       <Route path="/supervisor/mensajes" element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><MensajesPage /></PrivateRoute>} />
       <Route path="/supervisor/notificaciones" element={<PrivateRoute rolesPermitidos={[ROLES.SUPERVISOR_EMPRESA]}><NotificacionesPage /></PrivateRoute>} />
@@ -118,6 +128,8 @@ const AppRouter = () => (
       <Route path="/coordinador/solicitudes"    element={<PrivateRoute rolesPermitidos={COORDINACION}><SolicitudesPage /></PrivateRoute>} />
       <Route path="/coordinador/convenios"      element={<PrivateRoute rolesPermitidos={COORDINACION}><ConveniosPage /></PrivateRoute>} />
       <Route path="/coordinador/reportes"       element={<PrivateRoute rolesPermitidos={COORDINACION}><ReportesPage /></PrivateRoute>} />
+      <Route path="/coordinador/seguimiento" element={<PrivateRoute rolesPermitidos={COORDINACION}><SeguimientoPage /></PrivateRoute>} />
+      <Route path="/coordinador/revision"    element={<PrivateRoute rolesPermitidos={COORDINACION}><RevisionPage /></PrivateRoute>} />
       <Route path="/coordinador/avisos"   element={<PrivateRoute rolesPermitidos={COORDINACION}><AvisosPage /></PrivateRoute>} />
       <Route path="/coordinador/mensajes" element={<PrivateRoute rolesPermitidos={COORDINACION}><MensajesPage /></PrivateRoute>} />
       <Route path="/coordinador/notificaciones" element={<PrivateRoute rolesPermitidos={COORDINACION}><NotificacionesPage /></PrivateRoute>} />

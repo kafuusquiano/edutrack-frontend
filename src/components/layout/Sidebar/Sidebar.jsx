@@ -5,7 +5,8 @@ import { useAuthContext } from '../../../features/auth/AuthContext'
 import { ROLES } from '../../../utils/constants'
 import {
   LayoutDashboard, FileText, Clock, FolderOpen,
-  Star, Bell, Users, Handshake, BarChart2, UserCog, Building, Sparkles, Megaphone, MessagesSquare
+  Star, Bell, Users, Handshake, BarChart2, UserCog, Building, Sparkles, Megaphone, MessagesSquare,
+  ClipboardCheck, ListChecks
 } from 'lucide-react'
 import { useTiempoReal } from '../../../context/TiempoRealContext'
 import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
@@ -19,6 +20,7 @@ const MENU = {
     { to: '/estudiante/horas',          label: 'Mis Horas',      Icon: Clock           },
     { to: '/estudiante/documentos',     label: 'Documentos',     Icon: FolderOpen      },
     { to: '/estudiante/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/estudiante/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
     { to: '/estudiante/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
     { to: '/estudiante/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/estudiante/notificaciones', label: 'Notificaciones', Icon: Bell            },
@@ -30,6 +32,8 @@ const MENU = {
     { to: '/empresa/supervisores',      label: 'Supervisores',   Icon: UserCog         },
     { to: '/empresa/talento',           label: 'Talento',        Icon: Sparkles        },
     { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
+    { to: '/empresa/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
+    { to: '/empresa/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/empresa/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
     { to: '/empresa/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell            },
@@ -38,6 +42,8 @@ const MENU = {
   [ROLES.SUPERVISOR_EMPRESA]: [
     { to: '/supervisor/practicantes',   label: 'Mis practicantes', Icon: Users         },
     { to: '/supervisor/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
+    { to: '/supervisor/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
+    { to: '/supervisor/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/supervisor/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
     { to: '/supervisor/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/supervisor/notificaciones', label: 'Notificaciones', Icon: Bell            },
@@ -47,6 +53,8 @@ const MENU = {
     { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
     { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
+    { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
+    { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
     { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
@@ -59,6 +67,8 @@ const MENU = {
     { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
     { to: '/admin/usuarios',             label: 'Usuarios',       Icon: UserCog         },
     { to: '/admin/institucion',          label: 'Institución',    Icon: Building        },
+    { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
+    { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
     { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes' },
     { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos'   },
     { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },

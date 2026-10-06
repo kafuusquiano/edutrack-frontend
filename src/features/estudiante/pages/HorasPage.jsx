@@ -4,7 +4,7 @@ import MainLayout    from '../../../components/layout/MainLayout'
 import Table         from '../../../components/common/Table/Table'
 import Modal         from '../../../components/common/Modal/Modal'
 import HorasProgress from '../components/HorasProgress'
-import { getHorasBySolicitud, getTotalHoras, registrarHoras } from '../../../api/horasApi'
+import { editarHoras, eliminarHoras, getHorasBySolicitud, getTotalHoras, registrarHoras } from '../../../api/horasApi'
 import { getMisSolicitudes } from '../../../api/solicitudApi'
 import useFetch      from '../../../hooks/useFetch'
 import { useNotification } from '../../../context/NotificationContext'
@@ -119,13 +119,17 @@ const Confetti = ({ active }) => {
 /* ── Clave localStorage por práctica ── */
 const celebrationKey = (solicitudId) => `hp_celebrated_${solicitudId}`
 
+// Debe coincidir con RegistroHorasService.MAX_HORAS_DIA del backend
+const MAX_HORAS_DIA = 12
+const ESTADO_HORAS = { PENDIENTE: 'Pendiente', APROBADO: 'Aprobado', RECHAZADO: 'Rechazado' }
+
 /* ════════════════════════════════════════ */
 const HorasPage = () => {
   const { success, error } = useNotification()
   const { user } = useAuthContext()
   // Horas mínimas definidas por la institución del estudiante
-  const HORAS_REQUERIDAS = user?.horasRequeridas ?? 480
   const [modalOpen,    setModalOpen]    = useState(false)
+  const [editandoId,   setEditandoId]   = useState(null)
   const [loading,      setLoading]      = useState(false)
   const [celebrating,  setCelebrating]  = useState(false)
   const [selectedId,   setSelectedId]   = useState(null)
@@ -163,7 +167,10 @@ const HorasPage = () => {
       : Promise.resolve({ data: { total: 0 } }),
     [solicitudActiva?.id]
   )
-  const total = totalData?.total || 0
+  // Solo cuentan las horas aprobadas por la empresa, el supervisor o la coordinación
+  const HORAS_REQUERIDAS = totalData?.requeridas ?? user?.horasRequeridas ?? 480
+  const total = totalData?.aprobadas ?? totalData?.total ?? 0
+  const pendientes = totalData?.pendientes || 0
   const completada = total >= HORAS_REQUERIDAS
 
   // Resetear flag de carga cuando cambia la práctica seleccionada
@@ -210,23 +217,43 @@ const HorasPage = () => {
     e.preventDefault()
     if (!form.fecha || !form.horas || !form.descripcion) { error('Completa todos los campos'); return }
     if (!solicitudActiva) { error('No tienes una práctica activa'); return }
-    if (Number(form.horas) <= 0 || Number(form.horas) > 24) { error('Ingresa un valor de horas válido (1-24)'); return }
+    if (Number(form.horas) <= 0 || Number(form.horas) > MAX_HORAS_DIA) { error(`Ingresa entre 1 y ${MAX_HORAS_DIA} horas`); return }
     setLoading(true)
     try {
-      await registrarHoras({ ...form, horas: Number(form.horas), solicitudId: solicitudActiva.id })
-      success('Horas registradas correctamente')
+      const datos = { ...form, horas: Number(form.horas), solicitudId: solicitudActiva.id }
+      if (editandoId) await editarHoras(editandoId, datos)
+      else await registrarHoras(datos)
+      success(editandoId ? 'Registro corregido: vuelve a revisión' : 'Horas enviadas: quedan pendientes de aprobación')
       setModalOpen(false)
+      setEditandoId(null)
       setForm({ fecha: '', horas: '', descripcion: '' })
       refetch()
       refetchTotal()
-    } catch { error('Error al registrar horas') }
+    } catch (err) { error(err.response?.data?.message || 'No se pudo guardar el registro') }
     finally  { setLoading(false) }
   }
 
   const handleOpenModal = () => {
     const hoy = new Date().toISOString().split('T')[0]
+    setEditandoId(null)
     setForm({ fecha: hoy, horas: '', descripcion: '' })
     setModalOpen(true)
+  }
+
+  const handleEditar = (r) => {
+    setEditandoId(r.id)
+    setForm({ fecha: r.fecha, horas: String(r.horas), descripcion: r.descripcion || '' })
+    setModalOpen(true)
+  }
+
+  const handleEliminar = async (r) => {
+    if (!window.confirm(`¿Eliminar el registro del ${formatDate(r.fecha)}?`)) return
+    try {
+      await eliminarHoras(r.id)
+      success('Registro eliminado')
+      refetch()
+      refetchTotal()
+    } catch (err) { error(err.response?.data?.message || 'No se pudo eliminar') }
   }
 
   const columnas = [
@@ -249,6 +276,33 @@ const HorasPage = () => {
       label: 'Descripción',
       render: r => <span className="hp-table-desc">{r.descripcion || '—'}</span>,
     },
+    {
+      key: 'estado',
+      label: 'Estado',
+      render: r => (
+        <div className="hp-estado">
+          <span className={`hp-estado__badge hp-estado__badge--${(r.estado || 'APROBADO').toLowerCase()}`}>
+            {ESTADO_HORAS[r.estado] || 'Aprobado'}
+          </span>
+          {r.estado === 'RECHAZADO' && r.comentarioRevision && (
+            <span className="hp-estado__motivo">{r.comentarioRevision}</span>
+          )}
+          {r.estado === 'APROBADO' && r.revisadoPor && <span className="hp-estado__por">por {r.revisadoPor}</span>}
+        </div>
+      ),
+    },
+    {
+      key: 'acciones',
+      label: '',
+      render: r => estaActiva && r.estado !== 'APROBADO' ? (
+        <div className="hp-acciones">
+          <button type="button" className="hp-accion" onClick={() => handleEditar(r)}>
+            {r.estado === 'RECHAZADO' ? 'Corregir' : 'Editar'}
+          </button>
+          <button type="button" className="hp-accion hp-accion--peligro" onClick={() => handleEliminar(r)}>Eliminar</button>
+        </div>
+      ) : null,
+    },
   ]
 
   return (
@@ -270,7 +324,7 @@ const HorasPage = () => {
             </button>
           )}
           {estaActiva && completada && (
-            <span className="hp-badge-completada">🎉 ¡480 horas completadas!</span>
+            <span className="hp-badge-completada">🎉 ¡{HORAS_REQUERIDAS} horas aprobadas!</span>
           )}
         </div>
         {solicitudActiva?.estado === 'FINALIZADA' && (
@@ -306,10 +360,14 @@ const HorasPage = () => {
           <div className="hp-banner-eval">
             <span className="hp-banner-eval__icon"><IconStar /></span>
             <div>
-              <p className="hp-banner-eval__title">¡Práctica completada! Ahora evalúa tu experiencia</p>
+              <p className="hp-banner-eval__title">
+                {solicitudActiva.estado === 'FINALIZADA' ? '¡Práctica completada! Ahora evalúa tu experiencia' : '¡Completaste tus horas!'}
+              </p>
               <p className="hp-banner-eval__sub">
-                Completaste las 480 horas requeridas en <strong>{solicitudActiva.empresa?.nombre}</strong>.
-                Ve a la sección de Evaluaciones para calificar tu experiencia.
+                Tienes las {HORAS_REQUERIDAS} horas aprobadas en <strong>{solicitudActiva.empresa?.nombre}</strong>.
+                {solicitudActiva.estado === 'FINALIZADA'
+                  ? ' Ve a la sección de Evaluaciones para calificar tu experiencia.'
+                  : ' La empresa ya puede finalizar tu práctica; después podrás evaluarla y descargar tu constancia.'}
               </p>
             </div>
             <a href="/estudiante/evaluaciones" className="hp-banner-eval__btn">
@@ -320,11 +378,19 @@ const HorasPage = () => {
 
         {/* ── Progreso o alerta ── */}
         {solicitudActiva ? (
-          <HorasProgress
-            total={total}
-            horasRequeridas={HORAS_REQUERIDAS}
-            diasRegistrados={diasRegistrados}
-          />
+          <>
+            <HorasProgress
+              total={total}
+              horasRequeridas={HORAS_REQUERIDAS}
+              diasRegistrados={diasRegistrados}
+            />
+            {pendientes > 0 && (
+              <p className="hp-pendientes">
+                Además tienes <strong>{pendientes} horas</strong> esperando la aprobación de tu empresa o supervisor.
+                Solo cuentan las horas aprobadas.
+              </p>
+            )}
+          </>
         ) : (
           <div className="hp-alert">
             <span className="hp-alert__icon"><IconAlert /></span>
@@ -358,20 +424,22 @@ const HorasPage = () => {
         </div>
 
         {/* ── Modal ── */}
-        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Registrar Horas">
+        <Modal isOpen={modalOpen} onClose={() => { setModalOpen(false); setEditandoId(null) }}
+          title={editandoId ? 'Corregir registro' : 'Registrar Horas'}>
           <form onSubmit={onSubmit} className="hp-form">
             <div className="hp-form-grid">
               <div className="hp-field">
                 <label className="hp-label">Fecha <span>*</span></label>
                 <input className="hp-input" type="date" name="fecha"
                   value={form.fecha} onChange={onChange}
+                  min={solicitudActiva?.fechaInicio}
                   max={new Date().toISOString().split('T')[0]} required />
               </div>
               <div className="hp-field">
                 <label className="hp-label">Cantidad de horas <span>*</span></label>
                 <input className="hp-input" type="number" name="horas"
                   value={form.horas} onChange={onChange}
-                  placeholder="Ej: 8" min="1" max="24" required />
+                  placeholder="Ej: 8" min="1" max={MAX_HORAS_DIA} required />
               </div>
             </div>
             <div className="hp-field">
@@ -387,8 +455,11 @@ const HorasPage = () => {
                 {form.fecha && <span>el {formatDate(form.fecha)}</span>}
               </div>
             )}
+            <p className="hp-form-nota">
+              Las horas quedan pendientes hasta que tu empresa o supervisor las aprueben. Máximo {MAX_HORAS_DIA} horas por día.
+            </p>
             <button type="submit" className="hp-btn-submit" disabled={loading}>
-              {loading ? 'Guardando...' : 'Guardar registro'}
+              {loading ? 'Guardando...' : editandoId ? 'Enviar corrección' : 'Guardar registro'}
             </button>
           </form>
         </Modal>

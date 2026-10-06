@@ -137,8 +137,14 @@ const PracticantesPage = () => {
 
 /* Cambio de estado de solicitud */
 const cambiarEstado = async (id, estado) => {
+  // Rechazar o cancelar exige un motivo: se le comunica al estudiante
+  let motivo
+  if (estado === 'RECHAZADA' || estado === 'CANCELADA') {
+    motivo = window.prompt('Indica el motivo (se le comunicará al estudiante):')
+    if (!motivo || !motivo.trim()) return
+  }
   try {
-    await updateEstadoSolicitud(id, { estado })
+    await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim() })
     success(`Práctica ${estado.toLowerCase()} correctamente`)
     setDetalle(null)
     refetch()
@@ -393,9 +399,7 @@ const cambiarEstado = async (id, estado) => {
                   variant="danger"
                   fullWidth
                   onClick={() => {
-                    if (window.confirm('¿Rechazar a este practicante? La solicitud quedará cerrada y no se puede deshacer.')) {
-                      cambiarEstado(detalle.id, 'RECHAZADA')
-                    }
+                    cambiarEstado(detalle.id, 'RECHAZADA')
                   }}
                 >
                   Rechazar practicante

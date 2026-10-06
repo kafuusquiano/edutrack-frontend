@@ -9,6 +9,9 @@ export const RUTAS_POR_ROL = {
     configuracion:  '/estudiante/configuracion',
     avisos:         '/estudiante/avisos',
     mensajes:       '/estudiante/mensajes',
+    seguimiento:    '/estudiante/seguimiento',
+    practicas:      '/estudiante/seguimiento',
+    horas:          '/estudiante/horas',
   },
   [ROLES.EMPRESA]: {
     inicio:         '/empresa/dashboard',
@@ -17,6 +20,10 @@ export const RUTAS_POR_ROL = {
     configuracion:  '/empresa/configuracion',
     avisos:         '/empresa/avisos',
     mensajes:       '/empresa/mensajes',
+    seguimiento:    '/empresa/seguimiento',
+    practicas:      '/empresa/seguimiento',
+    horas:          '/empresa/revision',
+    revision:       '/empresa/revision',
   },
   [ROLES.SUPERVISOR_EMPRESA]: {
     inicio:         '/supervisor/practicantes',
@@ -25,6 +32,10 @@ export const RUTAS_POR_ROL = {
     configuracion:  '/supervisor/configuracion',
     avisos:         '/supervisor/avisos',
     mensajes:       '/supervisor/mensajes',
+    seguimiento:    '/supervisor/seguimiento',
+    practicas:      '/supervisor/seguimiento',
+    horas:          '/supervisor/revision',
+    revision:       '/supervisor/revision',
   },
   [ROLES.COORDINADOR]: {
     inicio:         '/coordinador/dashboard',
@@ -33,6 +44,10 @@ export const RUTAS_POR_ROL = {
     configuracion:  '/coordinador/configuracion',
     avisos:         '/coordinador/avisos',
     mensajes:       '/coordinador/mensajes',
+    seguimiento:    '/coordinador/seguimiento',
+    practicas:      '/coordinador/seguimiento',
+    horas:          '/coordinador/revision',
+    revision:       '/coordinador/revision',
   },
   // El administrador usa las pantallas de coordinación + Usuarios e Institución
   [ROLES.ADMIN_INSTITUCION]: {
@@ -42,6 +57,10 @@ export const RUTAS_POR_ROL = {
     configuracion:  '/coordinador/configuracion',
     avisos:         '/coordinador/avisos',
     mensajes:       '/coordinador/mensajes',
+    seguimiento:    '/coordinador/seguimiento',
+    practicas:      '/coordinador/seguimiento',
+    horas:          '/coordinador/revision',
+    revision:       '/coordinador/revision',
   },
 }
 
