@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 120" role="img" aria-label="EduTrack">
+  <!-- Marca completa (64 px o más): la E, la ruta que sube y las tres partes de la práctica
+       (estudiante, empresa, institución), redibujada en plano a partir de logo-edutrack-original.png -->
+  <path fill="#0053F4" d="M34 6h76c3 0 4.2 2.4 2.3 4.6l-6.6 7.6c-1.7 2-4.1 3.3-7.3 3.3H40c-6 0-9.5 3.8-9.5 9.6V36H82c3 0 4.2 2.4 2.3 4.6l-6.6 7.6c-1.7 2-4.1 3.3-7.3 3.3H30.5V72L14 78V26C14 15 22 6 34 6Z"/>
+  <path fill="#0053F4" d="M14 78c30-2 62-16 94-46 4-4 10-2 10 4v66c0 7-5 12-12 12H26c-7 0-12-5-12-12Z"/>
+  <path fill="#FFFFFF" d="M20 83.5c28-2.5 58-15.5 86-41.5 2-2 6-1 6 2v56c0 5-3 8-8 8H28c-5 0-8-3-8-8Z"/>
+  <path fill="#011961" d="M40 108c26-3 52-12 72-28v20c0 5-3 8-8 8Z"/>
+  <path fill="none" stroke="#027FFC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M70 104h12l6-6h10M82 101l5-5h10"/>
+  <circle cx="100" cy="98" r="2" fill="none" stroke="#60BFF2" stroke-width="1.4"/>
+  <path fill="none" stroke="#0053F4" stroke-width="8" stroke-linecap="round" d="M18 77.6c26-2 58-15.6 86-41.6"/>
+  <path fill="#0053F4" d="M126 14 101 22l17 15Z"/>
+  <g fill="#FFFFFF" stroke="#0053F4" stroke-width="2"><circle cx="41.4" cy="73" r="3.6"/><circle cx="68.9" cy="61.5" r="3.6"/><circle cx="91.1" cy="46.9" r="3.6"/></g>
+  <g fill="#0053F4">
+    <circle cx="36" cy="88" r="4.4"/><path d="M28 101c0-5 3.5-8.2 8-8.2s8 3.2 8 8.2Z"/>
+    <g transform="translate(4 -10)"><path d="M52 90.5h3.4v-2.2c0-1 .8-1.8 1.8-1.8h5.6c1 0 1.8.8 1.8 1.8v2.2H68c1.6 0 2.6 1 2.6 2.6v9.4c0 1.6-1 2.6-2.6 2.6H52c-1.6 0-2.6-1-2.6-2.6v-9.4c0-1.6 1-2.6 2.6-2.6Zm5.4 0h5.2v-1.8h-5.2Z"/></g>
+    <g transform="translate(5 -11)"><path d="M86 70.5v-3h1.2v1.2h2.6l-.8 1 .8 1h-2.6v-.2ZM87 72.5l10 5.5H77Zm-9 6.5h18v1.6H78Zm1 2.6h3v7h-3Zm5 0h3v7h-3Zm5 0h3v7h-3Zm-11 8h20v2H77Z"/></g>
+  </g>
+</svg>
