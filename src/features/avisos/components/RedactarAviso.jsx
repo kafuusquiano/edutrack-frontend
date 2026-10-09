@@ -1,12 +1,12 @@
 // Formulario de un aviso nuevo: destinatarios según el rol, opciones y adjuntos
 import { useMemo, useState } from 'react'
 import { Search, Send } from 'lucide-react'
-import useFetch from '../../../hooks/useFetch'
-import { enviarAviso, getOpcionesAviso } from '../../../api/comunicacionApi'
-import { useNotification } from '../../../context/NotificationContext'
-import SelectorArchivos from '../../comunicacion/components/SelectorArchivos'
-import Loader from '../../../components/common/Loader/Loader'
-import './avisos.css'
+import useFetch from '../../../shared/hooks/useFetch'
+import { enviarAviso, getOpcionesAviso } from '../api/avisosApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { SelectorArchivos } from '../../comunicacion'
+import Loader from '../../../shared/components/Loader/Loader'
+import '../../../shared/styles/paneles.css'
 
 const ETIQUETA_ALCANCE = {
   SELECCION:    'Estudiantes específicos',

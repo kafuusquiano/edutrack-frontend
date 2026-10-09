@@ -1,10 +1,10 @@
 // src/features/auth/hooks/useAuth.js
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { rutaInicio } from '../../../utils/rutasPorRol'
-import { login as loginApi, register as registerApi } from '../../../api/authApi'
-import { useAuthContext } from '../AuthContext'
-import { validateLogin, validateRegister } from '../../../utils/validators'
+import { rutaInicio } from '../../../config/rutasPorRol'
+import { login as loginApi, register as registerApi } from '../api/authApi'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { validateLogin, validateRegister } from '../../../shared/utils/validators'
 
 export const useAuth = () => {
   const { login, logout } = useAuthContext()

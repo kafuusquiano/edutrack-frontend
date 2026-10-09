@@ -40,6 +40,19 @@ const LandingNavbar = () => {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
+  // React Router no baja a la sección del enlace (/privacidad#cookies, /#roles desde Contacto)
+  // ni vuelve arriba al cambiar de página: se hace aquí, presente en todas las páginas públicas
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0)
+      return
+    }
+    // Espera un frame: la sección se pinta después de montar la página
+    const id = requestAnimationFrame(() =>
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }))
+    return () => cancelAnimationFrame(id)
+  }, [location.pathname, location.hash])
+
   const href = (hash) => isLanding ? hash : `/${hash}`
 
   return (

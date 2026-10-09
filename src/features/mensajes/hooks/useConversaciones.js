@@ -1,7 +1,7 @@
 // Lista de conversaciones del usuario, al día con los eventos en tiempo real
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { getConversaciones } from '../../../api/comunicacionApi'
-import { useEventosTiempoReal } from '../../../context/TiempoRealContext'
+import { getConversaciones } from '../api/mensajesApi'
+import { useEventosTiempoReal } from '../../../shared/realtime/TiempoRealContext'
 
 const EVENTOS = ['MENSAJE', 'MENSAJE_ACTUALIZADO', 'LEIDO']
 

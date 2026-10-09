@@ -1,10 +1,6 @@
 // Cómo se presenta quien envió un aviso
-const ROL = {
-  COORDINADOR:        'Coordinación',
-  ADMIN_INSTITUCION:  'Coordinación',
-  EMPRESA:            'Empresa',
-  SUPERVISOR_EMPRESA: 'Supervisor',
-}
+import { ETIQUETA_ROL_AUTOR } from '../../../config/etiquetas'
+const ROL = ETIQUETA_ROL_AUTOR
 
 export const etiquetaAutor = (aviso) => {
   const rol = ROL[aviso.autorRol]

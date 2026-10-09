@@ -1,9 +1,9 @@
 // Aviso en la bandeja de quien lo envió: alcance, lecturas y tareas completadas
 import { AlertTriangle, CalendarClock, Trash2, Users } from 'lucide-react'
-import ListaAdjuntos from '../../comunicacion/components/ListaAdjuntos'
-import { formatDate, formatDateTime } from '../../../utils/formatDate'
+import { ListaAdjuntos } from '../../comunicacion'
+import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
 import { porcentaje } from '../utils/etiquetas'
-import './avisos.css'
+import '../../../shared/styles/paneles.css'
 
 const Barra = ({ etiqueta, valor, total }) => (
   <div className="av-barra">

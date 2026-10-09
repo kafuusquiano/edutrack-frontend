@@ -1,10 +1,10 @@
 // Aviso en la bandeja del estudiante: se abre para leerlo (y queda leído)
 import { forwardRef } from 'react'
 import { AlertTriangle, CalendarClock, CheckCircle2, ChevronDown, Circle } from 'lucide-react'
-import ListaAdjuntos from '../../comunicacion/components/ListaAdjuntos'
-import { formatDate, formatDateTime, diasRestantes } from '../../../utils/formatDate'
+import { ListaAdjuntos } from '../../comunicacion'
+import { formatDate, formatDateTime, diasRestantes } from '../../../shared/utils/formatDate'
 import { etiquetaAutor } from '../utils/etiquetas'
-import './avisos.css'
+import '../../../shared/styles/paneles.css'
 
 const Plazo = ({ fecha, completado }) => {
   if (!fecha) return null

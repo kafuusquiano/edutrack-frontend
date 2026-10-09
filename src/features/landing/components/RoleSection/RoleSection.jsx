@@ -1,13 +1,8 @@
 // src/features/landing/components/RoleSection/RoleSection.jsx
 //
-// ── CÓMO AGREGAR LAS FOTOS DE PERSONAS ──────────────────────────────────
-// 1. Genera las imágenes con los prompts entregados (ChatGPT / DALL-E)
-// 2. Guárdalas en: src/assets/images/landing/roles/
-//    - rol-estudiante.webp
-//    - rol-empresa.webp
-//    - rol-coordinador.webp
-// 3. Descomenta los imports de abajo
-// ─────────────────────────────────────────────────────────────────────────
+// Fotos por rol: guardar en src/assets/images/landing/roles/ (rol-estudiante.webp, rol-empresa.webp,
+// rol-coordinador.webp) y descomentar los imports de abajo.
+// TODO: REDISEÑO — mientras no haya fotos, la tarjeta muestra un bloque de color sin imagen
 
 import './RoleSection.css'
 
@@ -24,12 +19,12 @@ const ROLES = [
     alt:   'Estudiante universitario trabajando con su laptop en una biblioteca',
     color: 'var(--et-accent)',
     items: [
-      'Envía y sigue solicitudes de práctica en tiempo real',
-      'Registra tus horas y visualiza el progreso acumulado',
-      'Sube y gestiona documentos desde la plataforma',
-      'Consulta evaluaciones de desempeño de la empresa',
-      'Recibe notificaciones de cambios y vencimientos',
-      'Accede a EduBot, el asistente IA de EduTrack',
+      'Postula a ofertas de tu carrera con tu CV',
+      'Registra horas y ve tu avance con las horas aprobadas',
+      'Presenta tu plan de prácticas y la bitácora semanal',
+      'Conversa con tu empresa y coordinación desde el chat',
+      'Recibe avisos y tareas con fecha en tu calendario',
+      'Descarga tu constancia verificable al terminar',
     ],
   },
   {
@@ -40,26 +35,27 @@ const ROLES = [
     alt:   'Profesional de recursos humanos en oficina revisando información en laptop',
     color: 'var(--et-primary)',
     items: [
-      'Supervisa el avance de tus practicantes asignados',
-      'Completa evaluaciones de desempeño digitalmente',
-      'Accede al convenio vigente con la institución académica',
-      'Mantén actualizado el perfil de tu organización',
-      'Recibe alertas sobre solicitudes y actualizaciones',
+      'Publica ofertas y revisa postulantes con su CV',
+      'Invita supervisores y asígnales practicantes',
+      'Aprueba horas, planes e informes semanales',
+      'Evalúa el desempeño al cierre de la práctica',
+      'Busca talento entre los estudiantes de la institución',
     ],
   },
   {
     id:    'coordinador',
-    label: 'Coordinador',
+    label: 'Coordinación',
     // img:   imgCoordinador,
     img:   null,
     alt:   'Coordinador académico universitario revisando documentos en su oficina',
     color: '#5b21b6',
     items: [
-      'Administra convenios y alertas de vencimiento',
-      'Revisa, aprueba o rechaza solicitudes de práctica',
-      'Genera reportes de avance y exporta datos',
-      'Identifica estudiantes en riesgo de no completar horas',
-      'Recibe notificaciones del sistema en tiempo real',
+      'Aprueba solicitudes y administra convenios con alertas',
+      'Sigue cada práctica: horas, plan, bitácora y documentos',
+      'Detecta estudiantes en riesgo y su motivo',
+      'Emite y anula constancias verificables',
+      'Reportes por carrera y empresa con exportación',
+      'El administrador gestiona usuarios y la institución',
     ],
   },
 ]
@@ -78,9 +74,6 @@ const RoleCard = ({ role }) => (
       ) : (
         /* Placeholder hasta tener la imagen real */
         <div className="role-card__img-placeholder" aria-hidden="true">
-          <span className="role-card__placeholder-text">
-            Foto: {role.alt}
-          </span>
         </div>
       )}
       <span
@@ -116,7 +109,7 @@ const RoleSection = () => (
   <section className="roles-sec" id="roles" aria-labelledby="roles-title">
     <div className="et-inner roles-sec__inner">
       <header className="roles-sec__header">
-        <p className="et-eyebrow">Tres actores, un sistema</p>
+        <p className="et-eyebrow">Cada actor, un espacio propio</p>
         <h2 className="et-section-title" id="roles-title" style={{ color: 'var(--et-white)' }}>
           Diseñado para cada rol<br />del proceso
         </h2>

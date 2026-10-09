@@ -2,12 +2,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertTriangle } from 'lucide-react'
-import useFetch from '../../../hooks/useFetch'
-import { getEstudiantesRiesgo, getReportePorCarrera, getReportePorEmpresa } from '../../../api/reporteApi'
-import { useAuthContext } from '../../auth/AuthContext'
-import { RUTAS_POR_ROL } from '../../../utils/rutasPorRol'
-import { formatDate } from '../../../utils/formatDate'
-import Loader from '../../../components/common/Loader/Loader'
+import useFetch from '../../../shared/hooks/useFetch'
+import { getEstudiantesRiesgo, getReportePorCarrera, getReportePorEmpresa } from '../api/reporteApi'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { RUTAS_POR_ROL } from '../../../config/rutasPorRol'
+import { formatDate } from '../../../shared/utils/formatDate'
+import Loader from '../../../shared/components/Loader/Loader'
 import './ReportesDetalle.css'
 
 const PESTANAS = [

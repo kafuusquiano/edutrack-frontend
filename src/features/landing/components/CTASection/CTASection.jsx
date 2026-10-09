@@ -9,7 +9,7 @@ const CTASection = () => (
         Empieza a gestionar tus prácticas hoy
       </h2>
       <p className="cta-sec__sub">
-        Crea tu cuenta, elige tu rol y accede a todo el proceso desde un solo sistema.
+        Crea tu cuenta con el código de tu institución y lleva todo el proceso, de la postulación a la constancia, en un solo sistema.
       </p>
       <div className="cta-sec__actions">
         <Link to="/register" className="et-btn et-btn--primary">Crear cuenta gratuita</Link>

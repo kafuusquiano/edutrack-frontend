@@ -1,10 +1,10 @@
 // src/features/asistente/pages/AsistentePage.jsx
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Send, Bot, Loader, Trash2, Mic, MicOff, Volume2, VolumeX } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Button from '../../../components/common/Button/Button'
-import { enviarMensaje } from '../../../api/asistenteApi'
-import useVoz from '../../../hooks/useVoz'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Button from '../../../shared/components/Button/Button'
+import { enviarMensaje } from '../api/asistenteApi'
+import useVoz from '../hooks/useVoz'
 import './AsistentePage.css'
 
 const SUGERENCIAS = [

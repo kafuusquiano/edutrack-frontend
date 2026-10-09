@@ -1,6 +1,6 @@
 // src/features/landing/pages/TerminosPage.jsx
-import { LandingNavbar, LandingFooter } from '../LandingPage'
-import '../landing-tokens.css'
+import { LandingNavbar, LandingFooter } from './LandingPage'
+import '../../../shared/styles/landing-tokens.css'
 import './TerminosPage.css'
 
 /*

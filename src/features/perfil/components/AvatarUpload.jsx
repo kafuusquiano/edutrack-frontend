@@ -1,8 +1,8 @@
 // Foto de perfil: subir, cambiar o eliminar (máx. 2 MB, JPG/PNG/WEBP)
 import { useRef, useState } from 'react'
 import { AlertCircle, Camera, Loader, Trash2, Upload, X } from 'lucide-react'
-import { eliminarFotoPerfil, uploadFotoPerfil } from '../../../api/usuarioApi'
-import { getInitials } from '../utils'
+import { eliminarFotoPerfil, uploadFotoPerfil } from '../api/usuarioApi'
+import { getInitials } from '../../../shared/utils/presentacion'
 
 const AvatarUpload = ({ user, avatarClass, onFotoUpdated }) => {
   const fileRef = useRef(null)

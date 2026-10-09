@@ -1,12 +1,12 @@
 // Panel derecho: documentos obligatorios de la práctica, pedidos pendientes y "Solicitar documento"
 import { useState } from 'react'
 import { CheckCircle2, Circle, FilePlus2, X } from 'lucide-react'
-import useFetch from '../../../hooks/useFetch'
-import { getEstadoDocumentos } from '../../../api/comunicacionApi'
-import { useEventosTiempoReal } from '../../../context/TiempoRealContext'
-import { useNotification } from '../../../context/NotificationContext'
-import Modal from '../../../components/common/Modal/Modal'
-import { formatDate } from '../../../utils/formatDate'
+import useFetch from '../../../shared/hooks/useFetch'
+import { getEstadoDocumentos } from '../api/mensajesApi'
+import { useEventosTiempoReal } from '../../../shared/realtime/TiempoRealContext'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import Modal from '../../../shared/components/Modal/Modal'
+import { formatDate } from '../../../shared/utils/formatDate'
 import './mensajes.css'
 
 const TIPOS = [

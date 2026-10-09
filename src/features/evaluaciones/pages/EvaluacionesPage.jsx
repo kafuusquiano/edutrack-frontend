@@ -1,13 +1,13 @@
 // src/features/evaluaciones/pages/EvaluacionesPage.jsx
 import { useState } from 'react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Modal from '../../../components/common/Modal/Modal'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Modal from '../../../shared/components/Modal/Modal'
 import FormularioEvaluacion from '../components/FormularioEvaluacion'
-import { getMisSolicitudes } from '../../../api/solicitudApi'
-import useFetch from '../../../hooks/useFetch'
-import { useAuthContext } from '../../../features/auth/AuthContext'
-import { formatDate } from '../../../utils/formatDate'
-import { ROLES } from '../../../utils/constants'
+import { getMisSolicitudes } from '../../solicitudes'
+import useFetch from '../../../shared/hooks/useFetch'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { formatDate } from '../../../shared/utils/formatDate'
+import { ROLES } from '../../../config/constants'
 import './EvaluacionesPage.css'
 
 const IconClipboard = () => (

@@ -3,21 +3,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Megaphone, Plus } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Modal from '../../../components/common/Modal/Modal'
-import useFetch from '../../../hooks/useFetch'
-import { useAuthContext } from '../../auth/AuthContext'
-import { useNotification } from '../../../context/NotificationContext'
-import { useEventosTiempoReal, useTiempoReal } from '../../../context/TiempoRealContext'
-import {
-  completarAviso, getAvisosEnviados, getAvisosRecibidos, leerAviso, retirarAviso,
-} from '../../../api/comunicacionApi'
-import { ROLES } from '../../../utils/constants'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Modal from '../../../shared/components/Modal/Modal'
+import useFetch from '../../../shared/hooks/useFetch'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { useEventosTiempoReal, useTiempoReal } from '../../../shared/realtime/TiempoRealContext'
+import { completarAviso, getAvisosEnviados, getAvisosRecibidos, leerAviso, retirarAviso } from '../api/avisosApi'
+import { ROLES } from '../../../config/constants'
 import AvisoRecibido from '../components/AvisoRecibido'
 import AvisoEnviado from '../components/AvisoEnviado'
 import RedactarAviso from '../components/RedactarAviso'
 import ListaDestinatarios from '../components/ListaDestinatarios'
-import '../components/avisos.css'
+import '../../../shared/styles/paneles.css'
 
 const Vacio = ({ titulo, sub }) => (
   <div className="av-vacio">

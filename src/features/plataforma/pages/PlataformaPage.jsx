@@ -2,24 +2,22 @@
 // Panel del dueño del servicio: instituciones clientes, su uso y sus administradores (sin datos de estudiantes)
 import { useMemo, useState } from 'react'
 import { Building2, Pause, Pencil, Play, Plus, Search, Send, UserPlus } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Modal from '../../../components/common/Modal/Modal'
-import Loader from '../../../components/common/Loader/Loader'
-import useFetch from '../../../hooks/useFetch'
-import { useNotification } from '../../../context/NotificationContext'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Modal from '../../../shared/components/Modal/Modal'
+import Loader from '../../../shared/components/Loader/Loader'
+import useFetch from '../../../shared/hooks/useFetch'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import {
   cambiarEstadoInstitucion, crearInstitucion, editarInstitucion, getInstituciones, getResumenPlataforma,
   invitarAdministrador, reenviarInvitacionAdmin,
-} from '../../../api/plataformaApi'
-import { formatDate, formatDateTime } from '../../../utils/formatDate'
-import '../../avisos/components/avisos.css'
-import '../../seguimiento/components/seguimiento.css'
+} from '../api/plataformaApi'
+import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
+import '../../../shared/styles/paneles.css'
+import '../../../shared/styles/estados.css'
 import './plataforma.css'
+import { ETIQUETA_ROL_PLURAL } from '../../../config/etiquetas'
 
-const ROLES_LEGIBLES = {
-  ESTUDIANTE: 'Estudiantes', EMPRESA: 'Empresas', SUPERVISOR_EMPRESA: 'Supervisores',
-  COORDINADOR: 'Coordinadores', ADMIN_INSTITUCION: 'Administradores',
-}
+const ROLES_LEGIBLES = ETIQUETA_ROL_PLURAL
 const VACIO = { nombre: '', codigo: '', horasRequeridas: 480, contactoEmail: '', adminNombre: '', adminEmail: '' }
 
 const Formulario = ({ inicial, editando, onGuardar, onCancelar }) => {

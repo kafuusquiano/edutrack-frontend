@@ -1,6 +1,6 @@
 // Publicar o editar una oferta (empresa)
 import { useState } from 'react'
-import { CARRERAS } from '../../../utils/constants'
+import { CARRERAS } from '../../../config/constants'
 
 const hoy = () => new Date().toISOString().slice(0, 10)
 const VACIA = {

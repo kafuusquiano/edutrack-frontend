@@ -1,8 +1,8 @@
 // Tarjeta lateral del perfil: foto, nombre, rol y antigüedad
 import { Calendar } from 'lucide-react'
 import AvatarUpload from './AvatarUpload'
-import { usePerfil } from '../PerfilContext'
-import { formatFechaLarga } from '../utils'
+import { usePerfil } from '../context/PerfilContext'
+import { formatFechaLarga } from '../../../shared/utils/presentacion'
 
 const TarjetaPerfil = ({ avatarClass, badgeClass, badgeLabel }) => {
   const { usuario, actualizarUsuario } = usePerfil()

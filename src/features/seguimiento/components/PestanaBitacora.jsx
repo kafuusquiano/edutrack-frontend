@@ -1,14 +1,14 @@
 // Bitácora: el estudiante escribe un informe por semana; la empresa o el supervisor lo revisan
 import { useState } from 'react'
 import { MessageSquareText, Plus } from 'lucide-react'
-import useFetch from '../../../hooks/useFetch'
-import { eliminarInforme, getInformes, guardarInforme, revisarInforme } from '../../../api/seguimientoApi'
-import { useNotification } from '../../../context/NotificationContext'
-import Loader from '../../../components/common/Loader/Loader'
-import Modal from '../../../components/common/Modal/Modal'
-import { formatDate } from '../../../utils/formatDate'
+import useFetch from '../../../shared/hooks/useFetch'
+import { eliminarInforme, getInformes, guardarInforme, revisarInforme } from '../api/seguimientoApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import Loader from '../../../shared/components/Loader/Loader'
+import Modal from '../../../shared/components/Modal/Modal'
+import { formatDate } from '../../../shared/utils/formatDate'
 import EstadoChip from './EstadoChip'
-import './seguimiento.css'
+import '../../../shared/styles/estados.css'
 
 const hoy = () => new Date().toISOString().slice(0, 10)
 const VACIO = { semana: '', actividades: '', aprendizajes: '', dificultades: '' }

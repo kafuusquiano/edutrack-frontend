@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { createSolicitud } from '../../../api/solicitudApi'
-import { useNotification } from '../../../context/NotificationContext'
-import Input from '../../../components/common/Input/Input'
+import { createSolicitud } from '../api/solicitudApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import Input from '../../../shared/components/Input/Input'
 import './FormularioSolicitud.css'
 
 /* ── Íconos ── */

@@ -1,3 +1,4 @@
+/* TODO: REDISEÑO — 21 colores fijos: reemplazarlos por tokens del design system */
 /* src/features/asistente/components/SeccionAsistenteConfig.css */
 
 .asist-config { display: flex; flex-direction: column; gap: 16px; }

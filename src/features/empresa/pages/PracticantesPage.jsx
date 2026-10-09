@@ -1,70 +1,30 @@
 import { useState, useMemo } from 'react'
-import {
-  Search, SlidersHorizontal, X, Users,
-  CheckCircle2, Flag, ChevronDown, Play, CircleCheckBig,
-} from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Table from '../../../components/common/Table/Table'
-import Modal from '../../../components/common/Modal/Modal'
-import Button from '../../../components/common/Button/Button'
-import EstadoSolicitud from '../../solicitudes/components/EstadoSolicitud'
-import { getMisSolicitudes, updateEstadoSolicitud, asignarSupervisor } from '../../../api/solicitudApi'
-import { getSupervisores } from '../../../api/empresaApi'
-import { useAuthContext } from '../../auth/AuthContext'
-import BotonVerCv from '../../talento/components/BotonVerCv'
-import { ROLES } from '../../../utils/constants'
-import useFetch from '../../../hooks/useFetch'
-import { useNotification } from '../../../context/NotificationContext'
-import { formatDate } from '../../../utils/formatDate'
-import '../../../assets/styles/dashboard.css'
+import { Search, SlidersHorizontal, X, Users, CheckCircle2, Flag, Play, CircleCheckBig } from 'lucide-react'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Table from '../../../shared/components/Table/Table'
+import Modal from '../../../shared/components/Modal/Modal'
+import Button from '../../../shared/components/Button/Button'
+import { EstadoSolicitud, getMisSolicitudes, updateEstadoSolicitud, asignarSupervisor } from '../../solicitudes'
+import { getSupervisores } from '../api/empresaApi'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { BotonVerCv } from '../../curriculum'
+import { ROLES } from '../../../config/constants'
+import useFetch from '../../../shared/hooks/useFetch'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { formatDate } from '../../../shared/utils/formatDate'
+import { COLOR_ESTADO_SOLICITUD, ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD } from '../../../config/etiquetas'
+import { FilterSelect } from '../components/FilterSelect'
+import { CeldaEstudiante } from '../components/CeldaEstudiante'
+import '../../../shared/styles/dashboard.css'
 import './PracticantesPage.css'
 
 /* ── Mapeo de badge por estado ── */
-const BADGE_MOD = {
-  PENDIENTE:  'yellow',
-  APROBADA:   'blue',
-  EN_CURSO:   'green',
-  RECHAZADA:  'red',
-  FINALIZADA: 'gray',
-  CANCELADA:  'red',
-}
+const BADGE_MOD = COLOR_ESTADO_SOLICITUD
 
 const ESTADO_OPTS = [
-  { value: '',           label: 'Todos los estados' },
-  { value: 'PENDIENTE',  label: 'Pendiente'  },
-  { value: 'APROBADA',   label: 'Aprobada'   },
-  { value: 'EN_CURSO',   label: 'En curso'   },
-  { value: 'RECHAZADA',  label: 'Rechazada'  },
-  { value: 'FINALIZADA', label: 'Finalizada' },
-  { value: 'CANCELADA',  label: 'Cancelada'  },
+  { value: '', label: 'Todos los estados' },
+  ...ESTADOS_SOLICITUD_EN_ORDEN.map(value => ({ value, label: ETIQUETA_ESTADO_SOLICITUD[value] })),
 ]
-
-/* ── Selector con ícono de flecha ── */
-const FilterSelect = ({ value, onChange, options }) => (
-  <div className="prac-select-wrap">
-    <select className="prac-select" value={value} onChange={e => onChange(e.target.value)}>
-      {options.map(o => (
-        <option key={o.value} value={o.value}>{o.label}</option>
-      ))}
-    </select>
-    <ChevronDown size={13} className="prac-select__arrow" strokeWidth={2.5} />
-  </div>
-)
-
-/* ── Celda de estudiante con avatar inicial ── */
-const CeldaEstudiante = ({ row }) => {
-  const nombre  = row.estudiante?.nombre || '?'
-  const inicial = nombre.charAt(0).toUpperCase()
-  return (
-    <div className="ls-cell-user">
-      <div className="prac-avatar">{inicial}</div>
-      <div>
-        <p className="ls-cell-name">{nombre}</p>
-        <p className="ls-cell-secondary">{row.estudiante?.email || ''}</p>
-      </div>
-    </div>
-  )
-}
 
 /* ── Página principal ── */
 const PracticantesPage = () => {
@@ -140,6 +100,7 @@ const cambiarEstado = async (id, estado) => {
   // Rechazar o cancelar exige un motivo: se le comunica al estudiante
   let motivo
   if (estado === 'RECHAZADA' || estado === 'CANCELADA') {
+    // TODO: REDISEÑO — modal propio para pedir el motivo (hoy window.prompt del navegador)
     motivo = window.prompt('Indica el motivo (se le comunicará al estudiante):')
     if (!motivo || !motivo.trim()) return
   }

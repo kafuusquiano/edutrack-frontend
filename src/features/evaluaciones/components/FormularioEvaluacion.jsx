@@ -1,7 +1,7 @@
 // src/features/evaluaciones/components/FormularioEvaluacion.jsx
 import { useState } from 'react'
-import { createEvaluacion } from '../../../api/evaluacionApi'
-import { useNotification } from '../../../context/NotificationContext'
+import { createEvaluacion } from '../api/evaluacionApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import './FormularioEvaluacion.css'
 
 /* ── Ícono estrella SVG ── */

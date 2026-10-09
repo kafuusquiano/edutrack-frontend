@@ -1,7 +1,7 @@
 // Datos personales del usuario: vista y edición según los campos de su rol
 import { useState } from 'react'
-import { updatePerfil } from '../../../api/usuarioApi'
-import { usePerfil } from '../PerfilContext'
+import { updatePerfil } from '../api/usuarioApi'
+import { usePerfil } from '../context/PerfilContext'
 import InfoRow from './ui/InfoRow'
 import EditField from './ui/EditField'
 import AlertaPerfil from './ui/AlertaPerfil'

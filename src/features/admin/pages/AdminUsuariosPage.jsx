@@ -2,30 +2,28 @@
 // El administrador ve todas las cuentas de su institución, invita personal y activa o desactiva cuentas
 import { useMemo, useState } from 'react'
 import { UserPlus } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Table  from '../../../components/common/Table/Table'
-import Modal  from '../../../components/common/Modal/Modal'
-import Button from '../../../components/common/Button/Button'
-import Input  from '../../../components/common/Input/Input'
-import { getUsuariosInstitucion, invitarUsuario, toggleUsuarioActivo } from '../../../api/adminApi'
-import useFetch from '../../../hooks/useFetch'
-import { useNotification } from '../../../context/NotificationContext'
-import { useAuthContext } from '../../auth/AuthContext'
-import { ROLES } from '../../../utils/constants'
-import '../../../assets/styles/dashboard.css'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Table  from '../../../shared/components/Table/Table'
+import Modal  from '../../../shared/components/Modal/Modal'
+import Button from '../../../shared/components/Button/Button'
+import Input  from '../../../shared/components/Input/Input'
+import { getUsuariosInstitucion, invitarUsuario, toggleUsuarioActivo } from '../api/adminApi'
+import useFetch from '../../../shared/hooks/useFetch'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { ROLES } from '../../../config/constants'
+import '../../../shared/styles/dashboard.css'
 import './AdminPages.css'
+import { ETIQUETA_ROL } from '../../../config/etiquetas'
 
-const ROL_LABEL = {
-  [ROLES.ESTUDIANTE]:         'Estudiante',
-  [ROLES.EMPRESA]:            'Empresa',
-  [ROLES.SUPERVISOR_EMPRESA]: 'Supervisor',
-  [ROLES.COORDINADOR]:        'Coordinador',
-  [ROLES.ADMIN_INSTITUCION]:  'Administrador',
-}
+const ROL_LABEL = ETIQUETA_ROL
+
+// Roles que gestiona el administrador, en el orden del filtro
+const ROLES_FILTRO = [ROLES.ESTUDIANTE, ROLES.EMPRESA, ROLES.SUPERVISOR_EMPRESA, ROLES.COORDINADOR, ROLES.ADMIN_INSTITUCION]
 
 const FILTROS = [
   { key: 'TODOS', label: 'Todos' },
-  ...Object.entries(ROL_LABEL).map(([key, label]) => ({ key, label })),
+  ...ROLES_FILTRO.map(key => ({ key, label: ROL_LABEL[key] })),
 ]
 
 const estadoCuenta = (u) => {

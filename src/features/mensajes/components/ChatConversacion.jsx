@@ -2,11 +2,11 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, FolderCheck, Lock, Users } from 'lucide-react'
 import useChat from '../hooks/useChat'
-import Avatar from '../../comunicacion/components/Avatar'
+import { Avatar } from '../../comunicacion'
 import Mensaje from './Mensaje'
 import Compositor from './Compositor'
 import PanelDocumentos from './PanelDocumentos'
-import { useNotification } from '../../../context/NotificationContext'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import { dia, mismoDiaIso } from '../utils/fechas'
 import './mensajes.css'
 

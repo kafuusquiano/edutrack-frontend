@@ -1,9 +1,9 @@
 // Derechos ARCO desde Configuración: descargar mis datos y eliminar mi cuenta
 import { useState } from 'react'
 import { Download, Trash2 } from 'lucide-react'
-import { descargarMisDatos, eliminarMiCuenta, pedirCodigoEliminacion } from '../../../api/privacidadApi'
-import { useNotification } from '../../../context/NotificationContext'
-import Modal from '../../../components/common/Modal/Modal'
+import { descargarMisDatos, eliminarMiCuenta, pedirCodigoEliminacion } from '../api/privacidadApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import Modal from '../../../shared/components/Modal/Modal'
 
 const SeccionPrivacidad = ({ onCuentaEliminada }) => {
   const { success, error } = useNotification()

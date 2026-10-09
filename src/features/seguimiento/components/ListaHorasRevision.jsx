@@ -1,11 +1,11 @@
 // Registros de horas con selección múltiple para aprobarlos o rechazarlos (empresa, supervisor, coordinación)
 import { useMemo, useState } from 'react'
 import { CheckCircle2, XCircle } from 'lucide-react'
-import { revisarHoras } from '../../../api/horasApi'
-import { useNotification } from '../../../context/NotificationContext'
-import { formatDate } from '../../../utils/formatDate'
+import { revisarHoras } from '../../horas'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { formatDate } from '../../../shared/utils/formatDate'
 import EstadoChip from './EstadoChip'
-import './seguimiento.css'
+import '../../../shared/styles/estados.css'
 
 const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false, onCambio }) => {
   const { success, error } = useNotification()

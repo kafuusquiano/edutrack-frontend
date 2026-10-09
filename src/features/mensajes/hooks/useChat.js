@@ -1,10 +1,7 @@
 // Estado de un chat abierto: mensajes (paginados hacia atrás), tiempo real, "visto", "escribiendo…" y lectura
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  abrirConversacion, editarMensaje, eliminarMensaje, enviarMensaje, entregarDocumento,
-  marcarConversacionLeida, solicitarDocumento,
-} from '../../../api/comunicacionApi'
-import { useEventosTiempoReal, useTiempoReal } from '../../../context/TiempoRealContext'
+import { abrirConversacion, editarMensaje, eliminarMensaje, enviarMensaje, entregarDocumento, marcarConversacionLeida, solicitarDocumento } from '../api/mensajesApi'
+import { useEventosTiempoReal, useTiempoReal } from '../../../shared/realtime/TiempoRealContext'
 
 const EVENTOS = ['MENSAJE', 'MENSAJE_ACTUALIZADO', 'LEIDO', 'ESCRIBIENDO']
 const ESCRIBIENDO_MS = 4000

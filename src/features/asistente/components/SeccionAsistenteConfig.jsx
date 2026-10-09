@@ -1,8 +1,8 @@
 // src/features/asistente/components/SeccionAsistenteConfig.jsx
 import { useState, useEffect } from 'react'
 import { Save, Loader, CheckCircle2, AlertCircle } from 'lucide-react'
-import { getAsistenteConfig, updateAsistenteConfig } from '../../../api/asistenteConfigApi'
-import { useAuthContext } from '../../auth/AuthContext'
+import { getAsistenteConfig, updateAsistenteConfig } from '../api/asistenteConfigApi'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import './SeccionAsistenteConfig.css'   // ← faltaba esto
 
 const Toggle = ({ label, descripcion, value, onChange, disabled }) => (

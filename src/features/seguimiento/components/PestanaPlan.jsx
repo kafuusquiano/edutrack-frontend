@@ -1,13 +1,13 @@
 // Plan de prácticas: lo redactan estudiante y empresa; la coordinación lo aprueba u observa
 import { useEffect, useState } from 'react'
 import { CheckCircle2, MessageSquareWarning, Send } from 'lucide-react'
-import useFetch from '../../../hooks/useFetch'
-import { enviarPlan, getPlan, guardarPlan, revisarPlan } from '../../../api/seguimientoApi'
-import { useNotification } from '../../../context/NotificationContext'
-import Loader from '../../../components/common/Loader/Loader'
-import { formatDateTime } from '../../../utils/formatDate'
+import useFetch from '../../../shared/hooks/useFetch'
+import { enviarPlan, getPlan, guardarPlan, revisarPlan } from '../api/seguimientoApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import Loader from '../../../shared/components/Loader/Loader'
+import { formatDateTime } from '../../../shared/utils/formatDate'
 import EstadoChip from './EstadoChip'
-import './seguimiento.css'
+import '../../../shared/styles/estados.css'
 
 const VACIO = { objetivos: '', actividades: '', horario: '' }
 

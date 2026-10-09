@@ -1,5 +1,5 @@
 // Etiqueta de estado compartida por plan, informes, horas y prácticas
-import './seguimiento.css'
+import '../../../shared/styles/estados.css'
 
 const ESTADOS = {
   BORRADOR:   { texto: 'Borrador',         clase: 'neutro' },

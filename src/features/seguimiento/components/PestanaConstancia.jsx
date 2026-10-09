@@ -1,14 +1,14 @@
 // Constancia: descarga del PDF, enlace de verificación y anulación (coordinación)
 import { useState } from 'react'
 import { Award, Copy, Download, ExternalLink, ShieldX } from 'lucide-react'
-import useFetch from '../../../hooks/useFetch'
-import { anularConstancia, getConstancia, getConstanciaPdf } from '../../../api/seguimientoApi'
-import { useNotification } from '../../../context/NotificationContext'
-import { abrirArchivo } from '../../../utils/abrirArchivo'
-import Loader from '../../../components/common/Loader/Loader'
-import Modal from '../../../components/common/Modal/Modal'
-import { formatDate, formatDateTime } from '../../../utils/formatDate'
-import './seguimiento.css'
+import useFetch from '../../../shared/hooks/useFetch'
+import { anularConstancia, getConstancia, getConstanciaPdf } from '../api/seguimientoApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
+import Loader from '../../../shared/components/Loader/Loader'
+import Modal from '../../../shared/components/Modal/Modal'
+import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
+import '../../../shared/styles/estados.css'
 
 const PestanaConstancia = ({ practica, esCoordinacion }) => {
   const { success, error } = useNotification()

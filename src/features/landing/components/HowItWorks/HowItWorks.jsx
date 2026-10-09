@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom'
 import './HowItWorks.css'
 
 const STEPS = [
-  { n: '01', title: 'Crea tu cuenta',         desc: 'Regístrate como estudiante, empresa o coordinador. El sistema configura tu espacio según el rol.' },
-  { n: '02', title: 'Completa tu perfil',      desc: 'Agrega tu carrera, ciclo y datos institucionales para personalizar el proceso.' },
-  { n: '03', title: 'Gestiona solicitudes',    desc: 'Los estudiantes envían solicitudes de práctica. El coordinador las revisa y aprueba vinculando a la empresa.' },
-  { n: '04', title: 'Registra horas y docs',   desc: 'Registra horas periódicamente y sube los documentos requeridos. El sistema lleva el acumulado.' },
-  { n: '05', title: 'Evaluación y cierre',     desc: 'La empresa evalúa al practicante en la plataforma. El coordinador genera el reporte final de seguimiento.' },
+  { n: '01', title: 'Crea tu cuenta',          desc: 'Estudiantes y empresas se registran con el código de su institución. La coordinación y los supervisores entran por invitación.' },
+  { n: '02', title: 'Postula o publica',       desc: 'La empresa publica ofertas; el estudiante postula con su CV o envía su solicitud. La coordinación la aprueba con el convenio vigente.' },
+  { n: '03', title: 'Plan y horas',            desc: 'El estudiante presenta su plan de prácticas y registra sus horas; el supervisor las revisa y aprueba.' },
+  { n: '04', title: 'Seguimiento semanal',     desc: 'Bitácora semanal, chat por práctica, avisos y documentos en un mismo lugar para los tres actores.' },
+  { n: '05', title: 'Evaluación y constancia', desc: 'La empresa evalúa al practicante y la coordinación emite la constancia verificable con código QR.' },
 ]
 
 const HowItWorks = () => (

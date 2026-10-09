@@ -1,10 +1,10 @@
 // Quién leyó un aviso y quién completó lo pedido (solo para quien lo envió)
 import { useState } from 'react'
-import useFetch from '../../../hooks/useFetch'
-import { getDestinatarios } from '../../../api/comunicacionApi'
-import Loader from '../../../components/common/Loader/Loader'
-import { formatDateTime } from '../../../utils/formatDate'
-import './avisos.css'
+import useFetch from '../../../shared/hooks/useFetch'
+import { getDestinatarios } from '../api/avisosApi'
+import Loader from '../../../shared/components/Loader/Loader'
+import { formatDateTime } from '../../../shared/utils/formatDate'
+import '../../../shared/styles/paneles.css'
 
 const FILTROS = [
   { clave: 'todos',     etiqueta: 'Todos',     cumple: () => true },

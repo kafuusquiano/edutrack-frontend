@@ -1,8 +1,8 @@
 // Caja para escribir: Enter envía, Shift+Enter salta de línea; adjuntos con el clip
 import { useRef, useState } from 'react'
 import { Paperclip, SendHorizontal, X } from 'lucide-react'
-import { ACCEPT, agregarArchivos, tamanoLegible } from '../../comunicacion/utils/archivos'
-import { useNotification } from '../../../context/NotificationContext'
+import { ACCEPT, agregarArchivos, tamanoLegible } from '../../comunicacion'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import './mensajes.css'
 
 const MAX_TEXTO = 4000

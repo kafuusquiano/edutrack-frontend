@@ -2,9 +2,9 @@
 // Formulario de contacto público: guarda el mensaje en el backend y avisa al buzón de la plataforma.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { enviarMensajeContacto } from '../../../api/contactoApi'
-import { LandingNavbar, LandingFooter } from '../LandingPage'
-import '../landing-tokens.css'
+import { enviarMensajeContacto } from '../api/contactoApi'
+import { LandingNavbar, LandingFooter } from './LandingPage'
+import '../../../shared/styles/landing-tokens.css'
 import './ContactoPage.css'
 
 // website: campo trampa (honeypot), invisible para personas; los bots suelen rellenarlo

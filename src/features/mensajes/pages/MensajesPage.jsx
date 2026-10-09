@@ -3,14 +3,13 @@
 import { useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { MessagesSquare } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import { useAuthContext } from '../../auth/AuthContext'
-import { ROLES } from '../../../utils/constants'
+import MainLayout from '../../../shared/layout/MainLayout'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { ROLES } from '../../../config/constants'
 import useConversaciones from '../hooks/useConversaciones'
 import ListaConversaciones from '../components/ListaConversaciones'
 import ChatConversacion from '../components/ChatConversacion'
-import '../../comunicacion/components/comunicacion.css'
-import '../../avisos/components/avisos.css'
+import '../../../shared/styles/paneles.css'
 import '../components/mensajes.css'
 
 const MensajesPage = () => {

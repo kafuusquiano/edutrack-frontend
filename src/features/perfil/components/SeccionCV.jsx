@@ -1,12 +1,12 @@
 // CV del estudiante: subir, ver, reemplazar, eliminar y decidir si las empresas lo encuentran en "Talento"
 import { useEffect, useRef, useState } from 'react'
 import { Eye, FileText, RefreshCw, Trash2, Upload } from 'lucide-react'
-import { cambiarVisibilidadCv, eliminarCv, getArchivoCv, getMiCv, subirCv } from '../../../api/cvApi'
-import { abrirArchivo } from '../../../utils/abrirArchivo'
-import { usePerfil } from '../PerfilContext'
+import { cambiarVisibilidadCv, eliminarCv, getArchivoCv, getMiCv, subirCv } from '../../curriculum'
+import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
+import { usePerfil } from '../context/PerfilContext'
 import AlertaPerfil from './ui/AlertaPerfil'
 import EncabezadoSeccion from './ui/EncabezadoSeccion'
-import { formatFechaLarga } from '../utils'
+import { formatFechaLarga } from '../../../shared/utils/presentacion'
 
 const MAX_BYTES = 5 * 1024 * 1024
 

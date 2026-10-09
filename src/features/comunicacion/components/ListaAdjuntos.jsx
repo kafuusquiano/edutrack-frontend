@@ -1,9 +1,9 @@
 // Adjuntos de un aviso o mensaje. Son privados: se piden con la sesión (no hay URL pública)
 import { useEffect, useState } from 'react'
 import { FileText, FileSpreadsheet, File as FileIcon, Image as ImageIcon } from 'lucide-react'
-import { getArchivoAdjunto } from '../../../api/comunicacionApi'
-import { abrirArchivo } from '../../../utils/abrirArchivo'
-import { useNotification } from '../../../context/NotificationContext'
+import { getArchivoAdjunto } from '../api/comunicacionApi'
+import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import { tamanoLegible } from '../utils/archivos'
 import './comunicacion.css'
 

@@ -2,14 +2,14 @@
 // Configuración de la institución: nombre y horas requeridas; el código de registro es de solo lectura
 import { useEffect, useState } from 'react'
 import { Copy } from 'lucide-react'
-import MainLayout from '../../../components/layout/MainLayout'
-import Button from '../../../components/common/Button/Button'
-import Input  from '../../../components/common/Input/Input'
-import Loader from '../../../components/common/Loader/Loader'
-import { getInstitucion, updateInstitucion } from '../../../api/adminApi'
-import { useNotification } from '../../../context/NotificationContext'
-import { useAuthContext } from '../../auth/AuthContext'
-import '../../../assets/styles/dashboard.css'
+import MainLayout from '../../../shared/layout/MainLayout'
+import Button from '../../../shared/components/Button/Button'
+import Input  from '../../../shared/components/Input/Input'
+import Loader from '../../../shared/components/Loader/Loader'
+import { getInstitucion, updateInstitucion } from '../api/adminApi'
+import { useNotification } from '../../../shared/context/NotificationContext'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import '../../../shared/styles/dashboard.css'
 import './AdminPages.css'
 
 const AdminInstitucionPage = () => {

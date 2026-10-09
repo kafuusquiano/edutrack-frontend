@@ -1,8 +1,8 @@
 // src/features/landing/pages/PrivacidadPage.jsx
 // LandingNavbar y LandingFooter se importan desde LandingPage que los re-exporta.
 // Las páginas legales no necesitan modificar sus imports gracias a ese re-export.
-import { LandingNavbar, LandingFooter } from '../LandingPage'
-import '../landing-tokens.css'
+import { LandingNavbar, LandingFooter } from './LandingPage'
+import '../../../shared/styles/landing-tokens.css'
 import './PrivacidadPage.css'
 
 /*

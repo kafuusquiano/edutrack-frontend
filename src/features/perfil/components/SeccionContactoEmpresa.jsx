@@ -1,8 +1,8 @@
 // Datos de contacto de la empresa (solo el administrador de la empresa)
 import { useEffect, useState } from 'react'
 import { Building2, Mail, User as UserIcon } from 'lucide-react'
-import { getMiEmpresa, updateMiEmpresa } from '../../../api/empresaApi'
-import { useNotification } from '../../../context/NotificationContext'
+import { getMiEmpresa, updateMiEmpresa } from '../../empresa'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import InfoRow from './ui/InfoRow'
 import EditField from './ui/EditField'
 import EncabezadoSeccion from './ui/EncabezadoSeccion'

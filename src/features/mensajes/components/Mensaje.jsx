@@ -1,17 +1,14 @@
 // Un mensaje del chat: texto con adjuntos, solicitud de documento o evento del sistema
 import { useRef, useState } from 'react'
 import { Check, CheckCheck, FileCheck2, FileClock, Pencil, Trash2, Upload } from 'lucide-react'
-import ListaAdjuntos from '../../comunicacion/components/ListaAdjuntos'
-import Avatar from '../../comunicacion/components/Avatar'
-import { getArchivoDocumento } from '../../../api/documentoApi'
-import { abrirArchivo } from '../../../utils/abrirArchivo'
+import { ListaAdjuntos, Avatar } from '../../comunicacion'
+import { getArchivoDocumento } from '../../documentos'
+import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
 import { esEditable, hora } from '../utils/fechas'
 import './mensajes.css'
+import { ETIQUETA_ROL_AUTOR } from '../../../config/etiquetas'
 
-const ROL = {
-  COORDINADOR: 'Coordinación', ADMIN_INSTITUCION: 'Coordinación',
-  EMPRESA: 'Empresa', SUPERVISOR_EMPRESA: 'Supervisor', ESTUDIANTE: 'Estudiante',
-}
+const ROL = ETIQUETA_ROL_AUTOR
 
 const SolicitudDocumento = ({ mensaje, esEstudiante, soloLectura, onEntregar }) => {
   const input = useRef(null)

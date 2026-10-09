@@ -1,9 +1,10 @@
 // Columna izquierda: conversaciones ordenadas por actividad, con búsqueda y no leídos
 import { useMemo, useState } from 'react'
 import { Lock, MessagesSquare, Search } from 'lucide-react'
-import Avatar from '../../comunicacion/components/Avatar'
+import { Avatar } from '../../comunicacion'
 import { momentoCorto } from '../utils/fechas'
 import './mensajes.css'
+import '../../../shared/styles/insignia.css'
 
 const CANAL = { COORDINACION: 'Coordinación', EMPRESA: 'Empresa' }
 

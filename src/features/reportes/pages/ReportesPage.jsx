@@ -5,13 +5,14 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Cell, Legend,
 } from 'recharts'
-import MainLayout       from '../../../components/layout/MainLayout'
+import MainLayout       from '../../../shared/layout/MainLayout'
 import IndicadoresCard  from '../components/IndicadoresCard'
-import { getKPIs, exportarReporte } from '../../../api/reporteApi'
-import useFetch         from '../../../hooks/useFetch'
+import { getKPIs, exportarReporte } from '../api/reporteApi'
+import useFetch         from '../../../shared/hooks/useFetch'
 import ReportesDetalle  from '../components/ReportesDetalle'
-import { useNotification } from '../../../context/NotificationContext'
+import { useNotification } from '../../../shared/context/NotificationContext'
 import './ReportesPage.css'
+import { COLORES_GRAFICO } from '../../../shared/styles/paletaGraficos'
 
 /* ── Íconos ── */
 const IconExcel = () => (
@@ -80,10 +81,10 @@ const KPI_CONFIG = [
 
 /* ── Colores por estado ── */
 const ESTADO_COLORS = {
-  Pendientes:  '#f59e0b',
-  Aprobadas:   '#3b82f6',
-  'En curso':  '#10b981',
-  Finalizadas: '#8b5cf6',
+  Pendientes:  COLORES_GRAFICO.ambar,
+  Aprobadas:   COLORES_GRAFICO.azul,
+  'En curso':  COLORES_GRAFICO.verde,
+  Finalizadas: COLORES_GRAFICO.violeta,
 }
 
 /* ── Tooltip personalizado ── */
@@ -244,10 +245,10 @@ const ReportesPage = () => {
                     }} />
                     <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }} />
                     <Line type="monotone" dataKey="solicitudes" name="Solicitudes"
-                      stroke="#3b82f6" strokeWidth={2.5} dot={{ r: 4, fill: '#3b82f6' }}
+                      stroke={COLORES_GRAFICO.azul} strokeWidth={2.5} dot={{ r: 4, fill: COLORES_GRAFICO.azul }}
                       activeDot={{ r: 6 }} />
                     <Line type="monotone" dataKey="aprobadas" name="Aprobadas"
-                      stroke="#10b981" strokeWidth={2.5} dot={{ r: 4, fill: '#10b981' }}
+                      stroke={COLORES_GRAFICO.verde} strokeWidth={2.5} dot={{ r: 4, fill: COLORES_GRAFICO.verde }}
                       activeDot={{ r: 6 }} strokeDasharray="5 3" />
                   </LineChart>
                 </ResponsiveContainer>
@@ -270,31 +271,31 @@ const ReportesPage = () => {
                     value: kpis?.total
                       ? `${Math.round((kpis.aprobadas / kpis.total) * 100)}%`
                       : '—',
-                    color: '#3b82f6',
+                    color: COLORES_GRAFICO.azul,
                     sub: `${kpis?.aprobadas || 0} de ${kpis?.total || 0} solicitudes`,
                   },
                   {
                     label: 'Prácticas activas',
                     value: kpis?.enCurso || 0,
-                    color: '#10b981',
+                    color: COLORES_GRAFICO.verde,
                     sub: 'En ejecución ahora',
                   },
                   {
                     label: 'Convenios vigentes',
                     value: kpis?.convenios || 0,
-                    color: '#8b5cf6',
+                    color: COLORES_GRAFICO.violeta,
                     sub: 'Empresas con acuerdo',
                   },
                   {
                     label: 'Horas por estudiante',
                     value: `${kpis?.horasProm || 0}h`,
-                    color: '#f59e0b',
+                    color: COLORES_GRAFICO.ambar,
                     sub: 'Promedio del período',
                   },
                   {
                     label: 'Solicitudes pendientes',
                     value: kpis?.pendientes || 0,
-                    color: '#ef4444',
+                    color: COLORES_GRAFICO.rojo,
                     sub: 'Requieren atención',
                   },
                 ].map(({ label, value, color, sub }) => (

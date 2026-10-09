@@ -1,9 +1,9 @@
 // Horas de la práctica: progreso (solo cuentan las aprobadas) y registros con su revisión
-import useFetch from '../../../hooks/useFetch'
-import { getHorasBySolicitud, getTotalHoras } from '../../../api/horasApi'
-import Loader from '../../../components/common/Loader/Loader'
+import useFetch from '../../../shared/hooks/useFetch'
+import { getHorasBySolicitud, getTotalHoras } from '../../horas'
+import Loader from '../../../shared/components/Loader/Loader'
 import ListaHorasRevision from './ListaHorasRevision'
-import './seguimiento.css'
+import '../../../shared/styles/estados.css'
 
 const PestanaHoras = ({ practica, puedeRevisar }) => {
   const { data: total, refetch: refetchTotal } = useFetch(() => getTotalHoras(practica.id), [practica.id])

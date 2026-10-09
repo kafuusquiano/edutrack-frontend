@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { BadgeCheck, SearchCheck, ShieldX } from 'lucide-react'
-import { LandingNavbar, LandingFooter } from '../../landing/LandingPage'
-import { verificarConstancia } from '../../../api/seguimientoApi'
-import { formatDate, formatDateTime } from '../../../utils/formatDate'
-import '../../landing/landing-tokens.css'
-import '../components/seguimiento.css'
+import { LandingNavbar, LandingFooter } from '../../landing'
+import { verificarConstancia } from '../api/seguimientoApi'
+import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
+import '../../../shared/styles/landing-tokens.css'
+import '../../../shared/styles/estados.css'
 
 const VerificarConstanciaPage = () => {
   const { codigo } = useParams()

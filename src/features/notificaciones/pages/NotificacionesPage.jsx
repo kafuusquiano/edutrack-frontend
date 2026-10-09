@@ -1,17 +1,17 @@
 // src/features/notificaciones/pages/NotificacionesPage.jsx
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import MainLayout from '../../../components/layout/MainLayout'
+import MainLayout from '../../../shared/layout/MainLayout'
 import {
   getMisNotificaciones,
   marcarLeida,
   marcarTodasLeidas,
-} from '../../../api/notificacionApi'
-import useFetch from '../../../hooks/useFetch'
-import { formatDateTime } from '../../../utils/formatDate'
-import { useAuthContext } from '../../auth/AuthContext'
-import { useEventosTiempoReal, useTiempoReal } from '../../../context/TiempoRealContext'
-import { rutaDeEnlace } from '../../../utils/rutasPorRol'
+} from '../api/notificacionApi'
+import useFetch from '../../../shared/hooks/useFetch'
+import { formatDateTime } from '../../../shared/utils/formatDate'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { useEventosTiempoReal, useTiempoReal } from '../../../shared/realtime/TiempoRealContext'
+import { rutaDeEnlace } from '../../../config/rutasPorRol'
 import './NotificacionesPage.css'
 
 /* ── Íconos SVG ── */
@@ -130,17 +130,23 @@ const NotificacionesPage = () => {
   const [loadingAll, setLoadingAll] = useState(false)
 
   const handleLeer = async (id) => {
-    await marcarLeida(id)
+    try {
+      await marcarLeida(id)
+    } catch { /* si falla, sigue como no leída */ }
     refetch()
     refrescarContadores()
   }
 
+  // finally: si la petición falla, el botón no se queda en "Marcando..." para siempre
   const handleLeerTodas = async () => {
     setLoadingAll(true)
-    await marcarTodasLeidas()
+    try {
+      await marcarTodasLeidas()
+    } catch { /* se recarga la lista igualmente */ } finally {
+      setLoadingAll(false)
+    }
     refetch()
     refrescarContadores()
-    setLoadingAll(false)
   }
 
   const noLeidas = useMemo(

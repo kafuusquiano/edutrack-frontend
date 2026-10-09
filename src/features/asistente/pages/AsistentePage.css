@@ -1,3 +1,4 @@
+/* TODO: REDISEÑO — 52 colores fijos: reemplazarlos por tokens del design system */
 .asistente-page {
   display: flex;
   flex-direction: column;
