@@ -1,4 +1,4 @@
-/* TODO: REDISEÑO — tokens base: alinear el primario con la marca (logo #0053F4 / #027FFC / #011961) y fusionar con landing-tokens.css; escala de tipografía, radios y sombras (hoy 91 tamaños de letra, 45 radios y 58 sombras distintos) */
+/* TODO: REDISEÑO — tokens heredados: ya apuntan a la marca (valores de tokens.css); se retiran cuando ninguna pantalla los use (Fase 7, ADR-003) */
 /* ══════════════════════════════════════════════
    globals.css — Variables + Reset global
    src/assets/styles/globals.css
@@ -6,19 +6,19 @@
 
 :root {
   /* ── Colores base ── */
-  --color-bg:         #f1f5f9;
+  --color-bg:         #F4F6FA;   /* = --ds-fondo */
   --color-surface:    #ffffff;
-  --color-border:     #e2e8f0;
+  --color-border:     #DDE3EC;   /* = --ds-linea */
 
   /* ── Texto ── */
-  --color-text:       #0f172a;
-  --color-text-soft:  #64748b;
-  --color-text-muted: #94a3b8;
+  --color-text:       #1A1F2E;   /* = --ds-texto */
+  --color-text-soft:  #4A5468;   /* = --ds-texto-2 */
+  --color-text-muted: #5F6B80;   /* = --ds-texto-3 (antes #94a3b8: 2,6:1, no AA) */
 
   /* ── Primario ── */
-  --color-primary:    #2563eb;
-  --color-primary-h:  #1d4ed8;   /* hover / dark variant */
-  --color-primary-lt: #eff6ff;   /* light background tint */
+  --color-primary:    #0053F4;   /* = --ds-marca-500 */
+  --color-primary-h:  #012C9F;   /* = --ds-marca-700 */
+  --color-primary-lt: #E6EEFF;   /* = --ds-marca-50 */
 
   /* ── Semánticos ── */
   --color-danger:        #ef4444;
@@ -44,7 +44,7 @@
   --shadow:    0 4px 16px rgba(0, 0, 0, .10);
 
   /* ── Tipografía ── */
-  --font: 'Inter', system-ui, sans-serif;
+  --font: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
 
   /* ── Espaciado ── */
   --space-1:  0.25rem;

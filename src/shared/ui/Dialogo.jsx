@@ -38,6 +38,7 @@ export const Dialogo = ({ abierto, onCerrar, titulo, descripcion, children, pie,
       if (pila[pila.length - 1] !== yo || !caja.current) return
       if (e.key === 'Escape') {
         e.stopImmediatePropagation()
+        e.preventDefault()
         if (cierre.current.cerrable) cierre.current.onCerrar?.()
         return
       }

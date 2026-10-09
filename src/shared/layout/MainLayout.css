@@ -1,60 +1,33 @@
-/* ══════════════════════════════════════════════
-   MainLayout.css
-   src/components/layout/MainLayout.css
-   ══════════════════════════════════════════════ */
-
-/* ── Wrapper principal ── */
+/* Estructura con sesión: barra superior a lo ancho, riel a la izquierda y área de trabajo (ver MainLayout.jsx) */
 .layout {
-  display: flex;
-  min-height: 100vh;
-  background: var(--color-bg);
-  position: relative;
+  display: grid;
+  grid-template-columns: var(--ds-riel-ancho) minmax(0, 1fr);
+  grid-template-rows: var(--ds-barra-alto) 1fr;
+  grid-template-areas: "barra barra" "riel main";
+  min-height: 100dvh;
 }
-
-/* ── Overlay oscuro — solo se monta en el DOM cuando el drawer está abierto ── */
-.layout__overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 40;
-  cursor: pointer;
-  /* Sin backdrop-filter para evitar bugs de captura de eventos en DevTools */
-}
-
-/* ── Columna derecha ── */
-.layout__body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow-x: hidden;
-}
-
-/* ── Área de contenido ── */
 .layout__main {
-  flex: 1;
-  padding: var(--space-6);
+  grid-area: main; min-width: 0;
+  width: 100%; max-width: 1440px;
+  padding: var(--ds-e-5) var(--ds-e-6) var(--ds-e-6);
+  overflow-x: clip;  /* una tabla ancha de una pantalla antigua no desplaza toda la página */
 }
+.layout__main:focus { outline: none }
+.layout__fondo { position: fixed; inset: 0; z-index: calc(var(--ds-z-dialogo) - 1); background: rgba(1, 25, 97, .45); animation: layout-aparecer var(--ds-dur-2) var(--ds-curva) }
+@keyframes layout-aparecer { from { opacity: 0 } }
 
-/* ── Footer ── */
-.layout__footer {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-3) var(--space-6);
-  text-align: center;
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  flex-shrink: 0;
+.layout__saltar {
+  position: fixed; top: var(--ds-e-2); left: var(--ds-e-2); z-index: var(--ds-z-aviso);
+  padding: var(--ds-e-2) var(--ds-e-4); border-radius: var(--ds-r-sm);
+  background: var(--ds-superficie); color: var(--ds-marca-500); font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
 }
+.layout__saltar:focus { transform: none }
 
-/* ════════════════════════════════
-   RESPONSIVE — Tablet / Mobile (< 1024px)
-   ════════════════════════════════ */
 @media (max-width: 1023px) {
-  .layout__main   { padding: var(--space-4); }
-  .layout__footer { padding: var(--space-3) var(--space-4); }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "barra" "main" }
+  .layout__main { padding: var(--ds-e-5) }
 }
-
 @media (max-width: 639px) {
-  .layout__main { padding: var(--space-3); }
+  .layout__main { padding: var(--ds-e-4) }
 }

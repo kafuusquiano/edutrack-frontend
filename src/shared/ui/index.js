@@ -1,6 +1,6 @@
 // Sistema de diseño de EduTrack (ver docs/DESIGN-SYSTEM.md y docs/arquitectura/ADR-003).
 // Las pantallas importan desde aquí: import { Boton, Tabla, Estado } from '../../shared/ui'
-// Las fuentes declaran solo 'Inter Variable' y 'Barlow Semi Condensed': las pantallas antiguas ('Inter') no cambian
+// Fuentes y tokens del sistema (App.jsx también carga las fuentes para landing y acceso)
 import '../styles/fuentes.css'
 import '../styles/tokens.css'
 import './base.css'

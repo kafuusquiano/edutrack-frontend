@@ -1,57 +1,44 @@
 // src/app/layout/Navbar/Navbar.jsx
+// Barra superior marina: marca e institución, campana con las últimas notificaciones y menú de la cuenta
+// con la franja del rol (Fotocheck institucional). Bajo 1024 px abre el cajón de navegación.
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, LogOut, User, Settings, Menu } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, User, Settings, Menu, Info, AlertTriangle, CheckCircle2, X } from 'lucide-react'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import { RUTAS_POR_ROL, rutaDeEnlace } from '../../../config/rutasPorRol'
+import { RUTAS_POR_ROL, rutaDeEnlace, rutaInicio } from '../../../config/rutasPorRol'
+import { ETIQUETA_ROL } from '../../../config/etiquetas'
 import { useEventosTiempoReal, useTiempoReal } from '../../../shared/realtime/TiempoRealContext'
 import { useAuth } from '../../../features/auth'
 import { getMisNotificaciones, marcarLeida } from '../../../features/notificaciones'
 import useFetch from '../../../shared/hooks/useFetch'
+import { Avatar, BandaRol, Contador } from '../../../shared/ui'
+import simbolo from '../../../assets/images/marca/edutrack-simbolo-blanco.svg'
 import './Navbar.css'
-import { getInitials } from '../../../shared/utils/presentacion'
 
-
-/* ── Íconos SVG ── */
-const IconBell = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-  </svg>
-)
-const IconInfo = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="10"/>
-    <line x1="12" y1="8" x2="12" y2="12"/>
-    <line x1="12" y1="16" x2="12.01" y2="16"/>
-  </svg>
-)
-const IconAlerta = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-    <line x1="12" y1="9" x2="12" y2="13"/>
-    <line x1="12" y1="17" x2="12.01" y2="17"/>
-  </svg>
-)
-const IconExito = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-    <polyline points="22 4 12 14.01 9 11.01"/>
-  </svg>
-)
-
-const TIPO_ICON = {
-  INFO:   { Icon: IconInfo,   cls: 'info'   },
-  ALERTA: { Icon: IconAlerta, cls: 'alerta' },
-  EXITO:  { Icon: IconExito,  cls: 'exito'  },
+const TIPO = {
+  INFO:   { Icon: Info,          tono: 'info' },
+  ALERTA: { Icon: AlertTriangle, tono: 'pendiente' },
+  EXITO:  { Icon: CheckCircle2,  tono: 'ok' },
 }
 
-/* ── Dropdown de notificaciones ── */
-const NotifDropdown = ({ notifRoute, onClose, refetchCount, rol }) => {
+/** Cierra un menú desplegable al hacer clic fuera o pulsar Escape (devolviendo el foco al botón) */
+const useDesplegable = () => {
+  const [abierto, setAbierto] = useState(false)
+  const caja = useRef(null)
+  const boton = useRef(null)
+  useEffect(() => {
+    if (!abierto) return
+    const fuera = (e) => { if (caja.current && !caja.current.contains(e.target)) setAbierto(false) }
+    const tecla = (e) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); setAbierto(false); boton.current?.focus() } }
+    document.addEventListener('mousedown', fuera)
+    document.addEventListener('keydown', tecla)
+    return () => { document.removeEventListener('mousedown', fuera); document.removeEventListener('keydown', tecla) }
+  }, [abierto])
+  return { abierto, setAbierto, caja, boton }
+}
+
+/* ── Últimas notificaciones sin leer ── */
+const PanelNotificaciones = ({ notifRoute, onClose, refetchCount, rol }) => {
   const navigate = useNavigate()
   const { data, refetch } = useFetch(getMisNotificaciones)
   const preview = (data || []).filter(n => !n.leida).slice(0, 4)
@@ -79,195 +66,120 @@ const NotifDropdown = ({ notifRoute, onClose, refetchCount, rol }) => {
   }
 
   return (
-    <div className="navbar__notif-dropdown">
-      <div className="navbar__notif-drop-head">
-        <span className="navbar__notif-drop-title">Notificaciones</span>
-        <Link to={notifRoute} className="navbar__notif-drop-all" onClick={onClose}>
-          Ver todas
-        </Link>
+    <div className="barra__panel barra__panel--notif" role="region" aria-label="Notificaciones sin leer">
+      <div className="barra__panel-cabecera">
+        <span className="barra__panel-titulo">Notificaciones</span>
+        <Link to={notifRoute} className="barra__panel-enlace" onClick={onClose}>Ver todas</Link>
       </div>
 
       {preview.length === 0 ? (
-        <div className="navbar__notif-empty">
-          <IconBell />
-          <span>Sin notificaciones nuevas</span>
+        <div className="barra__notif-vacio">
+          <Bell size={22} aria-hidden="true" />
+          <span>No tienes notificaciones nuevas</span>
         </div>
       ) : (
-        <div className="navbar__notif-list">
+        <ul className="barra__notif-lista">
           {preview.map(n => {
-            const cfg = TIPO_ICON[n.tipo] || TIPO_ICON.INFO
+            const { Icon, tono } = TIPO[n.tipo] || TIPO.INFO
             return (
-              <Link
-                key={n.id}
-                to={notifRoute}
-                className="navbar__notif-item"
-                onClick={(e) => handleClickNotif(e, n)}
-              >
-                <span className={`navbar__notif-item-icon navbar__notif-item-icon--${cfg.cls}`}>
-                  <cfg.Icon />
-                </span>
-                <div className="navbar__notif-item-body">
-                  <p className="navbar__notif-item-titulo">{n.titulo}</p>
-                  <p className="navbar__notif-item-msg">{n.mensaje}</p>
-                </div>
-                <button
-                  className="navbar__notif-item-btn"
-                  onClick={(e) => handleLeer(e, n.id)}
-                  title="Marcar leída"
-                >
-                  ✕
+              <li key={n.id} className="barra__notif">
+                <Link to={notifRoute} className="barra__notif-cuerpo" onClick={(e) => handleClickNotif(e, n)}>
+                  <span className={`barra__notif-icono barra__notif-icono--${tono}`}><Icon size={14} aria-hidden="true" /></span>
+                  <span className="barra__notif-textos">
+                    <span className="barra__notif-titulo">{n.titulo}</span>
+                    <span className="barra__notif-msg">{n.mensaje}</span>
+                  </span>
+                </Link>
+                <button type="button" className="barra__notif-leer" onClick={(e) => handleLeer(e, n.id)}
+                  aria-label={`Marcar como leída: ${n.titulo}`} title="Marcar como leída">
+                  <X size={14} aria-hidden="true" />
                 </button>
-              </Link>
+              </li>
             )
           })}
-        </div>
+        </ul>
       )}
-
-      <Link to={notifRoute} className="navbar__notif-drop-footer" onClick={onClose}>
-        Ir a notificaciones →
-      </Link>
     </div>
   )
 }
 
-/* ── Navbar principal ── */
 const Navbar = ({ onMenuClick }) => {
   const { user }         = useAuthContext()
   const { handleLogout } = useAuth()
-  const [menuOpen,  setMenuOpen]  = useState(false)
-  const [notifOpen, setNotifOpen] = useState(false)
-  const menuRef  = useRef(null)
-  const notifRef = useRef(null)
+  const notif = useDesplegable()
+  const cuenta = useDesplegable()
 
   // El contador lo mantiene al día el WebSocket (TiempoRealContext)
   const { contadores, refrescarContadores: refetchCount } = useTiempoReal()
   const count = contadores.notificaciones
 
-  const initials = getInitials(user?.nombre)
-
-  useEffect(() => {
-    const handler = (e) => {
-      if (menuRef.current  && !menuRef.current.contains(e.target))  setMenuOpen(false)
-      if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false)
-    }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
-  }, [])
-
-  const rutas        = RUTAS_POR_ROL[user?.rol] || {}
-  const perfilRoute  = rutas.perfil         || '#'
-  const notifRoute   = rutas.notificaciones || '#'
-  const configRoute  = rutas.configuracion  || '#'
+  const rutas       = RUTAS_POR_ROL[user?.rol] || {}
+  const perfilRoute = rutas.perfil         || '#'
+  const notifRoute  = rutas.notificaciones || '#'
+  const configRoute = rutas.configuracion  || '#'
+  const rolTexto    = ETIQUETA_ROL[user?.rol]
 
   return (
-    <header className="navbar">
-
-      <button
-        type="button"
-        className="navbar__hamburger"
-        onClick={onMenuClick}
-        aria-label="Abrir menú"
-      >
-        <Menu size={22} />
+    <header className="barra">
+      <button type="button" className="barra__icono barra__menu" onClick={onMenuClick} aria-label="Abrir menú">
+        <Menu size={22} aria-hidden="true" />
       </button>
 
-      <div className="navbar__spacer">
-        {user?.institucionNombre && (
-          <span className="navbar__institucion">{user.institucionNombre}</span>
-        )}
-      </div>
+      <Link to={rutaInicio(user?.rol)} className="barra__marca" aria-label="EduTrack, ir al inicio">
+        <img src={simbolo} alt="" width="26" height="26" />
+        <span className="barra__marca-nombre">EduTrack</span>
+      </Link>
+      {user?.institucionNombre && <span className="barra__institucion">{user.institucionNombre}</span>}
 
-      <div className="navbar__actions">
-
-        {/* ── Campana ── */}
-        <div className="navbar__notif-wrap" ref={notifRef}>
-          <button
-            type="button"
-            className={`navbar__notif${notifOpen ? ' navbar__notif--active' : ''}`}
-            onClick={() => setNotifOpen(o => !o)}
-            aria-label="Notificaciones"
-          >
-            <IconBell />
-            {count > 0 && (
-              <span className="navbar__badge">{count > 9 ? '9+' : count}</span>
-            )}
+      <div className="barra__acciones">
+        <div className="barra__desplegable" ref={notif.caja}>
+          <button ref={notif.boton} type="button" className={`barra__icono${notif.abierto ? ' es-abierto' : ''}`}
+            onClick={() => notif.setAbierto(o => !o)} aria-expanded={notif.abierto}
+            aria-label={count > 0 ? `Notificaciones: ${count} sin leer` : 'Notificaciones'}>
+            <Bell size={20} aria-hidden="true" />
+            <Contador valor={count} max={9} className="barra__contador" />
           </button>
-
-          {notifOpen && (
-            <NotifDropdown
-              notifRoute={notifRoute}
-              onClose={() => setNotifOpen(false)}
-              refetchCount={refetchCount}
-              rol={user?.rol}
-            />
+          {notif.abierto && (
+            <PanelNotificaciones notifRoute={notifRoute} onClose={() => notif.setAbierto(false)}
+              refetchCount={refetchCount} rol={user?.rol} />
           )}
         </div>
 
-        {/* ── Menú usuario ── */}
-        <div className="navbar__user" ref={menuRef}>
-          <button
-            type="button"
-            className="navbar__user-btn"
-            onClick={() => setMenuOpen(o => !o)}
-          >
-            <div className="navbar__avatar">
-              {user?.fotoPerfil
-                ? <img src={user.fotoPerfil} alt="" className="navbar__avatar-img" />
-                : initials}
-            </div>
-            <span className="navbar__user-name">{user?.nombre?.split(' ')[0]}</span>
-            <ChevronDown
-              size={14}
-              className={`navbar__chevron${menuOpen ? ' open' : ''}`}
-            />
+        <div className="barra__desplegable" ref={cuenta.caja}>
+          <button ref={cuenta.boton} type="button" className={`barra__cuenta${cuenta.abierto ? ' es-abierto' : ''}`}
+            onClick={() => cuenta.setAbierto(o => !o)} aria-expanded={cuenta.abierto}
+            aria-label={`Cuenta de ${user?.nombre || ''}`}>
+            <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} tamano="sm" />
+            <span className="barra__cuenta-textos">
+              <span className="barra__cuenta-nombre">{user?.nombre}</span>
+              <BandaRol rol={user?.rol}>{rolTexto}</BandaRol>
+            </span>
+            <ChevronDown size={16} className="barra__cuenta-flecha" aria-hidden="true" />
           </button>
 
-          {menuOpen && (
-            <div className="navbar__dropdown">
-              <div className="navbar__dropdown-header">
-                <div className="navbar__dropdown-avatar">
-                  {user?.fotoPerfil
-                    ? <img src={user.fotoPerfil} alt="" className="navbar__dropdown-avatar-img" />
-                    : initials}
-                </div>
-                <div>
-                  <div className="navbar__dropdown-nombre">{user?.nombre}</div>
-                  <div className="navbar__dropdown-email">{user?.email}</div>
-                  <span className="navbar__dropdown-rol">{user?.rol}</span>
+          {cuenta.abierto && (
+            <div className="barra__panel barra__panel--cuenta">
+              <div className="barra__credencial">
+                <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} tamano="lg" />
+                <div className="barra__credencial-datos">
+                  <BandaRol rol={user?.rol}>{rolTexto}</BandaRol>
+                  <span className="barra__credencial-nombre">{user?.nombre}</span>
+                  <span className="barra__credencial-email">{user?.email}</span>
+                  {user?.institucionNombre && <span className="barra__credencial-inst">{user.institucionNombre}</span>}
                 </div>
               </div>
-
-              <div className="navbar__dropdown-divider" />
-
-              <Link
-                to={perfilRoute}
-                className="navbar__dropdown-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <User size={14} /> Mi perfil
+              <Link to={perfilRoute} className="barra__opcion" onClick={() => cuenta.setAbierto(false)}>
+                <User size={16} aria-hidden="true" /> Mi perfil
               </Link>
-
-              <Link
-                to={configRoute}
-                className="navbar__dropdown-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <Settings size={14} /> Configuración
+              <Link to={configRoute} className="barra__opcion" onClick={() => cuenta.setAbierto(false)}>
+                <Settings size={16} aria-hidden="true" /> Configuración
               </Link>
-
-              <div className="navbar__dropdown-divider" />
-
-              <button
-                type="button"
-                className="navbar__dropdown-item danger"
-                onClick={handleLogout}
-              >
-                <LogOut size={14} /> Cerrar sesión
+              <button type="button" className="barra__opcion barra__opcion--salir" onClick={handleLogout}>
+                <LogOut size={16} aria-hidden="true" /> Cerrar sesión
               </button>
             </div>
           )}
         </div>
-
       </div>
     </header>
   )

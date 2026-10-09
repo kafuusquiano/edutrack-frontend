@@ -27,6 +27,6 @@ const iniciales = (nombre = '') =>
 export const Avatar = ({ nombre, foto, tamano = 'md', className = '' }) => (
   <span className={`ui-avatar ui-avatar--${tamano} ${className}`}
     role={nombre ? 'img' : undefined} aria-label={nombre || undefined} aria-hidden={nombre ? undefined : true}>
-    {foto ? <img src={foto} alt="" /> : <span aria-hidden="true">{iniciales(nombre)}</span>}
+    {foto ? <img src={foto} alt="" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{iniciales(nombre)}</span>}
   </span>
 )

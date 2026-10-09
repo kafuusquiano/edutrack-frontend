@@ -7,6 +7,7 @@ import { SHELL }                from './layout/shell'
 import { CONSULTAS_CONTADORES } from './contadores'
 import { ModulosProvider }      from './modulos/ModulosContext'
 import AppRouter                from './router/AppRouter'
+import '../shared/styles/fuentes.css'
 import '../shared/styles/globals.css'
 
 const App = () => (

@@ -1,5 +1,5 @@
-/* Superficies del navegador con la paleta del sistema. Activo solo bajo .ds (la Fase 3 lo pone en <body>);
-   así las pantallas antiguas no cambian hasta que se rediseñan. */
+/* Superficies del navegador con la paleta del sistema. Activo bajo .ds: MainLayout lo pone en las pantallas con
+   sesión (Fase 3); landing y acceso lo reciben al rediseñarse (Fase 5). */
 .ds *, .ds *::before, .ds *::after { box-sizing: border-box }
 .ds {
   font-family: var(--ds-fuente); color: var(--ds-texto); background: var(--ds-fondo);

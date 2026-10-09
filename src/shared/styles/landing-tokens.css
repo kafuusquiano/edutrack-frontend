@@ -26,7 +26,7 @@
   --et-max-w:  1100px;
 
   /* ── Tipografía ── */
-  --et-font: 'Inter', system-ui, sans-serif;
+  --et-font: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
 
   /* ── Radios ── */
   --et-r-sm:  6px;

@@ -1,185 +1,162 @@
 // src/app/layout/Sidebar/Sidebar.jsx
+// Riel de navegación agrupado por secciones, con contadores en vivo. Bajo 1024 px es un cajón que se abre
+// desde la barra superior (Escape o el fondo lo cierran). Los módulos apagados no aparecen.
+import { useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
-import { X, UserCircle, Bot } from 'lucide-react'
-import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import { ROLES } from '../../../config/constants'
 import {
-  LayoutDashboard, FileText, Clock, FolderOpen,
-  Star, Bell, Users, Handshake, BarChart2, UserCog, Building, Sparkles, Megaphone, MessagesSquare,
-  ClipboardCheck, ListChecks, Briefcase, CalendarDays
+  X, Bot, LayoutDashboard, FileText, Clock, FolderOpen, Star, Bell, Users, Handshake, BarChart2, UserCog,
+  Building, Sparkles, Megaphone, MessagesSquare, ClipboardCheck, ListChecks, Briefcase, CalendarDays,
 } from 'lucide-react'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { useTiempoReal } from '../../../shared/realtime/TiempoRealContext'
-import { RUTAS_POR_ROL } from '../../../config/rutasPorRol'
-import { useModuloActivo } from '../../modulos/ModulosContext'
-import '../../../shared/styles/insignia.css'
-import logoSrc from '../../../assets/images/logo-edutrack.png'
-import './Sidebar.css'
+import { ROLES } from '../../../config/constants'
 import { ETIQUETA_ROL } from '../../../config/etiquetas'
-import { getInitials } from '../../../shared/utils/presentacion'
+import { useModuloActivo } from '../../modulos/ModulosContext'
+import { Avatar, BandaRol, Contador } from '../../../shared/ui'
+import './Sidebar.css'
 
-// TODO: REDISEÑO — menú largo (hasta 13 entradas por rol): agrupar por secciones (Prácticas, Comunicación, Gestión)
+// grupo: sección del riel (en este orden). El formato de MENU lo lee también verificacion/navegador/recorrido.py
 const MENU = {
   [ROLES.ESTUDIANTE]: [
-    { to: '/estudiante/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
-    { to: '/estudiante/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
-    { to: '/estudiante/horas',          label: 'Mis Horas',      Icon: Clock           },
-    { to: '/estudiante/documentos',     label: 'Documentos',     Icon: FolderOpen      },
-    { to: '/estudiante/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
-    { to: '/estudiante/ofertas',        label: 'Ofertas',        Icon: Briefcase, modulo: 'ofertas' },
-    { to: '/estudiante/calendario',     label: 'Calendario',     Icon: CalendarDays, modulo: 'calendario' },
-    { to: '/estudiante/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
-    { to: '/estudiante/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes', modulo: 'mensajes' },
-    { to: '/estudiante/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos', modulo: 'avisos' },
-    { to: '/estudiante/notificaciones', label: 'Notificaciones', Icon: Bell            },
-    { to: '/estudiante/asistente',      label: 'EduBot IA',      Icon: Bot, modulo: 'asistente' },
+    { to: '/estudiante/dashboard',      label: 'Inicio',         Icon: LayoutDashboard },
+    { to: '/estudiante/solicitudes',    label: 'Solicitudes',    Icon: FileText,       grupo: 'Mi práctica' },
+    { to: '/estudiante/horas',          label: 'Mis horas',      Icon: Clock,          grupo: 'Mi práctica' },
+    { to: '/estudiante/seguimiento',    label: 'Seguimiento',    Icon: ListChecks,     grupo: 'Mi práctica' },
+    { to: '/estudiante/documentos',     label: 'Documentos',     Icon: FolderOpen,     grupo: 'Mi práctica' },
+    { to: '/estudiante/evaluaciones',   label: 'Evaluaciones',   Icon: Star,           grupo: 'Mi práctica' },
+    { to: '/estudiante/ofertas',        label: 'Ofertas',        Icon: Briefcase,      grupo: 'Mi práctica', modulo: 'ofertas' },
+    { to: '/estudiante/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, grupo: 'Comunicación', contador: 'mensajes', modulo: 'mensajes' },
+    { to: '/estudiante/avisos',         label: 'Avisos',         Icon: Megaphone,      grupo: 'Comunicación', contador: 'avisos', modulo: 'avisos' },
+    { to: '/estudiante/notificaciones', label: 'Notificaciones', Icon: Bell,           grupo: 'Comunicación' },
+    { to: '/estudiante/calendario',     label: 'Calendario',     Icon: CalendarDays,   grupo: 'Herramientas', modulo: 'calendario' },
+    { to: '/estudiante/asistente',      label: 'EduBot IA',      Icon: Bot,            grupo: 'Herramientas', modulo: 'asistente' },
   ],
   [ROLES.EMPRESA]: [
-    { to: '/empresa/dashboard',         label: 'Dashboard',      Icon: LayoutDashboard },
-    { to: '/empresa/practicantes',      label: 'Practicantes',   Icon: Users           },
-    { to: '/empresa/supervisores',      label: 'Supervisores',   Icon: UserCog         },
-    { to: '/empresa/talento',           label: 'Talento',        Icon: Sparkles, modulo: 'talento' },
-    { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star            },
-    { to: '/empresa/ofertas',        label: 'Ofertas',        Icon: Briefcase, modulo: 'ofertas' },
-    { to: '/empresa/calendario',     label: 'Calendario',     Icon: CalendarDays, modulo: 'calendario' },
-    { to: '/empresa/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
-    { to: '/empresa/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
-    { to: '/empresa/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes', modulo: 'mensajes' },
-    { to: '/empresa/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos', modulo: 'avisos' },
-    { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell            },
-    // EduBot IA no disponible para Empresa
+    { to: '/empresa/dashboard',         label: 'Inicio',         Icon: LayoutDashboard },
+    { to: '/empresa/practicantes',      label: 'Practicantes',   Icon: Users,          grupo: 'Prácticas' },
+    { to: '/empresa/revision',          label: 'Por revisar',    Icon: ClipboardCheck, grupo: 'Prácticas' },
+    { to: '/empresa/seguimiento',       label: 'Seguimiento',    Icon: ListChecks,     grupo: 'Prácticas' },
+    { to: '/empresa/evaluaciones',      label: 'Evaluaciones',   Icon: Star,           grupo: 'Prácticas' },
+    { to: '/empresa/ofertas',           label: 'Ofertas',        Icon: Briefcase,      grupo: 'Prácticas', modulo: 'ofertas' },
+    { to: '/empresa/supervisores',      label: 'Supervisores',   Icon: UserCog,        grupo: 'Equipo' },
+    { to: '/empresa/talento',           label: 'Talento',        Icon: Sparkles,       grupo: 'Equipo', modulo: 'talento' },
+    { to: '/empresa/mensajes',          label: 'Mensajes',       Icon: MessagesSquare, grupo: 'Comunicación', contador: 'mensajes', modulo: 'mensajes' },
+    { to: '/empresa/avisos',            label: 'Avisos',         Icon: Megaphone,      grupo: 'Comunicación', contador: 'avisos', modulo: 'avisos' },
+    { to: '/empresa/notificaciones',    label: 'Notificaciones', Icon: Bell,           grupo: 'Comunicación' },
+    { to: '/empresa/calendario',        label: 'Calendario',     Icon: CalendarDays,   grupo: 'Herramientas', modulo: 'calendario' },
   ],
   [ROLES.SUPERVISOR_EMPRESA]: [
-    { to: '/supervisor/practicantes',   label: 'Mis practicantes', Icon: Users         },
-    { to: '/supervisor/evaluaciones',   label: 'Evaluaciones',   Icon: Star            },
-    { to: '/supervisor/calendario',     label: 'Calendario',     Icon: CalendarDays, modulo: 'calendario' },
-    { to: '/supervisor/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
-    { to: '/supervisor/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
-    { to: '/supervisor/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes', modulo: 'mensajes' },
-    { to: '/supervisor/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos', modulo: 'avisos' },
-    { to: '/supervisor/notificaciones', label: 'Notificaciones', Icon: Bell            },
+    { to: '/supervisor/practicantes',   label: 'Mis practicantes', Icon: Users,        grupo: 'Prácticas' },
+    { to: '/supervisor/revision',       label: 'Por revisar',    Icon: ClipboardCheck, grupo: 'Prácticas' },
+    { to: '/supervisor/seguimiento',    label: 'Seguimiento',    Icon: ListChecks,     grupo: 'Prácticas' },
+    { to: '/supervisor/evaluaciones',   label: 'Evaluaciones',   Icon: Star,           grupo: 'Prácticas' },
+    { to: '/supervisor/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, grupo: 'Comunicación', contador: 'mensajes', modulo: 'mensajes' },
+    { to: '/supervisor/avisos',         label: 'Avisos',         Icon: Megaphone,      grupo: 'Comunicación', contador: 'avisos', modulo: 'avisos' },
+    { to: '/supervisor/notificaciones', label: 'Notificaciones', Icon: Bell,           grupo: 'Comunicación' },
+    { to: '/supervisor/calendario',     label: 'Calendario',     Icon: CalendarDays,   grupo: 'Herramientas', modulo: 'calendario' },
   ],
   [ROLES.COORDINADOR]: [
-    { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
-    { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
-    { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
-    { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
-    { to: '/coordinador/ofertas',        label: 'Ofertas',        Icon: Briefcase, modulo: 'ofertas' },
-    { to: '/coordinador/calendario',     label: 'Calendario',     Icon: CalendarDays, modulo: 'calendario' },
-    { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
-    { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
-    { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes', modulo: 'mensajes' },
-    { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos', modulo: 'avisos' },
-    { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
-    // EduBot IA no disponible para Coordinador
+    { to: '/coordinador/dashboard',      label: 'Inicio',         Icon: LayoutDashboard },
+    { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText,       grupo: 'Prácticas' },
+    { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck, grupo: 'Prácticas' },
+    { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks,     grupo: 'Prácticas' },
+    { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake,      grupo: 'Prácticas' },
+    { to: '/coordinador/ofertas',        label: 'Ofertas',        Icon: Briefcase,      grupo: 'Prácticas', modulo: 'ofertas' },
+    { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, grupo: 'Comunicación', contador: 'mensajes', modulo: 'mensajes' },
+    { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      grupo: 'Comunicación', contador: 'avisos', modulo: 'avisos' },
+    { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell,           grupo: 'Comunicación' },
+    { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2,      grupo: 'Gestión' },
+    { to: '/coordinador/calendario',     label: 'Calendario',     Icon: CalendarDays,   grupo: 'Gestión', modulo: 'calendario' },
   ],
   [ROLES.PLATAFORMA]: [
-    { to: '/plataforma/instituciones',   label: 'Instituciones',  Icon: Building        },
-    { to: '/plataforma/configuracion',   label: 'Configuración',  Icon: UserCog         },
+    { to: '/plataforma/instituciones',   label: 'Instituciones',  Icon: Building,       grupo: 'Plataforma' },
+    { to: '/plataforma/configuracion',   label: 'Configuración',  Icon: UserCog,        grupo: 'Plataforma' },
   ],
   [ROLES.ADMIN_INSTITUCION]: [
-    { to: '/coordinador/dashboard',      label: 'Dashboard',      Icon: LayoutDashboard },
-    { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText        },
-    { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake       },
-    { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2       },
-    { to: '/admin/usuarios',             label: 'Usuarios',       Icon: UserCog         },
-    { to: '/admin/institucion',          label: 'Institución',    Icon: Building        },
-    { to: '/coordinador/ofertas',        label: 'Ofertas',        Icon: Briefcase, modulo: 'ofertas' },
-    { to: '/coordinador/calendario',     label: 'Calendario',     Icon: CalendarDays, modulo: 'calendario' },
-    { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks     },
-    { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck },
-    { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, contador: 'mensajes', modulo: 'mensajes' },
-    { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      contador: 'avisos', modulo: 'avisos' },
-    { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell            },
+    { to: '/coordinador/dashboard',      label: 'Inicio',         Icon: LayoutDashboard },
+    { to: '/coordinador/solicitudes',    label: 'Solicitudes',    Icon: FileText,       grupo: 'Prácticas' },
+    { to: '/coordinador/revision',       label: 'Por revisar',    Icon: ClipboardCheck, grupo: 'Prácticas' },
+    { to: '/coordinador/seguimiento',    label: 'Seguimiento',    Icon: ListChecks,     grupo: 'Prácticas' },
+    { to: '/coordinador/convenios',      label: 'Convenios',      Icon: Handshake,      grupo: 'Prácticas' },
+    { to: '/coordinador/ofertas',        label: 'Ofertas',        Icon: Briefcase,      grupo: 'Prácticas', modulo: 'ofertas' },
+    { to: '/coordinador/mensajes',       label: 'Mensajes',       Icon: MessagesSquare, grupo: 'Comunicación', contador: 'mensajes', modulo: 'mensajes' },
+    { to: '/coordinador/avisos',         label: 'Avisos',         Icon: Megaphone,      grupo: 'Comunicación', contador: 'avisos', modulo: 'avisos' },
+    { to: '/coordinador/notificaciones', label: 'Notificaciones', Icon: Bell,           grupo: 'Comunicación' },
+    { to: '/coordinador/reportes',       label: 'Reportes',       Icon: BarChart2,      grupo: 'Gestión' },
+    { to: '/admin/usuarios',             label: 'Usuarios',       Icon: UserCog,        grupo: 'Gestión' },
+    { to: '/admin/institucion',          label: 'Institución',    Icon: Building,       grupo: 'Gestión' },
+    { to: '/coordinador/calendario',     label: 'Calendario',     Icon: CalendarDays,   grupo: 'Gestión', modulo: 'calendario' },
   ],
 }
 
-const ROL_LABEL = ETIQUETA_ROL
+/** Agrupa los ítems en secciones respetando el orden de aparición */
+const agrupar = (items) => items.reduce((secciones, item) => {
+  const ultima = secciones[secciones.length - 1]
+  if (ultima && ultima.grupo === (item.grupo || null)) ultima.items.push(item)
+  else secciones.push({ grupo: item.grupo || null, items: [item] })
+  return secciones
+}, [])
 
-const PERFIL_ROUTE = Object.fromEntries(
-  Object.entries(RUTAS_POR_ROL).map(([rol, rutas]) => [rol, rutas.perfil])
-)
-
-const Sidebar = ({ isOpen, onClose, collapsed, onToggleCollapse, onNavClick }) => {
+const Sidebar = ({ isOpen, onClose, onNavClick }) => {
   const { user } = useAuthContext()
   const { contadores } = useTiempoReal()
   const moduloActivo = useModuloActivo()
-  // Los módulos opcionales apagados en el backend no aparecen en el menú
-  const items    = (MENU[user?.rol] || []).filter(i => moduloActivo(i.modulo))
+  const cerrar = useRef(null)
+  const secciones = agrupar((MENU[user?.rol] || []).filter(i => moduloActivo(i.modulo)))
 
-  const initials = getInitials(user?.nombre)
+  const riel = useRef(null)
 
-  const handleAsideClick = () => {
-    if (collapsed) onToggleCollapse()
-  }
-
-  const handleNavClick = (e) => {
-    e.stopPropagation()
-    onNavClick()
-  }
+  // Cajón (móvil): el foco entra al abrir, Tab no sale del cajón, Escape lo cierra y el foco vuelve al botón
+  useEffect(() => {
+    if (!isOpen) return
+    const previo = document.activeElement
+    cerrar.current?.focus()
+    const alTeclear = (e) => {
+      if (e.defaultPrevented) return
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); return }
+      if (e.key !== 'Tab' || !riel.current) return
+      const lista = [...riel.current.querySelectorAll('a[href], button:not([disabled])')]
+      const [ini, fin] = [lista[0], lista[lista.length - 1]]
+      if (e.shiftKey && document.activeElement === ini) { e.preventDefault(); fin.focus() }
+      else if (!e.shiftKey && document.activeElement === fin) { e.preventDefault(); ini.focus() }
+    }
+    document.addEventListener('keydown', alTeclear)
+    return () => {
+      document.removeEventListener('keydown', alTeclear)
+      if (riel.current?.contains(document.activeElement)) previo?.focus?.()
+    }
+  }, [isOpen, onClose])
 
   return (
-    <aside
-      className={`sidebar${isOpen ? ' sidebar--open' : ''}${collapsed ? ' sidebar--collapsed' : ''}`}
-      onClick={handleAsideClick}
-    >
-      <div className="sidebar__logo-brand">
-        <img
-          src={logoSrc}
-          alt="EduTrack"
-          className="sidebar__logo-img"
-        />
-        <div className="sidebar__logo-text">
-          <div className="sidebar__logo-name">EduTrack</div>
-          <div className="sidebar__logo-sub">Prácticas Preprofesionales</div>
+    <aside ref={riel} className={`riel${isOpen ? ' riel--abierto' : ''}`} aria-label="Navegación principal">
+      {/* Cabecera del cajón (solo bajo 1024 px): quién soy y cerrar */}
+      <div className="riel__cajon-cabecera">
+        <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} />
+        <div className="riel__quien">
+          <span className="riel__nombre">{user?.nombre}</span>
+          <BandaRol rol={user?.rol}>{ETIQUETA_ROL[user?.rol]}</BandaRol>
         </div>
-        <button className="sidebar__close" onClick={onClose} aria-label="Cerrar menú">
-          <X size={18} />
+        <button ref={cerrar} type="button" className="riel__cerrar" onClick={onClose} aria-label="Cerrar menú">
+          <X size={20} aria-hidden="true" />
         </button>
       </div>
 
-      <NavLink
-        to={PERFIL_ROUTE[user?.rol] || '#'}
-        className="sidebar__profile"
-        onClick={handleNavClick}
-        title={collapsed ? user?.nombre : undefined}
-      >
-        <div className="sidebar__avatar">
-          {user?.fotoPerfil
-            ? <img src={user.fotoPerfil} alt="" className="sidebar__avatar-img"
-                   referrerPolicy="no-referrer" />
-            : initials
-          }
-        </div>
-        <div className="sidebar__profile-info">
-          <div className="sidebar__user-name">{user?.nombre}</div>
-          <div className="sidebar__user-role">{ROL_LABEL[user?.rol]}</div>
-        </div>
-        <UserCircle size={14} className="sidebar__profile-icon" />
-      </NavLink>
-
-      <nav className="sidebar__nav">
-        {items.map(({ to, label, Icon, contador }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `sidebar__link${isActive ? ' active' : ''}${label === 'EduBot IA' ? ' sidebar__link--bot' : ''}`
-            }
-            onClick={handleNavClick}
-            title={collapsed ? label : undefined}
-          >
-            <Icon size={15} />
-            <span>{label}</span>
-            {contador && contadores[contador] > 0 && (
-              <span className="com-insignia" aria-label={`${contadores[contador]} sin leer`}>
-                {contadores[contador] > 99 ? '99+' : contadores[contador]}
-              </span>
-            )}
-          </NavLink>
+      <nav className="riel__nav">
+        {secciones.map(({ grupo, items }, i) => (
+          <div key={grupo || 'inicio'} className="riel__seccion" role={grupo ? 'group' : undefined}
+            aria-labelledby={grupo ? `riel-g${i}` : undefined}>
+            {grupo && <span id={`riel-g${i}`} className="riel__grupo">{grupo}</span>}
+            {items.map(({ to, label, Icon, contador }) => (
+              <NavLink key={to} to={to} onClick={onNavClick}
+                className={({ isActive }) => `riel__enlace${isActive ? ' es-activo' : ''}`}>
+                <Icon size={18} aria-hidden="true" />
+                <span className="riel__texto">{label}</span>
+                {contador && <Contador valor={contadores[contador]} etiqueta="sin leer" />}
+              </NavLink>
+            ))}
+          </div>
         ))}
       </nav>
-
-      <div className="sidebar__footer">© 2026 | EduTrack</div>
     </aside>
   )
 }
