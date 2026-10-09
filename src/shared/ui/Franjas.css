@@ -18,7 +18,7 @@
   padding: 5px var(--ds-e-2); border-radius: 3px;
   font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase;
 }
-/* Sobre la barra marina la institución usa el cian para separarse del fondo */
-.ui-banda--institucion { background: var(--ds-marca-cian); color: var(--ds-marca-900) }
+/* Sobre la barra marina la institución va en blanco: el marino no se vería y el cian es del estudiante */
+.ui-banda--institucion { background: var(--ds-superficie); color: var(--ds-marca-900) }
 .ui-banda--empresa     { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
 .ui-banda--estudiante  { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }

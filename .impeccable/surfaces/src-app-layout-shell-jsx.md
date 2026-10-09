@@ -36,8 +36,8 @@ related_targets: ["src/features"]
 - **Card stock:** a clean white surface on a cool-tinted ground (`#F4F6FA`).
 - **Party bands:** solid, saturated and flat.
   - Institution: navy `#011961` and brand blue `#0053F4`.
-  - Company: amber.
-  - Student: teal.
+  - Company: violet `#5B3CC4` (approved by the user in Phase 1; amber is reserved for the «Pendiente» state).
+  - Student: logo cyan `#2E9BD6` with navy ink (approved in Phase 1; green-teal would collide with «Aprobada»).
 - **Type:** condensed uppercase labels set on the bands, like a credential, over a workhorse sans for data. Figures are tabular.
 - **Validity mark:** a barcode or QR appears only where something is truly verifiable, such as the certificate.
 - **Color rule:** neutrals carry tables; color appears only for parties and states.

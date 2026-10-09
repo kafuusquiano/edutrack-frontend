@@ -1,370 +1,178 @@
 // src/features/horas/pages/HorasPage.jsx
-import { useState, useMemo, useEffect, useRef } from 'react'
+// Mis horas (estudiante): avance aprobado, registros con su estado y el formulario de registro.
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Clock, Pencil, Plus, Trash2, Star } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import Table from '../../../shared/components/Table/Table'
-import Modal from '../../../shared/components/Modal/Modal'
-import HorasProgress from '../components/HorasProgress'
-import { editarHoras, eliminarHoras, getHorasBySolicitud, getTotalHoras, registrarHoras } from '../api/horasApi'
-import { getMisSolicitudes } from '../../solicitudes'
-import useFetch from '../../../shared/hooks/useFetch'
-import { useNotification } from '../../../shared/context/NotificationContext'
-import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import {
+  Aviso, Boton, Campo, Dialogo, EncabezadoPagina, Estado, EstadoError, EstadoVacio, Filtros, FranjasPartes,
+  ModalConfirmacion, Panel, Progreso, Tabla,
+} from '../../../shared/ui'
 import { formatDate } from '../../../shared/utils/formatDate'
-import { IconAlert, IconCalendar, IconClock, IconPlus, IconStar } from '../components/iconos'
-import { HorasSkeleton } from '../components/HorasSkeleton'
+import { ETIQUETA_ESTADO_HORAS, ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_HORAS } from '../../../config/etiquetas'
+import useHoras, { MAX_HORAS_DIA } from '../hooks/useHoras'
+import { estadoRegistro, hoyLocal, parteQueActuaRegistro } from '../utils/horas'
 import { Confetti } from '../components/Confetti'
-import '../../../shared/styles/dashboard.css'
 import './HorasPage.css'
 
-/* ── Clave localStorage por práctica ── */
-const celebrationKey = (solicitudId) => `hp_celebrated_${solicitudId}`
-
-// Debe coincidir con RegistroHorasService.MAX_HORAS_DIA del backend
-const MAX_HORAS_DIA = 12
-const ESTADO_HORAS = { PENDIENTE: 'Pendiente', APROBADO: 'Aprobado', RECHAZADO: 'Rechazado' }
-
-/* ════════════════════════════════════════ */
 const HorasPage = () => {
-  const { success, error } = useNotification()
-  const { user } = useAuthContext()
-  // Horas mínimas definidas por la institución del estudiante
-  const [modalOpen,    setModalOpen]    = useState(false)
-  const [editandoId,   setEditandoId]   = useState(null)
-  const [loading,      setLoading]      = useState(false)
-  const [celebrating,  setCelebrating]  = useState(false)
-  const [selectedId,   setSelectedId]   = useState(null)
-  const [form, setForm] = useState({ fecha: '', horas: '', descripcion: '' })
+  const h = useHoras()
+  const [porEliminar, setPorEliminar] = useState(null)
+  const [filtro, setFiltro] = useState('TODOS')
+  const practica = h.solicitudActiva
+  // Mientras llega el total de la práctica elegida no se muestran las cifras de la anterior
+  const totalListo = !h.cargandoTotal && !h.errorTotal
+  const promedio = h.diasRegistrados > 0 ? (h.total / h.diasRegistrados).toFixed(1) : '0'
 
-  // Ref para saber si el total ya fue cargado al menos una vez (evita falso disparo en mount)
-  const totalLoaded = useRef(false)
-
-  const { data: solicitudes } = useFetch(getMisSolicitudes)
-
-  const todasSolicitudes = useMemo(
-    () => (solicitudes || []).filter(s =>
-      s.estado === 'EN_CURSO' || s.estado === 'APROBADA' || s.estado === 'FINALIZADA'
-    ).sort((a, b) => b.id - a.id),
-    [solicitudes]
-  )
-
-  const activas = useMemo(
-    () => todasSolicitudes.filter(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA'),
-    [todasSolicitudes]
-  )
-
-  useEffect(() => {
-    if (todasSolicitudes.length > 0 && !selectedId) {
-      setSelectedId(todasSolicitudes[0].id)
-    }
-  }, [todasSolicitudes, selectedId])
-
-  const solicitudActiva = todasSolicitudes.find(s => s.id === selectedId) || todasSolicitudes[0]
-  const estaActiva = solicitudActiva && (solicitudActiva.estado === 'EN_CURSO' || solicitudActiva.estado === 'APROBADA')
-
-  const { data: totalData, refetch: refetchTotal } = useFetch(
-    () => solicitudActiva
-      ? getTotalHoras(solicitudActiva.id)
-      : Promise.resolve({ data: { total: 0 } }),
-    [solicitudActiva?.id]
-  )
-  // Solo cuentan las horas aprobadas por la empresa, el supervisor o la coordinación
-  const HORAS_REQUERIDAS = totalData?.requeridas ?? user?.horasRequeridas ?? 480
-  const total = totalData?.aprobadas ?? totalData?.total ?? 0
-  const pendientes = totalData?.pendientes || 0
-  const completada = total >= HORAS_REQUERIDAS
-
-  // Resetear flag de carga cuando cambia la práctica seleccionada
-  useEffect(() => {
-    totalLoaded.current = false
-  }, [solicitudActiva?.id])
-
-  // Confetti: solo la primera vez que el total llega a 480h en esta sesión
-  useEffect(() => {
-    // Esperar a que el dato real haya llegado (total > 0 o ya cargó al menos una vez)
-    if (totalData === undefined || totalData === null) return
-
-    const key = celebrationKey(solicitudActiva?.id)
-
-    if (!totalLoaded.current) {
-      // Primera carga de esta práctica: marcar como cargado, NO disparar confetti
-      totalLoaded.current = true
-      return
-    }
-
-    // El total cambió (el usuario acaba de registrar horas) y cruzó el umbral
-    if (total >= HORAS_REQUERIDAS && !localStorage.getItem(key)) {
-      localStorage.setItem(key, '1')
-      setCelebrating(true)
-      setTimeout(() => setCelebrating(false), 5000)
-    }
-  }, [total, totalData, solicitudActiva?.id, HORAS_REQUERIDAS])
-
-  const { data: registros, loading: loadR, refetch } = useFetch(
-    () => solicitudActiva
-      ? getHorasBySolicitud(solicitudActiva.id)
-      : Promise.resolve({ data: [] }),
-    [solicitudActiva?.id]
-  )
-
-  const diasRegistrados = useMemo(() => {
-    if (!registros?.length) return 0
-    return new Set(registros.map(r => r.fecha?.split('T')[0])).size
-  }, [registros])
-
-  const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }))
-
-  const onSubmit = async (e) => {
-    e.preventDefault()
-    if (!form.fecha || !form.horas || !form.descripcion) { error('Completa todos los campos'); return }
-    if (!solicitudActiva) { error('No tienes una práctica activa'); return }
-    if (Number(form.horas) <= 0 || Number(form.horas) > MAX_HORAS_DIA) { error(`Ingresa entre 1 y ${MAX_HORAS_DIA} horas`); return }
-    setLoading(true)
-    try {
-      const datos = { ...form, horas: Number(form.horas), solicitudId: solicitudActiva.id }
-      if (editandoId) await editarHoras(editandoId, datos)
-      else await registrarHoras(datos)
-      success(editandoId ? 'Registro corregido: vuelve a revisión' : 'Horas enviadas: quedan pendientes de aprobación')
-      setModalOpen(false)
-      setEditandoId(null)
-      setForm({ fecha: '', horas: '', descripcion: '' })
-      refetch()
-      refetchTotal()
-    } catch (err) { error(err.response?.data?.message || 'No se pudo guardar el registro') }
-    finally  { setLoading(false) }
-  }
-
-  const handleOpenModal = () => {
-    const hoy = new Date().toISOString().split('T')[0]
-    setEditandoId(null)
-    setForm({ fecha: hoy, horas: '', descripcion: '' })
-    setModalOpen(true)
-  }
-
-  const handleEditar = (r) => {
-    setEditandoId(r.id)
-    setForm({ fecha: r.fecha, horas: String(r.horas), descripcion: r.descripcion || '' })
-    setModalOpen(true)
-  }
-
-  const handleEliminar = async (r) => {
-    if (!window.confirm(`¿Eliminar el registro del ${formatDate(r.fecha)}?`)) return
-    try {
-      await eliminarHoras(r.id)
-      success('Registro eliminado')
-      refetch()
-      refetchTotal()
-    } catch (err) { error(err.response?.data?.message || 'No se pudo eliminar') }
-  }
+  const conteo = h.registros.reduce((acc, r) => { const e = estadoRegistro(r); acc[e] = (acc[e] || 0) + 1; return acc }, {})
+  const filas = filtro === 'TODOS' ? h.registros : h.registros.filter(r => estadoRegistro(r) === filtro)
+  const editable = (r) => h.estaActiva && estadoRegistro(r) !== 'APROBADO'
+  const hayAcciones = filas.some(editable)
+  const alguienActua = filas.some(r => parteQueActuaRegistro(r))
 
   const columnas = [
+    { clave: 'fecha', etiqueta: 'Fecha', principal: true, render: r => formatDate(r.fecha) },
+    { clave: 'horas', etiqueta: 'Horas', alinear: 'fin', render: r => `${r.horas} h` },
+    { clave: 'descripcion', etiqueta: 'Actividades', render: r => <span className="hp-desc">{r.descripcion || '—'}</span> },
     {
-      key: 'fecha',
-      label: 'Fecha',
-      render: r => (
-        <span className="hp-table-fecha"><IconCalendar /> {formatDate(r.fecha)}</span>
-      ),
+      clave: 'estado', etiqueta: 'Estado',
+      render: r => {
+        const estado = estadoRegistro(r)
+        return (
+          <div className="hp-estado">
+            <Estado tono={TONO_ESTADO_HORAS[estado]}>{ETIQUETA_ESTADO_HORAS[estado]}</Estado>
+            {estado === 'RECHAZADO' && r.comentarioRevision && <span className="hp-estado__nota">Motivo: {r.comentarioRevision}</span>}
+            {estado === 'APROBADO' && r.revisadoPor && <span className="hp-estado__nota">por {r.revisadoPor}</span>}
+          </div>
+        )
+      },
     },
-    {
-      key: 'horas',
-      label: 'Horas',
-      render: r => (
-        <span className="hp-table-horas"><IconClock /> {r.horas} hrs</span>
-      ),
-    },
-    {
-      key: 'descripcion',
-      label: 'Descripción',
-      render: r => <span className="hp-table-desc">{r.descripcion || '—'}</span>,
-    },
-    {
-      key: 'estado',
-      label: 'Estado',
-      render: r => (
-        <div className="hp-estado">
-          <span className={`hp-estado__badge hp-estado__badge--${(r.estado || 'APROBADO').toLowerCase()}`}>
-            {ESTADO_HORAS[r.estado] || 'Aprobado'}
-          </span>
-          {r.estado === 'RECHAZADO' && r.comentarioRevision && (
-            <span className="hp-estado__motivo">{r.comentarioRevision}</span>
-          )}
-          {r.estado === 'APROBADO' && r.revisadoPor && <span className="hp-estado__por">por {r.revisadoPor}</span>}
-        </div>
-      ),
-    },
-    {
-      key: 'acciones',
-      label: '',
-      render: r => estaActiva && r.estado !== 'APROBADO' ? (
+    ...(alguienActua ? [{ clave: 'actua', etiqueta: 'Te toca', render: r => <FranjasPartes actua={parteQueActuaRegistro(r)} /> }] : []),
+    ...(hayAcciones ? [{
+      clave: 'acciones', etiqueta: 'Acciones', alinear: 'fin',
+      render: r => editable(r) ? (
         <div className="hp-acciones">
-          <button type="button" className="hp-accion" onClick={() => handleEditar(r)}>
-            {r.estado === 'RECHAZADO' ? 'Corregir' : 'Editar'}
-          </button>
-          <button type="button" className="hp-accion hp-accion--peligro" onClick={() => handleEliminar(r)}>Eliminar</button>
+          <Boton tamano="sm" variante="secundario" icono={Pencil} onClick={() => h.abrirEdicion(r)}>
+            {estadoRegistro(r) === 'RECHAZADO' ? 'Corregir' : 'Editar'}
+          </Boton>
+          <Boton tamano="sm" variante="fantasma" icono={Trash2} aria-label={`Eliminar el registro del ${formatDate(r.fecha)}`}
+            onClick={() => setPorEliminar(r)} />
         </div>
       ) : null,
-    },
+    }] : []),
   ]
 
+  /** Cifra que filtra el historial al pulsarla (función, no componente: así el botón no se vuelve a montar y conserva el foco) */
+  const cifra = (estado, rotulo, valor) => (
+    <button key={estado} type="button" className={`hp-cifra${filtro === estado ? ' es-activa' : ''}`} aria-pressed={filtro === estado}
+      onClick={() => setFiltro(filtro === estado ? 'TODOS' : estado)}>
+      <span className="hp-cifra__rotulo">{rotulo}</span><span className="hp-cifra__valor">{valor}</span>
+    </button>
+  )
+
+  let contenido
+  if (h.cargandoSolicitudes) {
+    contenido = <Panel><div className="hp-cargando" aria-label="Cargando tu práctica" /></Panel>
+  } else if (h.errorSolicitudes) {
+    contenido = <Panel><EstadoError onReintentar={h.recargarSolicitudes}>{h.errorSolicitudes}</EstadoError></Panel>
+  } else if (!practica) {
+    contenido = (
+      <Panel>
+        <EstadoVacio icono={Clock} titulo="Aún no tienes una práctica activa"
+          accion={<Link to="/estudiante/solicitudes" className="ds-enlace">Ver mis solicitudes</Link>}>
+          Cuando tu práctica esté aprobada podrás registrar tus horas aquí.
+        </EstadoVacio>
+      </Panel>
+    )
+  } else {
+    contenido = (
+      <>
+        {h.errorTotal && <Panel><EstadoError titulo="No pudimos cargar tus horas" onReintentar={h.recargarTotal}>{h.errorTotal}</EstadoError></Panel>}
+        {h.cargandoTotal && <Panel><div className="hp-cargando" aria-label="Cargando tus horas" /></Panel>}
+
+        {totalListo && h.completada && (
+          <Aviso tono="ok" titulo={practica.estado === 'FINALIZADA' ? 'Práctica completada' : `Tienes las ${h.horasRequeridas} horas aprobadas`}
+            accion={<Link to="/estudiante/evaluaciones" className="ds-enlace"><Star size={16} aria-hidden="true" /> Ir a evaluaciones</Link>}>
+            {practica.estado === 'FINALIZADA'
+              ? `Evalúa tu experiencia en ${practica.empresa?.nombre}.`
+              : `${practica.empresa?.nombre} ya puede finalizar tu práctica; después podrás evaluarla y descargar tu constancia.`}
+          </Aviso>
+        )}
+
+        {totalListo && <Panel className="hp-avance" titulo={practica.empresa?.nombre}
+          descripcion={`${formatDate(practica.fechaInicio)} — ${formatDate(practica.fechaFin)}`}>
+          <Progreso valor={h.total} total={h.horasRequeridas} etiqueta="Horas aprobadas de la práctica" />
+          <div className="hp-cifras" role="group" aria-label="Filtrar el historial">
+            {cifra('APROBADO', 'Aprobadas', `${h.total} h`)}
+            {cifra('PENDIENTE', 'Por aprobar', `${h.pendientes} h`)}
+            <div className="hp-cifra hp-cifra--fija"><span className="hp-cifra__rotulo">Te faltan</span><span className="hp-cifra__valor">{h.restantes} h</span></div>
+            <div className="hp-cifra hp-cifra--fija"><span className="hp-cifra__rotulo">Promedio por día</span><span className="hp-cifra__valor">{promedio} h</span></div>
+          </div>
+        </Panel>}
+
+        <Panel relleno={false} className="hp-historial" titulo="Historial de registros"
+          descripcion={h.registros.length ? `${h.registros.length} registro${h.registros.length === 1 ? '' : 's'}` : undefined}>
+          {h.registros.length > 0 && (
+            <div className="hp-filtros">
+              <Filtros etiqueta="Filtrar registros por estado" valor={filtro} onCambiar={setFiltro}
+                opciones={[{ valor: 'TODOS', etiqueta: 'Todos', conteo: h.registros.length },
+                  ...['PENDIENTE', 'APROBADO', 'RECHAZADO'].map(e => ({ valor: e, etiqueta: ETIQUETA_ESTADO_HORAS[e], conteo: conteo[e] || 0 }))]} />
+            </div>
+          )}
+          <Tabla etiqueta="Historial de registros de horas" columnas={columnas} filas={filas}
+            cargando={h.cargandoRegistros} error={h.errorRegistros} onReintentar={h.recargarRegistros}
+            vacio={filtro !== 'TODOS'
+              ? { titulo: `No tienes registros ${ETIQUETA_ESTADO_HORAS[filtro].toLowerCase()}s`, accion: <Boton variante="fantasma" onClick={() => setFiltro('TODOS')}>Ver todos</Boton> }
+              : { titulo: 'Aún no has registrado horas', texto: h.estaActiva ? 'Usa «Registrar horas» al terminar cada jornada.' : undefined }} />
+        </Panel>
+      </>
+    )
+  }
+
   return (
-    <MainLayout title="Registro de Horas">
+    <MainLayout title="Mis horas">
+      <Confetti active={h.celebrating} />
+      <div className="hp">
+        <EncabezadoPagina
+          titulo="Mis horas"
+          descripcion="Registra lo que haces cada día. Solo cuentan las horas que aprueba tu empresa o supervisor."
+          acciones={h.estaActiva && totalListo && !h.completada && <Boton icono={Plus} onClick={h.abrirNuevo}>Registrar horas</Boton>}
+        />
 
-      <Confetti active={celebrating} />
-
-      <div className="page">
-
-        {/* ── Encabezado ── */}
-        <div className="page-header">
-          <div className="page-header__info">
-            <h2 className="page-header__title">Mis Horas</h2>
-            <p className="page-header__sub">Registra y controla tus horas de práctica</p>
-          </div>
-          {estaActiva && !completada && (
-            <button className="hp-btn-registrar" onClick={handleOpenModal}>
-              <IconPlus /> Registrar horas
-            </button>
-          )}
-          {estaActiva && completada && (
-            <span className="hp-badge-completada">🎉 ¡{HORAS_REQUERIDAS} horas aprobadas!</span>
-          )}
-        </div>
-        {solicitudActiva?.estado === 'FINALIZADA' && (
-          <span className="hp-badge-finalizada">✓ Práctica finalizada</span>
+        {h.todasSolicitudes.length > 1 && (
+          <Filtros etiqueta="Práctica" valor={h.selectedId ?? practica?.id} onCambiar={(id) => { h.setSelectedId(id); setFiltro('TODOS') }}
+            opciones={h.todasSolicitudes.map(s => ({
+              valor: s.id, etiqueta: `${s.empresa?.nombre || '—'} · ${ETIQUETA_ESTADO_SOLICITUD[s.estado] || s.estado}`,
+            }))} />
         )}
 
-        {/* ── Selector de práctica ── */}
-        {todasSolicitudes.length > 1 && (
-          <div className="hp-selector-wrap">
-            <p className="hp-selector-label">Selecciona la práctica:</p>
-            <div className="hp-selector-list">
-              {todasSolicitudes.map(s => (
-                <button
-                  key={s.id}
-                  className={`hp-selector-item${selectedId === s.id ? ' hp-selector-item--active' : ''}`}
-                  onClick={() => setSelectedId(s.id)}
-                >
-                  <span className="hp-selector-empresa">{s.empresa?.nombre || '—'}</span>
-                  <span className="hp-selector-period">
-                    {formatDate(s.fechaInicio)} — {formatDate(s.fechaFin)}
-                  </span>
-                  <span className={`hp-selector-estado hp-selector-estado--${s.estado.toLowerCase()}`}>
-                    {s.estado.replace('_', ' ')}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── Banner evaluación ── */}
-        {solicitudActiva && completada && (
-          <div className="hp-banner-eval">
-            <span className="hp-banner-eval__icon"><IconStar /></span>
-            <div>
-              <p className="hp-banner-eval__title">
-                {solicitudActiva.estado === 'FINALIZADA' ? '¡Práctica completada! Ahora evalúa tu experiencia' : '¡Completaste tus horas!'}
-              </p>
-              <p className="hp-banner-eval__sub">
-                Tienes las {HORAS_REQUERIDAS} horas aprobadas en <strong>{solicitudActiva.empresa?.nombre}</strong>.
-                {solicitudActiva.estado === 'FINALIZADA'
-                  ? ' Ve a la sección de Evaluaciones para calificar tu experiencia.'
-                  : ' La empresa ya puede finalizar tu práctica; después podrás evaluarla y descargar tu constancia.'}
-              </p>
-            </div>
-            <a href="/estudiante/evaluaciones" className="hp-banner-eval__btn">
-              Ir a Evaluaciones →
-            </a>
-          </div>
-        )}
-
-        {/* ── Progreso o alerta ── */}
-        {solicitudActiva ? (
-          <>
-            <HorasProgress
-              total={total}
-              horasRequeridas={HORAS_REQUERIDAS}
-              diasRegistrados={diasRegistrados}
-            />
-            {pendientes > 0 && (
-              <p className="hp-pendientes">
-                Además tienes <strong>{pendientes} horas</strong> esperando la aprobación de tu empresa o supervisor.
-                Solo cuentan las horas aprobadas.
-              </p>
-            )}
-          </>
-        ) : (
-          <div className="hp-alert">
-            <span className="hp-alert__icon"><IconAlert /></span>
-            <div>
-              <p className="hp-alert__title">Sin práctica activa</p>
-              <p className="hp-alert__sub">
-                No tienes una práctica activa. Tus registros aparecerán aquí una vez que inicies una.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* ── Historial ── */}
-        <div className="panel">
-          <div className="panel__header">
-            <h3 className="panel__title">Historial de registros</h3>
-            {registros?.length > 0 && (
-              <span className="hp-count-badge">{registros.length} registros</span>
-            )}
-          </div>
-          {loadR ? (
-            <HorasSkeleton />
-          ) : (
-            <Table
-              columns={columnas}
-              data={registros || []}
-              loading={false}
-              emptyMessage="Aún no has registrado horas."
-            />
-          )}
-        </div>
-
-        {/* ── Modal ── */}
-        <Modal isOpen={modalOpen} onClose={() => { setModalOpen(false); setEditandoId(null) }}
-          title={editandoId ? 'Corregir registro' : 'Registrar Horas'}>
-          <form onSubmit={onSubmit} className="hp-form">
-            <div className="hp-form-grid">
-              <div className="hp-field">
-                <label className="hp-label">Fecha <span>*</span></label>
-                <input className="hp-input" type="date" name="fecha"
-                  value={form.fecha} onChange={onChange}
-                  min={solicitudActiva?.fechaInicio}
-                  max={new Date().toISOString().split('T')[0]} required />
-              </div>
-              <div className="hp-field">
-                <label className="hp-label">Cantidad de horas <span>*</span></label>
-                <input className="hp-input" type="number" name="horas"
-                  value={form.horas} onChange={onChange}
-                  placeholder="Ej: 8" min="1" max={MAX_HORAS_DIA} required />
-              </div>
-            </div>
-            <div className="hp-field">
-              <label className="hp-label">Descripción <span>*</span></label>
-              <textarea className="hp-textarea" name="descripcion"
-                value={form.descripcion} onChange={onChange}
-                rows={4} placeholder="¿Qué actividades realizaste?" required />
-            </div>
-            {form.horas && (
-              <div className="hp-form-preview">
-                <span>Vas a registrar</span>
-                <strong>{form.horas} hora{form.horas != 1 ? 's' : ''}</strong>
-                {form.fecha && <span>el {formatDate(form.fecha)}</span>}
-              </div>
-            )}
-            <p className="hp-form-nota">
-              Las horas quedan pendientes hasta que tu empresa o supervisor las aprueben. Máximo {MAX_HORAS_DIA} horas por día.
-            </p>
-            <button type="submit" className="hp-btn-submit" disabled={loading}>
-              {loading ? 'Guardando...' : editandoId ? 'Enviar corrección' : 'Guardar registro'}
-            </button>
-          </form>
-        </Modal>
-
+        {contenido}
       </div>
+
+      <Dialogo abierto={h.modalOpen} onCerrar={h.cerrarFormulario}
+        titulo={h.editandoId ? 'Corregir registro' : 'Registrar horas'}
+        descripcion={`Quedan pendientes hasta que tu empresa o supervisor las aprueben. Máximo ${MAX_HORAS_DIA} horas por día.`}
+        pie={<>
+          <Boton variante="secundario" onClick={h.cerrarFormulario}>Cancelar</Boton>
+          <Boton type="submit" form="hp-formulario" cargando={h.guardando}>{h.editandoId ? 'Enviar corrección' : 'Guardar registro'}</Boton>
+        </>}>
+        <form id="hp-formulario" className="hp-form" onSubmit={h.guardar}>
+          <div className="hp-form__fila">
+            <Campo etiqueta="Fecha" type="date" name="fecha" value={h.form.fecha} onChange={h.onChange} requerido
+              min={practica?.fechaInicio} max={hoyLocal()} />
+            <Campo etiqueta="Horas" type="number" name="horas" value={h.form.horas} onChange={h.onChange} requerido
+              placeholder="Ej.: 8" min="1" max={MAX_HORAS_DIA} inputMode="numeric" />
+          </div>
+          <Campo como="textarea" etiqueta="Actividades" name="descripcion" value={h.form.descripcion} onChange={h.onChange}
+            requerido rows={4} placeholder="¿Qué hiciste en esta jornada?" ayuda="Tu supervisor lo lee al aprobar." />
+        </form>
+      </Dialogo>
+
+      <ModalConfirmacion abierto={!!porEliminar} onCerrar={() => setPorEliminar(null)} peligro
+        titulo="Eliminar registro de horas"
+        mensaje={porEliminar ? `Se eliminará el registro del ${formatDate(porEliminar.fecha)} (${porEliminar.horas} h).` : ''}
+        textoConfirmar="Eliminar"
+        onConfirmar={async () => { await h.eliminar(porEliminar); setPorEliminar(null) }} />
     </MainLayout>
   )
 }

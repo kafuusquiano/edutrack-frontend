@@ -1,395 +1,93 @@
-import { useState, useMemo } from 'react'
+// Solicitudes de práctica: el estudiante las crea y sigue; coordinación aprueba, rechaza o cancela;
+// la empresa gestiona sus practicantes en Practicantes. El detalle se abre en la propia fila.
+import { ChevronDown, Plus } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import Table from '../../../shared/components/Table/Table'
-import Modal from '../../../shared/components/Modal/Modal'
+import { Avatar, Boton, Dialogo, EncabezadoPagina, Estado, Filtros, FranjasPartes, Panel, Tabla } from '../../../shared/ui'
 import FormularioSolicitud from '../components/FormularioSolicitud'
-import EstadoSolicitud from '../components/EstadoSolicitud'
-import { BotonVerCv } from '../../curriculum'
-import { getMisSolicitudes, updateEstadoSolicitud } from '../api/solicitudApi'
-import { getConvenios } from '../../convenios'
-import useFetch from '../../../shared/hooks/useFetch'
+import DetalleSolicitud from '../components/DetalleSolicitud'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import { useNotification } from '../../../shared/context/NotificationContext'
 import { ROLES } from '../../../config/constants'
-import { ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD } from '../../../config/etiquetas'
-import { IconBuscar, IconCalendario, IconDescripcion, IconEmpresa, IconEmpty, IconEstudiante, IconFinalizar, IconIniciar, IconLimpiar, IconNueva, IconVer } from '../components/iconos'
+import { ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_SOLICITUD } from '../../../config/etiquetas'
+import useSolicitudes, { parteQueActuaSolicitud } from '../hooks/useSolicitudes'
 import './SolicitudesPage.css'
-
-/* ── Config de badges ── */
-const BADGE_CFG = {
-  PENDIENTE:  { cls: 'badge--pendiente', label: 'Pendiente'  },
-  APROBADA:   { cls: 'badge--aprobada',  label: 'Aprobada'   },
-  EN_CURSO:   { cls: 'badge--en-curso',  label: 'En curso'   },
-  RECHAZADA:  { cls: 'badge--rechazada', label: 'Rechazada'  },
-  FINALIZADA: { cls: 'badge--finalizada',label: 'Finalizada' },
-  CANCELADA:  { cls: 'badge--rechazada', label: 'Cancelada'  },
-}
-
-/* ── Pills del filtro de estado ── */
-const FILTRO_ESTADOS = [
-  { key: 'TODOS', label: 'Todos' },
-  ...ESTADOS_SOLICITUD_EN_ORDEN.map(key => ({ key, label: ETIQUETA_ESTADO_SOLICITUD[key] })),
-]
 
 const SolicitudesPage = () => {
   const { user } = useAuthContext()
-  const { success, error } = useNotification()
-
-  const [modalNueva, setModalNueva] = useState(false)
-  const [detalle,    setDetalle]    = useState(null)
-
-  /* ── Estado del filtro ── */
-  const [filtroEstado, setFiltroEstado] = useState('TODOS')
-  const [busqueda,     setBusqueda]     = useState('')
-
-  // El backend devuelve según el rol: estudiante = las suyas, empresa = las de su empresa, coordinador = todas
-  const { data: solicitudes, loading, refetch } = useFetch(getMisSolicitudes)
-  const { data: convenios }                      = useFetch(getConvenios)
-
-  /* ── Solicitudes filtradas (client-side) ── */
-  const solicitudesFiltradas = useMemo(() => {
-    if (!solicitudes) return []
-    return solicitudes.filter(s => {
-      const matchEstado  = filtroEstado === 'TODOS' || s.estado === filtroEstado
-      const matchBusqueda = busqueda.trim() === ''
-        || s.empresa?.nombre?.toLowerCase().includes(busqueda.trim().toLowerCase())
-      return matchEstado && matchBusqueda
-    })
-  }, [solicitudes, filtroEstado, busqueda])
-
-  /* ── Conteo por estado para las pills ── */
-  const conteoEstados = useMemo(() => {
-    if (!solicitudes) return {}
-    return solicitudes.reduce((acc, s) => {
-      acc[s.estado] = (acc[s.estado] || 0) + 1
-      return acc
-    }, {})
-  }, [solicitudes])
-
-  const hayFiltrosActivos = filtroEstado !== 'TODOS' || busqueda.trim() !== ''
-
-  const limpiarFiltros = () => {
-    setFiltroEstado('TODOS')
-    setBusqueda('')
-  }
-
+  const s = useSolicitudes()
+  const esEstudiante = user?.rol === ROLES.ESTUDIANTE
   // Coordinador y administrador de institución aprueban, rechazan y cancelan
   const esCoordinacion = user?.rol === ROLES.COORDINADOR || user?.rol === ROLES.ADMIN_INSTITUCION
-
-  // Acciones irreversibles: pedir confirmación antes de cambiar el estado
-  const confirmarYCambiar = (id, estado, mensaje) => {
-    if (window.confirm(mensaje)) cambiarEstado(id, estado)
-  }
-
-  const cambiarEstado = async (id, estado) => {
-    // Rechazar o cancelar exige un motivo: se le comunica al estudiante
-    let motivo
-    if (estado === 'RECHAZADA' || estado === 'CANCELADA') {
-      // TODO: REDISEÑO — modal propio para pedir el motivo (hoy window.prompt del navegador)
-      motivo = window.prompt('Indica el motivo (se le comunicará al estudiante):')
-      if (!motivo || !motivo.trim()) return
-    }
-    try {
-      await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim() })
-      success(`Solicitud ${estado.toLowerCase()} correctamente`)
-      setDetalle(null)
-      refetch()
-    } catch (err) {
-      error(err.response?.data?.message || 'Error al actualizar la solicitud')
-    }
-  }
+  const abierta = s.detalle?.id
+  const alternar = (fila) => s.setDetalle(abierta === fila.id ? null : fila)
 
   const columnas = [
+    ...(!esEstudiante ? [{
+      clave: 'estudiante', etiqueta: 'Estudiante', principal: true,
+      render: r => <span className="sp-persona"><Avatar nombre={r.estudiante?.nombre} tamano="sm" />{r.estudiante?.nombre || '—'}</span>,
+    }] : []),
+    { clave: 'empresa', etiqueta: 'Empresa', principal: esEstudiante, render: r => r.empresa?.nombre || '—' },
+    { clave: 'fechaInicio', etiqueta: 'Inicio', render: r => formatDate(r.fechaInicio) },
+    { clave: 'fechaFin', etiqueta: 'Fin', render: r => formatDate(r.fechaFin) },
+    { clave: 'estado', etiqueta: 'Estado', render: r => <Estado tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado> },
+    { clave: 'actua', etiqueta: 'Te toca', render: r => <FranjasPartes actua={parteQueActuaSolicitud(r)} /> },
     {
-      key: 'empresa',
-      label: 'Empresa',
+      clave: 'acciones', etiqueta: 'Detalle', alinear: 'fin',
       render: r => (
-        <div className="sp-cell-empresa">
-          <span className="sp-empresa-icon"><IconEmpresa /></span>
-          <span className="sp-empresa-name">{r.empresa?.nombre || '—'}</span>
-        </div>
-      ),
-    },
-    {
-      key: 'fechaInicio',
-      label: 'Inicio',
-      render: r => (
-        <span className="sp-cell-date">
-          <IconCalendario />
-          {formatDate(r.fechaInicio)}
-        </span>
-      ),
-    },
-    {
-      key: 'fechaFin',
-      label: 'Fin',
-      render: r => (
-        <span className="sp-cell-date">
-          <IconCalendario />
-          {formatDate(r.fechaFin)}
-        </span>
-      ),
-    },
-    {
-      key: 'estado',
-      label: 'Estado',
-      render: r => {
-        const cfg = BADGE_CFG[r.estado] || { cls: '', label: r.estado }
-        return <span className={`badge ${cfg.cls}`}>{cfg.label}</span>
-      },
-    },
-    {
-      key: 'acciones',
-      label: 'Acciones',
-      render: r => (
-        <button className="sp-btn-ver" onClick={() => setDetalle(r)}>
-          <IconVer />
-          Ver detalle
-        </button>
+        <Boton tamano="sm" variante="fantasma" icono={ChevronDown} className={`sp-abrir${abierta === r.id ? ' es-abierto' : ''}`}
+          aria-expanded={abierta === r.id} onClick={(e) => { e.stopPropagation(); alternar(r) }}>
+          {abierta === r.id ? 'Cerrar' : 'Ver detalle'}
+        </Boton>
       ),
     },
   ]
 
+  const opcionesFiltro = [
+    { valor: 'TODOS', etiqueta: 'Todas', conteo: s.cargando ? undefined : s.solicitudes.length },
+    ...ESTADOS_SOLICITUD_EN_ORDEN.map(e => ({ valor: e, etiqueta: ETIQUETA_ESTADO_SOLICITUD[e], conteo: s.cargando ? undefined : (s.conteoEstados[e] ?? 0) })),
+  ]
+
   return (
-    <MainLayout title="Solicitudes de Práctica">
-      <div className="solicitudes-page">
+    <MainLayout title="Solicitudes de práctica">
+      <div className="sp">
+        <EncabezadoPagina
+          titulo="Solicitudes"
+          descripcion={esEstudiante ? 'Tus solicitudes de práctica y en qué estado está cada una.'
+            : 'Solicitudes de práctica de tus estudiantes. La franja encendida es la parte que debe actuar.'}
+          acciones={esEstudiante && <Boton icono={Plus} onClick={() => s.setModalNueva(true)}>Nueva solicitud</Boton>}
+        />
 
-        {/* ── Encabezado ── */}
-        <div className="solicitudes-header">
-          <div className="solicitudes-header__text">
-            <h2 className="solicitudes-header__title">Solicitudes</h2>
-            <p className="solicitudes-header__subtitle">Gestiona tus solicitudes de prácticas</p>
-          </div>
-          {user?.rol === ROLES.ESTUDIANTE && (
-            <button className="sp-btn-nueva" onClick={() => setModalNueva(true)}>
-              <IconNueva />
-              Nueva solicitud
-            </button>
-          )}
-        </div>
-
-        {/* ── Barra de filtros ── */}
-        <div className="sp-filtros">
-
-          {/* Pills de estado */}
-          <div className="sp-filtros__pills">
-            {FILTRO_ESTADOS.map(({ key, label }) => {
-              const count = key === 'TODOS'
-                ? solicitudes?.length ?? 0
-                : conteoEstados[key] ?? 0
-              return (
-                <button
-                  key={key}
-                  className={`sp-pill ${filtroEstado === key ? 'sp-pill--active' : ''} sp-pill--${key.toLowerCase().replace('_', '-')}`}
-                  onClick={() => setFiltroEstado(key)}
-                >
-                  {label}
-                  {!loading && (
-                    <span className="sp-pill__count">{count}</span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Buscador por empresa */}
-          <div className="sp-filtros__search">
-            <span className="sp-search__icon"><IconBuscar /></span>
-            <input
-              type="text"
-              className="sp-search__input"
-              placeholder="Buscar por empresa…"
-              value={busqueda}
-              onChange={e => setBusqueda(e.target.value)}
-            />
-            {busqueda && (
-              <button className="sp-search__clear" onClick={() => setBusqueda('')} aria-label="Limpiar búsqueda">
-                <IconLimpiar />
-              </button>
+        <Panel relleno={false}>
+          <div className="sp-filtros">
+            <Filtros etiqueta="Filtrar por estado" valor={s.filtroEstado} onCambiar={s.setFiltroEstado} opciones={opcionesFiltro}
+              busqueda={s.busqueda} onBuscar={s.setBusqueda}
+              placeholderBusqueda={esEstudiante ? 'Buscar empresa' : 'Buscar empresa o estudiante'} />
+            {s.hayFiltros && !s.cargando && (
+              <p className="sp-resultado">
+                {s.filtradas.length} resultado{s.filtradas.length !== 1 ? 's' : ''}
+                <Boton tamano="sm" variante="fantasma" onClick={s.limpiarFiltros}>Limpiar filtros</Boton>
+              </p>
             )}
           </div>
-
-        </div>
-
-        {/* ── Contador de resultados + limpiar filtros ── */}
-        {!loading && hayFiltrosActivos && (
-          <div className="sp-filtros__meta">
-            <span className="sp-filtros__meta-count">
-              {solicitudesFiltradas.length} resultado{solicitudesFiltradas.length !== 1 ? 's' : ''}
-            </span>
-            <button className="sp-filtros__meta-clear" onClick={limpiarFiltros}>
-              <IconLimpiar />
-              Limpiar filtros
-            </button>
-          </div>
-        )}
-
-        {/* ── Tabla / Empty state ── */}
-        {!loading && !solicitudesFiltradas.length ? (
-          <div className="sp-empty">
-            <span className="sp-empty__icon"><IconEmpty /></span>
-            <p className="sp-empty__title">
-              {hayFiltrosActivos ? 'Sin resultados' : 'Sin solicitudes aún'}
-            </p>
-            <p className="sp-empty__hint">
-              {hayFiltrosActivos
-                ? 'Prueba cambiando los filtros o limpiándolos.'
-                : user?.rol === ROLES.ESTUDIANTE
-                  ? 'Crea tu primera solicitud con el botón de arriba.'
-                  : 'Aquí aparecerán las solicitudes de los estudiantes.'}
-            </p>
-          </div>
-        ) : (
-          <div className="sp-table-wrap">
-            <Table
-              columns={columnas}
-              data={solicitudesFiltradas}
-              loading={loading}
-              emptyMessage="No hay solicitudes registradas"
-            />
-          </div>
-        )}
-
-        {/* ── Modal: nueva solicitud ── */}
-        <Modal
-          isOpen={modalNueva}
-          onClose={() => setModalNueva(false)}
-          title="Nueva solicitud de práctica"
-        >
-          <FormularioSolicitud
-            convenios={convenios || []}
-            onSuccess={() => { setModalNueva(false); refetch() }}
-          />
-        </Modal>
-
-        {/* ── Modal: detalle ── */}
-        <Modal
-          isOpen={!!detalle}
-          onClose={() => setDetalle(null)}
-          title="Detalle de solicitud"
-          size="lg"
-        >
-          {detalle && (
-            <div className="solicitud-detalle">
-
-              <EstadoSolicitud estadoActual={detalle.estado} />
-
-              <div className="solicitud-detalle__grid">
-                <div className="solicitud-detalle__card">
-                  <p className="solicitud-detalle__card-label">
-                    <IconEmpresa /> Empresa
-                  </p>
-                  <p className="solicitud-detalle__card-value">{detalle.empresa?.nombre || '—'}</p>
-                </div>
-
-                <div className="solicitud-detalle__card">
-                  <p className="solicitud-detalle__card-label">
-                    <IconCalendario /> Período
-                  </p>
-                  <p className="solicitud-detalle__card-value">
-                    {formatDate(detalle.fechaInicio)} — {formatDate(detalle.fechaFin)}
-                  </p>
-                </div>
-
-                {detalle.estudiante && (
-                  <div className="solicitud-detalle__card">
-                    <p className="solicitud-detalle__card-label">
-                      <IconEstudiante /> Estudiante
-                    </p>
-                    <p className="solicitud-detalle__card-value">{detalle.estudiante.nombre}</p>
-                    {user?.rol !== ROLES.ESTUDIANTE && detalle.estudiante.tieneCv && (
-                      <div style={{ marginTop: '.5rem' }}>
-                        <BotonVerCv estudianteId={detalle.estudiante.id} />
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                <div className={`solicitud-detalle__card ${detalle.estudiante ? 'solicitud-detalle__card--full' : ''}`}>
-                  <p className="solicitud-detalle__card-label">
-                    <IconDescripcion /> Descripción
-                  </p>
-                  <p className="solicitud-detalle__card-value">
-                    {detalle.descripcion || 'Sin descripción registrada.'}
-                  </p>
-                </div>
-
-                {detalle.motivoEstado && (detalle.estado === 'RECHAZADA' || detalle.estado === 'CANCELADA') && (
-                  <div className="solicitud-detalle__card solicitud-detalle__card--full">
-                    <p className="solicitud-detalle__card-label">
-                      Motivo {detalle.estado === 'RECHAZADA' ? 'del rechazo' : 'de la cancelación'}
-                    </p>
-                    <p className="solicitud-detalle__card-value">{detalle.motivoEstado}</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Acciones coordinador */}
-              {esCoordinacion && detalle.estado === 'PENDIENTE' && (
-                <div className="solicitud-detalle__actions">
-                  <button
-                    className="sp-action-btn sp-action-btn--approve"
-                    onClick={() => cambiarEstado(detalle.id, 'APROBADA')}
-                  >
-                     Aprobar solicitud
-                  </button>
-                  <button
-                    className="sp-action-btn sp-action-btn--reject"
-                    onClick={() => cambiarEstado(detalle.id, 'RECHAZADA')}
-                  >
-                     Rechazar solicitud
-                  </button>
-                </div>
-              )}
-
-              {esCoordinacion && (detalle.estado === 'APROBADA' || detalle.estado === 'EN_CURSO') && (
-                <div className="solicitud-detalle__actions">
-                  <button
-                    className="sp-action-btn sp-action-btn--reject"
-                    onClick={() => confirmarYCambiar(detalle.id, 'CANCELADA',
-                      '¿Cancelar esta práctica? Quedará cerrada sin completar las horas y no se puede deshacer.')}
-                  >
-                     Cancelar práctica
-                  </button>
-                </div>
-              )}
-
-              {/* Acciones empresa */}
-              {user?.rol === ROLES.EMPRESA && detalle.estado === 'APROBADA' && (
-                <div className="solicitud-detalle__actions">
-                  <button
-                    className="sp-action-btn sp-action-btn--start"
-                    onClick={() => cambiarEstado(detalle.id, 'EN_CURSO')}
-                  >
-                    <IconIniciar /> Iniciar práctica
-                  </button>
-                  <button
-                    className="sp-action-btn sp-action-btn--reject"
-                    onClick={() => confirmarYCambiar(detalle.id, 'RECHAZADA',
-                      '¿Rechazar a este practicante? La solicitud quedará cerrada y no se puede deshacer.')}
-                  >
-                     Rechazar
-                  </button>
-                </div>
-              )}
-
-              {user?.rol === ROLES.EMPRESA && detalle.estado === 'EN_CURSO' && (
-                <div className="solicitud-detalle__actions">
-                  <button
-                    className="sp-action-btn sp-action-btn--finish"
-                    onClick={() => cambiarEstado(detalle.id, 'FINALIZADA')}
-                  >
-                    <IconFinalizar /> Finalizar práctica
-                  </button>
-                </div>
-              )}
-
-            </div>
-          )}
-        </Modal>
-
+          <Tabla etiqueta="Solicitudes de práctica" columnas={columnas} filas={s.filtradas}
+            cargando={s.cargando} error={s.errorCarga} onReintentar={s.recargar}
+            onFila={alternar} expandida={abierta}
+            renderExpansion={(f) => (
+              <DetalleSolicitud solicitud={f} esEstudiante={esEstudiante} esCoordinacion={esCoordinacion}
+                cambiarEstado={s.cambiarEstado} cambiando={s.cambiando} />
+            )}
+            vacio={s.hayFiltros
+              ? { titulo: 'Ninguna solicitud coincide', texto: 'Prueba con otro estado o borra la búsqueda.' }
+              : esEstudiante
+                ? { titulo: 'Aún no tienes solicitudes', texto: 'Crea tu primera solicitud con «Nueva solicitud».' }
+                : { titulo: 'Aún no hay solicitudes', texto: 'Aquí aparecerán las solicitudes de los estudiantes.' }} />
+        </Panel>
       </div>
+
+      <Dialogo abierto={s.modalNueva} onCerrar={() => s.setModalNueva(false)} titulo="Nueva solicitud de práctica"
+        descripcion="Elige la empresa con convenio vigente y el periodo. Coordinación la revisará.">
+        <FormularioSolicitud convenios={s.convenios} onSuccess={() => { s.setModalNueva(false); s.recargar() }} />
+      </Dialogo>
     </MainLayout>
   )
 }

@@ -1,322 +1,80 @@
-/* ══════════════════════════════════════════════
-   EstudianteDashboard.css
-   Carrusel de banners PNG + tarjeta práctica activa
-   ══════════════════════════════════════════════ */
+/* Inicio del estudiante (ver EstudianteDashboard.jsx) */
+.ed { display: grid; gap: var(--ds-e-4) }
+.ed .ui-encabezado { margin-bottom: 0 }
+.ed-cargando { height: 40px; border-radius: var(--ds-r-sm); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
+.ed-cargando--alto { height: 240px; border-radius: var(--ds-r-md) }
 
-/* ─────────────────────────────────────────
-   CARRUSEL DE BANNERS
-   ───────────────────────────────────────── */
-.esd-banner {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  aspect-ratio: 16 / 5;
-  background: var(--color-border);
-  box-shadow: var(--shadow-sm);
+/* Lo que le toca hacer: en la franja del estudiante */
+.ed-paso {
+  display: flex; align-items: center; gap: var(--ds-e-4); padding: var(--ds-e-4) var(--ds-e-5);
+  background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta); border-radius: var(--ds-r-md); text-decoration: none;
+  transition: background-color var(--ds-dur-1) var(--ds-curva);
 }
-.esd-banner--fading {
-  opacity: 0;
-  transition: opacity .22s;
-}
+.ed-paso:hover { background: var(--ds-parte-estudiante-hover) }
+.ed-paso:focus-visible { outline: 2px solid var(--ds-marca-900); outline-offset: 3px }
+.ed-paso__icono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ds-r-sm);
+  background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.ed-paso__textos { flex: 1; min-width: 0; display: grid; gap: 2px }
+.ed-paso__titulo { font: 700 var(--ds-t-lg)/1.25 var(--ds-fuente); letter-spacing: -.01em }
+.ed-paso__texto { font-size: var(--ds-t-sm) }
+.ed-paso__flecha { flex: none; transition: transform var(--ds-dur-2) var(--ds-curva) }
+.ed-paso:hover .ed-paso__flecha { transform: translateX(3px) }
 
-/* Imagen de fondo */
-.esd-banner__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.ed-rejilla { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--ds-e-4); align-items: start }
+.ed-lateral { display: grid; gap: var(--ds-e-4); min-width: 0 }
 
-/* Overlay de color semitransparente */
-.esd-banner__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+/* Credencial (fotocheck) de la práctica */
+.ed-credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; min-width: 0 }
+.ed-credencial__franja {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: 10px var(--ds-e-5);
+  background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta);
+  font: 700 var(--ds-t-sm)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase;
 }
+.ed-credencial__franja .ui-estado { background: var(--ds-superficie); text-transform: none; letter-spacing: 0 }
+.ed-credencial__cuerpo { display: grid; gap: var(--ds-e-4); padding: var(--ds-e-5) }
+.ed-credencial__titular { display: flex; align-items: center; gap: var(--ds-e-4); min-width: 0 }
+.ed-credencial__titular > div { min-width: 0 }
+.ed-credencial__nombre { margin: 0; font: 800 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
+.ed-credencial__periodo { margin: 4px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); font-variant-numeric: tabular-nums }
+.ed-partes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-e-2); margin: 0 }
+.ed-parte { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
+.ed-parte dt { display: grid; place-items: center; padding: 0 10px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.ed-parte dd { margin: 0; padding: 10px var(--ds-e-3); font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ed-parte--institucion dt { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
+.ed-parte--empresa dt { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.ed-nota { margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
+.ed-credencial .ds-enlace { justify-self: start }
 
-/* Texto superpuesto */
-.esd-banner__content {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1.5rem 2rem;
-  gap: .5rem;
-  max-width: 60%;
+/* Accesos y otras solicitudes */
+.ed-accesos { display: grid; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.ed-acceso {
+  display: flex; align-items: center; gap: var(--ds-e-3); min-height: 52px; padding: 0 var(--ds-e-4);
+  color: var(--ds-texto); font-weight: 600; font-size: var(--ds-t-sm); text-decoration: none;
+  transition: background-color var(--ds-dur-1) var(--ds-curva), color var(--ds-dur-1) var(--ds-curva);
 }
-.esd-banner__destacado {
-  display: inline-block;
-  background: #fbbf24;
-  color: #000;
-  font-size: .7rem;
-  font-weight: 700;
-  padding: .2rem .6rem;
-  border-radius: 999px;
-  width: fit-content;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
-.esd-banner__titulo {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.25;
-  margin: 0;
-  text-shadow: 0 1px 4px rgba(0,0,0,.4);
-}
-.esd-banner__subtitulo {
-  font-size: .8125rem;
-  color: rgba(255,255,255,.85);
-  margin: 0;
-  text-shadow: 0 1px 3px rgba(0,0,0,.3);
-}
-.esd-banner__boton {
-  display: inline-block;
-  margin-top: .25rem;
-  padding: .4rem 1rem;
-  background: #fff;
-  color: #0f172a;
-  font-size: .8rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  width: fit-content;
-  text-decoration: none;
-  transition: opacity .15s;
-}
-.esd-banner__boton:hover { opacity: .9; }
+.ed-acceso + .ed-acceso { border-top: 1px solid var(--ds-linea) }
+.ed-acceso svg { color: var(--ds-texto-3) }
+.ed-acceso__flecha { margin-left: auto; transition: transform var(--ds-dur-2) var(--ds-curva) }
+.ed-acceso:hover { background: var(--ds-superficie-2); color: var(--ds-marca-500) }
+.ed-acceso:hover svg { color: var(--ds-marca-500) }
+.ed-acceso:hover .ed-acceso__flecha { transform: translateX(3px) }
+.ed-acceso:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ds-marca-500) }
+.ed-lista { list-style: none; margin: 0; padding: 0 }
+.ed-lista li { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-3) 0 }
+.ed-lista li + li { border-top: 1px solid var(--ds-linea) }
+.ed-lista li:first-child { padding-top: 0 }
+.ed-lista__textos { min-width: 0; display: grid; gap: 2px }
+.ed-lista__empresa { font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ed-lista__fechas { font-size: var(--ds-t-xs); color: var(--ds-texto-3); font-variant-numeric: tabular-nums }
 
-/* Clases legacy por compatibilidad */
-.esd-banner__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: opacity .22s ease;
+@media (max-width: 1023px) {
+  .ed-rejilla { grid-template-columns: minmax(0, 1fr) }
 }
-.esd-banner__img--fade { opacity: 0; }
-.esd-banner__link {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Flechas de navegación */
-.esd-banner__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, .35);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, .15);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .15s;
-  z-index: 3;
-}
-.esd-banner__arrow:hover { background: rgba(0, 0, 0, .55); }
-.esd-banner__arrow--l { left:  .75rem; }
-.esd-banner__arrow--r { right: .75rem; }
-
-/* Puntos */
-.esd-banner__dots {
-  position: absolute;
-  bottom: .6rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: .35rem;
-  z-index: 3;
-}
-.esd-banner__dot {
-  width: .45rem;
-  height: .45rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .45);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: background .2s, transform .2s;
-}
-.esd-banner__dot--on {
-  background: #fff;
-  transform: scale(1.4);
-}
-
-/* ─────────────────────────────────────────
-   TARJETA PRÁCTICA ACTIVA
-   ───────────────────────────────────────── */
-.esd-activa {
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.esd-activa__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: .75rem;
-}
-.esd-activa__empresa-wrap {
-  display: flex;
-  align-items: center;
-  gap: .625rem;
-}
-.esd-activa__empresa-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius);
-  background: #eff6ff;
-  color: #2563eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.esd-activa__empresa-name {
-  font-size: .9375rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-.esd-activa__empresa-sub {
-  font-size: .75rem;
-  color: var(--color-text-soft);
-  margin-top: .1rem;
-}
-
-.esd-activa__periodo {
-  display: flex;
-  align-items: center;
-  gap: .375rem;
-  font-size: .8125rem;
-  color: var(--color-text-muted);
-}
-
-.esd-activa__divider {
-  height: 1px;
-  background: var(--color-border);
-  margin: .125rem 0;
-}
-
-.esd-activa__kpis {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.esd-activa__kpi {
-  display: flex;
-  align-items: center;
-  gap: .375rem;
-  flex: 1;
-}
-.esd-activa__kpi-icon            { flex-shrink: 0; }
-.esd-activa__kpi-icon--blue      { color: #2563eb; }
-.esd-activa__kpi-icon--orange    { color: #d97706; }
-.esd-activa__kpi-icon--green     { color: #059669; }
-
-.esd-activa__kpi-val {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--color-text);
-  line-height: 1;
-}
-.esd-activa__kpi-unit {
-  font-size: .6875rem;
-  font-weight: 500;
-  color: var(--color-text-soft);
-  margin-left: .1rem;
-}
-.esd-activa__kpi-label {
-  font-size: .6875rem;
-  color: var(--color-text-muted);
-}
-
-.esd-activa__kpi-sep {
-  width: 1px;
-  height: 2rem;
-  background: var(--color-border);
-  flex-shrink: 0;
-}
-
-.esd-activa__bar-wrap {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-}
-.esd-activa__bar {
-  flex: 1;
-  height: .5rem;
-  background: var(--color-border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.esd-activa__bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width .5s ease;
-}
-.esd-activa__bar-label {
-  font-size: .75rem;
-  font-weight: 600;
-  color: var(--color-text-soft);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.esd-activa__caption {
-  font-size: .8125rem;
-  color: var(--color-text-muted);
-  margin-top: -.125rem;
-}
-.esd-activa__caption strong { color: var(--color-text-soft); }
-.esd-activa__caption--done {
-  display: flex;
-  align-items: center;
-  gap: .3rem;
-  color: #15803d;
-  font-weight: 500;
-}
-
-.esd-activa__link {
-  font-size: .8125rem;
-  color: var(--color-primary);
-  font-weight: 500;
-  align-self: flex-end;
-  margin-top: -.25rem;
-}
-.esd-activa__link:hover { text-decoration: underline; }
-
-/* ─────────────────────────────────────────
-   RESPONSIVE
-   ───────────────────────────────────────── */
-@media (max-width: 767px) {
-  .esd-banner         { aspect-ratio: 16 / 6; }
-  .esd-banner__content { padding: 1.25rem 1.5rem; max-width: 75%; }
-  .esd-banner__titulo  { font-size: 1rem; }
-  .esd-activa          { padding: 1rem 1.25rem; }
-}
-
 @media (max-width: 639px) {
-  .esd-banner          { aspect-ratio: 4 / 3; }
-  .esd-banner__content { max-width: 90%; }
-  .esd-banner__titulo  { font-size: .9375rem; }
-
-  .esd-activa__kpis    { gap: .625rem; }
-  .esd-activa__kpi-val { font-size: .9375rem; }
-  .esd-activa__kpi-sep { height: 1.5rem; }
-  .esd-activa__kpi-label { display: none; }
+  .ed-paso { padding: var(--ds-e-4); gap: var(--ds-e-3) }
+  .ed-paso__titulo { font-size: var(--ds-t-base) }
+  .ed-credencial__franja { padding: 10px var(--ds-e-4); font-size: var(--ds-t-xs) }
+  .ed-credencial__cuerpo { padding: var(--ds-e-4) }
+  .ed-credencial__nombre { font-size: var(--ds-t-lg) }
+  .ed-partes { grid-template-columns: 1fr }
 }

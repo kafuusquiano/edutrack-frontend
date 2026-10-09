@@ -20,9 +20,9 @@
   position: fixed; top: var(--ds-e-2); left: var(--ds-e-2); z-index: var(--ds-z-aviso);
   padding: var(--ds-e-2) var(--ds-e-4); border-radius: var(--ds-r-sm);
   background: var(--ds-superficie); color: var(--ds-marca-500); font-weight: 600; text-decoration: none;
-  transform: translateY(-200%);
+  clip-path: inset(50%); white-space: nowrap;   /* oculto hasta recibir el foco con Tab */
 }
-.layout__saltar:focus { transform: none }
+.layout__saltar:focus { clip-path: none }
 
 @media (max-width: 1023px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "barra" "main" }

@@ -2,20 +2,22 @@
 import { useEffect, useRef } from 'react'
 
 /* ── Confetti canvas ── */
-// TODO: REDISEÑO — colores de la animación fijos en JS: tomarlos de la paleta de marca
 export const Confetti = ({ active }) => {
   const canvasRef = useRef(null)
   const animRef   = useRef(null)
 
   useEffect(() => {
     if (!active) return
+    // Con «reducir movimiento» no hay animación (el aviso de horas completadas ya lo comunica)
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     canvas.width  = window.innerWidth
     canvas.height = window.innerHeight
 
-    const COLORS = ['#1a56db','#facc15','#16a34a','#f97316','#ec4899','#8b5cf6']
+    // Colores de la marca y de las tres partes (tokens.css): canvas no lee variables CSS
+    const COLORS = ['#0053F4', '#011961', '#60BFF2', '#5B3CC4', '#2E9BD6', '#12704A']
     const pieces = Array.from({ length: 150 }, () => ({
       x:     Math.random() * canvas.width,
       y:     Math.random() * -canvas.height,

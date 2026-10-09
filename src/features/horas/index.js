@@ -3,3 +3,4 @@
 
 export { getHorasBySolicitud, getHorasPendientes, getTotalHoras, revisarHoras } from './api/horasApi'
 export { default as HorasPage } from './pages/HorasPage'
+export { derivarHoras } from './utils/horas'

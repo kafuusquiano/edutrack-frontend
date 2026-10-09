@@ -6,7 +6,7 @@
 .ui-panel__titulo { margin: 0; font: 700 var(--ds-t-base)/1.3 var(--ds-fuente); color: var(--ds-texto) }
 .ui-panel__desc { margin: 2px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 .ui-panel__acciones { display: flex; gap: var(--ds-e-2); flex-wrap: wrap }
-@media (max-width: 639px) { .ui-panel { padding: var(--ds-e-4) } }
+@media (max-width: 639px) { .ui-panel:not(.ui-panel--sin-relleno) { padding: var(--ds-e-4) } }
 
 .ui-encabezado { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ds-e-4); flex-wrap: wrap; margin-bottom: var(--ds-e-5) }
 .ui-encabezado__titulos { min-width: 0 }

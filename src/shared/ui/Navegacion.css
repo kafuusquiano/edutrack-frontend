@@ -35,7 +35,6 @@
 .ui-filtros__busqueda input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 var(--ds-t-base) var(--ds-fuente); color: var(--ds-texto) }
 @media (min-width: 1024px) { .ui-filtros__busqueda input { font-size: var(--ds-t-sm) } }
 @media (max-width: 639px) {
-  .ui-filtros__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--ds-e-4)); padding-inline: var(--ds-e-4) }
   .ui-filtros__chip { flex: none }
   .ui-filtros__busqueda { max-width: none }
 }

@@ -51,3 +51,17 @@ export const COLOR_ESTADO_SOLICITUD = {
   FINALIZADA: 'gray',
   CANCELADA:  'red',
 }
+
+/** Tono del sistema de diseño para cada estado (shared/ui Estado): ok | pendiente | peligro | info | neutro */
+export const TONO_ESTADO_SOLICITUD = {
+  PENDIENTE:  'pendiente',
+  APROBADA:   'ok',
+  EN_CURSO:   'info',
+  RECHAZADA:  'peligro',
+  FINALIZADA: 'neutro',
+  CANCELADA:  'neutro',
+}
+
+/** Estado de un registro de horas (solo cuentan las aprobadas) */
+export const ETIQUETA_ESTADO_HORAS = { PENDIENTE: 'Pendiente', APROBADO: 'Aprobado', RECHAZADO: 'Rechazado' }
+export const TONO_ESTADO_HORAS = { PENDIENTE: 'pendiente', APROBADO: 'ok', RECHAZADO: 'peligro' }

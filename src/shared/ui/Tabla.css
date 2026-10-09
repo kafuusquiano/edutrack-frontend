@@ -13,6 +13,8 @@
 .ui-tabla tr.es-clicable { cursor: pointer }
 .ui-tabla tr.es-clicable:focus-visible { outline: 2px solid var(--ds-marca-500); outline-offset: -2px }
 .ui-tabla tr.es-clicable:hover, .ui-tabla tr.es-activa { background: var(--ds-superficie-2) }
+.ui-tabla tr.es-abierta td { border-bottom: 0 }
+.ui-tabla__expansion > td { padding: 0 var(--ds-e-4) var(--ds-e-5); background: var(--ds-superficie-2); border-top: 0; cursor: auto }
 .ui-tabla__orden {
   display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
@@ -34,6 +36,10 @@
     font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
   .ui-tabla td.es-principal { display: block; text-align: left; font-size: var(--ds-t-base) }
   .ui-tabla td.es-principal::before { display: none }
+  .ui-tabla tr.es-abierta { border-radius: var(--ds-r-md) var(--ds-r-md) 0 0; border-bottom: 0 }
+  .ui-tabla tbody tr.ui-tabla__expansion { margin-top: calc(-1 * var(--ds-e-2)); border-top: 0; border-radius: 0 0 var(--ds-r-md) var(--ds-r-md); background: var(--ds-superficie-2); padding: 0 }
+  .ui-tabla__expansion > td { display: block; text-align: left; padding: var(--ds-e-2) var(--ds-e-4) var(--ds-e-4) }
+  .ui-tabla__expansion > td::before { display: none }
   .ui-tabla__esqueleto td::before { display: none }
   .ui-tabla__esqueleto td span { flex: 1 }
 }

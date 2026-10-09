@@ -1,0 +1,31 @@
+/* Detalle de la solicitud dentro de su fila (ver DetalleSolicitud.jsx) */
+.dsol { display: grid; gap: var(--ds-e-5); padding-top: var(--ds-e-3); max-width: 920px }
+.dsol:focus { outline: none }
+.dsol__datos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-e-4) var(--ds-e-5); margin: 0 }
+.dsol__ancho { grid-column: 1 / -1 }
+.dsol__datos dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+.dsol__datos dd { margin: 6px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto); line-height: var(--ds-interlineado); white-space: normal }
+.dsol__cierre { display: grid; gap: var(--ds-e-3); max-width: 560px }
+.dsol__acciones { display: flex; flex-wrap: wrap; gap: var(--ds-e-2) }
+
+/* Credencial (fotocheck) */
+.dsol__credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; max-width: 640px }
+.dsol__franja { padding: 8px var(--ds-e-4); background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta);
+  font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.dsol__titular { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3); flex-wrap: wrap }
+.dsol__titular-textos { flex: 1; min-width: 0 }
+.dsol__nombre { margin: 0; font: 800 var(--ds-t-lg)/1.2 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
+.dsol__periodo { margin: 2px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); font-variant-numeric: tabular-nums }
+.dsol__partes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-e-2); margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4) }
+.dsol__parte { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
+.dsol__parte dt { display: grid; place-items: center; padding: 0 10px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.dsol__parte dd { margin: 0; padding: 9px var(--ds-e-3); font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.dsol__parte--institucion dt { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
+.dsol__parte--empresa dt { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+
+@media (max-width: 639px) {
+  .dsol__partes { grid-template-columns: 1fr }
+  .dsol__datos { grid-template-columns: 1fr }
+  .dsol__acciones { flex-direction: column-reverse }
+  .dsol__acciones .ui-boton { width: 100% }
+}

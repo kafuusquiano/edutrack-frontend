@@ -1,148 +1,19 @@
-/* TODO: REDISEÑO — 23 colores fijos: reemplazarlos por tokens del design system */
-/* ══════════════════════════════════════════════
-   EstadoSolicitud.css
-   ══════════════════════════════════════════════ */
-
-.estado-solicitud {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.125rem 1.25rem;
+/* Recorrido de la solicitud (ver EstadoSolicitud.jsx) */
+.es-recorrido { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.es-paso { position: relative; display: grid; justify-items: center; gap: var(--ds-e-2); text-align: center }
+/* Tramo que une cada paso con el siguiente */
+.es-paso:not(:last-child)::after {
+  content: ''; position: absolute; top: 13px; left: calc(50% + 18px); right: calc(-50% + 18px); height: 2px;
+  background: var(--ds-linea);
 }
-
-.estado-titulo {
-  font-size: .6875rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  margin: 0 0 1.25rem;
+.es-paso--hecho:not(:last-child)::after { background: var(--ds-marca-500) }
+.es-paso__marca {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  font: 700 var(--ds-t-xs)/1 var(--ds-fuente); font-variant-numeric: tabular-nums;
+  background: var(--ds-hundido); color: var(--ds-texto-3);
 }
-
-/* ══════════════════════════════════════════════
-   Tracker lineal
-   ══════════════════════════════════════════════ */
-.estado-track {
-  display: flex;
-  align-items: flex-start;
-}
-
-.estado-step {
-  display: flex;
-  align-items: flex-start;
-  flex: 1;
-}
-
-.estado-step-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .5rem;
-  flex-shrink: 0;
-}
-
-/* ── Dot ── */
-.estado-dot {
-  width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: background .2s, box-shadow .2s;
-  position: relative;
-}
-
-/* Completado */
-.estado-dot--done {
-  background: #dbeafe;
-  color: #2563eb;
-}
-
-/* Pendiente (no alcanzado) */
-.estado-dot--pending {
-  background: var(--color-bg);
-  color: var(--color-text-muted);
-  border: 1.5px solid var(--color-border);
-}
-
-/* Estados activos */
-.estado-dot--active                              { border: none; }
-.estado-dot--yellow.estado-dot--active           { background: #fef9c3; color: #b45309; box-shadow: 0 0 0 4px #fef08a40; }
-.estado-dot--blue.estado-dot--active             { background: #dbeafe; color: #1d4ed8; box-shadow: 0 0 0 4px #bfdbfe50; }
-.estado-dot--green.estado-dot--active            { background: #dcfce7; color: #15803d; box-shadow: 0 0 0 4px #bbf7d050; }
-.estado-dot--gray.estado-dot--active             { background: #f1f5f9; color: #475569; box-shadow: 0 0 0 4px #e2e8f060; }
-
-/* ── Label ── */
-.estado-label {
-  font-size: .6875rem;
-  text-align: center;
-  white-space: nowrap;
-  line-height: 1.3;
-  transition: color .2s, font-weight .2s;
-}
-.estado-label--done    { color: #2563eb;                  font-weight: 500; }
-.estado-label--active  { color: var(--color-text);        font-weight: 700; }
-.estado-label--pending { color: var(--color-text-muted);  font-weight: 400; }
-
-/* ── Conector ── */
-.estado-connector {
-  height: 2px;
-  flex: 1;
-  margin: 1.0625rem .375rem 0;
-  border-radius: var(--radius-full);
-  background: var(--color-border);
-  transition: background .3s;
-}
-.estado-connector--done {
-  background: linear-gradient(90deg, #93c5fd, #bfdbfe);
-}
-
-/* ══════════════════════════════════════════════
-   Banner rechazado
-   ══════════════════════════════════════════════ */
-.estado-rechazado {
-  display: flex;
-  align-items: flex-start;
-  gap: .875rem;
-  background: #fff1f2;
-  border: 1px solid #fecdd3;
-  border-radius: var(--radius);
-  padding: 1rem 1.125rem;
-}
-
-.estado-rechazado__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: #ffe4e6;
-  color: #be123c;
-  flex-shrink: 0;
-  margin-top: .05rem;
-}
-
-.estado-rechazado__title {
-  font-size: .875rem;
-  font-weight: 700;
-  color: #9f1239;
-  margin: 0 0 .25rem;
-}
-
-.estado-rechazado__sub {
-  font-size: .8125rem;
-  color: #be123c;
-  margin: 0;
-  line-height: 1.45;
-}
-
-/* ── Responsive ── */
-@media (max-width: 480px) {
-  .estado-label    { font-size: .625rem; }
-  .estado-dot      { width: 1.875rem; height: 1.875rem; }
-  .estado-dot svg  { width: 12px; height: 12px; }
-  .estado-connector { margin: .9375rem .25rem 0; }
-}
+.es-paso--hecho .es-paso__marca { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.es-paso--actual .es-paso__marca { background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); box-shadow: 0 0 0 4px var(--ds-marca-50) }
+.es-paso__texto { font-size: var(--ds-t-xs); font-weight: 600; color: var(--ds-texto-3) }
+.es-paso--hecho .es-paso__texto { color: var(--ds-texto-2) }
+.es-paso--actual .es-paso__texto { color: var(--ds-texto) }

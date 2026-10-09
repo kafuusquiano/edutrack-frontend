@@ -1,6 +1,8 @@
 // Tabla de datos: cabeceras ordenables, cifras alineadas, estados de carga/vacío/error y, bajo 640 px,
 // cada fila se apila como ficha con sus etiquetas (sin desplazamiento horizontal).
 // columnas: [{ clave, etiqueta, render?(fila), alinear?: 'inicio'|'fin', ordenable?, principal? }]
+// Con renderExpansion, la fila cuya clave es `expandida` se abre en su sitio con ese contenido (detalle y acciones).
+import { Fragment } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { EstadoVacio, EstadoError } from './Avisos'
 import './Tabla.css'
@@ -8,6 +10,7 @@ import './Tabla.css'
 const Tabla = ({
   columnas, filas, claveFila = 'id', cargando = false, error = null, onReintentar,
   vacio = { titulo: 'No hay datos todavía' }, orden, onOrdenar, onFila, filaActiva, etiqueta, className = '',
+  expandida, renderExpansion,
 }) => {
   if (error) return <EstadoError onReintentar={onReintentar}>{typeof error === 'string' ? error : undefined}</EstadoError>
 
@@ -57,7 +60,7 @@ const Tabla = ({
           </tr>
         </thead>
         <tbody>
-          {cargando && !filas?.length
+          {cargando
             ? [0, 1, 2].map(i => (
                 <tr key={i} className="ui-tabla__esqueleto" aria-hidden="true">
                   {columnas.map(c => <td key={c.clave}><span /></td>)}
@@ -65,9 +68,12 @@ const Tabla = ({
               ))
             : filas?.map((f, i) => {
                 const clave = f[claveFila] ?? i
+                const abierta = renderExpansion && expandida === clave
                 return (
-                  <tr key={clave} className={[onFila && 'es-clicable', filaActiva === clave && 'es-activa'].filter(Boolean).join(' ') || undefined}
+                  <Fragment key={clave}>
+                  <tr className={[onFila && 'es-clicable', (filaActiva === clave || abierta) && 'es-activa', abierta && 'es-abierta'].filter(Boolean).join(' ') || undefined}
                     onClick={onFila ? () => onFila(f) : undefined}
+                    aria-expanded={renderExpansion ? !!abierta : undefined}
                     tabIndex={onFila ? 0 : undefined}
                     onKeyDown={onFila ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onFila(f) } : undefined}>
                     {columnas.map(c => (
@@ -77,6 +83,12 @@ const Tabla = ({
                       </td>
                     ))}
                   </tr>
+                  {abierta && (
+                    <tr className="ui-tabla__expansion">
+                      <td colSpan={columnas.length}>{renderExpansion(f)}</td>
+                    </tr>
+                  )}
+                  </Fragment>
                 )
               })}
         </tbody>

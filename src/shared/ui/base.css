@@ -14,3 +14,7 @@
 
 /* Solo para lectores de pantalla */
 .ds-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* Enlace de acción en texto ("Ver todas →") */
+.ds-enlace { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--ds-t-sm); color: var(--ds-marca-500); text-decoration: none; white-space: nowrap }
+.ds-enlace:hover { text-decoration: underline }

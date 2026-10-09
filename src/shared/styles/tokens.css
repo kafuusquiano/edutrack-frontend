@@ -26,6 +26,7 @@
   --ds-parte-empresa-tinta:     #FFFFFF;
   --ds-parte-estudiante:        #2E9BD6;
   --ds-parte-estudiante-tinta:  #011961;
+  --ds-parte-estudiante-hover:  #4AAAE0;   /* más claro: con la tinta marina mantiene 6,2:1 */
 
   /* ── Neutros (fondo frío, tinte hacia el marino) ── */
   --ds-fondo:        #F4F6FA;
