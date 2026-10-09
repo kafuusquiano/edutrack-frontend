@@ -1,0 +1,23 @@
+.ui-campo { display: grid; gap: 6px; min-width: 0 }
+.ui-campo__etiqueta { font: 600 var(--ds-t-sm)/1.3 var(--ds-fuente); color: var(--ds-texto) }
+.ui-campo__req { color: var(--ds-peligro) }
+.ui-campo__control {
+  width: 100%; min-height: 40px; padding: 9px var(--ds-e-3);
+  font: 400 var(--ds-t-base)/1.4 var(--ds-fuente); color: var(--ds-texto);
+  background: var(--ds-superficie); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm);
+  transition: border-color var(--ds-dur-1) var(--ds-curva), box-shadow var(--ds-dur-1) var(--ds-curva);
+}
+/* 16 px en móvil evita el zoom automático de iOS al enfocar */
+@media (min-width: 1024px) { .ui-campo__control { font-size: var(--ds-t-sm) } }
+.ui-campo__control::placeholder { color: var(--ds-texto-3) }
+.ui-campo__control:hover:not(:disabled) { border-color: var(--ds-texto-2) }
+.ui-campo__control:focus-visible { outline: none; border-color: var(--ds-marca-500); box-shadow: 0 0 0 3px var(--ds-marca-50) }
+.ui-campo__control:disabled { background: var(--ds-hundido); color: var(--ds-texto-3); cursor: not-allowed }
+.ui-campo__control--textarea { min-height: 96px; resize: vertical }
+.ui-campo__control--select { appearance: none; padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234A5468' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center }
+.tiene-error .ui-campo__control { border-color: var(--ds-peligro) }
+.tiene-error .ui-campo__control:focus-visible { box-shadow: 0 0 0 3px var(--ds-peligro-fondo) }
+.ui-campo__error { margin: 0; font-size: var(--ds-t-xs); font-weight: 600; color: var(--ds-peligro) }
+.ui-campo__ayuda { margin: 0; font-size: var(--ds-t-xs); color: var(--ds-texto-3) }

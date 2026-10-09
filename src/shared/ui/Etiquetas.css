@@ -1,0 +1,27 @@
+.ui-estado {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: var(--ds-r-full);
+  font: 600 var(--ds-t-xs)/1.2 var(--ds-fuente); white-space: nowrap;
+}
+.ui-estado__punto { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none }
+.ui-estado--ok        { color: var(--ds-ok);        background: var(--ds-ok-fondo) }
+.ui-estado--pendiente { color: var(--ds-pendiente); background: var(--ds-pendiente-fondo) }
+.ui-estado--peligro   { color: var(--ds-peligro);   background: var(--ds-peligro-fondo) }
+.ui-estado--info      { color: var(--ds-info);      background: var(--ds-info-fondo) }
+.ui-estado--neutro    { color: var(--ds-neutro);    background: var(--ds-neutro-fondo) }
+
+.ui-contador {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: var(--ds-r-full); background: var(--ds-marca-500); color: var(--ds-sobre-oscuro);
+  font: 700 11px/1 var(--ds-fuente); font-variant-numeric: tabular-nums;
+}
+
+.ui-avatar {
+  display: inline-grid; place-items: center; flex: none; overflow: hidden;
+  border-radius: var(--ds-r-sm); background: #E4F4FD; color: var(--ds-marca-900);
+  font-weight: 700; font-family: var(--ds-fuente);
+}
+.ui-avatar img { width: 100%; height: 100%; object-fit: cover }
+.ui-avatar--sm { width: 28px; height: 28px; font-size: 11px }
+.ui-avatar--md { width: 36px; height: 36px; font-size: 13px }
+.ui-avatar--lg { width: 64px; height: 64px; font-size: 22px; border-radius: var(--ds-r-md) }

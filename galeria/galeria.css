@@ -1,0 +1,65 @@
+body { margin: 0 }
+.g { max-width: 1180px; margin: 0 auto; padding-inline: var(--ds-e-5); padding-block: var(--ds-e-6) var(--ds-e-8) }
+.g-cabecera h1 { margin: 0; font: 800 var(--ds-t-2xl)/1.15 var(--ds-fuente); letter-spacing: -.02em; color: var(--ds-marca-900) }
+.g-cabecera p { margin: var(--ds-e-2) 0 0; color: var(--ds-texto-2); max-width: 70ch }
+.g-cabecera code { font: 13px var(--ds-fuente-mono) }
+.g-seccion { margin-top: var(--ds-e-7) }
+.g-seccion > h2 { margin: 0 0 var(--ds-e-4); font: 700 var(--ds-t-lg)/1.3 var(--ds-fuente); letter-spacing: -.01em }
+.g-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-3); margin-bottom: var(--ds-e-3) }
+.g-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--ds-e-4); margin-top: var(--ds-e-4); align-items: start }
+.g-pila { display: grid; gap: var(--ds-e-3) }
+.g-form { display: grid; gap: var(--ds-e-4) }
+.g-panel-cuerpo { display: grid; gap: var(--ds-e-4); padding: 0 var(--ds-e-5) var(--ds-e-5) }
+.g-celda { display: inline-flex; align-items: center; gap: var(--ds-e-2) }
+.g-sobre-marino { display: inline-flex; gap: var(--ds-e-2); padding: var(--ds-e-2); background: var(--ds-marca-900); border-radius: var(--ds-r-sm) }
+
+/* Composición «Te toca» */
+.g-app { border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; background: var(--ds-fondo); box-shadow: var(--ds-sombra-2) }
+.g-app__barra { display: flex; align-items: center; gap: var(--ds-e-3); height: var(--ds-barra-alto); padding: 0 var(--ds-e-4); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.g-app__inst { color: var(--ds-sobre-oscuro-2); font-size: var(--ds-t-sm) }
+.g-app__yo { margin-left: auto; display: flex; align-items: center; gap: var(--ds-e-3); font-size: var(--ds-t-sm) }
+.g-app__cuerpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 460px }
+.g-riel { display: grid; align-content: start; gap: 2px; padding: var(--ds-e-2) var(--ds-e-3) var(--ds-e-4); background: var(--ds-superficie); border-right: 1px solid var(--ds-linea); font-size: var(--ds-t-sm) }
+.g-riel__grupo { padding: var(--ds-e-4) var(--ds-e-3) 6px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-texto-3) }
+.g-riel a { display: flex; align-items: center; justify-content: space-between; padding: 8px var(--ds-e-3); border-radius: var(--ds-r-sm); color: var(--ds-texto); text-decoration: none }
+.g-riel a:hover { background: var(--ds-superficie-2) }
+.g-riel a.es-activo { background: var(--ds-marca-50); color: var(--ds-info); font-weight: 600 }
+.g-trabajo { padding: var(--ds-e-5); min-width: 0 }
+.g-trabajo .ui-encabezado { margin-bottom: var(--ds-e-3) }
+.g-resumen { display: flex; flex-wrap: wrap; gap: var(--ds-e-2); margin-bottom: var(--ds-e-4) }
+.g-resumen a { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px var(--ds-e-3); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm);
+  font-size: var(--ds-t-xs); color: var(--ds-texto-2); text-decoration: none; transition: border-color var(--ds-dur-1) var(--ds-curva) }
+.g-resumen a:hover { border-color: var(--ds-linea-control) }
+.g-resumen b { font-size: var(--ds-t-base); color: var(--ds-texto); font-variant-numeric: tabular-nums }
+.g-cola { list-style: none; margin: 0; padding: 0; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.g-cola > li + li { border-top: 1px solid var(--ds-linea) }
+.g-cola > li.es-abierta { background: var(--ds-superficie-2) }
+.g-cola__fila { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; align-items: center; gap: var(--ds-e-4);
+  grid-template-columns: minmax(180px, 1.4fr) minmax(110px, 1fr) minmax(150px, 1.3fr) 110px 96px auto; padding: var(--ds-e-3) var(--ds-e-4); font-size: var(--ds-t-sm) }
+.g-cola__fila:hover { background: var(--ds-superficie-2) }
+.g-cola__fila:focus-visible { box-shadow: inset 0 0 0 2px var(--ds-marca-500) }
+.g-cola__quien { display: flex; align-items: center; gap: var(--ds-e-3); min-width: 0 }
+.g-cola__quien > span:last-child { min-width: 0 }
+.g-cola__quien b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.g-cola__quien small { color: var(--ds-texto-3); font-size: var(--ds-t-xs) }
+.g-cola__empresa { color: var(--ds-texto-2) }
+.g-cola__detalle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: 0 var(--ds-e-4) var(--ds-e-4) 64px; font-size: var(--ds-t-sm) }
+.g-cola__detalle p { margin: 0; max-width: 64ch; color: var(--ds-texto-2) }
+.g-cola__acciones { display: flex; gap: var(--ds-e-2) }
+
+@media (max-width: 1023px) {
+  .g-app__cuerpo { grid-template-columns: 1fr }
+  .g-riel { display: none }
+  .g-cola__fila { grid-template-columns: minmax(0, 1fr) auto; gap: var(--ds-e-2) var(--ds-e-3) }
+  .g-cola__quien, .g-cola__empresa, .g-cola__falta, .g-cola__fila .ui-progreso { grid-column: 1 }
+  .g-cola__fila .ui-estado { grid-column: 2; grid-row: 1; justify-self: end }
+  .g-cola__fila .ui-franjas { grid-column: 2; grid-row: 2; justify-self: end }
+  .g-cola__detalle { padding-left: var(--ds-e-4) }
+}
+@media (max-width: 639px) {
+  .g { padding-inline: var(--ds-e-4) }
+  .g-app__inst { display: none }
+  .g-trabajo { padding: var(--ds-e-4) }
+  .g-panel-cuerpo { padding: 0 var(--ds-e-4) var(--ds-e-4) }
+  .g-cola__acciones { width: 100% } .g-cola__acciones .ui-boton { flex: 1 }
+}

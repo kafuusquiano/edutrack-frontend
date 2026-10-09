@@ -7,9 +7,13 @@
     "dev": "vite",
     "fronteras": "node scripts/verificar-fronteras.mjs",
     "build": "node scripts/verificar-fronteras.mjs && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "galeria": "vite --config galeria/vite.config.js",
+    "galeria:build": "vite build --config galeria/vite.config.js"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@react-oauth/google": "^0.13.5",
     "@stomp/stompjs": "^7.3.0",
     "axios": "^1.19.0",
@@ -20,9 +24,7 @@
     "recharts": "^3.10.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^4.3.1",
-    "tailwindcss": "^4.3.3",
     "vite": "^5.3.1"
   }
 }

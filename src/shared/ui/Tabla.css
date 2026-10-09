@@ -1,0 +1,48 @@
+.ui-tabla { min-width: 0; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.ui-tabla table { width: 100%; border-collapse: collapse; font-size: var(--ds-t-sm); font-variant-numeric: tabular-nums }
+.ui-tabla th {
+  text-align: left; padding: 10px var(--ds-e-4); background: var(--ds-superficie-2); border-bottom: 1px solid var(--ds-linea);
+  font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase;
+  color: var(--ds-texto-2); white-space: nowrap;
+}
+.ui-tabla td { padding: var(--ds-e-3) var(--ds-e-4); border-top: 1px solid var(--ds-linea); color: var(--ds-texto); vertical-align: middle }
+.ui-tabla tbody tr:first-child td { border-top: 0 }
+.ui-tabla .es-fin { text-align: right }
+.ui-tabla .es-principal { font-weight: 600 }
+.ui-tabla tbody tr { transition: background-color var(--ds-dur-1) var(--ds-curva) }
+.ui-tabla tr.es-clicable { cursor: pointer }
+.ui-tabla tr.es-clicable:focus-visible { outline: 2px solid var(--ds-marca-500); outline-offset: -2px }
+.ui-tabla tr.es-clicable:hover, .ui-tabla tr.es-activa { background: var(--ds-superficie-2) }
+.ui-tabla__orden {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+}
+.ui-tabla__orden:hover { color: var(--ds-texto) }
+.ui-tabla__orden:focus-visible { outline: none; box-shadow: var(--ds-foco); border-radius: 2px }
+.ui-tabla__esqueleto span { display: block; height: 12px; border-radius: 4px; background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
+@keyframes ui-pulso { 50% { opacity: .5 } }
+
+@media (max-width: 639px) {
+  .ui-tabla { background: transparent; border: 0; overflow: visible }
+  .ui-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .ui-tabla table, .ui-tabla tbody, .ui-tabla tr, .ui-tabla td { display: block; width: 100% }
+  .ui-tabla tbody { display: grid; gap: var(--ds-e-2) }
+  .ui-tabla tbody tr { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); padding: var(--ds-e-2) 0 }
+  .ui-tabla td { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-e-3);
+    padding: 6px var(--ds-e-4); border: 0; text-align: right; min-width: 0 }
+  .ui-tabla td::before { content: attr(data-etiqueta); flex: none; text-align: left;
+    font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+  .ui-tabla td.es-principal { display: block; text-align: left; font-size: var(--ds-t-base) }
+  .ui-tabla td.es-principal::before { display: none }
+  .ui-tabla__esqueleto td::before { display: none }
+  .ui-tabla__esqueleto td span { flex: 1 }
+}
+
+.ui-tabla__orden-movil { display: none }
+@media (max-width: 639px) {
+  .ui-tabla__orden-movil { display: flex; align-items: center; justify-content: flex-end; gap: var(--ds-e-2); margin-bottom: var(--ds-e-2);
+    font-size: var(--ds-t-xs); color: var(--ds-texto-2) }
+  .ui-tabla__orden-movil select { min-height: 36px; padding: 0 var(--ds-e-3); font: 600 var(--ds-t-base) var(--ds-fuente); color: var(--ds-texto);
+    background: var(--ds-superficie); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm) }
+  .ui-tabla thead button { visibility: hidden }
+}

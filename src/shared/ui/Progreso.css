@@ -1,0 +1,12 @@
+.ui-progreso { display: grid; gap: 6px; min-width: 0; font-variant-numeric: tabular-nums }
+.ui-progreso__cifras { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ds-e-2) }
+.ui-progreso__valor { font: 700 var(--ds-t-lg)/1 var(--ds-fuente); color: var(--ds-texto) }
+.ui-progreso__total { font-size: var(--ds-t-sm); font-weight: 500; color: var(--ds-texto-3) }
+.ui-progreso__pct { font-size: var(--ds-t-sm); font-weight: 600; color: var(--ds-texto-2) }
+.ui-progreso__pista { height: 6px; border-radius: 3px; background: var(--ds-hundido); overflow: hidden }
+.ui-progreso__pista span { display: block; height: 100%; border-radius: inherit; background: var(--ds-marca-500);
+  transition: width var(--ds-dur-3) var(--ds-curva) }
+.ui-progreso.es-completo .ui-progreso__pista span { background: var(--ds-ok) }
+.ui-progreso--compacto .ui-progreso__valor { font-size: var(--ds-t-sm); font-weight: 600 }
+.ui-progreso--compacto .ui-progreso__total { font-size: var(--ds-t-xs) }
+.ui-progreso--compacto .ui-progreso__pista { height: 4px }

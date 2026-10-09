@@ -1,0 +1,97 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   tokens.css — Sistema de diseño de EduTrack (dirección «Fotocheck institucional»)
+   Fuente de verdad de color, tipografía, espacio, radios, sombras y movimiento.
+   Prefijo --ds- mientras convive con los tokens heredados de globals.css y
+   landing-tokens.css; esos se retiran pantalla por pantalla (ver ADR-003).
+
+   Reglas:
+   - Las tres partes (institución, empresa, estudiante) se pintan SOLO como franja.
+   - Los estados usan tinta oscura sobre fondo tenue y siempre van con texto.
+   - Todo texto ≥ 4,5:1; bordes de controles ≥ 3:1 (medido en la Fase 1).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Marca (logo) ── */
+  --ds-marca-900: #011961;   /* marino: barra superior, títulos de marca */
+  --ds-marca-700: #012C9F;   /* hover y presionado del primario */
+  --ds-marca-500: #0053F4;   /* primario: acciones, enlaces, foco */
+  --ds-marca-400: #027FFC;   /* acento: solo gráficos y texto ≥ 18 px (3,9:1) */
+  --ds-marca-cian: #60BFF2;  /* detalles sobre marino */
+  --ds-marca-50:  #E6EEFF;   /* fondo tenue del primario (selección, ítem activo) */
+
+  /* ── Partes de la práctica (franjas) ── */
+  --ds-parte-institucion:       #011961;
+  --ds-parte-institucion-tinta: #FFFFFF;
+  --ds-parte-empresa:           #5B3CC4;
+  --ds-parte-empresa-tinta:     #FFFFFF;
+  --ds-parte-estudiante:        #2E9BD6;
+  --ds-parte-estudiante-tinta:  #011961;
+
+  /* ── Neutros (fondo frío, tinte hacia el marino) ── */
+  --ds-fondo:        #F4F6FA;
+  --ds-superficie:   #FFFFFF;
+  --ds-superficie-2: #F7F9FF;   /* fila enfocada, cabecera de tabla */
+  --ds-hundido:      #EDF0F5;   /* pistas de barras, controles apagados */
+  --ds-linea:        #DDE3EC;   /* divisores (decorativos) */
+  --ds-linea-control:#8A94A6;   /* borde de campos y botones secundarios (3,1:1) */
+  --ds-texto:        #1A1F2E;
+  --ds-texto-2:      #4A5468;
+  --ds-texto-3:      #5F6B80;
+  --ds-sobre-oscuro: #FFFFFF;
+  --ds-sobre-oscuro-2: #B9C6E8;
+
+  /* ── Estados: tinta / fondo ── */
+  --ds-ok:          #12704A;  --ds-ok-fondo:        #E3F4EC;
+  --ds-pendiente:   #8A5300;  --ds-pendiente-fondo: #FFF4D6;
+  --ds-peligro:     #B42318;  --ds-peligro-fondo:   #FDE8E6;
+  --ds-info:        #0043C4;  --ds-info-fondo:      #E6EEFF;
+  --ds-neutro:      #4A5468;  --ds-neutro-fondo:    #EDF0F5;
+
+  /* ── Tipografía ── */
+  --ds-fuente:       'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --ds-fuente-rotulo:'Barlow Semi Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --ds-fuente-mono:  ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /* Escala de 6 tamaños (antes 91) */
+  --ds-t-xs:   0.75rem;    /* 12 · rótulos, metadatos */
+  --ds-t-sm:   0.875rem;   /* 14 · texto de interfaz, tablas */
+  --ds-t-base: 1rem;       /* 16 · lectura */
+  --ds-t-lg:   1.25rem;    /* 20 · títulos de sección */
+  --ds-t-xl:   1.5rem;     /* 24 · título de página */
+  --ds-t-2xl:  2rem;       /* 32 · cifras destacadas */
+  --ds-interlineado: 1.5;
+  --ds-rotulo-espaciado: 0.08em;
+
+  /* ── Espacio (retícula de 8 px; 4 para ajustes finos) ── */
+  --ds-e-1: 4px;  --ds-e-2: 8px;  --ds-e-3: 12px; --ds-e-4: 16px;
+  --ds-e-5: 24px; --ds-e-6: 32px; --ds-e-7: 48px; --ds-e-8: 64px;
+
+  /* ── Radios (4 en total, antes 45) ── */
+  --ds-r-sm: 6px;      /* controles, píldoras de rótulo */
+  --ds-r-md: 10px;     /* tarjetas, paneles, tablas */
+  --ds-r-lg: 16px;     /* diálogos, hojas inferiores */
+  --ds-r-full: 999px;  /* chips, contadores, avatares */
+
+  /* ── Sombras (3, antes 58) ── */
+  --ds-sombra-1: 0 1px 2px rgba(1, 25, 97, .06);
+  --ds-sombra-2: 0 4px 16px rgba(1, 25, 97, .08), 0 1px 3px rgba(1, 25, 97, .06);
+  --ds-sombra-3: 0 24px 48px rgba(1, 25, 97, .18), 0 4px 12px rgba(1, 25, 97, .08);
+
+  /* ── Foco y movimiento ── */
+  --ds-foco: 0 0 0 2px var(--ds-superficie), 0 0 0 4px var(--ds-marca-500);
+  --ds-curva: cubic-bezier(.2, .7, .2, 1);
+  --ds-dur-1: 120ms;  /* hover, presionado */
+  --ds-dur-2: 200ms;  /* expandir fila, abrir menú */
+  --ds-dur-3: 280ms;  /* diálogos */
+
+  /* ── Capas ── */
+  --ds-z-menu: 30; --ds-z-barra: 40; --ds-z-dialogo: 100; --ds-z-aviso: 110;
+
+  /* ── Estructura ── */
+  --ds-barra-alto: 56px;
+  --ds-riel-ancho: 248px;
+  /* Puntos de corte (referencia; en @media se escriben en px): 640 · 1024 · 1280 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-dur-1: 0ms; --ds-dur-2: 0ms; --ds-dur-3: 0ms; }
+}
