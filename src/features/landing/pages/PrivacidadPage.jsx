@@ -1,9 +1,5 @@
 // src/features/landing/pages/PrivacidadPage.jsx
-// LandingNavbar y LandingFooter se importan desde LandingPage que los re-exporta.
-// Las páginas legales no necesitan modificar sus imports gracias a ese re-export.
-import { LandingNavbar, LandingFooter } from './LandingPage'
-import '../../../shared/styles/landing-tokens.css'
-import './PrivacidadPage.css'
+import DocumentoLegal from '../components/publico/DocumentoLegal'
 
 /*
   AVISO LEGAL:
@@ -175,46 +171,8 @@ const sections = [
 ]
 
 const PrivacidadPage = () => (
-  <div className="landing-root privacy-page">
-    <LandingNavbar />
-    <main className="privacy-page__body">
-      <header className="legal-header">
-        <h1 className="legal-header__title">Política de Privacidad</h1>
-        <p className="legal-header__date">
-          Última actualización: <strong>[FECHA DE ACTUALIZACIÓN]</strong>
-        </p>
-        <p className="legal-header__intro">
-          EduTrack respeta su privacidad. Esta política explica qué datos recopilamos,
-          con qué finalidad y cómo los protegemos.
-        </p>
-      </header>
-
-      <div className="legal-toc" aria-label="Índice de contenidos">
-        <p className="legal-toc__title">Contenido</p>
-        <ol className="legal-toc__list">
-          {sections.map(s => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="legal-toc__link">{s.title}</a>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {sections.map(s => (
-        <section key={s.id} id={s.id} className="legal-section">
-          <h2 className="legal-section__title">{s.title}</h2>
-          {s.content && <p className="legal-section__text">{s.content.trim()}</p>}
-          {s.list && (
-            <ul className="legal-section__list">
-              {s.list.map(item => <li key={item}>{item}</li>)}
-            </ul>
-          )}
-          {s.note && <p className="legal-section__note">{s.note}</p>}
-        </section>
-      ))}
-    </main>
-    <LandingFooter />
-  </div>
+  <DocumentoLegal titulo="Política de Privacidad" fecha={{ etiqueta: 'Última actualización:', valor: '[FECHA DE ACTUALIZACIÓN]' }}
+    intro="EduTrack respeta su privacidad. Esta política explica qué datos recopilamos, con qué finalidad y cómo los protegemos." secciones={sections} />
 )
 
 export default PrivacidadPage

@@ -5,10 +5,8 @@ import { rutaInicio } from '../../../config/rutasPorRol'
 import { CheckCircle2, AlertCircle, KeyRound, Clock, ShieldCheck } from 'lucide-react'
 import { verificar2FA } from '../api/authApi'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const Alert = ({ type, children }) => (
   <div className={`auth__alert auth__alert--${type}`}>
@@ -47,25 +45,11 @@ const Verificar2FA = () => {
   }
 
   return (
-    <div className="auth">
-      <div className="auth__panel">
-        <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
-      </div>
+    <AuthLayout>
 
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas UTP</p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
-
-          <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'8px' }}>
-            <ShieldCheck size={20} color="#1a56db" />
-            <h1 className="auth__heading" style={{ margin: 0 }}>Verificación en 2 pasos</h1>
+          <div className="auth__titulo">
+            <ShieldCheck size={22} aria-hidden="true" />
+            <h1 className="auth__heading">Verificación en 2 pasos</h1>
           </div>
           <p className="auth__sub">
             Enviamos un código de seguridad a <strong>{email}</strong>. Válido por 10 minutos.
@@ -104,10 +88,7 @@ const Verificar2FA = () => {
           <p className="auth__footer">
             <Link to="/login">Volver al inicio de sesión</Link>
           </p>
-
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

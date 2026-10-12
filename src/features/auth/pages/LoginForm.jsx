@@ -3,15 +3,13 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { rutaInicio } from '../../../config/rutasPorRol'
 import { Eye, EyeOff, Mail, Lock } from 'lucide-react'
-import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../hooks/useAuth'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { googleAuth } from '../api/authApi'
 import { ROLES } from '../../../config/constants'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
+import GoogleBoton from '../components/GoogleBoton'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const LoginForm = () => {
   const { handleLogin, errors, loading } = useAuth()
@@ -46,21 +44,7 @@ const LoginForm = () => {
   }
 
   return (
-    <div className="auth">
-      <div className="auth__panel">
-        <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
-      </div>
-
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas </p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
+    <AuthLayout>
 
           <p className="auth__instruction">
             Ingresa tus datos para <strong>iniciar sesión.</strong>
@@ -91,7 +75,7 @@ const LoginForm = () => {
                   placeholder="Ingresa tu contraseña" autoComplete="current-password"
                   className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`} />
                 <button type="button" className="auth__input-eye"
-                  onClick={() => setShowPass(s => !s)}>
+                  onClick={() => setShowPass(s => !s)} aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPass}>
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -109,21 +93,13 @@ const LoginForm = () => {
 
           <div className="auth__divider"><span>o continúa con</span></div>
 
-          <div className="auth__google-wrap">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={() => setGoogleError('Error al conectar con Google.')}
-              width="380" text="signin_with" shape="rectangular"
-              logo_alignment="left" locale="es"
-            />
-          </div>
+          <GoogleBoton onSuccess={handleGoogleSuccess} text="signin_with"
+            onError={() => setGoogleError('Error al conectar con Google.')} />
 
           <p className="auth__footer">
             ¿No tienes cuenta? <Link to="/register">Regístrate aquí</Link>
           </p>
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

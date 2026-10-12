@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { enviarMensajeContacto } from '../api/contactoApi'
-import { LandingNavbar, LandingFooter } from './LandingPage'
-import '../../../shared/styles/landing-tokens.css'
+import { Send } from 'lucide-react'
+import PaginaPublica from '../components/publico/PaginaPublica'
+import { Aviso, Boton, Campo } from '../../../shared/ui'
 import './ContactoPage.css'
 
 // website: campo trampa (honeypot), invisible para personas; los bots suelen rellenarlo
@@ -64,178 +65,67 @@ const ContactoPage = () => {
     }
   }
 
+  const enviando = status === 'submitting'
   return (
-    <div className="landing-root contacto-page">
-      <LandingNavbar />
-      <main className="contacto-page__body">
+    <PaginaPublica>
+      <header className="pub-cabecera">
+        <div className="pub-contenedor">
+          <p className="pub-cabecera__rotulo">Contacto</p>
+          <h1 className="pub-cabecera__titulo">Escríbenos</h1>
+          <p className="pub-cabecera__texto">Completa el formulario y te responderemos por correo. Si eres estudiante o empresa, tu coordinación de prácticas también puede ayudarte.</p>
+        </div>
+      </header>
 
-        <header className="legal-header">
-          <h1 className="legal-header__title">Contacto</h1>
-          <p className="legal-header__intro">
-            Completa el formulario y nos pondremos en contacto contigo.
-          </p>
-        </header>
-
-        {status === 'success' && (
-          <div className="contacto-feedback contacto-feedback--success" role="alert">
-            <span className="contacto-feedback__icon" aria-hidden="true">✓</span>
-            Tu mensaje fue recibido. Te responderemos pronto.
-          </div>
-        )}
-
-        {status === 'error' && (
-          <div className="contacto-feedback contacto-feedback--error" role="alert">
-            <span className="contacto-feedback__icon" aria-hidden="true">!</span>
-            {errorMsg}
-          </div>
-        )}
-
-        {status !== 'success' && (
-          <form
-            className="contacto-form"
-            onSubmit={handleSubmit}
-            noValidate
-            aria-label="Formulario de contacto"
-          >
-            {/* Nombre */}
-            <div className="contacto-field">
-              <label className="contacto-label" htmlFor="nombre">
-                Nombre completo <span aria-hidden="true">*</span>
-              </label>
-              <input
-                id="nombre"
-                name="nombre"
-                type="text"
-                className={`contacto-input${errors.nombre ? ' contacto-input--error' : ''}`}
-                placeholder="Tu nombre completo"
-                value={form.nombre}
-                onChange={handleChange}
-                autoComplete="name"
-                aria-describedby={errors.nombre ? 'err-nombre' : undefined}
-                aria-invalid={!!errors.nombre}
-                disabled={status === 'submitting'}
-              />
-              {errors.nombre && (
-                <p id="err-nombre" className="contacto-error" role="alert">{errors.nombre}</p>
-              )}
+      <div className="pub-contenedor pub-cuerpo cto">
+        {status === 'success' ? (
+          <Aviso tono="ok" titulo="Tu mensaje fue recibido">Te responderemos pronto al correo que indicaste.</Aviso>
+        ) : (
+          <form className="cto-form" onSubmit={handleSubmit} noValidate aria-label="Formulario de contacto">
+            {status === 'error' && <Aviso tono="peligro">{errorMsg}</Aviso>}
+            <div className="cto-fila">
+              <Campo etiqueta="Nombre completo" id="nombre" name="nombre" requerido placeholder="Tu nombre completo"
+                value={form.nombre} onChange={handleChange} autoComplete="name" error={errors.nombre} disabled={enviando} />
+              <Campo etiqueta="Correo electrónico" id="email" name="email" type="email" requerido placeholder="tu@correo.com"
+                value={form.email} onChange={handleChange} autoComplete="email" error={errors.email} disabled={enviando} />
             </div>
-
-            {/* Email */}
-            <div className="contacto-field">
-              <label className="contacto-label" htmlFor="email">
-                Correo electrónico <span aria-hidden="true">*</span>
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                className={`contacto-input${errors.email ? ' contacto-input--error' : ''}`}
-                placeholder="tu@correo.com"
-                value={form.email}
-                onChange={handleChange}
-                autoComplete="email"
-                aria-describedby={errors.email ? 'err-email' : undefined}
-                aria-invalid={!!errors.email}
-                disabled={status === 'submitting'}
-              />
-              {errors.email && (
-                <p id="err-email" className="contacto-error" role="alert">{errors.email}</p>
-              )}
-            </div>
-
-            {/* Asunto */}
-            <div className="contacto-field">
-              <label className="contacto-label" htmlFor="asunto">
-                Asunto <span aria-hidden="true">*</span>
-              </label>
-              <select
-                id="asunto"
-                name="asunto"
-                className={`contacto-select${errors.asunto ? ' contacto-input--error' : ''}`}
-                value={form.asunto}
-                onChange={handleChange}
-                aria-describedby={errors.asunto ? 'err-asunto' : undefined}
-                aria-invalid={!!errors.asunto}
-                disabled={status === 'submitting'}
-              >
-                <option value="">Selecciona un asunto</option>
-                {ASUNTOS.map(a => <option key={a} value={a}>{a}</option>)}
-              </select>
-              {errors.asunto && (
-                <p id="err-asunto" className="contacto-error" role="alert">{errors.asunto}</p>
-              )}
-            </div>
-
-            {/* Mensaje */}
-            <div className="contacto-field">
-              <label className="contacto-label" htmlFor="mensaje">
-                Mensaje <span aria-hidden="true">*</span>
-              </label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                className={`contacto-textarea${errors.mensaje ? ' contacto-input--error' : ''}`}
-                placeholder="Describe tu consulta (mínimo 20 caracteres)"
-                value={form.mensaje}
-                onChange={handleChange}
-                rows={5}
-                aria-describedby={errors.mensaje ? 'err-mensaje' : undefined}
-                aria-invalid={!!errors.mensaje}
-                disabled={status === 'submitting'}
-              />
-              {errors.mensaje && (
-                <p id="err-mensaje" className="contacto-error" role="alert">{errors.mensaje}</p>
-              )}
-            </div>
+            <Campo como="select" etiqueta="Asunto" id="asunto" name="asunto" requerido value={form.asunto} onChange={handleChange}
+              error={errors.asunto} disabled={enviando}>
+              <option value="">Selecciona un asunto</option>
+              {ASUNTOS.map(a => <option key={a} value={a}>{a}</option>)}
+            </Campo>
+            <Campo como="textarea" etiqueta="Mensaje" id="mensaje" name="mensaje" requerido rows={6} maxLength={2000}
+              placeholder="Describe tu consulta" value={form.mensaje} onChange={handleChange} error={errors.mensaje}
+              ayuda={`Entre 20 y 2000 caracteres · ${form.mensaje.trim().length} escritos`} disabled={enviando} />
 
             {/* Campo trampa: fuera de la vista, sin foco y sin autocompletar */}
-            <div className="contacto-hp" aria-hidden="true">
+            <div className="cto-trampa" aria-hidden="true">
               <label htmlFor="website">No completes este campo</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off"
                 value={form.website} onChange={handleChange} />
             </div>
 
             {/* Consentimiento (Ley 29733) */}
-            <div className="contacto-field">
-              <label className="contacto-check" htmlFor="aceptaPrivacidad">
-                <input
-                  id="aceptaPrivacidad"
-                  name="aceptaPrivacidad"
-                  type="checkbox"
-                  checked={form.aceptaPrivacidad}
-                  onChange={handleChange}
-                  aria-describedby={errors.aceptaPrivacidad ? 'err-privacidad' : undefined}
-                  aria-invalid={!!errors.aceptaPrivacidad}
-                  disabled={status === 'submitting'}
-                />
+            <div className="cto-consentimiento">
+              <label className="cto-check" htmlFor="aceptaPrivacidad">
+                <input id="aceptaPrivacidad" name="aceptaPrivacidad" type="checkbox" checked={form.aceptaPrivacidad}
+                  onChange={handleChange} aria-describedby={errors.aceptaPrivacidad ? 'err-privacidad' : undefined}
+                  aria-invalid={!!errors.aceptaPrivacidad} disabled={enviando} />
                 <span>
                   Acepto la <Link to="/privacidad" target="_blank">política de privacidad</Link> y
-                  que EduTrack use estos datos para responder mi consulta. <span aria-hidden="true">*</span>
+                  que EduTrack use estos datos para responder mi consulta. <span aria-hidden="true" className="cto-req">*</span>
                 </span>
               </label>
-              {errors.aceptaPrivacidad && (
-                <p id="err-privacidad" className="contacto-error" role="alert">{errors.aceptaPrivacidad}</p>
-              )}
+              {errors.aceptaPrivacidad && <p id="err-privacidad" className="cto-error">{errors.aceptaPrivacidad}</p>}
             </div>
 
-            <button
-              type="submit"
-              className="contacto-submit"
-              disabled={status === 'submitting'}
-              aria-busy={status === 'submitting'}
-            >
-              {status === 'submitting' ? 'Enviando…' : 'Enviar mensaje'}
-            </button>
-
-            <p className="contacto-required-note">
-              <span aria-hidden="true">*</span> Campos obligatorios
-            </p>
+            <div className="cto-acciones">
+              <p className="cto-nota"><span aria-hidden="true">*</span> Campos obligatorios</p>
+              <Boton type="submit" icono={Send} cargando={enviando}>Enviar mensaje</Boton>
+            </div>
           </form>
         )}
-
-      </main>
-      <LandingFooter />
-    </div>
+      </div>
+    </PaginaPublica>
   )
 }
 

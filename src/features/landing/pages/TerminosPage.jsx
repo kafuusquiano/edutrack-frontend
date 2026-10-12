@@ -1,7 +1,5 @@
 // src/features/landing/pages/TerminosPage.jsx
-import { LandingNavbar, LandingFooter } from './LandingPage'
-import '../../../shared/styles/landing-tokens.css'
-import './TerminosPage.css'
+import DocumentoLegal from '../components/publico/DocumentoLegal'
 
 /*
   AVISO LEGAL:
@@ -105,45 +103,8 @@ const sections = [
 ]
 
 const TerminosPage = () => (
-  <div className="landing-root terminos-page">
-    <LandingNavbar />
-    <main className="terminos-page__body">
-      <header className="legal-header">
-        <h1 className="legal-header__title">Términos de Uso</h1>
-        <p className="legal-header__date">
-          Vigentes desde: <strong>[FECHA DE ACTUALIZACIÓN]</strong>
-        </p>
-        <p className="legal-header__intro">
-          Lea atentamente estos términos antes de usar EduTrack. Al acceder a la plataforma,
-          usted acepta las condiciones aquí descritas.
-        </p>
-      </header>
-
-      <div className="legal-toc" aria-label="Índice de contenidos">
-        <p className="legal-toc__title">Contenido</p>
-        <ol className="legal-toc__list">
-          {sections.map(s => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="legal-toc__link">{s.title}</a>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {sections.map(s => (
-        <section key={s.id} id={s.id} className="legal-section">
-          <h2 className="legal-section__title">{s.title}</h2>
-          {s.content && <p className="legal-section__text">{s.content.trim()}</p>}
-          {s.list && (
-            <ul className="legal-section__list">
-              {s.list.map(item => <li key={item}>{item}</li>)}
-            </ul>
-          )}
-        </section>
-      ))}
-    </main>
-    <LandingFooter />
-  </div>
+  <DocumentoLegal titulo="Términos de Uso" fecha={{ etiqueta: 'Vigentes desde:', valor: '[FECHA DE ACTUALIZACIÓN]' }}
+    intro="Lea atentamente estos términos antes de usar EduTrack. Al acceder a la plataforma, usted acepta las condiciones aquí descritas." secciones={sections} />
 )
 
 export default TerminosPage

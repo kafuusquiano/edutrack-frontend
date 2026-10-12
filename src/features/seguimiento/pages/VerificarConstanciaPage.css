@@ -1,0 +1,46 @@
+/* Verificar constancia (página pública, ver VerificarConstanciaPage.jsx) — prefijo ver- */
+.ver-buscador { display: flex; gap: var(--ds-e-2); max-width: 520px; margin-top: var(--ds-e-5) }
+.ver-buscador input { flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--ds-e-4); border: 0; border-radius: var(--ds-r-sm); background: var(--ds-superficie);
+  font: 700 var(--ds-t-lg) var(--ds-fuente-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ds-texto) }
+.ver-buscador input::placeholder { color: var(--ds-texto-3); font-weight: 400 }
+.ver-buscador input:focus { outline: none; box-shadow: 0 0 0 3px var(--ds-marca-cian) }
+.ver-buscador button { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-height: 48px; padding: 0 var(--ds-e-5); border: 0; border-radius: var(--ds-r-sm);
+  background: var(--ds-marca-500); color: var(--ds-sobre-oscuro); font: 600 var(--ds-t-base) var(--ds-fuente); cursor: pointer }
+.ver-buscador button:hover:not(:disabled) { background: var(--ds-marca-700) }
+.ver-buscador button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-900), 0 0 0 4px var(--ds-marca-cian) }
+.ver-buscador button:disabled { opacity: .7; cursor: progress }
+
+.ver { max-width: 760px }
+.ver-cargando { height: 260px; border-radius: var(--ds-r-md); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
+.ver-ayuda { margin: 0; max-width: 60ch; color: var(--ds-texto-2); line-height: var(--ds-interlineado) }
+
+/* Resultado como credencial: franja de estado y las tres partes de la práctica */
+.ver-credencial { border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; background: var(--ds-superficie); box-shadow: var(--ds-sombra-2) }
+.ver-credencial__franja { display: flex; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-3) var(--ds-e-5); background: var(--ds-ok); color: var(--ds-sobre-oscuro);
+  font: 700 var(--ds-t-sm)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.ver-credencial.es-anulada .ver-credencial__franja { background: var(--ds-peligro) }
+.ver-credencial__sub { margin: 0; padding: var(--ds-e-3) var(--ds-e-5) 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
+.ver-partes { display: grid; gap: var(--ds-e-2); margin: 0; padding: var(--ds-e-4) var(--ds-e-5) }
+.ver-parte { display: grid; grid-template-columns: 128px minmax(0, 1fr); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
+.ver-parte dt { display: flex; align-items: center; padding: 0 var(--ds-e-3); font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.ver-parte dd { margin: 0; padding: var(--ds-e-3); font-weight: 700; font-size: var(--ds-t-base); color: var(--ds-texto); overflow-wrap: anywhere }
+.ver-parte--institucion dt { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
+.ver-parte--empresa dt { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.ver-parte--estudiante dt { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }
+.ver-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-e-4); margin: 0; padding: var(--ds-e-4) var(--ds-e-5) var(--ds-e-5); background: var(--ds-superficie-2); border-top: 1px solid var(--ds-linea) }
+.ver-datos dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+.ver-datos dd { margin: 4px 0 0; font-size: var(--ds-t-sm); font-weight: 600; color: var(--ds-texto); font-variant-numeric: tabular-nums }
+.ver-datos code { font-family: var(--ds-fuente-mono); letter-spacing: .06em }
+.ver-credencial.es-anulada .ver-partes dd { text-decoration: line-through; text-decoration-color: var(--ds-peligro) }
+
+@media (max-width: 639px) {
+  .ver-buscador { flex-direction: column }
+  .ver-buscador button { justify-content: center }
+  .ver-parte { grid-template-columns: 1fr }
+  .ver-parte dt { padding: 6px var(--ds-e-3) }
+  .ver-datos { grid-template-columns: 1fr }
+  .ver-credencial__franja, .ver-partes, .ver-datos { padding-left: var(--ds-e-4); padding-right: var(--ds-e-4) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ver-cargando { animation: none }
+}

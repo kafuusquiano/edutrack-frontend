@@ -1,0 +1,24 @@
+/* Páginas legales (ver DocumentoLegal.jsx) — prefijo leg- */
+.leg-fecha { margin: var(--ds-e-4) 0 0; font-size: var(--ds-t-sm); color: var(--ds-sobre-oscuro-2) }
+.leg-fecha strong { color: var(--ds-sobre-oscuro) }
+.leg { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--ds-e-7); align-items: start }
+.leg-indice { position: sticky; top: calc(68px + var(--ds-e-4)); padding: var(--ds-e-4); background: var(--ds-fondo); border-radius: var(--ds-r-md) }
+.leg-indice__titulo { margin: 0 0 var(--ds-e-2); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-texto-3) }
+.leg-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px }
+.leg-indice a { display: block; padding: 6px var(--ds-e-2); border-radius: var(--ds-r-sm); font-size: var(--ds-t-sm); color: var(--ds-texto-2); text-decoration: none }
+.leg-indice a:hover { background: var(--ds-superficie); color: var(--ds-marca-900) }
+.leg-indice a:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.leg-texto { max-width: 72ch }
+.leg-seccion { padding: var(--ds-e-5) 0; border-bottom: 1px solid var(--ds-linea); scroll-margin-top: 88px }
+.leg-seccion:first-child { padding-top: 0 }
+.leg-seccion h2 { margin: 0 0 var(--ds-e-3); font: 700 var(--ds-t-lg)/1.3 var(--ds-fuente); color: var(--ds-texto) }
+.leg-seccion p, .leg-seccion li { font-size: var(--ds-t-base); line-height: 1.65; color: var(--ds-texto-2) }
+.leg-seccion p { margin: 0 0 var(--ds-e-3) }
+.leg-seccion ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--ds-e-2) }
+.leg-seccion li::marker { color: var(--ds-marca-500) }
+.leg-nota { margin-top: var(--ds-e-3) !important; padding: var(--ds-e-3); background: var(--ds-info-fondo); border-radius: var(--ds-r-sm); color: var(--ds-texto) !important; font-size: var(--ds-t-sm) !important }
+
+@media (max-width: 899px) {
+  .leg { grid-template-columns: minmax(0, 1fr); gap: var(--ds-e-5) }
+  .leg-indice { position: static }
+}

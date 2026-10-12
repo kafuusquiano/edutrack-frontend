@@ -8,10 +8,8 @@ import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { rutaInicio } from '../../../config/rutasPorRol'
 import { passwordSegura } from '../../../shared/utils/politicaPassword'
 import RequisitosPassword from '../../../shared/components/RequisitosPassword/RequisitosPassword'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const ActivarCuenta = () => {
   const navigate        = useNavigate()
@@ -44,20 +42,7 @@ const ActivarCuenta = () => {
   }
 
   return (
-    <div className="auth">
-      <div className="auth__panel">
-        <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
-      </div>
-
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas</p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
+    <AuthLayout>
 
           <Link to="/login" className="auth__back">
             <ArrowLeft size={14} /> Volver al inicio de sesión
@@ -104,7 +89,7 @@ const ActivarCuenta = () => {
                   aria-describedby="act-requisitos" maxLength={64}
                   className="auth__input has-icon-left has-icon-right" />
                 <button type="button" className="auth__input-eye"
-                  onClick={() => setShowPass(v => !v)} aria-label={showPass ? 'Ocultar' : 'Mostrar'}>
+                  onClick={() => setShowPass(v => !v)} aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPass}>
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -127,9 +112,7 @@ const ActivarCuenta = () => {
               {loading ? 'Activando...' : 'Activar cuenta'}
             </button>
           </form>
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

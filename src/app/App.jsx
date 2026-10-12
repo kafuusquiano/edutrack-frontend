@@ -8,6 +8,9 @@ import { CONSULTAS_CONTADORES } from './contadores'
 import { ModulosProvider }      from './modulos/ModulosContext'
 import AppRouter                from './router/AppRouter'
 import '../shared/styles/fuentes.css'
+// Tokens y base del sistema de diseño para todas las rutas (las públicas no siempre cargan shared/ui)
+import '../shared/styles/tokens.css'
+import '../shared/ui/base.css'
 import '../shared/styles/globals.css'
 
 const App = () => (

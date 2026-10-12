@@ -1,0 +1,99 @@
+/* Páginas públicas (ver PaginaPublica.jsx) — prefijo pub- */
+.pub { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--ds-superficie); color: var(--ds-texto); font-family: var(--ds-fuente); overflow-x: clip }
+.pub-main { flex: 1 }
+.pub-main:focus { outline: none }
+.pub-contenedor { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 var(--ds-e-6) }
+.pub-saltar { position: absolute; left: var(--ds-e-4); top: -100px; z-index: 200; padding: var(--ds-e-2) var(--ds-e-4); border-radius: var(--ds-r-sm); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); font-weight: 600 }
+.pub-saltar:focus { top: var(--ds-e-2) }
+
+/* Botones de enlace (Link) con el aspecto de ui-boton */
+.pub-boton { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-e-2); min-height: 44px; padding: 0 var(--ds-e-5);
+  border: 1px solid transparent; border-radius: var(--ds-r-sm); font: 600 var(--ds-t-base) var(--ds-fuente); text-decoration: none; white-space: nowrap;
+  transition: background-color var(--ds-dur-1) var(--ds-curva), border-color var(--ds-dur-1) var(--ds-curva), color var(--ds-dur-1) var(--ds-curva) }
+.pub-boton:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.pub-boton--primario { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.pub-boton--primario:hover { background: var(--ds-marca-700) }
+.pub-boton--secundario { border-color: var(--ds-linea-control); background: var(--ds-superficie); color: var(--ds-texto) }
+.pub-boton--secundario:hover { border-color: var(--ds-marca-500); color: var(--ds-marca-500) }
+.pub-boton--texto { padding: 0 var(--ds-e-3); color: var(--ds-texto) }
+.pub-boton--texto:hover { color: var(--ds-marca-500) }
+.pub-boton--claro { background: var(--ds-superficie); color: var(--ds-marca-900) }
+.pub-boton--claro:hover { background: var(--ds-marca-50) }
+.pub-boton--borde-claro { border-color: rgba(255, 255, 255, .55); color: var(--ds-sobre-oscuro) }
+.pub-boton--borde-claro:hover { border-color: var(--ds-sobre-oscuro); background: rgba(255, 255, 255, .08) }
+.pub-boton--borde-claro:focus-visible { box-shadow: 0 0 0 2px var(--ds-marca-900), 0 0 0 4px var(--ds-marca-cian) }
+
+/* Barra */
+.pub-nav { position: sticky; top: 0; z-index: var(--ds-z-barra); background: var(--ds-superficie); border-bottom: 1px solid transparent; transition: border-color var(--ds-dur-2) var(--ds-curva), box-shadow var(--ds-dur-2) var(--ds-curva) }
+.pub-nav.es-flotante { border-bottom-color: var(--ds-linea); box-shadow: var(--ds-sombra-1) }
+.pub-nav__fila { display: flex; align-items: center; gap: var(--ds-e-5); height: 68px }
+.pub-nav__marca { display: inline-flex; border-radius: var(--ds-r-sm) }
+.pub-nav__marca img { height: 34px; width: auto }
+.pub-nav__marca:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.pub-nav__enlaces { flex: 1 }
+.pub-nav__enlaces ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--ds-e-1) }
+.pub-nav__enlace { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--ds-e-3); border-radius: var(--ds-r-sm); font-size: var(--ds-t-sm); font-weight: 500; color: var(--ds-texto-2); text-decoration: none }
+.pub-nav__enlace:hover { color: var(--ds-marca-900); background: var(--ds-superficie-2) }
+.pub-nav__enlace:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.pub-nav__acciones { display: flex; align-items: center; gap: var(--ds-e-2); margin-left: auto }
+.pub-nav__menu { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-texto); cursor: pointer }
+.pub-nav__menu:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+
+.pub-cajon__fondo { position: fixed; inset: 0; z-index: var(--ds-z-dialogo); background: rgba(1, 25, 97, .45) }
+.pub-cajon { position: fixed; top: 0; right: 0; bottom: 0; z-index: calc(var(--ds-z-dialogo) + 1); display: flex; flex-direction: column; width: min(340px, 88vw);
+  background: var(--ds-superficie); box-shadow: var(--ds-sombra-3); transform: translateX(100%); transition: transform var(--ds-dur-3) var(--ds-curva) }
+.pub-cajon[hidden] { display: none }
+.pub-cajon.es-abierto { transform: none }
+.pub-cajon__cabecera { display: flex; align-items: center; justify-content: space-between; padding: var(--ds-e-3) var(--ds-e-4); border-bottom: 1px solid var(--ds-linea) }
+.pub-cajon__marca { height: 30px; width: auto }
+.pub-cajon .pub-nav__menu { display: grid }
+.pub-cajon__enlaces { list-style: none; margin: 0; padding: var(--ds-e-2); flex: 1; overflow-y: auto }
+.pub-cajon__enlace { display: flex; align-items: center; min-height: 48px; padding: 0 var(--ds-e-3); border-radius: var(--ds-r-sm); font-weight: 600; color: var(--ds-texto); text-decoration: none }
+.pub-cajon__enlace:hover { background: var(--ds-superficie-2) }
+.pub-cajon__enlace:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.pub-cajon__pie { display: grid; gap: var(--ds-e-2); padding: var(--ds-e-4); border-top: 1px solid var(--ds-linea) }
+
+/* Pie */
+.pub-pie { background: var(--ds-marca-900); color: var(--ds-sobre-oscuro-2); font-size: var(--ds-t-sm) }
+.pub-pie__franjas { display: grid; grid-template-columns: 1fr 1fr 1fr; height: 6px }
+.pub-pie__franjas span:nth-child(1) { background: var(--ds-superficie) }
+.pub-pie__franjas span:nth-child(2) { background: var(--ds-parte-empresa) }
+.pub-pie__franjas span:nth-child(3) { background: var(--ds-parte-estudiante) }
+.pub-pie__rejilla { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--ds-e-6); padding-top: var(--ds-e-7); padding-bottom: var(--ds-e-6) }
+.pub-pie__logo { display: inline-flex; align-items: center; gap: var(--ds-e-2); margin-bottom: var(--ds-e-3); font: 800 var(--ds-t-lg)/1 var(--ds-fuente); color: var(--ds-sobre-oscuro); text-decoration: none; border-radius: var(--ds-r-sm) }
+.pub-pie__logo img { width: 30px; height: auto }
+.pub-pie__marca p { margin: 0; max-width: 36ch; line-height: var(--ds-interlineado) }
+.pub-pie__titulo { margin: 0 0 var(--ds-e-3); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-marca-cian) }
+.pub-pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-e-2) }
+.pub-pie a { color: var(--ds-sobre-oscuro-2); text-decoration: none }
+.pub-pie a:hover { color: var(--ds-sobre-oscuro); text-decoration: underline; text-underline-offset: 3px }
+.pub-pie a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-cian); border-radius: 2px }
+.pub-pie__final { padding-top: var(--ds-e-4); padding-bottom: var(--ds-e-5); border-top: 1px solid rgba(255, 255, 255, .12); font-size: var(--ds-t-xs) }
+
+/* Cabecera de páginas internas públicas (contacto, legales, verificar) */
+.pub-cabecera { background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.pub-cabecera .pub-contenedor { padding-top: var(--ds-e-7); padding-bottom: var(--ds-e-6) }
+.pub-cabecera__rotulo { margin: 0 0 var(--ds-e-2); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .12em; text-transform: uppercase; color: var(--ds-marca-cian) }
+.pub-cabecera__titulo { margin: 0; font: 800 clamp(2rem, 4vw, 2.75rem)/1.1 var(--ds-fuente); letter-spacing: -.02em; text-wrap: balance }
+.pub-cabecera__texto { margin: var(--ds-e-3) 0 0; max-width: 60ch; font-size: var(--ds-t-base); line-height: var(--ds-interlineado); color: var(--ds-sobre-oscuro-2) }
+.pub-cuerpo { padding-top: var(--ds-e-6); padding-bottom: var(--ds-e-8) }
+
+@media (max-width: 1080px) {
+  .pub-nav__enlaces { display: none }
+  .pub-nav__menu { display: grid }
+}
+@media (max-width: 899px) {
+  .pub-pie__rejilla { grid-template-columns: 1fr 1fr }
+  .pub-pie__marca { grid-column: 1 / -1 }
+}
+@media (max-width: 639px) {
+  .pub-contenedor { padding: 0 var(--ds-e-4) }
+  .pub-nav__fila { height: 60px; gap: var(--ds-e-2) }
+  .pub-nav__marca img { height: 28px }
+  .pub-nav__solo-escritorio { display: none }
+  .pub-nav__acciones .pub-boton--primario { min-height: 40px; padding: 0 var(--ds-e-3); font-size: var(--ds-t-sm) }
+  .pub-pie__rejilla { grid-template-columns: 1fr; gap: var(--ds-e-5) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-cajon, .pub-nav, .pub-boton { transition: none }
+}

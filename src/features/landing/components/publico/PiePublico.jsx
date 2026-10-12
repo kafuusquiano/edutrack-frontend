@@ -1,0 +1,46 @@
+// Pie de las páginas públicas: marca, enlaces y franjas de las tres partes
+import { Link } from 'react-router-dom'
+import simboloBlanco from '../../../../assets/images/marca/edutrack-simbolo-blanco.svg'
+
+const anio = new Date().getFullYear()
+
+const PiePublico = () => (
+  <footer className="pub-pie">
+    <div className="pub-pie__franjas" aria-hidden="true"><span /><span /><span /></div>
+    <div className="pub-contenedor pub-pie__rejilla">
+      <div className="pub-pie__marca">
+        <Link to="/" className="pub-pie__logo" aria-label="EduTrack, inicio">
+          <img src={simboloBlanco} alt="" /><span>EduTrack</span>
+        </Link>
+        <p>Gestión y seguimiento de prácticas preprofesionales. Une a la institución, la empresa y el estudiante en un mismo registro.</p>
+      </div>
+      <nav aria-label="Plataforma">
+        <p className="pub-pie__titulo">Plataforma</p>
+        <ul>
+          <li><a href="/#partes">Para cada parte</a></li>
+          <li><a href="/#funcionalidades">Funcionalidades</a></li>
+          <li><a href="/#como-funciona">Cómo funciona</a></li>
+          <li><Link to="/verificar">Verificar una constancia</Link></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <p className="pub-pie__titulo">Legal</p>
+        <ul>
+          <li><Link to="/privacidad">Política de privacidad</Link></li>
+          <li><Link to="/terminos">Términos de uso</Link></li>
+          <li><Link to="/privacidad#cookies">Cookies</Link></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contacto">
+        <p className="pub-pie__titulo">Contacto</p>
+        <ul>
+          <li><Link to="/contacto">Formulario de contacto</Link></li>
+          <li><Link to="/login">Iniciar sesión</Link></li>
+        </ul>
+      </nav>
+    </div>
+    <div className="pub-contenedor pub-pie__final">© {anio} EduTrack. Todos los derechos reservados.</div>
+  </footer>
+)
+
+export default PiePublico

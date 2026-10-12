@@ -1,20 +1,17 @@
-// TODO: REDISEÑO — 5 estilos en línea (style={{}}): pasarlos a clases del design system
 // src/features/auth/pages/RegisterForm.jsx
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { rutaInicio } from '../../../config/rutasPorRol'
 import { Eye, EyeOff, Mail, Lock, User, Building2, ChevronDown, School } from 'lucide-react'
-import { GoogleLogin } from '@react-oauth/google'
 import { useAuth } from '../hooks/useAuth'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { googleAuth } from '../api/authApi'
 import { ROLES, CARRERAS } from '../../../config/constants'
 import { passwordSegura } from '../../../shared/utils/politicaPassword'
 import RequisitosPassword from '../../../shared/components/RequisitosPassword/RequisitosPassword'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
+import GoogleBoton from '../components/GoogleBoton'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const SECTORES = [
   'Tecnología','Salud','Educación','Finanzas',
@@ -58,22 +55,7 @@ const RegisterForm = () => {
   }
 
   return (
-    <div className="auth">
-
-      <div className="auth__panel">
-        <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
-      </div>
-
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas</p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
+    <AuthLayout>
 
           <p className="auth__instruction">
             Completa los campos para <strong>crear tu cuenta.</strong>
@@ -118,7 +100,7 @@ const RegisterForm = () => {
                   className={`auth__input has-icon-left has-icon-right${errors.password ? ' error' : ''}`} />
                 <button type="button" className="auth__input-eye"
                   onClick={() => setShowPass(s => !s)}
-                  aria-label={showPass ? 'Ocultar' : 'Mostrar'}>
+                  aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPass}>
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -135,7 +117,7 @@ const RegisterForm = () => {
                   <option value={ROLES.ESTUDIANTE}>Estudiante</option>
                   <option value={ROLES.EMPRESA}>Empresa</option>
                 </select>
-                <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                   <ChevronDown size={15} />
                 </span>
               </div>
@@ -151,7 +133,7 @@ const RegisterForm = () => {
                     <option value="">Selecciona tu carrera</option>
                     {CARRERAS.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                  <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                     <ChevronDown size={15} />
                   </span>
                 </div>
@@ -167,7 +149,7 @@ const RegisterForm = () => {
                     {[1,2,3,4,5,6,7,8,9,10].map(n =>
                       <option key={n} value={n}>{n}° ciclo</option>)}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                  <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                     <ChevronDown size={15} />
                   </span>
                 </div>
@@ -195,7 +177,7 @@ const RegisterForm = () => {
                     <option value="">Selecciona el sector</option>
                     {SECTORES.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                  <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                     <ChevronDown size={15} />
                   </span>
                 </div>
@@ -205,7 +187,7 @@ const RegisterForm = () => {
 
             <div className="auth__field">
               <label className="auth__label" htmlFor="reg-institucion">
-                Código de institución <span style={{ fontWeight: 400, opacity: 0.7 }}>(opcional)</span>
+                Código de institución <span className="auth__label-opcional">(opcional)</span>
               </label>
               <div className="auth__input-wrap">
                 <span className="auth__input-icon"><School size={15} /></span>
@@ -224,25 +206,13 @@ const RegisterForm = () => {
 
           <div className="auth__divider"><span>o regístrate con</span></div>
 
-          <div className="auth__google-wrap">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={() => setGoogleError('Error al conectar con Google. Intenta de nuevo.')}
-              width="380"
-              text="signup_with"
-              shape="rectangular"
-              logo_alignment="left"
-              locale="es"
-            />
-          </div>
+          <GoogleBoton onSuccess={handleGoogleSuccess} text="signup_with"
+            onError={() => setGoogleError('Error al conectar con Google. Intenta de nuevo.')} />
 
           <p className="auth__footer">
             ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
           </p>
-
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { BadgeCheck, SearchCheck, ShieldX } from 'lucide-react'
-import { LandingNavbar, LandingFooter } from '../../landing'
+import { PaginaPublica } from '../../landing'
+import { Aviso } from '../../../shared/ui'
 import { verificarConstancia } from '../api/seguimientoApi'
 import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
-import '../../../shared/styles/landing-tokens.css'
-import '../../../shared/styles/estados.css'
+import './VerificarConstanciaPage.css'
 
 const VerificarConstanciaPage = () => {
   const { codigo } = useParams()
@@ -36,45 +36,52 @@ const VerificarConstanciaPage = () => {
 
   const d = estado.datos
   return (
-    <div className="landing-root">
-      <LandingNavbar />
-      <main className="vc-pagina">
-        <h1 className="vc-titulo">Verificar constancia de prácticas</h1>
-        <p className="vc-sub">Ingresa el código que figura en la constancia (por ejemplo, ABCD-EF23-GH45) o escanea su código QR.</p>
+    <PaginaPublica>
+      <header className="pub-cabecera">
+        <div className="pub-contenedor">
+          <p className="pub-cabecera__rotulo">Constancia de prácticas</p>
+          <h1 className="pub-cabecera__titulo">Verificar una constancia</h1>
+          <p className="pub-cabecera__texto">Ingresa el código que figura en la constancia (por ejemplo, ABCD-EF23-GH45) o escanea su código QR.</p>
+          <form className="ver-buscador" onSubmit={buscar} role="search">
+            <label htmlFor="ver-codigo" className="ds-oculto">Código de verificación</label>
+            <input id="ver-codigo" value={entrada} onChange={e => setEntrada(e.target.value)} placeholder="XXXX-XXXX-XXXX" maxLength={20}
+              autoComplete="off" spellCheck="false" />
+            <button type="submit" disabled={estado.cargando}><SearchCheck size={18} aria-hidden="true" /> Verificar</button>
+          </form>
+        </div>
+      </header>
 
-        <form className="vc-buscador" onSubmit={buscar}>
-          <input value={entrada} onChange={e => setEntrada(e.target.value)} placeholder="XXXX-XXXX-XXXX" maxLength={20}
-            aria-label="Código de verificación" autoComplete="off" spellCheck="false" />
-          <button type="submit"><SearchCheck size={18} aria-hidden="true" /> Verificar</button>
-        </form>
-
-        {estado.cargando && <p className="vc-estado">Verificando…</p>}
-        {estado.error && <p className="vc-estado vc-estado--error" role="alert">{estado.error}</p>}
+      <div className="pub-contenedor pub-cuerpo ver" aria-live="polite">
+        {estado.cargando && <div className="ver-cargando" role="status" aria-label="Verificando" />}
+        {estado.error && <Aviso tono="peligro" titulo="No se pudo verificar">{estado.error}</Aviso>}
 
         {d && (
-          <section className={`vc-resultado${d.valida ? '' : ' vc-resultado--anulada'}`} aria-live="polite">
-            <div className="vc-resultado__cabecera">
-              {d.valida ? <BadgeCheck size={28} aria-hidden="true" /> : <ShieldX size={28} aria-hidden="true" />}
-              <div>
-                <p className="vc-resultado__titulo">{d.valida ? 'Constancia auténtica y vigente' : 'Constancia anulada'}</p>
-                <p className="vc-resultado__sub">
-                  {d.valida ? `Emitida el ${formatDateTime(d.emitidaEn)} por EduTrack` : `Fue anulada el ${formatDateTime(d.anuladaEn)} por la institución`}
-                </p>
-              </div>
+          <section className={`ver-credencial${d.valida ? '' : ' es-anulada'}`} aria-label="Resultado de la verificación">
+            <div className="ver-credencial__franja">
+              {d.valida ? <BadgeCheck size={22} aria-hidden="true" /> : <ShieldX size={22} aria-hidden="true" />}
+              <span>{d.valida ? 'Constancia auténtica y vigente' : 'Constancia anulada'}</span>
             </div>
-            <dl className="vc-datos">
-              <div><dt>Estudiante</dt><dd>{d.estudianteNombre}</dd></div>
-              <div><dt>Institución</dt><dd>{d.institucionNombre}</dd></div>
-              <div><dt>Empresa</dt><dd>{d.empresaNombre}</dd></div>
+            <p className="ver-credencial__sub">
+              {d.valida ? `Emitida el ${formatDateTime(d.emitidaEn)} por EduTrack` : `Fue anulada el ${formatDateTime(d.anuladaEn)} por la institución`}
+            </p>
+            <dl className="ver-partes">
+              <div className="ver-parte ver-parte--estudiante"><dt>Estudiante</dt><dd>{d.estudianteNombre}</dd></div>
+              <div className="ver-parte ver-parte--institucion"><dt>Institución</dt><dd>{d.institucionNombre}</dd></div>
+              <div className="ver-parte ver-parte--empresa"><dt>Empresa</dt><dd>{d.empresaNombre}</dd></div>
+            </dl>
+            <dl className="ver-datos">
               <div><dt>Horas validadas</dt><dd>{d.horasAprobadas}</dd></div>
               <div><dt>Periodo</dt><dd>{formatDate(d.fechaInicio)} — {formatDate(d.fechaFin)}</dd></div>
               <div><dt>Código</dt><dd><code>{d.codigo}</code></dd></div>
             </dl>
           </section>
         )}
-      </main>
-      <LandingFooter />
-    </div>
+
+        {!d && !estado.cargando && !estado.error && (
+          <p className="ver-ayuda">La verificación muestra si la constancia existe, si sigue vigente y los datos de la práctica que certifica.</p>
+        )}
+      </div>
+    </PaginaPublica>
   )
 }
 

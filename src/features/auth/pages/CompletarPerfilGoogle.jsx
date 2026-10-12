@@ -1,4 +1,3 @@
-// TODO: REDISEÑO — 6 estilos en línea (style={{}}): pasarlos a clases del design system
 // src/features/auth/pages/CompletarPerfilGoogle.jsx
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -7,10 +6,8 @@ import { ChevronDown, Building2, BookOpen, Hash, ShieldCheck } from 'lucide-reac
 import { completarPerfil } from '../api/authApi'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { ROLES } from '../../../config/constants'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const CARRERAS = [
   'Ingeniería de Sistemas','Ingeniería Industrial','Administración de Empresas',
@@ -65,25 +62,11 @@ const CompletarPerfilGoogle = () => {
   }
 
   return (
-    <div className="auth">
-      <div className="auth__panel">
-        <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
-      </div>
+    <AuthLayout>
 
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas</p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
-
-          <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'6px' }}>
-            <ShieldCheck size={20} color="#1a56db" />
-            <h1 className="auth__heading" style={{ margin:0 }}>Completa tu perfil</h1>
+          <div className="auth__titulo">
+            <ShieldCheck size={22} aria-hidden="true" />
+            <h1 className="auth__heading">Completa tu perfil</h1>
           </div>
           <p className="auth__sub">
             Hola <strong>{user?.nombre}</strong>, solo necesitamos un dato más para comenzar.
@@ -103,7 +86,7 @@ const CompletarPerfilGoogle = () => {
                   <option value={ROLES.ESTUDIANTE}>Estudiante</option>
                   <option value={ROLES.EMPRESA}>Empresa</option>
                 </select>
-                <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                   <ChevronDown size={15} />
                 </span>
               </div>
@@ -120,7 +103,7 @@ const CompletarPerfilGoogle = () => {
                     <option value="">Selecciona tu carrera</option>
                     {CARRERAS.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                  <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                     <ChevronDown size={15} />
                   </span>
                 </div>
@@ -135,7 +118,7 @@ const CompletarPerfilGoogle = () => {
                     {[1,2,3,4,5,6,7,8,9,10].map(n =>
                       <option key={n} value={n}>{n}° ciclo</option>)}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                  <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                     <ChevronDown size={15} />
                   </span>
                 </div>
@@ -163,7 +146,7 @@ const CompletarPerfilGoogle = () => {
                     <option value="">Selecciona el sector</option>
                     {SECTORES.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
-                  <span className="auth__input-icon" style={{left:'auto',right:'12px',pointerEvents:'none'}}>
+                  <span className="auth__input-icon auth__input-icon--derecha" aria-hidden="true">
                     <ChevronDown size={15} />
                   </span>
                 </div>
@@ -175,10 +158,7 @@ const CompletarPerfilGoogle = () => {
               {loading ? 'Guardando...' : 'Comenzar →'}
             </button>
           </form>
-
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

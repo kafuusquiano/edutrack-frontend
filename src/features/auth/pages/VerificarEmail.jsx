@@ -5,10 +5,8 @@ import { rutaInicio } from '../../../config/rutasPorRol'
 import { CheckCircle2, AlertCircle, KeyRound, Clock, Send } from 'lucide-react'
 import { verificarEmail, reenviarVerificacion } from '../api/authApi'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const Alert = ({ type, children }) => (
   <div className={`auth__alert auth__alert--${type}`}>
@@ -66,24 +64,10 @@ const VerificarEmail = () => {
   }
 
   return (
-    <div className="auth">
-      <div className="auth__panel">
-        <img src={panelImage} alt="" className="auth__panel-image" aria-hidden="true" />
-      </div>
-
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas UTP</p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
+    <AuthLayout>
 
           <h1 className="auth__heading">Verifica tu correo</h1>
-          <p className="auth__sub" style={{ marginTop: '6px' }}>
+          <p className="auth__sub">
             {desdeLogin
               ? 'Tu cuenta aún no está verificada. '
               : 'Casi listo. '}
@@ -93,7 +77,7 @@ const VerificarEmail = () => {
           {success && <Alert type="success">{success}</Alert>}
           {error   && <Alert type="error">{error}</Alert>}
 
-          <form className="auth__form" onSubmit={handleVerificar} noValidate style={{ marginTop: '24px' }}>
+          <form className="auth__form" onSubmit={handleVerificar} noValidate>
             <div className="auth__field">
               <label className="auth__label" htmlFor="codigo-email">
                 Código de verificación
@@ -131,10 +115,7 @@ const VerificarEmail = () => {
               {cooldown > 0 ? `Reenviar en ${cooldown}s` : 'Reenviar código'}
             </button>
           </p>
-
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

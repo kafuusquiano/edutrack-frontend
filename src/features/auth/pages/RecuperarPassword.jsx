@@ -8,10 +8,8 @@ import {
 import { solicitarRecuperacion, confirmarRecuperacion } from '../api/authApi'
 import { passwordSegura } from '../../../shared/utils/politicaPassword'
 import RequisitosPassword from '../../../shared/components/RequisitosPassword/RequisitosPassword'
-import './auth.css'
+import AuthLayout from '../components/AuthLayout'
 
-import logoSrc    from '../../../assets/images/logo-edutrack.png'
-import panelImage from '../../../assets/images/auth-panel.webp'
 
 const Alert = ({ type, children }) => (
   <div className={`auth__alert auth__alert--${type}`}>
@@ -29,7 +27,7 @@ const Steps = ({ current }) => {
         const active = current === idx
         const done   = current > idx
         return (
-          <div key={label} style={{ display:'flex', alignItems:'center', flex: i < steps.length-1 ? 1 : 'none' }}>
+          <div key={label} className={`auth__paso${i < steps.length - 1 ? ' auth__paso--con-linea' : ''}`}>
             <div className={`auth__step${active?' auth__step--active':''}${done?' auth__step--done':''}`}>
               <span className="auth__step-num">
                 {done ? <Check size={11} /> : idx}
@@ -87,30 +85,7 @@ const RecuperarPassword = () => {
   }
 
   return (
-    <div className="auth">
-
-      {/* ── Panel izquierdo: SOLO la imagen, limpia ── */}
-      <div className="auth__panel">
-        <img
-          src={panelImage}
-          alt=""
-          className="auth__panel-image"
-          aria-hidden="true"
-        />
-      </div>
-
-      {/* ── Panel derecho: logo arriba + formulario ── */}
-      <div className="auth__form-wrap">
-        <div className="auth__form-inner">
-
-          {/* Logo + tagline */}
-          <div className="auth__brand">
-            <img src={logoSrc} alt="EduTrack" className="auth__brand-logo" />
-            <p className="auth__brand-title">La plataforma de prácticas </p>
-            <p className="auth__brand-sub">Cercana, dinámica y flexible</p>
-          </div>
-
-          <div className="auth__brand-divider" />
+    <AuthLayout>
 
           {/* ── Paso 1: email ── */}
           {step === 1 && (<>
@@ -192,7 +167,7 @@ const RecuperarPassword = () => {
                     type="button"
                     className="auth__input-eye"
                     onClick={() => setShowPass(v => !v)}
-                    aria-label={showPass ? 'Ocultar' : 'Mostrar'}
+                    aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPass}
                   >
                     {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -241,7 +216,7 @@ const RecuperarPassword = () => {
               <CheckCircle2 size={52} className="auth__success-icon" />
               <div>
                 <h1 className="auth__heading">¡Contraseña restablecida!</h1>
-                <p className="auth__sub" style={{ marginTop:'8px' }}>
+                <p className="auth__sub">
                   Tu contraseña fue actualizada. Ya puedes iniciar sesión.
                 </p>
               </div>
@@ -250,10 +225,7 @@ const RecuperarPassword = () => {
               </button>
             </div>
           </>)}
-
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 
