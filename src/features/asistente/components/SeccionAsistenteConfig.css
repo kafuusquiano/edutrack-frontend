@@ -1,153 +1,30 @@
-/* TODO: REDISEÑO — 21 colores fijos: reemplazarlos por tokens del design system */
-/* src/features/asistente/components/SeccionAsistenteConfig.css */
+/* Permisos de EduBot (ver SeccionAsistenteConfig.jsx) — prefijo asc- */
+.asc { display: grid; gap: var(--ds-e-4) }
+.asc-cargando { height: 160px; border-radius: var(--ds-r-sm); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
+.asc-grupo { display: grid; margin: 0; padding: 0; border: 0; min-width: 0 }
+.asc-grupo__titulo { padding: 0; margin-bottom: var(--ds-e-1); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
 
-.asist-config { display: flex; flex-direction: column; gap: 16px; }
-.asist-config--embedded { /* sin padding extra, la card padre ya lo tiene */ }
+.asc-interruptor { display: flex; align-items: center; gap: var(--ds-e-4); padding: var(--ds-e-3) 0; cursor: pointer }
+.asc-interruptor + .asc-interruptor { border-top: 1px solid var(--ds-linea) }
+.asc-interruptor__textos { flex: 1; min-width: 0; display: grid; gap: 2px }
+.asc-interruptor__titulo { font-weight: 600; font-size: var(--ds-t-sm); color: var(--ds-texto) }
+.asc-interruptor__desc { font-size: var(--ds-t-xs); color: var(--ds-texto-2) }
 
-/* ── Hint ── */
-.asist-config__hint {
-  font-size: .82rem;
-  color: #6b7280;
-  line-height: 1.5;
-  margin: 0;
+/* Interruptor nativo (checkbox con role="switch") dibujado con tokens */
+.asc-interruptor__control {
+  appearance: none; flex: none; position: relative; width: 44px; height: 24px; margin: 0; border-radius: var(--ds-r-full);
+  background: var(--ds-linea-control); cursor: pointer; transition: background-color var(--ds-dur-2) var(--ds-curva);
 }
-
-/* ── Grupo ── */
-.asist-config__group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.asc-interruptor__control::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--ds-superficie); box-shadow: var(--ds-sombra-1); transition: transform var(--ds-dur-2) var(--ds-curva);
 }
+.asc-interruptor__control:checked { background: var(--ds-marca-500) }
+.asc-interruptor__control:checked::after { transform: translateX(20px) }
+.asc-interruptor__control:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.asc-interruptor__control:disabled { opacity: .5; cursor: not-allowed }
 
-.asist-config__group-label {
-  font-size: .72rem;
-  font-weight: 700;
-  color: #9ca3af;
-  text-transform: uppercase;
-  letter-spacing: .5px;
-  margin: 0 0 2px;
+@media (prefers-reduced-motion: reduce) {
+  .asc-cargando { animation: none }
+  .asc-interruptor__control, .asc-interruptor__control::after { transition: none }
 }
-
-/* ── Toggle row ── */
-.asist-config__toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 14px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 9px;
-  transition: border-color .15s, background .15s;
-}
-
-/* resalta la fila cuando el toggle está ON */
-.asist-config__toggle-row:has(.asist-config__toggle-btn--on) {
-  border-color: #bfdbfe;
-  background: #f0f9ff;
-}
-
-.asist-config__toggle-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.asist-config__toggle-label {
-  font-size: .84rem;
-  font-weight: 600;
-  color: #111827;
-  margin: 0;
-}
-
-.asist-config__toggle-desc {
-  font-size: .76rem;
-  color: #6b7280;
-  line-height: 1.4;
-  margin: 0;
-}
-
-/* ── Toggle switch ── */
-.asist-config__toggle-btn {
-  flex-shrink: 0;
-  width: 42px;
-  height: 24px;
-  border-radius: 999px;
-  border: none;
-  padding: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  background: #d1d5db;
-  cursor: pointer;
-  transition: background .2s, justify-content .2s;
-}
-
-.asist-config__toggle-btn--on {
-  background: #1e3a5f;
-  justify-content: flex-end;
-}
-
-.asist-config__toggle-btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.asist-config__toggle-thumb {
-  display: block;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0,0,0,.25);
-  transition: transform .2s;
-  flex-shrink: 0;
-}
-
-/* ── Alerts ── */
-.asist-config__alert {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: .8rem;
-  font-weight: 500;
-}
-.asist-config__alert--ok    { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
-.asist-config__alert--error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-
-/* ── Save button ── */
-.asist-config__save-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: 100%;
-  height: 38px;
-  border-radius: 9px;
-  border: none;
-  background: #1e3a5f;
-  color: #fff;
-  font-size: .85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background .16s;
-}
-.asist-config__save-btn:hover:not(:disabled) { background: #162d4a; }
-.asist-config__save-btn:disabled { opacity: .55; cursor: not-allowed; }
-
-/* ── Loading ── */
-.asist-config__loading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: .84rem;
-  color: #9ca3af;
-  padding: 8px 0;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-.asist-config__spin { animation: spin 1s linear infinite; }

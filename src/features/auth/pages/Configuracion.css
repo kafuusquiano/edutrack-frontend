@@ -1,295 +1,38 @@
-/* TODO: REDISEÑO — 44 colores fijos: reemplazarlos por tokens del design system */
-/* src/features/auth/components/Configuracion.css */
+/* Configuración (ver ConfiguracionPage.jsx y SeccionPrivacidad.jsx) — prefijo cfg- */
+.cfg { display: grid; gap: var(--ds-e-4) }
+.cfg .ui-encabezado { margin-bottom: 0 }
+.cfg-rejilla { display: grid; gap: var(--ds-e-4); max-width: 820px }
+.cfg-secciones { display: grid }
+.cfg-secciones > * + * { border-top: 1px solid var(--ds-linea) }
+.cfg-secciones > * { padding: var(--ds-e-4) 0 }
+.cfg-secciones > *:first-child { padding-top: 0 }
+.cfg-secciones > *:last-child { padding-bottom: 0 }
+.cfg-bloque { display: grid; gap: var(--ds-e-3) }
+.cfg-nota { margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 
-:root {
-  --config-radius:  12px;
-  --config-shadow:  0 1px 12px rgba(0,0,0,.06);
-  --config-border:  1px solid #e5e7eb;
-  --config-bg:      #ffffff;
-  --config-text:    #111827;
-  --config-muted:   #6b7280;
-  --config-primary: #1e3a5f;
-  --config-surface: #f9fafb;
+.cfg-fila { display: flex; align-items: center; gap: var(--ds-e-3) }
+.cfg-fila__icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--ds-r-sm); background: var(--ds-hundido); color: var(--ds-texto-2) }
+.cfg-fila__icono.es-ok { background: var(--ds-ok-fondo); color: var(--ds-ok) }
+.cfg-fila__icono--peligro { background: var(--ds-peligro-fondo); color: var(--ds-peligro) }
+.cfg-fila__textos { flex: 1; min-width: 0 }
+.cfg-fila__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-2); margin: 0 0 2px; font-weight: 600; font-size: var(--ds-t-base); color: var(--ds-texto) }
+
+.cfg-paso { display: grid; gap: var(--ds-e-3); max-width: 440px; padding-left: 52px }
+.cfg-codigo input { max-width: 180px; font-family: var(--ds-fuente-mono); font-size: var(--ds-t-lg); letter-spacing: .3em }
+.cfg-clave { position: relative }
+.cfg-clave__ver { position: absolute; right: 4px; bottom: 4px }
+.cfg-clave input { padding-right: 44px }
+.cfg-acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-e-2) }
+
+.cfg-eliminar { display: grid; gap: var(--ds-e-3); font-size: var(--ds-t-sm); color: var(--ds-texto) }
+.cfg-eliminar p { margin: 0 }
+.cfg-eliminar ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--ds-e-1); color: var(--ds-texto-2) }
+
+@media (max-width: 639px) {
+  .cfg-fila { flex-wrap: wrap }
+  .cfg-fila__textos { flex-basis: calc(100% - 52px) }
+  .cfg-fila > .ui-boton { margin-left: 52px }
+  .cfg-paso { padding-left: 0 }
+  .cfg-acciones { flex-direction: column-reverse }
+  .cfg-acciones .ui-boton { width: 100% }
 }
-
-/* ══ Wrapper ══ */
-.config {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 32px 24px 52px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* ══ Grid ══ */
-.config__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
-/* ── Card ── */
-.config__card {
-  background: var(--config-bg);
-  border: var(--config-border);
-  border-radius: var(--config-radius);
-  box-shadow: var(--config-shadow);
-  overflow: hidden;
-}
-
-.config__card-header {
-  padding: 14px 20px;
-  border-bottom: var(--config-border);
-  background: var(--config-surface);
-}
-
-.config__card-header--ia {
-  background: #f0f9ff;
-  border-bottom-color: #e0f2fe;
-}
-
-.config__card-title {
-  font-size: .875rem;
-  font-weight: 700;
-  color: var(--config-text);
-  margin: 0;
-  letter-spacing: -.1px;
-}
-
-.config__card-body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* ── 2FA ── */
-.config__2fa {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.config__2fa-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  background: var(--config-surface);
-  border: var(--config-border);
-  border-radius: 10px;
-}
-
-.config__2fa-icon  { flex-shrink: 0; }
-.config__2fa-info  { flex: 1; min-width: 0; }
-
-.config__2fa-title {
-  font-size: .85rem;
-  font-weight: 600;
-  color: var(--config-text);
-  margin: 0 0 2px;
-}
-
-.config__2fa-desc {
-  font-size: .78rem;
-  color: var(--config-muted);
-  margin: 0;
-  line-height: 1.4;
-}
-
-.config__toggle-btn {
-  flex-shrink: 0;
-  padding: 6px 14px;
-  border-radius: 7px;
-  font-size: .8rem;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: background .15s;
-  white-space: nowrap;
-}
-.config__toggle-btn--on        { background: var(--config-primary); color: #fff; }
-.config__toggle-btn--on:hover  { background: #162d4a; }
-.config__toggle-btn--off       { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
-.config__toggle-btn--off:hover { background: #e5e7eb; }
-.config__toggle-btn:disabled   { opacity: .55; cursor: not-allowed; }
-
-/* ── Divider ── */
-.config__divider { height: 1px; background: #f3f4f6; }
-
-/* ── Botones ── */
-.config__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 16px;
-  height: 37px;
-  border-radius: 8px;
-  font-size: .84rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .16s;
-  border: 1.5px solid transparent;
-  white-space: nowrap;
-  width: 100%;
-}
-.config__btn:disabled                      { opacity: .5; cursor: not-allowed; }
-.config__btn--primary                      { background: var(--config-primary); color: #fff; border-color: var(--config-primary); }
-.config__btn--primary:hover:not(:disabled) { background: #162d4a; }
-.config__btn--outline                      { background: #fff; color: var(--config-primary); border-color: #d1d5db; }
-.config__btn--outline:hover:not(:disabled) { background: #f3f4f6; border-color: #b0b8c4; }
-.config__btn--ghost                        { background: transparent; color: var(--config-muted); border-color: transparent; }
-.config__btn--ghost:hover:not(:disabled)   { background: #f3f4f6; color: var(--config-text); }
-
-/* ── Password box ── */
-.config__pass-box {
-  background: var(--config-surface);
-  border: 1.5px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.config__pass-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.config__pass-title {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: .85rem;
-  font-weight: 700;
-  color: var(--config-text);
-}
-
-.config__hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: .78rem;
-  color: var(--config-muted);
-  margin: 0;
-}
-
-.config__fields { display: flex; flex-direction: column; gap: 10px; }
-.config__field  { display: flex; flex-direction: column; gap: 4px; }
-
-.config__field-label {
-  font-size: .72rem;
-  font-weight: 600;
-  color: var(--config-muted);
-  text-transform: uppercase;
-  letter-spacing: .4px;
-}
-
-.config__input {
-  height: 37px;
-  padding: 0 12px;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 8px;
-  font-size: .875rem;
-  color: var(--config-text);
-  background: #fff;
-  width: 100%;
-  box-sizing: border-box;
-  outline: none;
-  transition: border-color .16s, box-shadow .16s;
-}
-.config__input:focus {
-  border-color: var(--config-primary);
-  box-shadow: 0 0 0 3px rgba(30,58,95,.08);
-}
-.config__input--code {
-  letter-spacing: 8px;
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-align: center;
-}
-
-.config__pass-wrap { position: relative; display: flex; align-items: center; }
-.config__pass-wrap .config__input { padding-right: 38px; }
-.config__eye {
-  position: absolute; right: 10px;
-  background: none; border: none; cursor: pointer;
-  color: var(--config-muted); display: flex; align-items: center; padding: 0;
-}
-.config__eye:hover { color: var(--config-text); }
-
-.config__pass-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.config__pass-actions .config__btn--ghost   { width: auto; }
-.config__pass-actions .config__btn--primary { flex: 1; }
-
-.config__pass-success {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #16a34a;
-  font-size: .84rem;
-  font-weight: 600;
-  padding: 10px 14px;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 8px;
-}
-
-.config__icon-btn {
-  width: 28px; height: 28px;
-  border: 1.5px solid #e5e7eb; border-radius: 7px;
-  background: #fff; display: flex; align-items: center;
-  justify-content: center; cursor: pointer; color: var(--config-muted);
-  transition: all .16s;
-}
-.config__icon-btn:hover { background: #fef2f2; border-color: #fca5a5; color: #ef4444; }
-
-/* ── Alerts ── */
-.config__alert {
-  display: flex; align-items: center; gap: 7px;
-  padding: 8px 12px; border-radius: 8px; font-size: .8rem; font-weight: 500;
-}
-.config__alert--success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
-.config__alert--error   { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-
-
-/* ══ Responsive ══ */
-@media (max-width: 700px) {
-  .config__grid { grid-template-columns: 1fr; }
-  .config__2fa-row { flex-wrap: wrap; }
-  .config__footer { justify-content: stretch; }
-  .config__logout { width: 100%; justify-content: center; }
-}
-
-@media (max-width: 480px) {
-  .config { padding: 16px 14px 36px; gap: 14px; }
-  .config__pass-actions { flex-direction: column; }
-  .config__pass-actions .config__btn--ghost { width: 100%; }
-}
-
-/* ── Grid single (empresa / coordinador: solo card de seguridad) ── */
-.config__grid--single {
-  grid-template-columns: 1fr;
-  max-width: 480px;   /* la card de seguridad sola no debe estirarse a todo el ancho */
-}
-/* ── Privacidad y datos (derechos ARCO) ── */
-.config__btn--danger { background: #fff; color: #dc2626; border-color: #fecaca; }
-.config__btn--danger:hover:not(:disabled) { background: #fef2f2; border-color: #f87171; }
-.config__privacidad { display: flex; flex-direction: column; gap: .25rem; }
-.config__privacidad-fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.config__privacidad-titulo { margin: 0 0 .15rem; font-size: .875rem; font-weight: 600; color: var(--config-text); }
-.config__privacidad-fila .config__btn { width: auto; }
-.config__eliminar { display: flex; flex-direction: column; gap: .75rem; font-size: .875rem; line-height: 1.55; color: var(--config-text); }
-.config__eliminar p { margin: 0; }
-.config__eliminar ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .35rem; color: var(--config-muted); }
-.config__eliminar-acciones { display: flex; justify-content: flex-end; gap: .5rem; }
-.config__eliminar-acciones .config__btn { width: auto; }

@@ -1,433 +1,68 @@
-/* TODO: REDISEÑO — 53 colores fijos: reemplazarlos por tokens del design system */
-/* src/features/perfil/Perfil.css — estilos de las páginas de perfil */
+/* Perfil (ver components/) — prefijo pf- */
+.pf { display: grid; gap: var(--ds-e-4) }
+.pf .ui-encabezado { margin-bottom: 0 }
+.pf-cuerpo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--ds-e-4); align-items: start }
+.pf-secciones { display: grid; gap: var(--ds-e-4); min-width: 0 }
+.pf-seccion { display: grid; gap: var(--ds-e-3) }
+.pf-nota { margin: 0; font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+.pf-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-2) }
+.pf-cargando { height: 72px; border-radius: var(--ds-r-sm); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
+.pf-peligro.ui-boton--fantasma { color: var(--ds-peligro) }
+.pf-peligro.ui-boton--fantasma:hover:not(:disabled) { background: var(--ds-peligro-fondo) }
 
-:root {
-  --perfil-radius:  14px;
-  --perfil-shadow:  0 2px 16px rgba(0,0,0,.07);
-  --perfil-border:  1px solid #e5e7eb;
-  --perfil-bg:      #ffffff;
-  --perfil-text:    #111827;
-  --perfil-muted:   #6b7280;
-  --perfil-label:   #9ca3af;
-  --col-estudiante: #1e40af;
-  --col-empresa:    #065f46;
-  --col-coordinador:#6b21a8;
-  --col-primary:    #1e3a5f;
-  --transition:     .18s ease;
+/* Credencial (fotocheck) con la franja de la institución y el color de la parte en la foto */
+.pf-credencial { position: sticky; top: calc(var(--ds-barra-alto) + var(--ds-e-4)); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.pf-credencial__franja { padding: 8px var(--ds-e-4); background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta);
+  font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pf-credencial__cuerpo { display: grid; justify-items: center; gap: var(--ds-e-2); padding: var(--ds-e-5) var(--ds-e-4); text-align: center }
+.pf-credencial__nombre { margin: var(--ds-e-1) 0 0; font: 800 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto); overflow-wrap: anywhere }
+/* La banda de institución es blanca sobre marino en la barra: aquí va sobre blanco */
+.pf-credencial__rol.ui-banda--institucion { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
+.pf-credencial__desde { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+
+.pf-foto { display: grid; justify-items: center; gap: var(--ds-e-2); width: 100% }
+.pf-foto__marco { position: relative; display: grid; place-items: center; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%;
+  font: 800 var(--ds-t-xl)/1 var(--ds-fuente); cursor: pointer; overflow: hidden }
+.pf-foto__marco--institucion { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
+.pf-foto__marco--empresa { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.pf-foto__marco--estudiante { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }
+.pf-foto__marco:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.pf-foto__marco:disabled { cursor: progress }
+.pf-foto__img { width: 100%; height: 100%; object-fit: cover }
+.pf-foto__camara { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--ds-superficie); color: var(--ds-marca-900); box-shadow: var(--ds-sombra-1) }
+.pf-foto__giro { animation: ui-giro .8s linear infinite }
+@keyframes ui-giro { to { transform: rotate(360deg) } }
+.pf-foto__acciones { display: flex; align-items: center; gap: var(--ds-e-1) }
+.pf-foto__quitar.ui-boton--fantasma { color: var(--ds-peligro) }
+.pf-foto .ui-aviso { text-align: left }
+
+/* Datos y formulario */
+.pf-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ds-e-4); margin: 0 }
+.pf-dato dt { display: flex; align-items: center; gap: 6px; font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+.pf-dato dt svg { color: var(--ds-texto-3) }
+.pf-dato dd { margin: 6px 0 0; font-size: var(--ds-t-base); color: var(--ds-texto); overflow-wrap: anywhere }
+.pf-formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ds-e-4) }
+
+/* CV */
+.pf-cv { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-3); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm) }
+.pf-cv__icono { flex: none; color: var(--ds-marca-500) }
+.pf-cv__textos { display: grid; min-width: 0 }
+.pf-cv__nombre { font-weight: 600; font-size: var(--ds-t-sm); overflow-wrap: anywhere }
+.pf-interruptor { display: flex; align-items: flex-start; gap: var(--ds-e-3); padding: var(--ds-e-3); background: var(--ds-superficie-2); border-radius: var(--ds-r-sm); cursor: pointer }
+.pf-interruptor input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--ds-marca-500) }
+.pf-interruptor > span { display: grid; gap: 2px; font-size: var(--ds-t-sm); color: var(--ds-texto) }
+
+@media (max-width: 1023px) {
+  .pf-cuerpo { grid-template-columns: minmax(0, 1fr) }
+  .pf-credencial { position: static }
+  .pf-credencial__cuerpo { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--ds-e-4) }
+  .pf-foto { grid-row: span 3; width: auto }
 }
-
-/* ══ Layout principal: 2 columnas ══ */
-.perfil {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  grid-template-rows: auto;
-  gap: 24px;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 28px 20px 48px;
-  align-items: start;
+@media (max-width: 479px) {
+  .pf-credencial__cuerpo { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center }
+  .pf-foto { grid-row: auto; width: 100% }
 }
-
-/* ── Columna izquierda ── */
-.perfil__aside {
-  grid-column: 1;
-  position: sticky;
-  top: calc(var(--navbar-h, 60px) + 16px);
-}
-
-/* ── Columna derecha ── */
-.perfil__content {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-/* ── Tarjeta avatar ── */
-.perfil__card {
-  background: var(--perfil-bg);
-  border: var(--perfil-border);
-  border-radius: var(--perfil-radius);
-  box-shadow: var(--perfil-shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 32px 20px 24px;
-  text-align: center;
-}
-
-.perfil__nombre {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--perfil-text);
-}
-
-.perfil__badge {
-  font-size: .7rem;
-  font-weight: 600;
-  padding: 3px 12px;
-  border-radius: 99px;
-  text-transform: uppercase;
-  letter-spacing: .6px;
-  color: #fff;
-}
-.perfil__badge--estudiante  { background: var(--col-estudiante); }
-.perfil__badge--empresa     { background: var(--col-empresa); }
-.perfil__badge--coordinador { background: var(--col-coordinador); }
-
-.perfil__since {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: .73rem;
-  color: var(--perfil-label);
-}
-
-.perfil__avatar-tip {
-  font-size: .7rem;
-  color: var(--perfil-label);
-  margin: 0;
-}
-
-/* ── Sección genérica ── */
-.perfil__section {
-  background: var(--perfil-bg);
-  border: var(--perfil-border);
-  border-radius: var(--perfil-radius);
-  box-shadow: var(--perfil-shadow);
-  padding: 22px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.perfil__section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.perfil__section-title {
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .7px;
-  color: var(--perfil-muted);
-  margin: 0;
-}
-
-/* ── Filas de datos ── */
-.perfil__data { display: flex; flex-direction: column; gap: 4px; }
-
-.perfil__row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #f3f4f6;
-}
-.perfil__row:last-child { border-bottom: none; }
-
-.perfil__row-icon {
-  width: 32px;
-  height: 32px;
-  background: #f3f4f6;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--col-primary);
-  flex-shrink: 0;
-}
-
-.perfil__row-text { display: flex; flex-direction: column; gap: 2px; }
-
-.perfil__row-label {
-  font-size: .7rem;
-  color: var(--perfil-label);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .4px;
-}
-.perfil__row-value {
-  font-size: .9rem;
-  color: var(--perfil-text);
-  font-weight: 500;
-}
-
-/* ── Formulario edición ── */
-.perfil__edit-form { display: flex; flex-direction: column; gap: 12px; }
-
-.perfil__field { display: flex; flex-direction: column; gap: 5px; }
-
-.perfil__field-label {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: .73rem;
-  font-weight: 600;
-  color: var(--perfil-muted);
-  text-transform: uppercase;
-  letter-spacing: .4px;
-}
-
-.perfil__field-input {
-  height: 38px;
-  padding: 0 12px;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 8px;
-  font-size: .9rem;
-  color: var(--perfil-text);
-  background: #fff;
-  transition: border-color var(--transition), box-shadow var(--transition);
-  outline: none;
-  width: 100%;
-  box-sizing: border-box;
-}
-.perfil__field-input:focus {
-  border-color: var(--col-primary);
-  box-shadow: 0 0 0 3px rgba(30,58,95,.1);
-}
-.perfil__field-input--disabled {
-  background: #f9fafb;
-  color: var(--perfil-muted);
-  cursor: not-allowed;
-}
-.perfil__field-input--code {
-  letter-spacing: 8px;
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-align: center;
-}
-
-/* ── Botones icono ── */
-.perfil__icon-btn {
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 8px;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--perfil-muted);
-  transition: all var(--transition);
-}
-.perfil__icon-btn:hover { background: #f3f4f6; color: var(--perfil-text); }
-.perfil__icon-btn:disabled { opacity: .5; cursor: not-allowed; }
-.perfil__icon-btn--cancel:hover { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
-.perfil__icon-btn--save:hover   { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
-
-.perfil__action-row { display: flex; align-items: center; gap: 6px; }
-
-/* ── Alerts ── */
-.perfil__alert {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  font-size: .82rem;
-  font-weight: 500;
-}
-.perfil__alert--success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
-.perfil__alert--error   { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-
-/* ── Botones generales ── */
-.perfil__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 18px;
-  height: 38px;
-  border-radius: 8px;
-  font-size: .88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition);
-  border: 1.5px solid transparent;
-  white-space: nowrap;
-}
-.perfil__btn:disabled { opacity: .55; cursor: not-allowed; }
-.perfil__btn--primary  { background: var(--col-primary); color: #fff; border-color: var(--col-primary); }
-.perfil__btn--primary:hover:not(:disabled) { background: #162d4a; }
-.perfil__btn--secondary { background: #fff; color: var(--col-primary); border-color: #d1d5db; }
-.perfil__btn--secondary:hover:not(:disabled) { background: #f3f4f6; border-color: var(--col-primary); }
-.perfil__btn--ghost { background: transparent; color: var(--perfil-muted); border-color: transparent; padding: 0 10px; }
-.perfil__btn--ghost:hover:not(:disabled) { color: var(--perfil-text); background: #f3f4f6; }
-
-/* ── Avatar con foto ── */
-.perfil__avatar-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.perfil__avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-}
-.perfil__avatar--estudiante  { background: var(--col-estudiante); }
-.perfil__avatar--empresa     { background: var(--col-empresa); }
-.perfil__avatar--coordinador { background: var(--col-coordinador); }
-
-.perfil__avatar--clickable {
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: filter var(--transition);
-}
-.perfil__avatar--clickable:hover { filter: brightness(.88); }
-
-.perfil__avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-
-.perfil__avatar-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  opacity: 0;
-  transition: opacity var(--transition);
-  border-radius: 50%;
-}
-.perfil__avatar--clickable:hover .perfil__avatar-overlay { opacity: 1; }
-
-.perfil__avatar-loader { animation: spin .8s linear infinite; color: #fff; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.perfil__avatar-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,.12);
-  min-width: 160px;
-  z-index: 100;
-  overflow: hidden;
-}
-
-.perfil__avatar-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 14px;
-  border: none;
-  background: none;
-  font-size: .85rem;
-  color: #374151;
-  cursor: pointer;
-  transition: background var(--transition);
-  text-align: left;
-}
-.perfil__avatar-menu-item:hover { background: #f3f4f6; }
-.perfil__avatar-menu-item--danger { color: #dc2626; }
-.perfil__avatar-menu-item--danger:hover { background: #fef2f2; }
-.perfil__avatar-menu-item--cancel { color: #9ca3af; border-top: 1px solid #f3f4f6; }
-
-.perfil__avatar-error {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: .75rem;
-  color: #dc2626;
-}
-
-/* ══ Responsive ══ */
-/* ── Sección Mi CV ── */
-.perfil-cv__nota {
-  font-size: .78rem;
-  color: var(--perfil-muted);
-  line-height: 1.5;
-  margin: 0;
-}
-
-.perfil-cv__vacio {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 20px 16px;
-  border: 1.5px dashed #d1d5db;
-  border-radius: 10px;
-  text-align: center;
-}
-.perfil-cv__vacio-icono { color: var(--perfil-label); }
-.perfil-cv__vacio-texto { font-size: .85rem; color: var(--perfil-muted); margin: 0; max-width: 32rem; }
-
-.perfil-cv__archivo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.perfil-cv__archivo-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.perfil-cv__archivo-info .perfil__row-value {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.perfil-cv__acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.perfil-cv__eliminar:hover:not(:disabled) { color: #dc2626; background: #fef2f2; }
-
-.perfil-cv__visibilidad {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: .88rem;
-  color: var(--perfil-text);
-}
-.perfil-cv__visibilidad input { margin-top: 3px; accent-color: var(--col-primary); cursor: pointer; }
-.perfil-cv__visibilidad > span { display: flex; flex-direction: column; gap: 3px; }
-
-@media (max-width: 720px) {
-  .perfil {
-    grid-template-columns: 1fr;
-  }
-  .perfil__aside {
-    grid-column: 1;
-    position: static;
-  }
-  .perfil__content {
-    grid-column: 1;
-  }
-}
-
-@media (max-width: 480px) {
-  .perfil { padding: 16px 12px 32px; gap: 16px; }
-  .perfil__card { padding: 24px 16px 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-cargando, .pf-foto__giro { animation: none }
 }

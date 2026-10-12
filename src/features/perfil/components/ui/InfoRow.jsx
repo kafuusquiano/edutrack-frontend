@@ -1,11 +1,8 @@
-// Fila de solo lectura: icono, etiqueta y valor
+// Fila de solo lectura: icono, etiqueta y valor (dentro de un <dl className="pf-datos">)
 const InfoRow = ({ icon: Icon, label, value }) => (
-  <div className="perfil__row">
-    <div className="perfil__row-icon"><Icon size={15} /></div>
-    <div className="perfil__row-text">
-      <span className="perfil__row-label">{label}</span>
-      <span className="perfil__row-value">{value || '—'}</span>
-    </div>
+  <div className="pf-dato">
+    <dt><Icon size={16} aria-hidden="true" />{label}</dt>
+    <dd>{value || '—'}</dd>
   </div>
 )
 

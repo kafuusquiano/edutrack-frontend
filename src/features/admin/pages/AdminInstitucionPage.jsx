@@ -1,33 +1,33 @@
 // src/features/admin/pages/AdminInstitucionPage.jsx
 // Configuración de la institución: nombre y horas requeridas; el código de registro es de solo lectura
 import { useEffect, useState } from 'react'
-import { Copy } from 'lucide-react'
+import { Copy, Save } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import Button from '../../../shared/components/Button/Button'
-import Input  from '../../../shared/components/Input/Input'
-import Loader from '../../../shared/components/Loader/Loader'
 import { getInstitucion, updateInstitucion } from '../api/adminApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import '../../../shared/styles/dashboard.css'
+import { Boton, Campo, EncabezadoPagina, EstadoError, Panel } from '../../../shared/ui'
 import './AdminPages.css'
 
 const AdminInstitucionPage = () => {
   const { success, error } = useNotification()
   const { updateUser }     = useAuthContext()
   const [institucion, setInstitucion] = useState(null)
+  const [errorCarga,  setErrorCarga]  = useState('')
   const [form,        setForm]        = useState({ nombre: '', horasRequeridas: '' })
   const [guardando,   setGuardando]   = useState(false)
 
-  useEffect(() => {
+  const cargar = () => {
+    setErrorCarga('')
     getInstitucion()
       .then(res => {
         const i = res.data.data
         setInstitucion(i)
         setForm({ nombre: i.nombre, horasRequeridas: String(i.horasRequeridas) })
       })
-      .catch(err => error(err.response?.data?.message || 'No se pudo cargar la institución'))
-  }, [])
+      .catch(err => setErrorCarga(err.response?.data?.message || 'No se pudo cargar la institución'))
+  }
+  useEffect(cargar, [])
 
   const onChange = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
 
@@ -41,7 +41,7 @@ const AdminInstitucionPage = () => {
       const res = await updateInstitucion({ nombre: form.nombre.trim(), horasRequeridas: horas })
       const i = res.data.data
       setInstitucion(i)
-      // Refresca el nombre del Navbar sin volver a iniciar sesión
+      // Refresca el nombre de la barra superior sin volver a iniciar sesión
       updateUser({ institucionNombre: i.nombre, horasRequeridas: i.horasRequeridas })
       success('Institución actualizada')
     } catch (err) {
@@ -60,40 +60,30 @@ const AdminInstitucionPage = () => {
 
   return (
     <MainLayout title="Institución">
-      <div className="adm-page adm-page--narrow">
-        <div className="page-header">
-          <div>
-            <h2 className="page-header__title">Institución</h2>
-            <p className="page-header__sub">Datos generales y reglas de las prácticas de tu institución.</p>
-          </div>
-        </div>
+      <div className="adm adm--angosto">
+        <EncabezadoPagina titulo="Institución" descripcion="Datos generales y reglas de las prácticas de tu institución." />
 
-        {!institucion ? <Loader /> : (
+        {errorCarga && !institucion ? <Panel><EstadoError onReintentar={cargar}>{errorCarga}</EstadoError></Panel>
+          : !institucion ? <div className="adm-cargando" role="status" aria-label="Cargando institución" /> : (
           <>
-            <section className="adm-card">
-              <p className="adm-card__label">Código de registro</p>
-              <div className="adm-codigo">
+            <section className="adm-codigo" aria-label="Código de registro">
+              <div className="adm-codigo__franja">Código de registro</div>
+              <div className="adm-codigo__cuerpo">
                 <span className="adm-codigo__valor">{institucion.codigo}</span>
-                <Button size="sm" variant="outline" onClick={copiarCodigo}>
-                  <Copy size={14} style={{ marginRight: '.3rem' }} /> Copiar
-                </Button>
+                <Boton tamano="sm" variante="secundario" icono={Copy} onClick={copiarCodigo}>Copiar</Boton>
               </div>
-              <p className="adm-sub">
-                Compártelo con tus estudiantes y empresas: lo ingresan al crear su cuenta. No se puede cambiar.
-              </p>
+              <p className="adm-codigo__nota">Compártelo con tus estudiantes y empresas: lo ingresan al crear su cuenta. No se puede cambiar.</p>
             </section>
 
-            <form className="adm-card adm-form" onSubmit={guardar}>
-              <Input label="Nombre de la institución" name="nombre" value={form.nombre} onChange={onChange} required />
-              <Input label="Horas requeridas por práctica" name="horasRequeridas" type="number"
-                value={form.horasRequeridas} onChange={onChange} required />
-              <p className="adm-sub">
-                Una práctica solo puede finalizarse al alcanzar estas horas. El cambio aplica a todas las prácticas en curso.
-              </p>
-              <Button type="submit" disabled={guardando}>
-                {guardando ? 'Guardando...' : 'Guardar cambios'}
-              </Button>
-            </form>
+            <Panel titulo="Datos de la institución">
+              <form className="adm-form" onSubmit={guardar} noValidate>
+                <Campo etiqueta="Nombre de la institución" name="nombre" value={form.nombre} onChange={onChange} requerido />
+                <Campo etiqueta="Horas requeridas por práctica" name="horasRequeridas" type="number" inputMode="numeric" min={1} max={2000}
+                  className="adm-horas" value={form.horasRequeridas} onChange={onChange} requerido
+                  ayuda="Una práctica solo puede finalizarse al alcanzar estas horas. El cambio aplica a todas las prácticas en curso." />
+                <div><Boton type="submit" icono={Save} cargando={guardando}>Guardar cambios</Boton></div>
+              </form>
+            </Panel>
           </>
         )}
       </div>

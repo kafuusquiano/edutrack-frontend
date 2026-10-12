@@ -1,99 +1,95 @@
 // Reportes de la coordinación: estudiantes en riesgo (con motivo), resumen por carrera y por empresa
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle } from 'lucide-react'
+import { ArrowRight, ShieldCheck } from 'lucide-react'
 import useFetch from '../../../shared/hooks/useFetch'
 import { getEstudiantesRiesgo, getReportePorCarrera, getReportePorEmpresa } from '../api/reporteApi'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { RUTAS_POR_ROL } from '../../../config/rutasPorRol'
 import { formatDate } from '../../../shared/utils/formatDate'
-import Loader from '../../../shared/components/Loader/Loader'
+import { Avatar, Estado, EstadoError, EstadoVacio, Panel, Pestanas, Progreso, Tabla } from '../../../shared/ui'
 import './ReportesDetalle.css'
 
 const PESTANAS = [
-  { clave: 'riesgo',  etiqueta: 'En riesgo' },
-  { clave: 'carrera', etiqueta: 'Por carrera' },
-  { clave: 'empresa', etiqueta: 'Por empresa' },
+  { valor: 'riesgo',  etiqueta: 'En riesgo' },
+  { valor: 'carrera', etiqueta: 'Por carrera' },
+  { valor: 'empresa', etiqueta: 'Por empresa' },
 ]
 
 const valor = (v, sufijo = '') => (v === null || v === undefined ? '—' : `${v}${sufijo}`)
+const Cifra = ({ children }) => <span className="rd-cifra">{children}</span>
 
 // NPS: de -100 a 100. Sobre 30 es bueno; negativo, más detractores que promotores
-const claseNps = (n) => (n === null || n === undefined ? '' : n >= 30 ? 'rd-nps--bueno' : n >= 0 ? 'rd-nps--medio' : 'rd-nps--malo')
+const tonoNps = (n) => (n === null || n === undefined ? 'neutro' : n >= 30 ? 'ok' : n >= 0 ? 'pendiente' : 'peligro')
 
 const Riesgo = () => {
   const { user } = useAuthContext()
-  const { data, loading } = useFetch(getEstudiantesRiesgo)
-  if (loading) return <Loader />
-  if (!data?.length) return <p className="rd-vacio">Ninguna práctica activa muestra señales de riesgo.</p>
+  const { data, loading, error, refetch } = useFetch(getEstudiantesRiesgo, [], { silencioso: true })
+  if (error && !data) return <EstadoError onReintentar={refetch}>{error}</EstadoError>
+  if (loading && !data) return <div className="rd-cargando" role="status" aria-label="Cargando estudiantes en riesgo" />
+  if (!data?.length) return <EstadoVacio icono={ShieldCheck} titulo="Nadie en riesgo">Ninguna práctica activa muestra señales de riesgo.</EstadoVacio>
   const ruta = RUTAS_POR_ROL[user?.rol]?.seguimiento
   return (
     <ul className="rd-riesgo">
-      {data.map(e => (
-        <li key={e.solicitudId} className={`rd-riesgo__item rd-riesgo__item--${(e.nivel || 'MEDIO').toLowerCase()}`}>
-          <div className="rd-riesgo__cabecera">
-            <div>
-              <p className="rd-riesgo__nombre">
-                <AlertTriangle size={14} aria-hidden="true" /> {e.nombre}
-                <span className={`rd-nivel rd-nivel--${(e.nivel || 'MEDIO').toLowerCase()}`}>Riesgo {e.nivel === 'ALTO' ? 'alto' : 'medio'}</span>
-              </p>
-              <p className="rd-meta">{e.carrera || 'Sin carrera'} · {e.empresa} · termina el {formatDate(e.fechaFin)}</p>
+      {data.map(e => {
+        const alto = e.nivel === 'ALTO'
+        return (
+          <li key={e.solicitudId} className="rd-riesgo__item">
+            <div className="rd-riesgo__cabecera">
+              <Avatar nombre={e.nombre} tamano="sm" className="ui-avatar--estudiante" decorativo />
+              <div className="rd-riesgo__textos">
+                <p className="rd-riesgo__nombre">{e.nombre}</p>
+                <p className="rd-meta">{e.carrera || 'Sin carrera'} · {e.empresa} · termina el {formatDate(e.fechaFin)}</p>
+              </div>
+              <Estado tono={alto ? 'peligro' : 'pendiente'}>Riesgo {alto ? 'alto' : 'medio'}</Estado>
             </div>
-            <div className="rd-horas"><strong>{e.horasAcumuladas}</strong> / {e.horasRequeridas} h</div>
-          </div>
-          <ul className="rd-motivos">{(e.motivos || []).map(m => <li key={m}>{m}</li>)}</ul>
-          {ruta && <Link className="rd-enlace" to={`${ruta}?solicitud=${e.solicitudId}`}>Ver seguimiento</Link>}
-        </li>
-      ))}
+            <Progreso valor={e.horasAcumuladas} total={e.horasRequeridas} compacto etiqueta="Horas aprobadas" />
+            {(e.motivos || []).length > 0 && <ul className="rd-motivos">{e.motivos.map(m => <li key={m}>{m}</li>)}</ul>}
+            {ruta && <Link className="ds-enlace" to={`${ruta}?solicitud=${e.solicitudId}`}>Ver seguimiento <ArrowRight size={16} aria-hidden="true" /></Link>}
+          </li>
+        )
+      })}
     </ul>
   )
 }
 
-const Tabla = ({ columnas, filas, clave }) => (
-  <div className="rd-tabla-envoltura">
-    <table className="rd-tabla">
-      <thead><tr>{columnas.map(c => <th key={c.clave} scope="col">{c.titulo}</th>)}</tr></thead>
-      <tbody>
-        {filas.map(f => (
-          <tr key={f[clave]}>{columnas.map(c => <td key={c.clave}>{c.render ? c.render(f) : valor(f[c.clave])}</td>)}</tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-)
-
 const PorCarrera = () => {
-  const { data, loading } = useFetch(getReportePorCarrera)
-  if (loading) return <Loader />
-  if (!data?.length) return <p className="rd-vacio">Sin datos todavía.</p>
-  return <Tabla clave="carrera" filas={data} columnas={[
-    { clave: 'carrera', titulo: 'Carrera' },
-    { clave: 'estudiantes', titulo: 'Estudiantes' },
-    { clave: 'practicas', titulo: 'Prácticas' },
-    { clave: 'enCurso', titulo: 'En curso' },
-    { clave: 'finalizadas', titulo: 'Finalizadas' },
-    { clave: 'horasPromedioFinalizadas', titulo: 'Horas promedio (finalizadas)' },
-    { clave: 'evaluacionPromedio', titulo: 'Evaluación promedio', render: f => valor(f.evaluacionPromedio, ' / 5') },
-  ]} />
+  const { data, loading, error, refetch } = useFetch(getReportePorCarrera, [], { silencioso: true })
+  return (
+    <Tabla etiqueta="Reporte por carrera" claveFila="carrera" filas={data || []} cargando={loading && !data}
+      error={data ? null : error} onReintentar={refetch} vacio={{ titulo: 'Sin datos todavía' }}
+      columnas={[
+        { clave: 'carrera', etiqueta: 'Carrera', principal: true },
+        { clave: 'estudiantes', etiqueta: 'Estudiantes', alinear: 'fin', render: f => <Cifra>{valor(f.estudiantes)}</Cifra> },
+        { clave: 'practicas', etiqueta: 'Prácticas', alinear: 'fin', render: f => <Cifra>{valor(f.practicas)}</Cifra> },
+        { clave: 'enCurso', etiqueta: 'En curso', alinear: 'fin', render: f => <Cifra>{valor(f.enCurso)}</Cifra> },
+        { clave: 'finalizadas', etiqueta: 'Finalizadas', alinear: 'fin', render: f => <Cifra>{valor(f.finalizadas)}</Cifra> },
+        { clave: 'horasPromedioFinalizadas', etiqueta: 'Horas promedio (finalizadas)', alinear: 'fin', render: f => <Cifra>{valor(f.horasPromedioFinalizadas)}</Cifra> },
+        { clave: 'evaluacionPromedio', etiqueta: 'Evaluación promedio', alinear: 'fin', render: f => <Cifra>{valor(f.evaluacionPromedio, ' / 5')}</Cifra> },
+      ]} />
+  )
 }
 
 const PorEmpresa = () => {
-  const { data, loading } = useFetch(getReportePorEmpresa)
-  if (loading) return <Loader />
-  if (!data?.length) return <p className="rd-vacio">Sin datos todavía.</p>
+  const { data, loading, error, refetch } = useFetch(getReportePorEmpresa, [], { silencioso: true })
   return (
     <>
-      <Tabla clave="empresa" filas={data} columnas={[
-        { clave: 'empresa', titulo: 'Empresa' },
-        { clave: 'practicantes', titulo: 'Practicantes' },
-        { clave: 'enCurso', titulo: 'En curso' },
-        { clave: 'finalizadas', titulo: 'Finalizadas' },
-        { clave: 'evaluacionAPracticantes', titulo: 'Evaluación a practicantes', render: f => valor(f.evaluacionAPracticantes, ' / 5') },
-        { clave: 'satisfaccionEstudiantes', titulo: 'Satisfacción de estudiantes', render: f => valor(f.satisfaccionEstudiantes, ' / 5') },
-        { clave: 'nps', titulo: 'NPS', render: f => (
-          <span className={`rd-nps ${claseNps(f.nps)}`} title={`${f.respuestasEncuesta} respuestas`}>{valor(f.nps)}</span>
-        ) },
-      ]} />
+      <Tabla etiqueta="Reporte por empresa" claveFila="empresa" filas={data || []} cargando={loading && !data}
+        error={data ? null : error} onReintentar={refetch} vacio={{ titulo: 'Sin datos todavía' }}
+        columnas={[
+          { clave: 'empresa', etiqueta: 'Empresa', principal: true },
+          { clave: 'practicantes', etiqueta: 'Practicantes', alinear: 'fin', render: f => <Cifra>{valor(f.practicantes)}</Cifra> },
+          { clave: 'enCurso', etiqueta: 'En curso', alinear: 'fin', render: f => <Cifra>{valor(f.enCurso)}</Cifra> },
+          { clave: 'finalizadas', etiqueta: 'Finalizadas', alinear: 'fin', render: f => <Cifra>{valor(f.finalizadas)}</Cifra> },
+          { clave: 'evaluacionAPracticantes', etiqueta: 'Evaluación a practicantes', alinear: 'fin', render: f => <Cifra>{valor(f.evaluacionAPracticantes, ' / 5')}</Cifra> },
+          { clave: 'satisfaccionEstudiantes', etiqueta: 'Satisfacción de estudiantes', alinear: 'fin', render: f => <Cifra>{valor(f.satisfaccionEstudiantes, ' / 5')}</Cifra> },
+          {
+            clave: 'nps', etiqueta: 'NPS', alinear: 'fin',
+            render: f => f.nps === null || f.nps === undefined ? '—' : (
+              <Estado tono={tonoNps(f.nps)}>{f.nps}<span className="ds-oculto"> ({f.respuestasEncuesta} respuestas)</span></Estado>
+            ),
+          },
+        ]} />
       <p className="rd-nota">
         NPS (de -100 a 100): porcentaje de estudiantes que recomendarían la empresa (9-10) menos los que no (0-6).
         Ayuda a decidir qué convenios renovar.
@@ -105,19 +101,16 @@ const PorEmpresa = () => {
 const ReportesDetalle = () => {
   const [pestana, setPestana] = useState('riesgo')
   return (
-    <section className="rd-panel" aria-label="Reportes detallados">
-      <div className="rd-pestanas" role="tablist">
-        {PESTANAS.map(p => (
-          <button key={p.clave} type="button" role="tab" aria-selected={pestana === p.clave}
-            className={`rd-pestana${pestana === p.clave ? ' rd-pestana--activa' : ''}`} onClick={() => setPestana(p.clave)}>
-            {p.etiqueta}
-          </button>
-        ))}
+    <Panel relleno={false} titulo="Detalle" className="rd">
+      <div className="rd-pestanas">
+        <Pestanas etiqueta="Reportes detallados" valor={pestana} onCambiar={setPestana} opciones={PESTANAS} />
       </div>
-      {pestana === 'riesgo' && <Riesgo />}
-      {pestana === 'carrera' && <PorCarrera />}
-      {pestana === 'empresa' && <PorEmpresa />}
-    </section>
+      <div className="rd-contenido" role="tabpanel">
+        {pestana === 'riesgo' && <Riesgo />}
+        {pestana === 'carrera' && <PorCarrera />}
+        {pestana === 'empresa' && <PorEmpresa />}
+      </div>
+    </Panel>
   )
 }
 

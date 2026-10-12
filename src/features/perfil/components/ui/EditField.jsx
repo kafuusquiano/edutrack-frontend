@@ -1,13 +1,9 @@
-// Campo editable con icono y etiqueta
-const EditField = ({ icon: Icon, label, name, value, onChange, disabled, type = 'text', placeholder }) => (
-  <label className="perfil__field">
-    <span className="perfil__field-label"><Icon size={13} /> {label}</span>
-    <input
-      className={`perfil__field-input ${disabled ? 'perfil__field-input--disabled' : ''}`}
-      type={type} name={name} value={value ?? ''} onChange={onChange}
-      disabled={disabled} placeholder={placeholder || label} autoComplete="off"
-    />
-  </label>
+// Campo editable del perfil (los bloqueados, como el correo, se muestran pero no se cambian)
+import { Campo } from '../../../../shared/ui'
+
+const EditField = ({ label, name, value, onChange, disabled, type = 'text', placeholder }) => (
+  <Campo etiqueta={label} type={type} name={name} value={value ?? ''} onChange={onChange} disabled={disabled}
+    placeholder={placeholder} autoComplete="off" ayuda={disabled ? 'No se puede cambiar desde aquí.' : undefined} />
 )
 
 export default EditField

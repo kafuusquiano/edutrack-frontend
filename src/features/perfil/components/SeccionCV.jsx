@@ -4,8 +4,8 @@ import { Eye, FileText, RefreshCw, Trash2, Upload } from 'lucide-react'
 import { cambiarVisibilidadCv, eliminarCv, getArchivoCv, getMiCv, subirCv } from '../../curriculum'
 import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
 import { usePerfil } from '../context/PerfilContext'
+import { Boton, EstadoVacio, ModalConfirmacion, Panel } from '../../../shared/ui'
 import AlertaPerfil from './ui/AlertaPerfil'
-import EncabezadoSeccion from './ui/EncabezadoSeccion'
 import { formatFechaLarga } from '../../../shared/utils/presentacion'
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -20,6 +20,7 @@ const SeccionCV = () => {
   const [cargando,  setCargando]  = useState(true)
   const [ocupado,   setOcupado]   = useState(false)
   const [mensaje,   setMensaje]   = useState(null)   // { type: 'success' | 'error', texto }
+  const [confirmarEliminar, setConfirmarEliminar] = useState(false)
 
   useEffect(() => {
     getMiCv()
@@ -49,78 +50,58 @@ const SeccionCV = () => {
 
   const ver = () => ejecutar(() => abrirArchivo(() => getArchivoCv(usuario.id)))
 
-  const eliminar = () => {
-    if (!window.confirm('¿Eliminar tu CV? Las empresas dejarán de poder verlo.')) return
-    ejecutar(async () => { await eliminarCv(); setCv(null) }, 'CV eliminado')
-  }
-
   const cambiarVisibilidad = (visible) =>
     ejecutar(async () => setCv((await cambiarVisibilidadCv(visible)).data.data),
       visible ? 'Tu CV ahora aparece en Talento' : 'Tu CV ya no aparece en Talento')
 
   return (
-    <div className="perfil__section">
-      <EncabezadoSeccion titulo="Mi CV" />
-      {mensaje && <AlertaPerfil type={mensaje.type}>{mensaje.texto}</AlertaPerfil>}
+    <Panel titulo="Mi CV" descripcion="Las empresas a las que postules y la coordinación de tu institución siempre pueden verlo.">
+      <div className="pf-seccion">
+        {mensaje && <AlertaPerfil type={mensaje.type}>{mensaje.texto}</AlertaPerfil>}
 
-      {cargando ? (
-        <p className="perfil-cv__nota">Cargando…</p>
-      ) : !cv ? (
-        <div className="perfil-cv__vacio">
-          <FileText size={28} className="perfil-cv__vacio-icono" />
-          <p className="perfil-cv__vacio-texto">
-            Sube tu CV para que las empresas conozcan tu perfil. Solo PDF, máximo 5 MB.
-          </p>
-          <button type="button" className="perfil__btn perfil__btn--primary"
-            onClick={() => inputRef.current?.click()} disabled={ocupado}>
-            <Upload size={15} /> {ocupado ? 'Subiendo…' : 'Subir CV'}
-          </button>
-        </div>
-      ) : (
-        <>
-          <div className="perfil-cv__archivo">
-            <div className="perfil__row-icon"><FileText size={15} /></div>
-            <div className="perfil-cv__archivo-info">
-              <span className="perfil__row-value">{cv.nombreArchivo}</span>
-              <span className="perfil-cv__nota">
-                {tamanoLegible(cv.tamanoBytes)} · Actualizado el {formatFechaLarga(cv.subidoEn)}
-              </span>
+        {cargando ? (
+          <div className="pf-cargando" role="status" aria-label="Cargando tu CV" />
+        ) : !cv ? (
+          <EstadoVacio icono={FileText} titulo="Aún no subiste tu CV"
+            accion={<Boton icono={Upload} cargando={ocupado} onClick={() => inputRef.current?.click()}>Subir CV</Boton>}>
+            Súbelo para que las empresas conozcan tu perfil. Solo PDF, máximo 5 MB.
+          </EstadoVacio>
+        ) : (
+          <>
+            <div className="pf-cv">
+              <FileText size={20} aria-hidden="true" className="pf-cv__icono" />
+              <div className="pf-cv__textos">
+                <span className="pf-cv__nombre">{cv.nombreArchivo}</span>
+                <span className="pf-nota">{tamanoLegible(cv.tamanoBytes)} · Actualizado el {formatFechaLarga(cv.subidoEn)}</span>
+              </div>
             </div>
-          </div>
 
-          <div className="perfil-cv__acciones">
-            <button type="button" className="perfil__btn perfil__btn--secondary" onClick={ver} disabled={ocupado}>
-              <Eye size={15} /> Ver
-            </button>
-            <button type="button" className="perfil__btn perfil__btn--secondary"
-              onClick={() => inputRef.current?.click()} disabled={ocupado}>
-              <RefreshCw size={15} /> Reemplazar
-            </button>
-            <button type="button" className="perfil__btn perfil__btn--ghost perfil-cv__eliminar"
-              onClick={eliminar} disabled={ocupado}>
-              <Trash2 size={15} /> Eliminar
-            </button>
-          </div>
+            <div className="pf-acciones">
+              <Boton tamano="sm" variante="secundario" icono={Eye} onClick={ver} disabled={ocupado}>Ver</Boton>
+              <Boton tamano="sm" variante="secundario" icono={RefreshCw} onClick={() => inputRef.current?.click()} disabled={ocupado}>Reemplazar</Boton>
+              <Boton tamano="sm" variante="fantasma" icono={Trash2} className="pf-peligro" onClick={() => setConfirmarEliminar(true)} disabled={ocupado}>Eliminar</Boton>
+            </div>
 
-          <label className="perfil-cv__visibilidad">
-            <input type="checkbox" checked={!!cv.visibleEmpresas} disabled={ocupado}
-              onChange={(e) => cambiarVisibilidad(e.target.checked)} />
-            <span>
-              <strong>Visible para las empresas de mi institución</strong>
-              <span className="perfil-cv__nota">
-                Aparecerás en el directorio de Talento y cualquier empresa de tu institución podrá ver tu CV.
-                Puedes desactivarlo cuando quieras.
+            <label className="pf-interruptor">
+              <input type="checkbox" checked={!!cv.visibleEmpresas} disabled={ocupado}
+                onChange={(e) => cambiarVisibilidad(e.target.checked)} />
+              <span>
+                <strong>Visible para las empresas de mi institución</strong>
+                <span className="pf-nota">
+                  Aparecerás en el directorio de Talento y cualquier empresa de tu institución podrá ver tu CV.
+                  Puedes desactivarlo cuando quieras.
+                </span>
               </span>
-            </span>
-          </label>
-        </>
-      )}
-
-      <p className="perfil-cv__nota">
-        Las empresas a las que postules y la coordinación de tu institución siempre pueden ver tu CV.
-      </p>
+            </label>
+          </>
+        )}
+      </div>
       <input ref={inputRef} type="file" accept="application/pdf" hidden onChange={onArchivo} />
-    </div>
+
+      <ModalConfirmacion abierto={confirmarEliminar} onCerrar={() => setConfirmarEliminar(false)} peligro
+        titulo="Eliminar tu CV" textoConfirmar="Eliminar CV" mensaje="Las empresas dejarán de poder verlo."
+        onConfirmar={async () => { setConfirmarEliminar(false); await ejecutar(async () => { await eliminarCv(); setCv(null) }, 'CV eliminado') }} />
+    </Panel>
   )
 }
 

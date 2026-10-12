@@ -3,8 +3,6 @@
 import { useMemo, useState } from 'react'
 import { Building2, Pause, Pencil, Play, Plus, Search, Send, UserPlus } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import Modal from '../../../shared/components/Modal/Modal'
-import Loader from '../../../shared/components/Loader/Loader'
 import useFetch from '../../../shared/hooks/useFetch'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import {
@@ -12,10 +10,9 @@ import {
   invitarAdministrador, reenviarInvitacionAdmin,
 } from '../api/plataformaApi'
 import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
-import '../../../shared/styles/paneles.css'
-import '../../../shared/styles/estados.css'
-import './plataforma.css'
 import { ETIQUETA_ROL_PLURAL } from '../../../config/etiquetas'
+import { Boton, Campo, Dialogo, EncabezadoPagina, Estado, EstadoError, EstadoVacio, ModalConfirmacion, Panel } from '../../../shared/ui'
+import './plataforma.css'
 
 const ROLES_LEGIBLES = ETIQUETA_ROL_PLURAL
 const VACIO = { nombre: '', codigo: '', horasRequeridas: 480, contactoEmail: '', adminNombre: '', adminEmail: '' }
@@ -31,41 +28,32 @@ const Formulario = ({ inicial, editando, onGuardar, onCancelar }) => {
     finally { setGuardando(false) }
   }
   return (
-    <form className="av-form" onSubmit={enviar}>
-      <label className="av-campo">
-        <span className="av-campo__label">Nombre de la institución</span>
-        <input className="av-input" required maxLength={150} value={form.nombre} onChange={set('nombre')} />
-      </label>
+    <form className="pl-form" onSubmit={enviar}>
+      <Campo etiqueta="Nombre de la institución" requerido maxLength={150} value={form.nombre} onChange={set('nombre')} />
       {!editando && (
-        <label className="av-campo">
-          <span className="av-campo__label">Código de registro</span>
-          <input className="av-input" required pattern="[A-Za-z0-9-]{3,30}" maxLength={30} value={form.codigo} onChange={set('codigo')}
-            placeholder="Ej: UPC2026" />
-          <span className="av-campo__ayuda">Los estudiantes y empresas lo usan para registrarse en esta institución. No se puede cambiar.</span>
-        </label>
+        <Campo etiqueta="Código de registro" requerido pattern="[A-Za-z0-9-]{3,30}" maxLength={30} value={form.codigo} onChange={set('codigo')}
+          placeholder="Ej.: UPC2026" className="pl-codigo-campo"
+          ayuda="Los estudiantes y empresas lo usan para registrarse en esta institución. No se puede cambiar." />
       )}
       <div className="pl-fila">
-        <label className="av-campo">
-          <span className="av-campo__label">Horas de práctica requeridas</span>
-          <input className="av-input" type="number" min={1} max={2000} required value={form.horasRequeridas} onChange={set('horasRequeridas')} />
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Correo de contacto (opcional)</span>
-          <input className="av-input" type="email" maxLength={255} value={form.contactoEmail || ''} onChange={set('contactoEmail')} />
-        </label>
+        <Campo etiqueta="Horas de práctica requeridas" type="number" inputMode="numeric" min={1} max={2000} requerido
+          value={form.horasRequeridas} onChange={set('horasRequeridas')} />
+        <Campo etiqueta="Correo de contacto (opcional)" type="email" maxLength={255} value={form.contactoEmail || ''} onChange={set('contactoEmail')} />
       </div>
       {!editando && (
-        <fieldset className="av-campo pl-admin">
-          <legend className="av-campo__label">Primer administrador (recibe una invitación por correo)</legend>
+        <fieldset className="pl-admin">
+          <legend className="pl-admin__titulo">Primer administrador</legend>
+          <p className="pl-nota">Recibe una invitación por correo para activar su cuenta.</p>
           <div className="pl-fila">
-            <input className="av-input" required maxLength={150} value={form.adminNombre} onChange={set('adminNombre')} placeholder="Nombre" aria-label="Nombre del administrador" />
-            <input className="av-input" type="email" required maxLength={255} value={form.adminEmail} onChange={set('adminEmail')} placeholder="correo@institucion.edu" aria-label="Correo del administrador" />
+            <Campo etiqueta="Nombre" requerido maxLength={150} value={form.adminNombre} onChange={set('adminNombre')} autoComplete="off" />
+            <Campo etiqueta="Correo" type="email" requerido maxLength={255} value={form.adminEmail} onChange={set('adminEmail')}
+              placeholder="correo@institucion.edu" autoComplete="off" />
           </div>
         </fieldset>
       )}
-      <div className="av-acciones">
-        <button type="button" className="com-btn com-btn--sec" onClick={onCancelar}>Cancelar</button>
-        <button type="submit" className="com-btn com-btn--pri" disabled={guardando}>{editando ? 'Guardar' : 'Crear e invitar'}</button>
+      <div className="pl-acciones">
+        <Boton variante="secundario" onClick={onCancelar} disabled={guardando}>Cancelar</Boton>
+        <Boton type="submit" cargando={guardando}>{editando ? 'Guardar' : 'Crear e invitar'}</Boton>
       </div>
     </form>
   )
@@ -74,56 +62,68 @@ const Formulario = ({ inicial, editando, onGuardar, onCancelar }) => {
 const TarjetaInstitucion = ({ inst, onEditar, onEstado, onInvitar, onReenviar }) => {
   const practicas = Object.values(inst.practicasPorEstado || {}).reduce((a, b) => a + b, 0)
   return (
-    <article className={`av-card pl-inst${inst.activa ? '' : ' pl-inst--suspendida'}`}>
-      <div className="pl-inst__cabecera">
-        <div>
-          <h3>{inst.nombre}</h3>
-          <p className="sg-meta">Código <code>{inst.codigo}</code> · Alta {formatDate(inst.creadoEn)} · {inst.horasRequeridas} h requeridas</p>
-        </div>
-        <span className={`sg-chip ${inst.activa ? 'sg-chip--ok' : 'sg-chip--alerta'}`}>{inst.activa ? 'Activa' : 'Suspendida'}</span>
+    <li className={`pl-inst${inst.activa ? '' : ' es-suspendida'}`}>
+      <div className="pl-inst__franja">
+        <span>Institución</span>
+        <code className="pl-inst__codigo">{inst.codigo}</code>
       </div>
-      <dl className="pl-cifras">
-        {Object.entries(ROLES_LEGIBLES).map(([rol, etiqueta]) => (
-          <div key={rol}><dt>{etiqueta}</dt><dd>{inst.usuariosPorRol?.[rol] || 0}</dd></div>
-        ))}
-        <div><dt>Prácticas</dt><dd>{practicas}</dd></div>
-        <div><dt>En curso</dt><dd>{inst.practicasPorEstado?.EN_CURSO || 0}</dd></div>
-      </dl>
-      <div className="pl-admins">
-        <span className="sg-meta">Administradores:</span>
-        {inst.administradores?.length ? inst.administradores.map(a => (
-          <span key={a.id} className="pl-admin-chip">
-            {a.nombre} · {a.email}
-            {a.pendiente && (
-              <>
-                <span className="sg-chip sg-chip--pendiente">Invitación pendiente</span>
-                <button type="button" className="pl-enlace" onClick={() => onReenviar(a)}><Send size={12} aria-hidden="true" /> Reenviar</button>
-              </>
-            )}
-          </span>
-        )) : <span className="sg-meta">ninguno</span>}
+      <div className="pl-inst__cuerpo">
+        <div className="pl-inst__cabecera">
+          <div className="pl-inst__titulos">
+            <h2 className="pl-inst__nombre">{inst.nombre}</h2>
+            <p className="pl-nota">Alta {formatDate(inst.creadoEn)} · {inst.horasRequeridas} h requeridas</p>
+          </div>
+          <Estado tono={inst.activa ? 'ok' : 'peligro'}>{inst.activa ? 'Activa' : 'Suspendida'}</Estado>
+        </div>
+        <dl className="pl-cifras">
+          {Object.entries(ROLES_LEGIBLES).map(([rol, etiqueta]) => (
+            <div key={rol}><dt>{etiqueta}</dt><dd>{inst.usuariosPorRol?.[rol] || 0}</dd></div>
+          ))}
+          <div><dt>Prácticas</dt><dd>{practicas}</dd></div>
+          <div><dt>En curso</dt><dd>{inst.practicasPorEstado?.EN_CURSO || 0}</dd></div>
+        </dl>
+        <div className="pl-admins">
+          <p className="pl-admins__titulo">Administradores</p>
+          {inst.administradores?.length ? (
+            <ul className="pl-admins__lista">
+              {inst.administradores.map(a => (
+                <li key={a.id} className="pl-admin-fila">
+                  <span className="pl-admin-fila__textos"><span className="pl-admin-fila__nombre">{a.nombre}</span><span className="pl-nota">{a.email}</span></span>
+                  {a.pendiente && (
+                    <>
+                      <Estado tono="pendiente">Invitación pendiente</Estado>
+                      <Boton tamano="sm" variante="fantasma" icono={Send} onClick={() => onReenviar(a)} aria-label={`Reenviar invitación a ${a.email}`}>Reenviar</Boton>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : <p className="pl-nota">Ninguno todavía.</p>}
+        </div>
       </div>
       <div className="pl-inst__pie">
-        <span className="sg-meta">{inst.ultimaActividad ? `Última actividad: ${formatDateTime(inst.ultimaActividad)}` : 'Sin actividad registrada'}</span>
-        <div className="av-card__botones">
-          <button type="button" className="com-btn com-btn--sec com-btn--sm" onClick={onInvitar}><UserPlus size={14} aria-hidden="true" /> Administrador</button>
-          <button type="button" className="com-btn com-btn--sec com-btn--sm" onClick={onEditar}><Pencil size={14} aria-hidden="true" /> Editar</button>
-          <button type="button" className={`com-btn com-btn--sm ${inst.activa ? 'com-btn--peligro' : 'com-btn--ok'}`} onClick={onEstado}>
-            {inst.activa ? <><Pause size={14} aria-hidden="true" /> Suspender</> : <><Play size={14} aria-hidden="true" /> Reactivar</>}
-          </button>
+        <span className="pl-nota">{inst.ultimaActividad ? `Última actividad: ${formatDateTime(inst.ultimaActividad)}` : 'Sin actividad registrada'}</span>
+        <div className="pl-inst__botones">
+          <Boton tamano="sm" variante="secundario" icono={UserPlus} onClick={onInvitar}>Administrador</Boton>
+          <Boton tamano="sm" variante="secundario" icono={Pencil} onClick={onEditar}>Editar</Boton>
+          <Boton tamano="sm" variante={inst.activa ? 'fantasma' : 'secundario'} icono={inst.activa ? Pause : Play}
+            className={inst.activa ? 'pl-suspender' : undefined} onClick={onEstado}>
+            {inst.activa ? 'Suspender' : 'Reactivar'}
+          </Boton>
         </div>
       </div>
-    </article>
+    </li>
   )
 }
 
 const PlataformaPage = () => {
   const { success, error } = useNotification()
-  const { data: resumen, refetch: refetchResumen } = useFetch(getResumenPlataforma)
-  const { data, loading, refetch } = useFetch(getInstituciones)
+  const { data: resumen, refetch: refetchResumen } = useFetch(getResumenPlataforma, [], { silencioso: true })
+  const { data, loading, error: errorCarga, refetch } = useFetch(getInstituciones, [], { silencioso: true })
   const [busqueda, setBusqueda] = useState('')
   const [modal, setModal] = useState(null)   // { tipo: 'crear'|'editar'|'admin'|'estado', inst }
   const [admin, setAdmin] = useState({ nombre: '', email: '' })
+  const [invitando, setInvitando] = useState(false)
 
   const lista = useMemo(() => {
     const q = busqueda.trim().toLowerCase()
@@ -142,104 +142,101 @@ const PlataformaPage = () => {
     }
   }
 
+  const cifras = resumen && [
+    { texto: 'Instituciones', valor: resumen.instituciones },
+    { texto: 'Activas', valor: resumen.activas },
+    { texto: 'Usuarios activos', valor: resumen.usuarios },
+    { texto: 'Estudiantes', valor: resumen.estudiantes },
+    { texto: 'Prácticas en curso', valor: resumen.practicasEnCurso },
+  ]
+
   return (
     <MainLayout title="Plataforma">
-      <div className="av-pagina">
-        <div className="av-cabecera">
-          <div>
-            <h2 className="av-cabecera__titulo">Instituciones</h2>
-            <p className="av-cabecera__sub">Clientes de EduTrack: alta, uso y administradores. No incluye datos personales de sus usuarios.</p>
-          </div>
-          <button type="button" className="com-btn com-btn--pri" onClick={() => setModal({ tipo: 'crear' })}>
-            <Plus size={16} aria-hidden="true" /> Nueva institución
-          </button>
-        </div>
+      <div className="pl">
+        <EncabezadoPagina titulo="Instituciones"
+          descripcion="Clientes de EduTrack: alta, uso y administradores. No incluye datos personales de sus usuarios."
+          acciones={<Boton icono={Plus} onClick={() => setModal({ tipo: 'crear' })}>Nueva institución</Boton>} />
 
-        {resumen && (
-          <dl className="pl-resumen">
-            <div><dt>Instituciones</dt><dd>{resumen.instituciones}</dd></div>
-            <div><dt>Activas</dt><dd>{resumen.activas}</dd></div>
-            <div><dt>Usuarios activos</dt><dd>{resumen.usuarios}</dd></div>
-            <div><dt>Estudiantes</dt><dd>{resumen.estudiantes}</dd></div>
-            <div><dt>Prácticas en curso</dt><dd>{resumen.practicasEnCurso}</dd></div>
+        {cifras && (
+          <dl className="pl-resumen" aria-label="Resumen de la plataforma">
+            {cifras.map(c => <div key={c.texto}><dt>{c.texto}</dt><dd>{c.valor}</dd></div>)}
           </dl>
         )}
 
         {(data?.length || 0) > 4 && (
-          <div className="msj-buscar pl-buscar">
-            <Search size={14} aria-hidden="true" />
-            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre o código" aria-label="Buscar institución" />
-          </div>
+          <label className="pl-buscar">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre o código" aria-label="Buscar institución" />
+          </label>
         )}
 
-        {loading ? <Loader /> : lista.length === 0 ? (
-          <div className="av-vacio">
-            <span className="av-vacio__icono"><Building2 size={34} strokeWidth={1.5} aria-hidden="true" /></span>
-            <p className="av-vacio__titulo">Sin instituciones</p>
-            <p className="av-vacio__sub">Crea la primera: su administrador recibirá una invitación por correo.</p>
-          </div>
-        ) : (
-          <div className="av-lista">
-            {lista.map(inst => (
-              <TarjetaInstitucion key={inst.id} inst={inst}
-                onEditar={() => setModal({ tipo: 'editar', inst })}
-                onEstado={() => setModal({ tipo: 'estado', inst })}
-                onInvitar={() => { setAdmin({ nombre: '', email: '' }); setModal({ tipo: 'admin', inst }) }}
-                onReenviar={(a) => ejecutar(() => reenviarInvitacionAdmin(a.id), `Invitación reenviada a ${a.email}`)} />
-            ))}
-          </div>
-        )}
-
-        <Modal isOpen={modal?.tipo === 'crear' || modal?.tipo === 'editar'} onClose={() => setModal(null)}
-          title={modal?.tipo === 'editar' ? 'Editar institución' : 'Nueva institución'} size="lg">
-          {(modal?.tipo === 'crear' || modal?.tipo === 'editar') && (
-            <Formulario
-              editando={modal.tipo === 'editar'}
-              inicial={modal.tipo === 'editar' ? { ...VACIO, ...modal.inst } : VACIO}
-              onCancelar={() => setModal(null)}
-              onGuardar={(datos) => (modal.tipo === 'editar'
-                ? ejecutar(() => editarInstitucion(modal.inst.id, datos), 'Institución actualizada')
-                : ejecutar(() => crearInstitucion(datos), `Institución creada: se invitó a ${datos.adminEmail}`))} />
+        {errorCarga && !data ? <Panel><EstadoError onReintentar={refetch}>{errorCarga}</EstadoError></Panel>
+          : loading && !data ? <div className="pl-cargando" role="status" aria-label="Cargando instituciones" />
+          : lista.length === 0 ? (
+            <Panel>
+              <EstadoVacio icono={Building2} titulo={busqueda ? 'Ninguna institución coincide' : 'Sin instituciones'}
+                accion={!busqueda && <Boton icono={Plus} onClick={() => setModal({ tipo: 'crear' })}>Nueva institución</Boton>}>
+                {busqueda ? 'Prueba con otro nombre o código.' : 'Crea la primera: su administrador recibirá una invitación por correo.'}
+              </EstadoVacio>
+            </Panel>
+          ) : (
+            <ul className="pl-lista">
+              {lista.map(inst => (
+                <TarjetaInstitucion key={inst.id} inst={inst}
+                  onEditar={() => setModal({ tipo: 'editar', inst })}
+                  onEstado={() => setModal({ tipo: 'estado', inst })}
+                  onInvitar={() => { setAdmin({ nombre: '', email: '' }); setModal({ tipo: 'admin', inst }) }}
+                  onReenviar={(a) => ejecutar(() => reenviarInvitacionAdmin(a.id), `Invitación reenviada a ${a.email}`)} />
+              ))}
+            </ul>
           )}
-        </Modal>
-
-        <Modal isOpen={modal?.tipo === 'admin'} onClose={() => setModal(null)} title="Invitar administrador" size="sm">
-          <form className="av-form" onSubmit={(e) => {
-            e.preventDefault()
-            ejecutar(() => invitarAdministrador(modal.inst.id, admin.nombre, admin.email), `Invitación enviada a ${admin.email}`)
-          }}>
-            <input className="av-input" required maxLength={150} placeholder="Nombre" aria-label="Nombre"
-              value={admin.nombre} onChange={e => setAdmin(a => ({ ...a, nombre: e.target.value }))} />
-            <input className="av-input" type="email" required maxLength={255} placeholder="correo@institucion.edu" aria-label="Correo"
-              value={admin.email} onChange={e => setAdmin(a => ({ ...a, email: e.target.value }))} />
-            <div className="av-acciones">
-              <button type="button" className="com-btn com-btn--sec" onClick={() => setModal(null)}>Cancelar</button>
-              <button type="submit" className="com-btn com-btn--pri">Enviar invitación</button>
-            </div>
-          </form>
-        </Modal>
-
-        <Modal isOpen={modal?.tipo === 'estado'} onClose={() => setModal(null)}
-          title={modal?.inst?.activa ? 'Suspender institución' : 'Reactivar institución'} size="sm">
-          {modal?.tipo === 'estado' && (
-            <>
-              <p className="av-confirmar">
-                {modal.inst.activa
-                  ? `Todas las cuentas de ${modal.inst.nombre} perderán el acceso de inmediato, incluidas las sesiones abiertas. Sus datos se conservan.`
-                  : `Las cuentas de ${modal.inst.nombre} podrán volver a entrar.`}
-              </p>
-              <div className="av-acciones">
-                <button type="button" className="com-btn com-btn--sec" onClick={() => setModal(null)}>Cancelar</button>
-                <button type="button" className={`com-btn ${modal.inst.activa ? 'com-btn--peligro' : 'com-btn--ok'}`}
-                  onClick={() => ejecutar(() => cambiarEstadoInstitucion(modal.inst.id, !modal.inst.activa),
-                    modal.inst.activa ? 'Institución suspendida' : 'Institución reactivada')}>
-                  {modal.inst.activa ? 'Suspender' : 'Reactivar'}
-                </button>
-              </div>
-            </>
-          )}
-        </Modal>
       </div>
+
+      <Dialogo abierto={modal?.tipo === 'crear' || modal?.tipo === 'editar'} onCerrar={() => setModal(null)}
+        titulo={modal?.tipo === 'editar' ? 'Editar institución' : 'Nueva institución'} tamano="lg">
+        {(modal?.tipo === 'crear' || modal?.tipo === 'editar') && (
+          <Formulario
+            editando={modal.tipo === 'editar'}
+            inicial={modal.tipo === 'editar' ? { ...VACIO, ...modal.inst } : VACIO}
+            onCancelar={() => setModal(null)}
+            onGuardar={(datos) => (modal.tipo === 'editar'
+              ? ejecutar(() => editarInstitucion(modal.inst.id, datos), 'Institución actualizada')
+              : ejecutar(() => crearInstitucion(datos), `Institución creada: se invitó a ${datos.adminEmail}`))} />
+        )}
+      </Dialogo>
+
+      <Dialogo abierto={modal?.tipo === 'admin'} onCerrar={() => setModal(null)} cerrable={!invitando} titulo="Invitar administrador" tamano="sm"
+        descripcion={modal?.inst ? `Tendrá acceso a la administración de ${modal.inst.nombre}.` : undefined}>
+        <form className="pl-form" onSubmit={async (e) => {
+          e.preventDefault()
+          setInvitando(true)
+          try { await ejecutar(() => invitarAdministrador(modal.inst.id, admin.nombre, admin.email), `Invitación enviada a ${admin.email}`) }
+          finally { setInvitando(false) }
+        }}>
+          <Campo etiqueta="Nombre" requerido maxLength={150} autoComplete="off"
+            value={admin.nombre} onChange={e => setAdmin(a => ({ ...a, nombre: e.target.value }))} />
+          <Campo etiqueta="Correo" type="email" requerido maxLength={255} placeholder="correo@institucion.edu" autoComplete="off"
+            value={admin.email} onChange={e => setAdmin(a => ({ ...a, email: e.target.value }))} />
+          <div className="pl-acciones">
+            <Boton variante="secundario" onClick={() => setModal(null)} disabled={invitando}>Cancelar</Boton>
+            <Boton type="submit" icono={Send} cargando={invitando}>Enviar invitación</Boton>
+          </div>
+        </form>
+      </Dialogo>
+
+      <ModalConfirmacion abierto={modal?.tipo === 'estado'} onCerrar={() => setModal(null)} peligro={Boolean(modal?.inst?.activa)}
+        titulo={modal?.inst?.activa ? 'Suspender institución' : 'Reactivar institución'}
+        textoConfirmar={modal?.inst?.activa ? 'Suspender' : 'Reactivar'}
+        mensaje={modal?.tipo !== 'estado' ? '' : modal.inst.activa
+          ? `Todas las cuentas de ${modal.inst.nombre} perderán el acceso de inmediato, incluidas las sesiones abiertas. Sus datos se conservan.`
+          : `Las cuentas de ${modal.inst.nombre} podrán volver a entrar.`}
+        onConfirmar={async () => {
+          const { inst } = modal
+          await cambiarEstadoInstitucion(inst.id, !inst.activa)
+          success(inst.activa ? 'Institución suspendida' : 'Institución reactivada')
+          setModal(null)
+          recargar()
+        }} />
     </MainLayout>
   )
 }

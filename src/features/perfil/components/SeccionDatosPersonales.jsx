@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { updatePerfil } from '../api/usuarioApi'
 import { usePerfil } from '../context/PerfilContext'
+import { Panel } from '../../../shared/ui'
 import InfoRow from './ui/InfoRow'
 import EditField from './ui/EditField'
 import AlertaPerfil from './ui/AlertaPerfil'
@@ -19,7 +20,7 @@ const SeccionDatosPersonales = ({ ver, editar }) => {
     setForm({
       nombre: usuario?.nombre ?? '', carrera: usuario?.carrera ?? '',
       ciclo:  usuario?.ciclo  ?? '', ruc:     usuario?.ruc     ?? '',
-      sector: usuario?.sector ?? '',
+      sector: usuario?.sector ?? '', email:   usuario?.email   ?? '',
     })
     setEditando(true); setGuardado(false); setError('')
   }
@@ -30,7 +31,9 @@ const SeccionDatosPersonales = ({ ver, editar }) => {
     if (!form.nombre?.trim()) { setError('El nombre es obligatorio'); return }
     setGuardando(true); setError('')
     try {
-      const res = await updatePerfil(usuario.id, form)
+      // El correo solo se muestra: no se envía (antes tampoco estaba en el formulario)
+      const { email, ...datos } = form
+      const res = await updatePerfil(usuario.id, datos)
       actualizarUsuario(res.data.data)
       setEditando(false); setGuardado(true)
       setTimeout(() => setGuardado(false), 4000)
@@ -40,33 +43,27 @@ const SeccionDatosPersonales = ({ ver, editar }) => {
   }
 
   return (
-    <div className="perfil__section">
-      <EncabezadoSeccion
-        titulo="Información personal"
-        editando={editando}
-        guardando={guardando}
-        onEditar={abrirEdicion}
-        onCancelar={() => { setEditando(false); setError('') }}
-        onGuardar={guardar}
-      />
-      {guardado && <AlertaPerfil type="success">Cambios guardados correctamente</AlertaPerfil>}
-      {error    && <AlertaPerfil type="error">{error}</AlertaPerfil>}
-      {!editando ? (
-        <div className="perfil__data">
-          {ver(usuario).map(({ icon, label, value }) => (
-            <InfoRow key={label} icon={icon} label={label} value={value} />
-          ))}
-        </div>
-      ) : (
-        <div className="perfil__edit-form">
-          {editar.map(({ icon, label, name, disabled, type, placeholder }) => (
-            <EditField key={name} icon={icon} label={label} name={name}
-              value={form[name]} onChange={onChange} disabled={disabled}
-              type={type} placeholder={placeholder} />
-          ))}
-        </div>
-      )}
-    </div>
+    <Panel titulo="Información personal"
+      acciones={<EncabezadoSeccion editando={editando} guardando={guardando} onEditar={abrirEdicion}
+        onCancelar={() => { setEditando(false); setError('') }} onGuardar={guardar} />}>
+      <div className="pf-seccion">
+        {guardado && <AlertaPerfil type="success">Cambios guardados correctamente</AlertaPerfil>}
+        {error    && <AlertaPerfil type="error">{error}</AlertaPerfil>}
+        {!editando ? (
+          <dl className="pf-datos">
+            {ver(usuario).map(({ icon, label, value }) => <InfoRow key={label} icon={icon} label={label} value={value} />)}
+          </dl>
+        ) : (
+          <form className="pf-formulario" onSubmit={(e) => { e.preventDefault(); guardar() }} noValidate>
+            {editar.map(({ label, name, disabled, type, placeholder }) => (
+              <EditField key={name} label={label} name={name} value={form[name]} onChange={onChange}
+                disabled={disabled} type={type} placeholder={placeholder} />
+            ))}
+            <button type="submit" hidden>Guardar</button>
+          </form>
+        )}
+      </div>
+    </Panel>
   )
 }
 

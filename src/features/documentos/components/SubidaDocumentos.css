@@ -1,134 +1,24 @@
-/* ══════════════════════════════════════════════
-   SubidaDocumentos.css
-   Reutiliza clases sf-* de FormularioSolicitud
-   ══════════════════════════════════════════════ */
-
-.subida-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.125rem;
+/* Subir documento (ver SubidaDocumentos.jsx) — prefijo sdoc- */
+.sdoc { display: grid; gap: var(--ds-e-4) }
+.sdoc-zona {
+  display: flex; align-items: center; gap: var(--ds-e-3); width: 100%; padding: var(--ds-e-5) var(--ds-e-4);
+  border: 1px dashed var(--ds-linea-control); border-radius: var(--ds-r-sm); background: var(--ds-superficie-2);
+  color: var(--ds-texto-2); font: 400 var(--ds-t-sm) var(--ds-fuente); text-align: left; cursor: pointer;
+  transition: border-color var(--ds-dur-1) var(--ds-curva), background-color var(--ds-dur-1) var(--ds-curva);
 }
+.sdoc-zona svg { flex: none; color: var(--ds-marca-500) }
+.sdoc-zona:hover, .sdoc-zona.es-activa { border-color: var(--ds-marca-500); background: var(--ds-marca-50) }
+.sdoc-zona:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.sdoc-zona__textos { display: grid; gap: 2px }
+.sdoc-zona__textos strong { color: var(--ds-marca-500); font-weight: 600 }
+.sdoc-zona__textos small { font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+.sdoc-archivo { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-2) var(--ds-e-2) var(--ds-e-2) var(--ds-e-3);
+  border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm) }
+.sdoc-archivo > svg { flex: none; color: var(--ds-marca-500) }
+.sdoc-archivo__textos { flex: 1; min-width: 0; display: grid }
+.sdoc-archivo__nombre { font-size: var(--ds-t-sm); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.sdoc-archivo__peso { font-size: var(--ds-t-xs); color: var(--ds-texto-3); font-variant-numeric: tabular-nums }
 
-/* ══════════════════════════════════════════════
-   Dropzone
-   ══════════════════════════════════════════════ */
-.sd-dropzone {
-  border: 2px dashed var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 1.5rem;
-  text-align: center;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .5rem;
-  background: var(--color-bg);
-  transition: border-color .2s, background .2s, box-shadow .2s;
-  user-select: none;
-}
-
-.sd-dropzone:hover,
-.sd-dropzone--drag {
-  border-color: var(--color-primary);
-  background: var(--color-primary-lt);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, .06);
-}
-
-.sd-input-hidden { display: none; }
-
-.sd-dropzone__icon {
-  color: var(--color-text-muted);
-  margin-bottom: .375rem;
-  transition: color .2s, transform .2s;
-}
-.sd-dropzone:hover .sd-dropzone__icon,
-.sd-dropzone--drag .sd-dropzone__icon {
-  color: var(--color-primary);
-  transform: translateY(-2px);
-}
-
-.sd-dropzone__title {
-  font-size: .875rem;
-  color: var(--color-text-soft);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.sd-dropzone__link {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.sd-dropzone__hint {
-  font-size: .75rem;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-/* ══════════════════════════════════════════════
-   Preview del archivo seleccionado
-   ══════════════════════════════════════════════ */
-.sd-preview {
-  display: flex;
-  align-items: center;
-  gap: .875rem;
-  background: var(--color-primary-lt);
-  border: 1px solid #bfdbfe;
-  border-radius: var(--radius-lg);
-  padding: .875rem 1rem;
-}
-
-.sd-preview__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.375rem;
-  height: 2.375rem;
-  border-radius: .5rem;
-  background: #dbeafe;
-  color: #2563eb;
-  flex-shrink: 0;
-}
-
-.sd-preview__info {
-  flex: 1;
-  min-width: 0;
-}
-
-.sd-preview__name {
-  font-size: .875rem;
-  font-weight: 600;
-  color: var(--color-text);
-  margin: 0 0 .175rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sd-preview__size {
-  font-size: .75rem;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-.sd-preview__remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  border: 1px solid #bfdbfe;
-  background: #fff;
-  color: #2563eb;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background .15s, color .15s, border-color .15s;
-}
-.sd-preview__remove:hover {
-  background: #fee2e2;
-  border-color: #fecaca;
-  color: #b91c1c;
+@media (prefers-reduced-motion: reduce) {
+  .sdoc-zona { transition: none }
 }

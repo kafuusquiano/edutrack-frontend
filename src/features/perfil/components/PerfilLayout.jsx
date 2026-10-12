@@ -1,16 +1,18 @@
-// Estructura de toda página de perfil: tarjeta a la izquierda, secciones (children) a la derecha
+// Estructura de toda página de perfil: credencial a la izquierda, secciones (children) a la derecha
 import MainLayout from '../../../shared/layout/MainLayout'
+import { EncabezadoPagina } from '../../../shared/ui'
 import TarjetaPerfil from './TarjetaPerfil'
 import { PerfilProvider } from '../context/PerfilContext'
 import '../styles/Perfil.css'
 
-const PerfilLayout = ({ titulo, avatarClass, badgeClass, badgeLabel, children }) => (
+const PerfilLayout = ({ titulo, rol, etiqueta, children }) => (
   <MainLayout title={titulo}>
     <PerfilProvider>
-      <div className="perfil">
-        <TarjetaPerfil avatarClass={avatarClass} badgeClass={badgeClass} badgeLabel={badgeLabel} />
-        <div className="perfil__content">
-          {children}
+      <div className="pf">
+        <EncabezadoPagina titulo={titulo} descripcion="Tus datos en EduTrack. Los ven tu institución y las partes de tus prácticas." />
+        <div className="pf-cuerpo">
+          <TarjetaPerfil rol={rol} etiqueta={etiqueta} />
+          <div className="pf-secciones">{children}</div>
         </div>
       </div>
     </PerfilProvider>

@@ -1,11 +1,6 @@
 // Aviso de éxito o error dentro de una sección del perfil
-import { AlertCircle, CheckCircle2 } from 'lucide-react'
+import { Aviso } from '../../../../shared/ui'
 
-const AlertaPerfil = ({ type, children }) => (
-  <div className={`perfil__alert perfil__alert--${type}`}>
-    {type === 'success' ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
-    <span>{children}</span>
-  </div>
-)
+const AlertaPerfil = ({ type, children }) => <Aviso tono={type === 'success' ? 'ok' : 'peligro'}>{children}</Aviso>
 
 export default AlertaPerfil

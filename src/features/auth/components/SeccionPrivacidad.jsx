@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Download, Trash2 } from 'lucide-react'
 import { descargarMisDatos, eliminarMiCuenta, pedirCodigoEliminacion } from '../api/privacidadApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
-import Modal from '../../../shared/components/Modal/Modal'
+import { Aviso, Boton, Campo, Dialogo } from '../../../shared/ui'
 
 const SeccionPrivacidad = ({ onCuentaEliminada }) => {
   const { success, error } = useNotification()
@@ -55,59 +55,53 @@ const SeccionPrivacidad = ({ onCuentaEliminada }) => {
     }
   }
 
+  const cerrar = () => { setPaso(null); setCodigo('') }
+
   return (
-    <div className="config__privacidad">
-      <div className="config__privacidad-fila">
-        <div>
-          <p className="config__privacidad-titulo">Descargar mis datos</p>
-          <p className="config__hint">Una copia de tu información personal en EduTrack (archivo JSON).</p>
+    <div className="cfg-secciones">
+      <div className="cfg-fila">
+        <span className="cfg-fila__icono"><Download size={20} aria-hidden="true" /></span>
+        <div className="cfg-fila__textos">
+          <p className="cfg-fila__titulo">Descargar mis datos</p>
+          <p className="cfg-nota">Una copia de tu información personal en EduTrack (archivo JSON).</p>
         </div>
-        <button className="config__btn config__btn--outline" onClick={descargar} disabled={descargando}>
-          <Download size={15} aria-hidden="true" /> {descargando ? 'Preparando…' : 'Descargar'}
-        </button>
+        <Boton tamano="sm" variante="secundario" cargando={descargando} onClick={descargar}>Descargar</Boton>
       </div>
-      <div className="config__divider" />
-      <div className="config__privacidad-fila">
-        <div>
-          <p className="config__privacidad-titulo">Eliminar mi cuenta</p>
-          <p className="config__hint">Borra tus datos personales de forma definitiva.</p>
+      <div className="cfg-fila">
+        <span className="cfg-fila__icono cfg-fila__icono--peligro"><Trash2 size={20} aria-hidden="true" /></span>
+        <div className="cfg-fila__textos">
+          <p className="cfg-fila__titulo">Eliminar mi cuenta</p>
+          <p className="cfg-nota">Borra tus datos personales de forma definitiva.</p>
         </div>
-        <button className="config__btn config__btn--danger" onClick={() => setPaso('confirmar')}>
-          <Trash2 size={15} aria-hidden="true" /> Eliminar cuenta
-        </button>
+        <Boton tamano="sm" variante="peligro" onClick={() => setPaso('confirmar')}>Eliminar cuenta</Boton>
       </div>
 
-      <Modal isOpen={Boolean(paso)} onClose={() => { setPaso(null); setCodigo('') }} title="Eliminar mi cuenta" size="sm">
+      <Dialogo abierto={Boolean(paso)} onCerrar={cerrar} cerrable={!enviando} titulo="Eliminar mi cuenta" tamano="sm"
+        pie={paso === 'confirmar' ? <>
+          <Boton variante="secundario" onClick={cerrar}>Cancelar</Boton>
+          <Boton variante="peligro" cargando={enviando} onClick={pedirCodigo}>Enviarme el código</Boton>
+        </> : <>
+          <Boton variante="secundario" onClick={cerrar} disabled={enviando}>Cancelar</Boton>
+          <Boton variante="peligro" cargando={enviando} disabled={codigo.trim().length !== 6} onClick={eliminar}>Eliminar definitivamente</Boton>
+        </>}>
         {paso === 'confirmar' && (
-          <div className="config__eliminar">
+          <div className="cfg-eliminar">
             <p>Al eliminar tu cuenta:</p>
             <ul>
               <li>Se borran tu nombre, correo, foto y CV, y se cierran todas tus sesiones.</li>
               <li>Los registros de tus prácticas (horas, documentos, evaluaciones) los conserva tu institución de forma anónima, según su política de conservación.</li>
               <li>No se puede deshacer. Si quieres, descarga antes una copia de tus datos.</li>
             </ul>
-            <div className="config__eliminar-acciones">
-              <button className="config__btn config__btn--ghost" onClick={() => setPaso(null)}>Cancelar</button>
-              <button className="config__btn config__btn--danger" onClick={pedirCodigo} disabled={enviando}>
-                {enviando ? 'Enviando…' : 'Enviarme el código'}
-              </button>
-            </div>
           </div>
         )}
         {paso === 'codigo' && (
-          <div className="config__eliminar">
-            <p>Te enviamos un código de 6 dígitos a tu correo. Ingrésalo para confirmar.</p>
-            <input className="config__input config__input--code" inputMode="numeric" maxLength={6} placeholder="000000"
-              value={codigo} onChange={e => setCodigo(e.target.value)} autoComplete="one-time-code" aria-label="Código" />
-            <div className="config__eliminar-acciones">
-              <button className="config__btn config__btn--ghost" onClick={() => setPaso(null)}>Cancelar</button>
-              <button className="config__btn config__btn--danger" onClick={eliminar} disabled={enviando || codigo.trim().length !== 6}>
-                {enviando ? 'Eliminando…' : 'Eliminar definitivamente'}
-              </button>
-            </div>
+          <div className="cfg-eliminar">
+            <Aviso tono="info">Te enviamos un código de 6 dígitos a tu correo. Ingrésalo para confirmar.</Aviso>
+            <Campo etiqueta="Código" className="cfg-codigo" inputMode="numeric" maxLength={6} placeholder="000000"
+              value={codigo} onChange={e => setCodigo(e.target.value)} autoComplete="one-time-code" />
           </div>
         )}
-      </Modal>
+      </Dialogo>
     </div>
   )
 }

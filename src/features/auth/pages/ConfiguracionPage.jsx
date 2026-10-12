@@ -1,5 +1,7 @@
 // src/features/auth/pages/ConfiguracionPage.jsx
+// Configuración de la cuenta: seguridad (2 pasos y contraseña), privacidad (ARCO) y, para estudiantes, EduBot.
 import { useState } from 'react'
+import { Check, Eye, EyeOff, KeyRound, Send, ShieldCheck, ShieldOff } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { useAuth } from '../hooks/useAuth'
@@ -9,20 +11,10 @@ import { SeccionAsistenteConfig } from '../../asistente'
 import SeccionPrivacidad from '../components/SeccionPrivacidad'
 import { passwordSegura } from '../../../shared/utils/politicaPassword'
 import RequisitosPassword from '../../../shared/components/RequisitosPassword/RequisitosPassword'
-import {
-  ShieldCheck, ShieldOff, KeyRound, Eye, EyeOff,
-  Send, Check, X, LogOut, AlertCircle, CheckCircle2, Clock
-} from 'lucide-react'
+import { Aviso, Boton, Campo, EncabezadoPagina, Estado, Panel } from '../../../shared/ui'
 import './Configuracion.css'
 
-const Alert = ({ type, children }) => (
-  <div className={`config__alert config__alert--${type}`}>
-    {type === 'success' ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
-    <span>{children}</span>
-  </div>
-)
-
-/* ── Toggle 2FA ── */
+/* ── Verificación en 2 pasos ── */
 const Toggle2FASection = ({ user, onToggle }) => {
   const [loading, setLoading] = useState(false)
   const [error,   setError]   = useState('')
@@ -39,31 +31,20 @@ const Toggle2FASection = ({ user, onToggle }) => {
     } finally { setLoading(false) }
   }
 
+  const Icono = activo ? ShieldCheck : ShieldOff
   return (
-    <div className="config__2fa">
-      <div className="config__2fa-row">
-        <div className="config__2fa-icon">
-          {activo
-            ? <ShieldCheck size={20} color="#16a34a" />
-            : <ShieldOff   size={20} color="#9ca3af" />}
+    <div className="cfg-bloque">
+      <div className="cfg-fila">
+        <span className={`cfg-fila__icono${activo ? ' es-ok' : ''}`}><Icono size={20} aria-hidden="true" /></span>
+        <div className="cfg-fila__textos">
+          <p className="cfg-fila__titulo">Verificación en 2 pasos <Estado tono={activo ? 'ok' : 'neutro'}>{activo ? 'Activa' : 'Inactiva'}</Estado></p>
+          <p className="cfg-nota">{activo ? 'Recibirás un código por correo al iniciar sesión.' : 'Solo necesitas tu contraseña para entrar.'}</p>
         </div>
-        <div className="config__2fa-info">
-          <p className="config__2fa-title">Verificación en 2 pasos</p>
-          <p className="config__2fa-desc">
-            {activo
-              ? 'Activa — recibirás un código por correo al iniciar sesión'
-              : 'Inactiva — solo necesitas tu contraseña para entrar'}
-          </p>
-        </div>
-        <button
-          className={`config__toggle-btn ${activo ? 'config__toggle-btn--off' : 'config__toggle-btn--on'}`}
-          onClick={handleToggle}
-          disabled={loading}
-        >
-          {loading ? '...' : activo ? 'Desactivar' : 'Activar'}
-        </button>
+        <Boton tamano="sm" variante={activo ? 'secundario' : 'primario'} cargando={loading} onClick={handleToggle}>
+          {activo ? 'Desactivar' : 'Activar'}
+        </Boton>
       </div>
-      {error && <Alert type="error">{error}</Alert>}
+      {error && <Aviso tono="peligro">{error}</Aviso>}
     </div>
   )
 }
@@ -105,78 +86,60 @@ const CambiarPasswordSection = () => {
     setForm({ codigo: '', nuevaPassword: '', confirmarPassword: '' })
   }
 
-  if (step === 'idle') return (
-    <button className="config__btn config__btn--outline" onClick={() => setStep('confirm-send')}>
-      <KeyRound size={15} /> Cambiar contraseña
-    </button>
+  const cabecera = (
+    <div className="cfg-fila">
+      <span className="cfg-fila__icono"><KeyRound size={20} aria-hidden="true" /></span>
+      <div className="cfg-fila__textos">
+        <p className="cfg-fila__titulo">Contraseña</p>
+        <p className="cfg-nota">Te enviamos un código de 6 dígitos a tu correo para confirmar el cambio.</p>
+      </div>
+      {step === 'idle' && <Boton tamano="sm" variante="secundario" onClick={() => setStep('confirm-send')}>Cambiar</Boton>}
+      {step !== 'idle' && step !== 'done' && <Boton tamano="sm" variante="fantasma" onClick={handleReset}>Cancelar</Boton>}
+    </div>
   )
 
+  if (step === 'idle') return <div className="cfg-bloque">{cabecera}</div>
+
   if (step === 'done') return (
-    <div className="config__pass-success">
-      <CheckCircle2 size={16} /><span>Contraseña actualizada. Cerramos tu sesión en los demás dispositivos.</span>
+    <div className="cfg-bloque">
+      {cabecera}
+      <Aviso tono="ok">Contraseña actualizada. Cerramos tu sesión en los demás dispositivos.</Aviso>
     </div>
   )
 
   return (
-    <div className="config__pass-box">
-      <div className="config__pass-header">
-        <div className="config__pass-title"><KeyRound size={15} /><span>Cambiar contraseña</span></div>
-        <button className="config__icon-btn" onClick={handleReset}><X size={15} /></button>
-      </div>
+    <div className="cfg-bloque">
+      {cabecera}
+      {step === 'confirm-send' && (
+        <div className="cfg-paso">
+          <p className="cfg-nota">El código vale 10 minutos.</p>
+          {error && <Aviso tono="peligro">{error}</Aviso>}
+          <div><Boton icono={Send} cargando={loading} onClick={handleSolicitarCodigo}>Enviar código</Boton></div>
+        </div>
+      )}
 
-      {step === 'confirm-send' && (<>
-        <p className="config__hint"><Clock size={13} /> Código de 6 dígitos a tu correo. Válido 10 min.</p>
-        {error && <Alert type="error">{error}</Alert>}
-        <button className="config__btn config__btn--primary"
-          onClick={handleSolicitarCodigo} disabled={loading}>
-          <Send size={14} />{loading ? 'Enviando...' : 'Enviar código'}
-        </button>
-      </>)}
-
-      {step === 'enter-code' && (<>
-        <Alert type="success">Código enviado. Revisa tu correo.</Alert>
-        <div className="config__fields">
-          <label className="config__field">
-            <span className="config__field-label">Código</span>
-            <input className="config__input config__input--code"
-              placeholder="000000" maxLength={6}
-              value={form.codigo} onChange={setField('codigo')} autoComplete="one-time-code" />
-          </label>
-          <div className="config__field">
-            <label className="config__field-label" htmlFor="config-nueva">Nueva contraseña</label>
-            <div className="config__pass-wrap">
-              <input className="config__input" id="config-nueva"
-                type={showPass ? 'text' : 'password'}
-                placeholder="Crea una contraseña segura" autoComplete="new-password"
-                maxLength={64} aria-describedby="config-requisitos"
-                value={form.nuevaPassword} onChange={setField('nuevaPassword')} />
-              <button className="config__eye" type="button"
-                onClick={() => setShowPass(v => !v)} tabIndex={-1}>
-                {showPass ? <EyeOff size={14} /> : <Eye size={14} />}
-              </button>
-            </div>
-            <RequisitosPassword password={form.nuevaPassword} id="config-requisitos" />
+      {step === 'enter-code' && (
+        <form className="cfg-paso" onSubmit={(e) => { e.preventDefault(); handleCambiarPassword() }} noValidate>
+          <Aviso tono="ok">Código enviado. Revisa tu correo.</Aviso>
+          <Campo etiqueta="Código" className="cfg-codigo" inputMode="numeric" placeholder="000000" maxLength={6}
+            value={form.codigo} onChange={setField('codigo')} autoComplete="one-time-code" />
+          <div className="cfg-clave">
+            <Campo id="config-nueva" etiqueta="Nueva contraseña" type={showPass ? 'text' : 'password'}
+              placeholder="Crea una contraseña segura" autoComplete="new-password" maxLength={64} aria-describedby="config-requisitos"
+              value={form.nuevaPassword} onChange={setField('nuevaPassword')} />
+            <Boton tamano="sm" variante="fantasma" className="cfg-clave__ver" icono={showPass ? EyeOff : Eye}
+              onClick={() => setShowPass(v => !v)} aria-label={showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPass} />
           </div>
-          <label className="config__field">
-            <span className="config__field-label">Confirmar contraseña</span>
-            <input className="config__input" type="password"
-              placeholder="Repite la contraseña"
-              value={form.confirmarPassword} onChange={setField('confirmarPassword')} />
-          </label>
-        </div>
-        {error && <Alert type="error">{error}</Alert>}
-        <div className="config__pass-actions">
-          <button className="config__btn config__btn--ghost"
-            onClick={() => { setStep('confirm-send'); setError('') }} disabled={loading}>
-            Reenviar código
-          </button>
-          <button className="config__btn config__btn--primary"
-            onClick={handleCambiarPassword}
-            disabled={loading || !form.codigo || !passwordSegura(form.nuevaPassword)}>
-            <Check size={14} />{loading ? 'Guardando...' : 'Confirmar cambio'}
-          </button>
-        </div>
-      </>)}
+          <RequisitosPassword password={form.nuevaPassword} id="config-requisitos" />
+          <Campo etiqueta="Confirmar contraseña" type="password" autoComplete="new-password" placeholder="Repite la contraseña"
+            value={form.confirmarPassword} onChange={setField('confirmarPassword')} />
+          {error && <Aviso tono="peligro">{error}</Aviso>}
+          <div className="cfg-acciones">
+            <Boton variante="fantasma" onClick={() => { setStep('confirm-send'); setError('') }} disabled={loading}>Reenviar código</Boton>
+            <Boton type="submit" icono={Check} cargando={loading} disabled={!form.codigo || !passwordSegura(form.nuevaPassword)}>Confirmar cambio</Boton>
+          </div>
+        </form>
+      )}
     </div>
   )
 }
@@ -189,49 +152,29 @@ const ConfiguracionPage = () => {
 
   return (
     <MainLayout title="Configuración">
-      <div className="config">
+      <div className="cfg">
+        <EncabezadoPagina titulo="Configuración" descripcion="Seguridad de tu cuenta y tus datos personales." />
 
-        <div className={`config__grid ${!esEstudiante ? 'config__grid--single' : ''}`}>
-
-          {/* Seguridad — visible para todos los roles */}
-          <section className="config__card">
-            <div className="config__card-header">
-              <h2 className="config__card-title">Seguridad</h2>
-            </div>
-            <div className="config__card-body">
-              <Toggle2FASection
-                user={user}
-                onToggle={(v) => updateUser({ dosFactores: v })}
-              />
-              <div className="config__divider" />
+        <div className="cfg-rejilla">
+          <Panel titulo="Seguridad">
+            <div className="cfg-secciones">
+              <Toggle2FASection user={user} onToggle={(v) => updateUser({ dosFactores: v })} />
               <CambiarPasswordSection />
             </div>
-          </section>
+          </Panel>
 
           {/* Privacidad (derechos ARCO) — visible para todos los roles */}
-          <section className="config__card">
-            <div className="config__card-header">
-              <h2 className="config__card-title">Privacidad y datos</h2>
-            </div>
-            <div className="config__card-body">
-              <SeccionPrivacidad onCuentaEliminada={handleLogout} />
-            </div>
-          </section>
+          <Panel titulo="Privacidad y datos">
+            <SeccionPrivacidad onCuentaEliminada={handleLogout} />
+          </Panel>
 
           {/* Asistente IA — solo para estudiantes */}
           {esEstudiante && (
-            <section className="config__card">
-              <div className="config__card-header config__card-header--ia">
-                <h2 className="config__card-title">Asistente IA</h2>
-              </div>
-              <div className="config__card-body">
-                <SeccionAsistenteConfig embedded />
-              </div>
-            </section>
+            <Panel titulo="EduBot" descripcion="Qué puede ver y hacer el asistente en tu nombre.">
+              <SeccionAsistenteConfig embedded />
+            </Panel>
           )}
-
         </div>
-
       </div>
     </MainLayout>
   )

@@ -1,0 +1,47 @@
+/* Conversación con EduBot (ver ConversacionEdubot.jsx) — prefijo ebc- */
+.ebc { display: flex; flex-direction: column; min-height: 0; flex: 1 }
+.ebc-mensajes { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--ds-e-3); padding: var(--ds-e-4); background: var(--ds-fondo) }
+.ebc--compacta .ebc-mensajes { padding: var(--ds-e-3); gap: var(--ds-e-2) }
+
+.ebc-msj { display: flex; align-items: flex-end; gap: var(--ds-e-2); max-width: 88% }
+.ebc-msj.es-propio { align-self: flex-end; flex-direction: row-reverse }
+.ebc-msj__avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ds-marca-900); color: var(--ds-marca-cian) }
+.ebc-msj__burbuja { padding: var(--ds-e-2) var(--ds-e-3); border-radius: 12px 12px 12px 4px; background: var(--ds-superficie); border: 1px solid var(--ds-linea); color: var(--ds-texto); box-shadow: var(--ds-sombra-1) }
+.es-propio .ebc-msj__burbuja { border-radius: 12px 12px 4px 12px; background: var(--ds-marca-900); border-color: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.ebc-msj__texto { margin: 0; font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); white-space: pre-wrap; overflow-wrap: anywhere }
+.ebc-msj__accion { display: inline-flex; align-items: center; gap: 4px; margin-top: var(--ds-e-1); padding: 2px 8px; border-radius: var(--ds-r-full);
+  background: var(--ds-ok-fondo); color: var(--ds-ok); font-size: var(--ds-t-xs); font-weight: 600 }
+.ebc-msj__burbuja--escribiendo { display: inline-flex; align-items: center; gap: var(--ds-e-2); font-size: var(--ds-t-xs); color: var(--ds-texto-2) }
+.ebc-puntos { display: inline-flex; gap: 3px }
+.ebc-puntos i { width: 5px; height: 5px; border-radius: 50%; background: var(--ds-texto-3); animation: ebc-punto 1.2s infinite ease-in-out }
+.ebc-puntos i:nth-child(2) { animation-delay: .15s }
+.ebc-puntos i:nth-child(3) { animation-delay: .3s }
+@keyframes ebc-punto { 0%, 60%, 100% { transform: translateY(0); opacity: .5 } 30% { transform: translateY(-3px); opacity: 1 } }
+
+.ebc-sugerencias { display: flex; flex-wrap: wrap; gap: var(--ds-e-2); padding: var(--ds-e-3) var(--ds-e-4); border-top: 1px solid var(--ds-linea); background: var(--ds-superficie) }
+.ebc-sugerencia { min-height: 36px; padding: 0 var(--ds-e-3); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-full); background: var(--ds-superficie);
+  font: 500 var(--ds-t-sm) var(--ds-fuente); color: var(--ds-texto-2); cursor: pointer; text-align: left }
+.ebc-sugerencia:hover:not(:disabled) { border-color: var(--ds-marca-500); color: var(--ds-marca-500); background: var(--ds-marca-50) }
+.ebc-sugerencia:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+
+.ebc-compositor { display: flex; align-items: flex-end; gap: var(--ds-e-2); padding: var(--ds-e-2) var(--ds-e-3) var(--ds-e-3); border-top: 1px solid var(--ds-linea); background: var(--ds-superficie) }
+.ebc-texto { flex: 1; min-width: 0; min-height: 40px; max-height: 8rem; padding: 9px 14px; border: 1px solid var(--ds-linea-control); border-radius: 20px;
+  font: 400 var(--ds-t-base)/1.4 var(--ds-fuente); color: var(--ds-texto); background: var(--ds-superficie); resize: none }
+.ebc-texto:focus { outline: none; border-color: var(--ds-marca-500); box-shadow: 0 0 0 3px var(--ds-marca-50) }
+.ebc-icono, .ebc-enviar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  transition: background-color var(--ds-dur-1) var(--ds-curva) }
+.ebc-icono { background: none; color: var(--ds-texto-2) }
+.ebc-icono:hover:not(:disabled) { background: var(--ds-hundido); color: var(--ds-marca-500) }
+.ebc-icono.es-activo { background: var(--ds-peligro-fondo); color: var(--ds-peligro) }
+.ebc-enviar { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.ebc-enviar:hover:not(:disabled) { background: var(--ds-marca-700) }
+.ebc-enviar:disabled { background: var(--ds-hundido); color: var(--ds-texto-3); cursor: not-allowed }
+.ebc-icono:focus-visible, .ebc-enviar:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+
+@media (pointer: coarse) {
+  .ebc-icono, .ebc-enviar { width: 44px; height: 44px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ebc-puntos i { animation: none }
+  .ebc-icono, .ebc-enviar { transition: none }
+}

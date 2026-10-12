@@ -1,9 +1,11 @@
 // Colores de los gráficos (Recharts necesita valores de color, no variables CSS).
-// TODO: REDISEÑO — derivar esta paleta de los tokens de marca (ver docs/DESIGN-SYSTEM.md)
+// Son los mismos de tokens.css (--ds-*): si cambias uno allí, cámbialo aquí.
 export const COLORES_GRAFICO = {
-  azul:    '#3b82f6',
-  verde:   '#10b981',
-  violeta: '#8b5cf6',
-  ambar:   '#f59e0b',
-  rojo:    '#ef4444',
+  pendiente: '#8A5300',   // --ds-pendiente
+  info:      '#0043C4',   // --ds-info
+  ok:        '#12704A',   // --ds-ok
+  neutro:    '#4A5468',   // --ds-neutro
+  marca:     '#0053F4',   // --ds-marca-500
+  linea:     '#DDE3EC',   // --ds-linea
+  texto3:    '#5F6B80',   // --ds-texto-3
 }

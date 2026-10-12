@@ -1,28 +1,24 @@
-// Tarjeta lateral del perfil: foto, nombre, rol y antigüedad
-import { Calendar } from 'lucide-react'
+// Credencial del perfil (fotocheck): foto, nombre, rol con la franja de su parte y antigüedad
+import { CalendarDays } from 'lucide-react'
 import AvatarUpload from './AvatarUpload'
 import { usePerfil } from '../context/PerfilContext'
+import { BandaRol, PARTE_DE_ROL } from '../../../shared/ui'
 import { formatFechaLarga } from '../../../shared/utils/presentacion'
 
-const TarjetaPerfil = ({ avatarClass, badgeClass, badgeLabel }) => {
+const TarjetaPerfil = ({ rol, etiqueta }) => {
   const { usuario, actualizarUsuario } = usePerfil()
+  const parte = PARTE_DE_ROL[rol] || 'institucion'
 
   return (
-    <aside className="perfil__aside">
-      <div className="perfil__card">
-        <AvatarUpload
-          user={usuario}
-          avatarClass={avatarClass}
-          onFotoUpdated={(fotoPerfil) => actualizarUsuario({ fotoPerfil })}
-        />
-        <div className="perfil__nombre">{usuario?.nombre}</div>
-        <span className={`perfil__badge ${badgeClass}`}>{badgeLabel}</span>
+    <aside className={`pf-credencial pf-credencial--${parte}`} aria-label="Tu credencial">
+      <div className="pf-credencial__franja">{usuario?.institucionNombre || 'EduTrack'}</div>
+      <div className="pf-credencial__cuerpo">
+        <AvatarUpload user={usuario} parte={parte} onFotoUpdated={(fotoPerfil) => actualizarUsuario({ fotoPerfil })} />
+        <p className="pf-credencial__nombre">{usuario?.nombre}</p>
+        <BandaRol rol={rol} className="pf-credencial__rol">{etiqueta}</BandaRol>
         {usuario?.creadoEn && (
-          <div className="perfil__since">
-            <Calendar size={12} />Miembro desde {formatFechaLarga(usuario.creadoEn)}
-          </div>
+          <p className="pf-credencial__desde"><CalendarDays size={14} aria-hidden="true" />Miembro desde {formatFechaLarga(usuario.creadoEn)}</p>
         )}
-        <p className="perfil__avatar-tip">Toca la foto para cambiarla</p>
       </div>
     </aside>
   )
