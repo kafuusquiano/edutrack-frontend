@@ -1,10 +1,9 @@
 // src/shared/layout/MainLayout.jsx
 // Estructura de las pantallas con sesión: barra superior, riel de navegación y área de trabajo.
 // Las piezas que dependen de features (riel, barra, EduBot) llegan por ShellContext (ver app/layout/shell.jsx).
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useShell } from './ShellContext'
-import { activarTemaDelSistema } from '../utils/tema'
 import './MainLayout.css'
 
 const MainLayout = ({ children, title }) => {
@@ -12,9 +11,6 @@ const MainLayout = ({ children, title }) => {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { pathname } = useLocation()
   const cerrarMenu = useCallback(() => setMenuAbierto(false), [])
-
-  // El tema claro/oscuro solo rige con sesión: se aplica antes de pintar y se quita al salir del sistema
-  useLayoutEffect(() => activarTemaDelSistema(), [])
 
   // El cajón se cierra al navegar y al pasar a escritorio
   useEffect(() => { setMenuAbierto(false) }, [pathname])

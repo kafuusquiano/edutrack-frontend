@@ -2,19 +2,17 @@
 .auth { min-height: 100vh; min-height: 100dvh; display: flex; background: var(--ds-superficie); color: var(--ds-texto); font-family: var(--ds-fuente) }
 
 /* ── Panel izquierdo: texto arriba en su propio bloque, ilustración debajo (nunca se superponen) ── */
-.auth__panel { display: none; width: 46%; max-width: 680px; flex: none; flex-direction: column; justify-content: space-between; gap: var(--ds-e-6);
-  padding: clamp(40px, 6vh, 72px) clamp(32px, 4vw, 64px) var(--ds-e-6); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); overflow: hidden }
+.auth__panel { display: none; flex: 1.15 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: clamp(var(--ds-e-5), 5vh, var(--ds-e-7));
+  padding: clamp(40px, 6vh, 72px) clamp(32px, 5vw, 80px); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); overflow: hidden }
 @media (min-width: 900px) { .auth__panel { display: flex } }
-.auth__panel-texto { max-width: 30rem }
-.auth__panel-rotulo { margin: 0 0 var(--ds-e-4); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--ds-marca-cian) }
-.auth__panel-titulo { margin: 0; font: 800 clamp(2rem, 3vw, 2.75rem)/1.08 var(--ds-fuente); letter-spacing: -.025em; text-wrap: balance }
+.auth__panel-texto { max-width: 34rem }
+.auth__panel-titulo { margin: 0; font: 800 clamp(2.25rem, 3.4vw, 3.25rem)/1.06 var(--ds-fuente); letter-spacing: -.025em; text-wrap: balance }
 .auth__panel-titulo span { color: var(--ds-marca-cian) }
-.auth__panel-sub { margin: var(--ds-e-4) 0 0; max-width: 40ch; font-size: var(--ds-t-base); line-height: 1.6; color: var(--ds-sobre-oscuro-2) }
-.auth__panel-imagen { display: block; width: 100%; max-width: 560px; height: auto; max-height: 48vh; margin: 0 auto; object-fit: contain; object-position: bottom center }
+.auth__panel-imagen { display: block; width: 100%; max-width: 680px; height: auto; max-height: 56vh; margin: 0 auto; object-fit: contain; object-position: bottom center }
 
 /* ── Columna del formulario ── */
-.auth__form-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: var(--ds-e-7) var(--ds-e-6) }
-.auth__form-inner { width: 100%; max-width: 420px }
+.auth__form-wrap { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: var(--ds-e-7) clamp(var(--ds-e-5), 4vw, var(--ds-e-7)) }
+.auth__form-inner { width: 100%; max-width: 400px }
 .auth__brand { display: inline-flex; align-items: center; gap: var(--ds-e-2); margin-bottom: var(--ds-e-6); border-radius: var(--ds-r-sm); text-decoration: none }
 .auth__brand-nombre { font: 800 var(--ds-t-xl)/1 var(--ds-fuente); letter-spacing: -.02em; color: var(--ds-marca-tinta) }
 .auth__brand:focus-visible { outline: none; box-shadow: var(--ds-foco) }

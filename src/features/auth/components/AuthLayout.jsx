@@ -10,9 +10,7 @@ const AuthLayout = ({ children }) => (
   <div className="auth ds">
     <aside className="auth__panel">
       <div className="auth__panel-texto">
-        <p className="auth__panel-rotulo">EduTrack · Prácticas preprofesionales</p>
         <p className="auth__panel-titulo">Tu práctica, <span>de la solicitud a la constancia.</span></p>
-        <p className="auth__panel-sub">Horas, bitácora, documentos y evaluación en un solo lugar, junto a tu institución y tu empresa.</p>
       </div>
       <img src={ilustracion} alt="" className="auth__panel-imagen" width="1625" height="968" />
     </aside>
