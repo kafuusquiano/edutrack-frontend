@@ -1,10 +1,9 @@
 // Columna izquierda: conversaciones ordenadas por actividad, con búsqueda y no leídos
 import { useMemo, useState } from 'react'
 import { Lock, MessagesSquare, Search } from 'lucide-react'
-import { Avatar } from '../../comunicacion'
 import { momentoCorto } from '../utils/fechas'
 import './mensajes.css'
-import '../../../shared/styles/insignia.css'
+import { Avatar, Contador } from '../../../shared/ui'
 
 const CANAL = { COORDINACION: 'Coordinación', EMPRESA: 'Empresa' }
 
@@ -19,7 +18,7 @@ const ListaConversaciones = ({ conversaciones, cargando, seleccion, onSelecciona
   return (
     <aside className="msj-lista" aria-label="Conversaciones">
       <div className="msj-lista__cabecera">
-        <h2 className="msj-lista__titulo">Mensajes</h2>
+        <h1 className="msj-lista__titulo">Mensajes</h1>
         <div className="msj-buscar">
           <Search size={14} aria-hidden="true" />
           <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar" aria-label="Buscar conversación" />
@@ -41,7 +40,7 @@ const ListaConversaciones = ({ conversaciones, cargando, seleccion, onSelecciona
               <li key={`${c.solicitudId}-${c.canal}`}>
                 <button type="button" className={`msj-item${activa ? ' msj-item--activa' : ''}${c.noLeidos ? ' msj-item--nueva' : ''}`}
                   onClick={() => onSeleccionar(c)} aria-current={activa ? 'true' : undefined}>
-                  <Avatar nombre={c.titulo} foto={c.fotoPerfil} tamano={40} />
+                  <Avatar nombre={c.titulo} foto={c.fotoPerfil} tamano="md" decorativo />
                   <span className="msj-item__cuerpo">
                     <span className="msj-item__fila">
                       <span className="msj-item__titulo">{c.titulo}</span>
@@ -51,10 +50,10 @@ const ListaConversaciones = ({ conversaciones, cargando, seleccion, onSelecciona
                       <span className="msj-item__preview">
                         {c.ultimoMensaje || c.subtitulo}
                       </span>
-                      {c.noLeidos > 0 && <span className="com-insignia">{c.noLeidos > 99 ? '99+' : c.noLeidos}</span>}
+                      <Contador valor={c.noLeidos} etiqueta="sin leer" />
                     </span>
                     <span className="msj-item__etiquetas">
-                      {mostrarCanal && <span className="msj-etiqueta">{CANAL[c.canal]}</span>}
+                      {mostrarCanal && <span className={`msj-canal msj-canal--${c.canal}`}>{CANAL[c.canal]}</span>}
                       {c.soloLectura && <span className="msj-etiqueta msj-etiqueta--cerrada"><Lock size={10} aria-hidden="true" /> Cerrada</span>}
                     </span>
                   </span>

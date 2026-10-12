@@ -1,10 +1,11 @@
 // Un mensaje del chat: texto con adjuntos, solicitud de documento o evento del sistema
 import { useRef, useState } from 'react'
 import { Check, CheckCheck, FileCheck2, FileClock, Pencil, Trash2, Upload } from 'lucide-react'
-import { ListaAdjuntos, Avatar } from '../../comunicacion'
+import { ListaAdjuntos } from '../../comunicacion'
 import { getArchivoDocumento } from '../../documentos'
 import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
 import { esEditable, hora } from '../utils/fechas'
+import { Avatar, Boton } from '../../../shared/ui'
 import './mensajes.css'
 import { ETIQUETA_ROL_AUTOR } from '../../../config/etiquetas'
 
@@ -40,9 +41,7 @@ const SolicitudDocumento = ({ mensaje, esEstudiante, soloLectura, onEntregar }) 
         </button>
       ) : esEstudiante && !soloLectura && (
         <>
-          <button type="button" className="com-btn com-btn--pri com-btn--sm" onClick={() => input.current?.click()} disabled={subiendo}>
-            <Upload size={14} aria-hidden="true" /> {subiendo ? 'Subiendo…' : 'Subir documento'}
-          </button>
+          <Boton tamano="sm" icono={Upload} cargando={subiendo} onClick={() => input.current?.click()}>Subir documento</Boton>
           <input ref={input} type="file" accept=".pdf,.jpg,.jpeg,.png" hidden onChange={elegir} />
           <p className="msj-doc__ayuda">PDF, JPG o PNG · hasta 10 MB · quedará en los documentos de tu práctica</p>
         </>
@@ -69,7 +68,7 @@ const Mensaje = ({ mensaje, propio, mostrarAutor, visto, esEstudiante, soloLectu
 
   return (
     <div className={`msj-fila${propio ? ' msj-fila--propia' : ''}`}>
-      {!propio && (mostrarAutor ? <Avatar nombre={mensaje.autorNombre} foto={mensaje.autorFoto} tamano={30} /> : <span className="msj-fila__hueco" />)}
+      {!propio && (mostrarAutor ? <Avatar nombre={mensaje.autorNombre} foto={mensaje.autorFoto} tamano="sm" decorativo /> : <span className="msj-fila__hueco" />)}
       <div className="msj-burbuja-envoltura">
         {!propio && mostrarAutor && (
           <p className="msj-autor">{mensaje.autorNombre}<span> · {ROL[mensaje.autorRol] || ''}</span></p>
@@ -88,8 +87,8 @@ const Mensaje = ({ mensaje, propio, mostrarAutor, visto, esEstudiante, soloLectu
                   if (e.key === 'Escape') setEditando(false)
                 }} aria-label="Editar mensaje" />
               <div className="msj-edicion__botones">
-                <button type="button" className="com-btn com-btn--sec com-btn--sm" onClick={() => setEditando(false)}>Cancelar</button>
-                <button type="button" className="com-btn com-btn--pri com-btn--sm" onClick={guardar}>Guardar</button>
+                <Boton tamano="sm" variante="secundario" onClick={() => setEditando(false)}>Cancelar</Boton>
+                <Boton tamano="sm" onClick={guardar}>Guardar</Boton>
               </div>
             </div>
           ) : (

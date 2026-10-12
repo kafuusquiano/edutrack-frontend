@@ -1,57 +1,38 @@
 // Aviso en la bandeja de quien lo envió: alcance, lecturas y tareas completadas
 import { AlertTriangle, CalendarClock, Trash2, Users } from 'lucide-react'
 import { ListaAdjuntos } from '../../comunicacion'
+import { Boton, Progreso } from '../../../shared/ui'
 import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
-import { porcentaje } from '../utils/etiquetas'
-import '../../../shared/styles/paneles.css'
-
-const Barra = ({ etiqueta, valor, total }) => (
-  <div className="av-barra">
-    <div className="av-barra__texto">
-      <span>{etiqueta}</span>
-      <strong>{valor} de {total}</strong>
-    </div>
-    <div className="av-barra__pista" role="progressbar" aria-valuenow={valor} aria-valuemin={0} aria-valuemax={total}
-      aria-label={etiqueta}>
-      <div className="av-barra__relleno" style={{ width: `${porcentaje(valor, total)}%` }} />
-    </div>
-  </div>
-)
+import './avisos.css'
 
 const AvisoEnviado = ({ aviso, onVerDestinatarios, onRetirar }) => (
-  <article className={`av-card${aviso.importante ? ' av-card--importante' : ''}`}>
-    <div className="av-card__cabecera av-card__cabecera--estatica">
-      <div className="av-card__titulos">
-        <div className="av-card__fila">
-          {aviso.importante && (
-            <span className="av-etiqueta av-etiqueta--importante">
-              <AlertTriangle size={12} aria-hidden="true" /> Importante
-            </span>
-          )}
-          <h3 className="av-card__titulo">{aviso.titulo}</h3>
-        </div>
-        <p className="av-card__meta">Para: {aviso.alcanceDetalle} · {formatDateTime(aviso.creadoEn)}</p>
+  <article className="avs-aviso">
+    <div className="avs-aviso__cabecera avs-aviso__cabecera--fija">
+      <div className="avs-aviso__titulos">
+        <div className="avs-aviso__fila"><h2 className="avs-aviso__titulo">{aviso.titulo}</h2></div>
+        <span className="avs-aviso__meta">Para: {aviso.alcanceDetalle} · {formatDateTime(aviso.creadoEn)}</span>
       </div>
+      {aviso.importante && (
+        <span className="avs-aviso__estado"><span className="avs-importante"><AlertTriangle size={13} aria-hidden="true" /> Importante</span></span>
+      )}
     </div>
 
-    <div className="av-card__cuerpo">
-      <p className="av-texto av-texto--recortado">{aviso.cuerpo}</p>
+    <div className="avs-aviso__cuerpo">
+      <p className="avs-texto avs-texto--recortado">{aviso.cuerpo}</p>
       <ListaAdjuntos adjuntos={aviso.adjuntos} compacta />
-      <div className="av-estadisticas">
-        <Barra etiqueta="Leído" valor={aviso.leidos} total={aviso.totalDestinatarios} />
-        {aviso.requiereAccion && <Barra etiqueta="Hecho" valor={aviso.completados} total={aviso.totalDestinatarios} />}
-      </div>
-      <div className="av-card__pie">
-        {aviso.fechaLimite && (
-          <span className="av-plazo"><CalendarClock size={13} aria-hidden="true" /> Hasta el {formatDate(aviso.fechaLimite)}</span>
+      <div className="avs-estadisticas">
+        <div><span className="avs-estadistica__rotulo">Leído</span>
+          <Progreso valor={aviso.leidos} total={aviso.totalDestinatarios} unidad="" compacto etiqueta={`Leído por ${aviso.leidos} de ${aviso.totalDestinatarios}`} /></div>
+        {aviso.requiereAccion && (
+          <div><span className="avs-estadistica__rotulo">Hecho</span>
+            <Progreso valor={aviso.completados} total={aviso.totalDestinatarios} unidad="" compacto etiqueta={`Hecho por ${aviso.completados} de ${aviso.totalDestinatarios}`} /></div>
         )}
-        <div className="av-card__botones">
-          <button type="button" className="com-btn com-btn--sec com-btn--sm" onClick={onVerDestinatarios}>
-            <Users size={14} aria-hidden="true" /> Ver destinatarios
-          </button>
-          <button type="button" className="com-btn com-btn--peligro com-btn--sm" onClick={onRetirar}>
-            <Trash2 size={14} aria-hidden="true" /> Retirar
-          </button>
+      </div>
+      <div className="avs-pie">
+        {aviso.fechaLimite && <span className="avs-plazo"><CalendarClock size={14} aria-hidden="true" /> Hasta el {formatDate(aviso.fechaLimite)}</span>}
+        <div className="avs-pie__botones">
+          <Boton tamano="sm" variante="secundario" icono={Users} onClick={onVerDestinatarios}>Ver destinatarios</Boton>
+          <Boton tamano="sm" variante="fantasma" icono={Trash2} className="avs-retirar" onClick={onRetirar}>Retirar</Boton>
         </div>
       </div>
     </div>

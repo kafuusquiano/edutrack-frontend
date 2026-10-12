@@ -9,7 +9,6 @@ import { ROLES } from '../../../config/constants'
 import useConversaciones from '../hooks/useConversaciones'
 import ListaConversaciones from '../components/ListaConversaciones'
 import ChatConversacion from '../components/ChatConversacion'
-import '../../../shared/styles/paneles.css'
 import '../components/mensajes.css'
 
 const MensajesPage = () => {

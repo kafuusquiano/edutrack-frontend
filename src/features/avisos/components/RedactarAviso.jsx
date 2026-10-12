@@ -5,8 +5,8 @@ import useFetch from '../../../shared/hooks/useFetch'
 import { enviarAviso, getOpcionesAviso } from '../api/avisosApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { SelectorArchivos } from '../../comunicacion'
-import Loader from '../../../shared/components/Loader/Loader'
-import '../../../shared/styles/paneles.css'
+import { Boton, Campo, EstadoError, EstadoVacio } from '../../../shared/ui'
+import './avisos.css'
 
 const ETIQUETA_ALCANCE = {
   SELECCION:    'Estudiantes específicos',
@@ -20,7 +20,7 @@ const hoy = () => new Date().toISOString().slice(0, 10)
 
 const RedactarAviso = ({ onEnviado, onCancelar }) => {
   const { success, error } = useNotification()
-  const { data: opciones, loading } = useFetch(getOpcionesAviso)
+  const { data: opciones, loading, error: errorCarga, refetch } = useFetch(getOpcionesAviso, [], { silencioso: true })
   const [enviando, setEnviando] = useState(false)
   const [busqueda, setBusqueda] = useState('')
   const [archivos, setArchivos] = useState([])
@@ -73,36 +73,31 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
     }
   }
 
-  if (loading) return <Loader text="Cargando destinatarios..." />
+  if (errorCarga) return <EstadoError onReintentar={refetch}>{errorCarga}</EstadoError>
+  if (loading) return <div className="avs-cargando" role="status" aria-label="Cargando destinatarios" />
   if (!estudiantes.length) {
     return (
-      <div className="av-vacio av-vacio--modal">
-        <p className="av-vacio__titulo">Todavía no tienes estudiantes a quién escribir</p>
-        <p className="av-vacio__sub">Cuando tengas practicantes con la práctica aprobada o en curso, aparecerán aquí.</p>
-      </div>
+      <EstadoVacio titulo="Todavía no tienes estudiantes a quién escribir">
+        Cuando tengas practicantes con la práctica aprobada o en curso, aparecerán aquí.
+      </EstadoVacio>
     )
   }
 
   return (
-    <form className="av-form" onSubmit={onSubmit}>
-      <label className="av-campo">
-        <span className="av-campo__label">Título</span>
-        <input className="av-input" maxLength={150} value={form.titulo} required
-          onChange={e => set('titulo', e.target.value)} placeholder="Ej: Entrega del informe parcial" />
-      </label>
+    <form className="avs-form" onSubmit={onSubmit}>
+      <Campo etiqueta="Título" maxLength={150} value={form.titulo} requerido
+        onChange={e => set('titulo', e.target.value)} placeholder="Ej.: Entrega del informe parcial" />
+      <Campo como="textarea" etiqueta="Mensaje" maxLength={MAX_CUERPO} rows={5} value={form.cuerpo} requerido
+        onChange={e => set('cuerpo', e.target.value)} placeholder="Escribe el aviso…" ayuda={`${form.cuerpo.length} / ${MAX_CUERPO}`} />
 
-      <label className="av-campo">
-        <span className="av-campo__label">Mensaje</span>
-        <textarea className="av-input av-input--area" maxLength={MAX_CUERPO} rows={5} value={form.cuerpo} required
-          onChange={e => set('cuerpo', e.target.value)} placeholder="Escribe el aviso…" />
-        <span className="av-campo__ayuda">{form.cuerpo.length} / {MAX_CUERPO}</span>
-      </label>
-
-      <fieldset className="av-campo">
-        <legend className="av-campo__label">Destinatarios</legend>
-        <div className="av-alcances" role="radiogroup">
+      <fieldset className="avs-fieldset">
+        <legend className="avs-fieldset__titulo">Destinatarios</legend>
+        <p className={`avs-alcance__total${cantidad > 0 ? '' : ' es-cero'}`}>
+          {cantidad > 0 ? `Llegará a ${cantidad} estudiante${cantidad === 1 ? '' : 's'}` : 'Elige a quién enviarlo'}
+        </p>
+        <div className="avs-alcances" role="radiogroup" aria-label="A quién se envía">
           {opciones.alcances.map(a => (
-            <label key={a} className={`av-alcance${alcance === a ? ' av-alcance--activo' : ''}`}>
+            <label key={a} className={`avs-alcance${alcance === a ? ' es-activo' : ''}`}>
               <input type="radio" name="alcance" value={a} checked={alcance === a} onChange={() => set('alcance', a)} />
               {ETIQUETA_ALCANCE[a]}
             </label>
@@ -110,65 +105,55 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
         </div>
 
         {alcance === 'SELECCION' && (
-          <div className="av-seleccion">
-            <div className="av-buscar">
-              <Search size={14} aria-hidden="true" />
-              <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre o carrera"
-                aria-label="Buscar estudiantes" />
-            </div>
-            <ul className="av-estudiantes">
+          <div className="avs-seleccion">
+            <label className="avs-buscar">
+              <Search size={16} aria-hidden="true" />
+              <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre o carrera" aria-label="Buscar estudiantes" />
+            </label>
+            <ul className="avs-estudiantes">
               {filtrados.map(e => (
                 <li key={e.id}>
-                  <label className="av-estudiante">
+                  <label className="avs-estudiante">
                     <input type="checkbox" checked={form.estudianteIds.includes(e.id)} onChange={() => alternar(e.id)} />
-                    <span className="av-estudiante__nombre">{e.nombre}</span>
-                    {e.carrera && <span className="av-estudiante__carrera">{e.carrera}</span>}
+                    <span className="avs-estudiante__nombre">{e.nombre}</span>
+                    {e.carrera && <span className="avs-estudiante__carrera">{e.carrera}</span>}
                   </label>
                 </li>
               ))}
-              {filtrados.length === 0 && <li className="av-estudiantes__vacio">Sin resultados</li>}
+              {filtrados.length === 0 && <li className="avs-estudiantes__vacio">Sin resultados</li>}
             </ul>
           </div>
         )}
 
         {alcance === 'CARRERA' && (
-          <select className="av-input" value={form.carrera} onChange={e => set('carrera', e.target.value)} required>
+          <Campo como="select" etiqueta="Carrera" value={form.carrera} onChange={e => set('carrera', e.target.value)} requerido>
             <option value="">Elige la carrera</option>
             {opciones.carreras.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
+          </Campo>
         )}
 
-        <p className="av-campo__ayuda">
-          {cantidad > 0 ? `Llegará a ${cantidad} estudiante${cantidad === 1 ? '' : 's'}` : 'Elige a quién enviarlo'}
-        </p>
       </fieldset>
 
-      <div className="av-opciones">
-        <label className="av-opcion">
+      <div className="avs-opciones">
+        <label className="avs-opcion">
           <input type="checkbox" checked={form.importante} onChange={e => set('importante', e.target.checked)} />
           <span><strong>Importante</strong> · también se envía por correo</span>
         </label>
-        <label className="av-opcion">
+        <label className="avs-opcion">
           <input type="checkbox" checked={form.requiereAccion} onChange={e => set('requiereAccion', e.target.checked)} />
           <span><strong>Pide una acción</strong> · el estudiante la marca como hecha</span>
         </label>
         {form.requiereAccion && (
-          <label className="av-campo av-campo--fecha">
-            <span className="av-campo__label">Fecha límite (opcional)</span>
-            <input type="date" className="av-input" min={hoy()} value={form.fechaLimite}
-              onChange={e => set('fechaLimite', e.target.value)} />
-          </label>
+          <Campo type="date" etiqueta="Fecha límite (opcional)" min={hoy()} value={form.fechaLimite}
+            onChange={e => set('fechaLimite', e.target.value)} className="avs-fecha" />
         )}
       </div>
 
       <SelectorArchivos archivos={archivos} onChange={setArchivos} disabled={enviando} />
 
-      <div className="av-acciones">
-        <button type="button" className="com-btn com-btn--sec" onClick={onCancelar} disabled={enviando}>Cancelar</button>
-        <button type="submit" className="com-btn com-btn--pri" disabled={!valido || enviando}>
-          <Send size={15} aria-hidden="true" />
-          {enviando ? 'Enviando…' : 'Enviar aviso'}
-        </button>
+      <div className="avs-acciones">
+        <Boton variante="secundario" onClick={onCancelar} disabled={enviando}>Cancelar</Boton>
+        <Boton type="submit" icono={Send} cargando={enviando} disabled={!valido}>Enviar aviso</Boton>
       </div>
     </form>
   )

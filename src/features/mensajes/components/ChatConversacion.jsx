@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, FolderCheck, Lock, Users } from 'lucide-react'
 import useChat from '../hooks/useChat'
-import { Avatar } from '../../comunicacion'
+import { Avatar, Boton } from '../../../shared/ui'
 import Mensaje from './Mensaje'
 import Compositor from './Compositor'
 import PanelDocumentos from './PanelDocumentos'
@@ -65,21 +65,22 @@ const ChatConversacion = ({ conversacion, usuario, onVolver }) => {
     <div className="msj-chat-envoltura">
       <section className="msj-chat" aria-label={`Conversación con ${info.titulo}`}>
         <header className="msj-chat__cabecera">
-          <button type="button" className="msj-chat__volver" onClick={onVolver} aria-label="Volver a la lista">
-            <ArrowLeft size={18} />
-          </button>
-          <Avatar nombre={info.titulo} foto={info.fotoPerfil} tamano={38} />
+          <Boton tamano="sm" variante="fantasma" icono={ArrowLeft} className="msj-chat__volver" onClick={onVolver} aria-label="Volver a la lista" />
+          <Avatar nombre={info.titulo} foto={info.fotoPerfil} tamano="md" decorativo />
           <div className="msj-chat__titulos">
-            <h3>{info.titulo}</h3>
+            {esEstudiante && (
+              <span className="msj-chat__canal"><span className={`msj-canal msj-canal--${canal}`}>{canal === 'EMPRESA' ? 'Empresa' : 'Coordinación'}</span></span>
+            )}
+            <h2>{info.titulo}</h2>
             <p title={participantes.map(p => p.nombre).join(', ')}>
               {info.subtitulo}
               {participantes.length > 0 && <span> · <Users size={12} aria-hidden="true" /> {participantes.length}</span>}
             </p>
           </div>
-          <button type="button" className={`msj-chat__docs${panelAbierto ? ' msj-chat__docs--activo' : ''}`}
-            onClick={() => setPanelAbierto(a => !a)} aria-pressed={panelAbierto}>
-            <FolderCheck size={16} aria-hidden="true" /> <span>Documentos</span>
-          </button>
+          <Boton tamano="sm" variante="secundario" icono={FolderCheck} className="msj-chat__docs"
+            onClick={() => setPanelAbierto(a => !a)} aria-pressed={panelAbierto} aria-label="Documentos de la práctica">
+            Documentos
+          </Boton>
         </header>
 
         <div className="msj-chat__mensajes" ref={zona} onScroll={alDesplazar} aria-live="polite">

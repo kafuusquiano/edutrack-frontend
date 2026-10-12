@@ -5,7 +5,7 @@ import useFetch from '../../../shared/hooks/useFetch'
 import { getEstadoDocumentos } from '../api/mensajesApi'
 import { useEventosTiempoReal } from '../../../shared/realtime/TiempoRealContext'
 import { useNotification } from '../../../shared/context/NotificationContext'
-import Modal from '../../../shared/components/Modal/Modal'
+import { Boton, Campo, Dialogo } from '../../../shared/ui'
 import { formatDate } from '../../../shared/utils/formatDate'
 import './mensajes.css'
 
@@ -46,8 +46,8 @@ const PanelDocumentos = ({ solicitudId, puedeSolicitar, onSolicitar, onCerrar })
   return (
     <aside className="msj-panel" aria-label="Documentos de la práctica">
       <div className="msj-panel__cabecera">
-        <h3>Documentos de la práctica</h3>
-        <button type="button" className="msj-panel__cerrar" onClick={onCerrar} aria-label="Cerrar panel"><X size={16} /></button>
+        <h2>Documentos de la práctica</h2>
+        <Boton tamano="sm" variante="fantasma" icono={X} onClick={onCerrar} aria-label="Cerrar panel" />
       </div>
 
       <ul className="msj-checklist">
@@ -62,7 +62,7 @@ const PanelDocumentos = ({ solicitudId, puedeSolicitar, onSolicitar, onCerrar })
 
       {data?.pendientes?.length > 0 && (
         <div className="msj-panel__seccion">
-          <h4>Pedidos sin entregar</h4>
+          <h3>Pedidos sin entregar</h3>
           <ul className="msj-pendientes">
             {data.pendientes.map(p => (
               <li key={p.mensajeId}>
@@ -75,33 +75,23 @@ const PanelDocumentos = ({ solicitudId, puedeSolicitar, onSolicitar, onCerrar })
       )}
 
       {puedeSolicitar && (
-        <button type="button" className="com-btn com-btn--pri msj-panel__boton" onClick={() => setPidiendo(true)}>
-          <FilePlus2 size={15} aria-hidden="true" /> Solicitar documento
-        </button>
+        <Boton icono={FilePlus2} anchoCompleto onClick={() => setPidiendo(true)}>Solicitar documento</Boton>
       )}
 
-      <Modal isOpen={pidiendo} onClose={() => setPidiendo(false)} title="Solicitar documento" size="sm">
-        <div className="av-form">
-          <label className="av-campo">
-            <span className="av-campo__label">Documento</span>
-            <select className="av-input" value={tipo} onChange={e => setTipo(e.target.value)}>
-              {TIPOS.map(t => <option key={t.valor} value={t.valor}>{t.etiqueta}</option>)}
-            </select>
-          </label>
-          <label className="av-campo">
-            <span className="av-campo__label">Indicaciones (opcional)</span>
-            <textarea className="av-input av-input--area" rows={3} maxLength={1000} value={nota}
-              onChange={e => setNota(e.target.value)} placeholder="Ej: con la firma del jefe de área" />
-          </label>
-          <p className="msj-doc__ayuda">El estudiante recibe un aviso y un correo, y lo sube desde el mismo mensaje.</p>
-          <div className="av-acciones">
-            <button type="button" className="com-btn com-btn--sec" onClick={() => setPidiendo(false)}>Cancelar</button>
-            <button type="button" className="com-btn com-btn--pri" onClick={solicitar} disabled={enviando}>
-              {enviando ? 'Enviando…' : 'Solicitar'}
-            </button>
-          </div>
+      <Dialogo abierto={pidiendo} onCerrar={() => setPidiendo(false)} titulo="Solicitar documento" tamano="sm"
+        descripcion="El estudiante recibe un aviso y un correo, y lo sube desde el mismo mensaje."
+        pie={<>
+          <Boton variante="secundario" onClick={() => setPidiendo(false)}>Cancelar</Boton>
+          <Boton cargando={enviando} onClick={solicitar}>Solicitar</Boton>
+        </>}>
+        <div className="msj-form">
+          <Campo como="select" etiqueta="Documento" value={tipo} onChange={e => setTipo(e.target.value)}>
+            {TIPOS.map(t => <option key={t.valor} value={t.valor}>{t.etiqueta}</option>)}
+          </Campo>
+          <Campo como="textarea" etiqueta="Indicaciones (opcional)" rows={3} maxLength={1000} value={nota}
+            onChange={e => setNota(e.target.value)} placeholder="Ej.: con la firma del jefe de área" />
         </div>
-      </Modal>
+      </Dialogo>
     </aside>
   )
 }

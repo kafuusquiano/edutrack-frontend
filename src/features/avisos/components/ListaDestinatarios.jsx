@@ -2,9 +2,9 @@
 import { useState } from 'react'
 import useFetch from '../../../shared/hooks/useFetch'
 import { getDestinatarios } from '../api/avisosApi'
-import Loader from '../../../shared/components/Loader/Loader'
+import { Avatar, Estado, EstadoError, EstadoVacio, Pestanas } from '../../../shared/ui'
 import { formatDateTime } from '../../../shared/utils/formatDate'
-import '../../../shared/styles/paneles.css'
+import './avisos.css'
 
 const FILTROS = [
   { clave: 'todos',     etiqueta: 'Todos',     cumple: () => true },
@@ -13,40 +13,35 @@ const FILTROS = [
 ]
 
 const ListaDestinatarios = ({ aviso }) => {
-  const { data, loading } = useFetch(() => getDestinatarios(aviso.id), [aviso.id])
+  const { data, loading, error, refetch } = useFetch(() => getDestinatarios(aviso.id), [aviso.id], { silencioso: true })
   const [filtro, setFiltro] = useState('todos')
-  if (loading) return <Loader />
+  if (error) return <EstadoError onReintentar={refetch}>{error}</EstadoError>
+  if (loading) return <div className="avs-cargando" role="status" aria-label="Cargando destinatarios" />
 
-  const lista = (data || []).filter(FILTROS.find(f => f.clave === filtro).cumple)
+  const todos = data || []
+  const filtros = FILTROS.filter(f => !f.soloTarea || aviso.requiereAccion)
+  const lista = todos.filter(FILTROS.find(f => f.clave === filtro).cumple)
   return (
-    <div className="av-destinatarios">
-      <div className="av-filtros" role="tablist">
-        {FILTROS.filter(f => !f.soloTarea || aviso.requiereAccion).map(f => (
-          <button key={f.clave} type="button" role="tab" aria-selected={filtro === f.clave}
-            className={`av-filtro${filtro === f.clave ? ' av-filtro--activo' : ''}`} onClick={() => setFiltro(f.clave)}>
-            {f.etiqueta}
-          </button>
-        ))}
-      </div>
-      <ul className="av-destinatarios__lista">
-        {lista.map(d => (
-          <li key={d.usuarioId} className="av-destinatario">
-            <div>
-              <p className="av-destinatario__nombre">{d.nombre}</p>
-              {d.carrera && <p className="av-destinatario__carrera">{d.carrera}</p>}
-            </div>
-            <div className="av-destinatario__estado">
-              <span className={d.leidoEn ? 'av-ok' : 'av-pendiente'}>
-                {d.leidoEn ? `Leído ${formatDateTime(d.leidoEn)}` : 'Sin leer'}
+    <div className="avs-destinatarios">
+      <Pestanas etiqueta="Filtrar destinatarios" valor={filtro} onCambiar={setFiltro}
+        opciones={filtros.map(f => ({ valor: f.clave, etiqueta: f.etiqueta, conteo: todos.filter(f.cumple).length }))} />
+      {lista.length === 0 ? <EstadoVacio titulo="Nadie en esta lista" /> : (
+        <ul className="avs-destinatarios__lista">
+          {lista.map(d => (
+            <li key={d.usuarioId} className="avs-destinatario">
+              <Avatar nombre={d.nombre} tamano="sm" decorativo />
+              <span className="avs-destinatario__textos">
+                <span className="avs-destinatario__nombre">{d.nombre}</span>
+                {d.carrera && <span className="avs-destinatario__carrera">{d.carrera}</span>}
               </span>
-              {aviso.requiereAccion && (
-                <span className={d.completadoEn ? 'av-ok' : 'av-pendiente'}>{d.completadoEn ? 'Hecho' : 'Sin hacer'}</span>
-              )}
-            </div>
-          </li>
-        ))}
-        {lista.length === 0 && <li className="av-estudiantes__vacio">Nadie en esta lista</li>}
-      </ul>
+              <span className="avs-destinatario__estado">
+                <Estado tono={d.leidoEn ? 'ok' : 'neutro'}>{d.leidoEn ? `Leído ${formatDateTime(d.leidoEn)}` : 'Sin leer'}</Estado>
+                {aviso.requiereAccion && <Estado tono={d.completadoEn ? 'ok' : 'pendiente'}>{d.completadoEn ? 'Hecho' : 'Sin hacer'}</Estado>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

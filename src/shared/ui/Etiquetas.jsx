@@ -23,10 +23,11 @@ export const Contador = ({ valor, max = 99, etiqueta, className = '' }) => {
 const iniciales = (nombre = '') =>
   nombre.trim().split(/\s+/).slice(0, 2).map(p => p[0]?.toUpperCase() || '').join('') || '?'
 
-/** Avatar con foto o iniciales. tamano: sm (28) | md (36) | lg (64) */
-export const Avatar = ({ nombre, foto, tamano = 'md', className = '' }) => (
+/** Avatar con foto o iniciales. tamano: sm (28) | md (36) | lg (64). decorativo: el nombre ya está escrito al lado. */
+export const Avatar = ({ nombre, foto, tamano = 'md', decorativo = false, className = '' }) => (
   <span className={`ui-avatar ui-avatar--${tamano} ${className}`}
-    role={nombre ? 'img' : undefined} aria-label={nombre || undefined} aria-hidden={nombre ? undefined : true}>
+    role={nombre && !decorativo ? 'img' : undefined} aria-label={decorativo ? undefined : nombre || undefined}
+    aria-hidden={nombre && !decorativo ? undefined : true}>
     {foto ? <img src={foto} alt="" referrerPolicy="no-referrer" /> : <span aria-hidden="true">{iniciales(nombre)}</span>}
   </span>
 )
