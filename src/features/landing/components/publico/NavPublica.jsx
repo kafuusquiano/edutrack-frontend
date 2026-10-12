@@ -8,7 +8,6 @@ const ENLACES = [
   { etiqueta: 'Cómo funciona',   hash: '#como-funciona' },
   { etiqueta: 'Para cada parte', hash: '#partes' },
   { etiqueta: 'Funcionalidades', hash: '#funcionalidades' },
-  { etiqueta: 'Verificar constancia', to: '/verificar' },
   { etiqueta: 'Contacto',        to: '/contacto' },
 ]
 

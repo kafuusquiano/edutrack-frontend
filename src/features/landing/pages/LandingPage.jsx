@@ -1,203 +1,146 @@
 // src/features/landing/pages/LandingPage.jsx
-// Portada pública. Dirección «Fotocheck institucional»: las tres partes de una práctica (institución, empresa,
-// estudiante) como franjas de credencial. Sin carrusel: un solo mensaje fijo y fotos reales del proyecto.
-import { Link } from 'react-router-dom'
+// Portada pública: carrusel con las tres partes, selector de partes, línea de tiempo, funcionalidades en mosaico,
+// constancia verificable (con verificación real) y cierre. Siempre en tema claro. Fotos reales del proyecto.
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowRight, BadgeCheck, Bot, CalendarClock, ClipboardCheck, FileCheck2, FileSearch, Handshake, MessagesSquare,
-  QrCode, ShieldCheck, Timer,
+  ArrowRight, Bot, CalendarClock, ClipboardCheck, Handshake, MessagesSquare, QrCode, SearchCheck, ShieldCheck, Timer,
 } from 'lucide-react'
 import PaginaPublica from '../components/publico/PaginaPublica'
-import fotoPortada from '../../../assets/images/banners/banner1.webp'
-import fotoEstudiante from '../../../assets/images/banners/banner4.webp'
-import fotoEmpresa from '../../../assets/images/banners/banner6.webp'
-import fotoInstitucion from '../../../assets/images/banners/banner7.webp'
+import CarruselPortada from '../components/inicio/CarruselPortada'
+import SelectorPartes from '../components/inicio/SelectorPartes'
+import useRevelar from '../components/inicio/useRevelar'
 import fotoConstancia from '../../../assets/images/banners/banner5.webp'
 import './LandingPage.css'
 
-const PARTES = [
-  {
-    clave: 'institucion', inicial: 'I', nombre: 'Institución', foto: fotoInstitucion,
-    lema: 'Aprueba, acompaña y certifica.',
-    puntos: [
-      'Aprueba solicitudes y administra convenios con alertas de vencimiento',
-      'Sigue cada práctica: horas, plan, bitácora y documentos',
-      'Detecta estudiantes en riesgo y el motivo',
-      'Emite y anula constancias verificables',
-      'Reportes por carrera y por empresa, exportables a Excel',
-    ],
-  },
-  {
-    clave: 'empresa', inicial: 'E', nombre: 'Empresa', foto: fotoEmpresa,
-    lema: 'Recibe, supervisa y evalúa.',
-    puntos: [
-      'Publica ofertas y revisa postulantes con su CV',
-      'Invita supervisores y asígnales practicantes',
-      'Aprueba horas, planes e informes semanales',
-      'Evalúa el desempeño al cierre de la práctica',
-    ],
-  },
-  {
-    clave: 'estudiante', inicial: 'A', nombre: 'Estudiante', foto: fotoEstudiante,
-    lema: 'Registra, entrega y avanza.',
-    puntos: [
-      'Postula a ofertas de tu carrera con tu CV',
-      'Registra horas y ve tu avance con las horas aprobadas',
-      'Presenta tu plan y la bitácora semanal',
-      'Conversa con tu empresa y tu coordinación desde el chat',
-      'Descarga tu constancia verificable al terminar',
-    ],
-  },
-]
-
 // actua: la parte que mueve el proceso en ese paso (la franja encendida)
 const PASOS = [
-  { n: '01', actua: 'estudiante',  titulo: 'Crea tu cuenta', texto: 'Estudiantes y empresas se registran con el código de su institución. Coordinación y supervisores entran por invitación.' },
-  { n: '02', actua: 'institucion', titulo: 'Postula y aprueba', texto: 'La empresa publica ofertas y el estudiante postula o envía su solicitud. La coordinación la aprueba con el convenio vigente.' },
-  { n: '03', actua: 'estudiante',  titulo: 'Plan y horas', texto: 'El estudiante presenta su plan de prácticas y registra sus horas.' },
-  { n: '04', actua: 'empresa',     titulo: 'Seguimiento semanal', texto: 'El supervisor revisa horas e informes semanales. Chat, avisos y documentos quedan en la misma práctica.' },
-  { n: '05', actua: 'institucion', titulo: 'Evaluación y constancia', texto: 'La empresa evalúa al practicante y la coordinación emite la constancia con código QR.' },
+  { actua: 'estudiante',  titulo: 'Crea tu cuenta', texto: 'Con el código de tu institución. Coordinación y supervisores entran por invitación.' },
+  { actua: 'institucion', titulo: 'Postula y aprueba', texto: 'El estudiante postula; la coordinación aprueba con el convenio vigente.' },
+  { actua: 'estudiante',  titulo: 'Plan y horas', texto: 'El estudiante presenta su plan y registra sus horas cada semana.' },
+  { actua: 'empresa',     titulo: 'Seguimiento', texto: 'El supervisor valida horas e informes; todo queda en la práctica.' },
+  { actua: 'institucion', titulo: 'Constancia', texto: 'Al completar las horas se finaliza, se evalúa y se emite la constancia.' },
 ]
-
-const FUNCIONES = [
-  { Icono: FileSearch,      titulo: 'Solicitudes y ofertas',  texto: 'Las empresas publican ofertas por carrera; los estudiantes postulan con su CV y cada cambio de estado llega como notificación.' },
-  { Icono: Timer,           titulo: 'Horas validadas',        texto: 'El supervisor aprueba o rechaza cada registro con motivo. El avance solo cuenta las horas aprobadas.' },
-  { Icono: ClipboardCheck,  titulo: 'Plan y bitácora',        texto: 'Plan de actividades aprobado al inicio e informes semanales revisados por la empresa.' },
-  { Icono: MessagesSquare,  titulo: 'Chat y avisos',          texto: 'Conversación en tiempo real por práctica, con adjuntos y pedidos de documentos. Avisos y tareas con fecha.' },
-  { Icono: Handshake,       titulo: 'Convenios',              texto: 'Sin convenio vigente no hay solicitudes ni ofertas. Alertas antes de que venzan.' },
-  { Icono: ShieldCheck,     titulo: 'Riesgo y reportes',      texto: 'Estudiantes en riesgo con su motivo, indicadores por carrera y por empresa, y exportación a Excel.' },
-  { Icono: CalendarClock,   titulo: 'Calendario',             texto: 'Fechas límite, inicios y fines de práctica, informes y convenios en un mismo calendario.' },
-  { Icono: Bot,             titulo: 'EduBot',                 texto: 'Asistente con IA para estudiantes: consulta horas, solicitudes y documentos, y registra horas conversando.' },
-]
+const INICIALES = { institucion: 'I', empresa: 'E', estudiante: 'A' }
+const NOMBRES = { institucion: 'Institución', empresa: 'Empresa', estudiante: 'Estudiante' }
 
 const Franjas = ({ actua }) => (
-  <span className="lp-franjas" role="img" aria-label={`Actúa: ${PARTES.find(p => p.clave === actua)?.nombre}`}>
-    {PARTES.map(p => <span key={p.clave} className={`lp-franjas__parte lp-franjas__parte--${p.clave}${p.clave === actua ? ' es-activa' : ''}`}>{p.inicial}</span>)}
+  <span className="lp-franjas" role="img" aria-label={`Actúa: ${NOMBRES[actua]}`}>
+    {['institucion', 'empresa', 'estudiante'].map(p => (
+      <span key={p} className={`lp-franjas__parte lp-franjas__parte--${p}${p === actua ? ' es-activa' : ''}`}>{INICIALES[p]}</span>
+    ))}
   </span>
 )
 
-const LandingPage = () => (
-  <PaginaPublica className="lp">
-    {/* ── Portada ── */}
-    <section className="lp-portada" aria-labelledby="lp-titulo">
-      <img src={fotoPortada} alt="" className="lp-portada__foto" fetchpriority="high" width="2143" height="734" />
-      <div className="pub-contenedor lp-portada__contenido">
-        <p className="lp-rotulo lp-rotulo--claro">Prácticas preprofesionales · Perú</p>
-        <h1 id="lp-titulo" className="lp-portada__titulo">Cada práctica, con sus tres partes en el mismo registro.</h1>
-        <p className="lp-portada__texto">
-          La institución aprueba y certifica, la empresa supervisa y el estudiante avanza. EduTrack lleva la solicitud,
-          las horas, la bitácora y la constancia verificable en un solo lugar.
-        </p>
-        <div className="lp-portada__acciones">
-          <Link to="/register" className="pub-boton pub-boton--primario">Crear cuenta <ArrowRight size={18} aria-hidden="true" /></Link>
-          <a href="#como-funciona" className="pub-boton pub-boton--borde-claro">Ver cómo funciona</a>
-        </div>
-        <ul className="lp-portada__partes" aria-label="Las tres partes de una práctica">
-          {PARTES.map(p => (
-            <li key={p.clave} className={`lp-portada__parte lp-portada__parte--${p.clave}`}>
-              <span className="lp-portada__inicial" aria-hidden="true">{p.inicial}</span>{p.nombre}
-            </li>
-          ))}
-        </ul>
+const VerificarCodigo = () => {
+  const navigate = useNavigate()
+  const [codigo, setCodigo] = useState('')
+  const enviar = (e) => {
+    e.preventDefault()
+    const limpio = codigo.trim().toUpperCase()
+    if (limpio) navigate(`/verificar/${encodeURIComponent(limpio)}`)
+  }
+  return (
+    <form className="lp-verificar" onSubmit={enviar} role="search">
+      <label htmlFor="lp-codigo" className="lp-verificar__etiqueta">Código de la constancia</label>
+      <div className="lp-verificar__fila">
+        <input id="lp-codigo" value={codigo} onChange={e => setCodigo(e.target.value)} placeholder="XXXX-XXXX-XXXX"
+          maxLength={20} autoComplete="off" spellCheck="false" />
+        <button type="submit" className="pub-boton pub-boton--primario"><SearchCheck size={18} aria-hidden="true" /> Verificar</button>
       </div>
-    </section>
+    </form>
+  )
+}
 
-    {/* ── Cómo funciona ── */}
-    <section className="lp-seccion" id="como-funciona" aria-labelledby="lp-pasos">
-      <div className="pub-contenedor">
-        <header className="lp-cabecera">
-          <p className="lp-rotulo">Cómo funciona</p>
-          <h2 id="lp-pasos" className="lp-titulo">De la solicitud a la constancia, en cinco pasos.</h2>
-          <p className="lp-texto">La franja encendida indica qué parte mueve el proceso en cada paso.</p>
-        </header>
-        <ol className="lp-pasos">
-          {PASOS.map(p => (
-            <li key={p.n} className="lp-paso">
-              <div className="lp-paso__cabecera">
-                <span className="lp-paso__numero" aria-hidden="true">{p.n}</span>
+const LandingPage = () => {
+  useRevelar()
+  return (
+    <PaginaPublica className="lp">
+      <CarruselPortada />
+
+      <SelectorPartes />
+
+      {/* ── Cómo funciona: línea de tiempo ── */}
+      <section className="lp-seccion lp-seccion--tenue lp-revelar" id="como-funciona" aria-labelledby="lp-pasos-titulo">
+        <div className="pub-contenedor">
+          <h2 id="lp-pasos-titulo" className="lp-titulo">De la solicitud a la constancia, en cinco pasos.</h2>
+          <p className="lp-texto">La franja encendida es la parte que mueve el proceso en cada paso.</p>
+          <ol className="lp-linea">
+            {PASOS.map((p, i) => (
+              <li key={p.titulo} className="lp-hito" style={{ '--i': i }}>
+                <span className="lp-hito__punto" aria-hidden="true">{i + 1}</span>
                 <Franjas actua={p.actua} />
+                <h3 className="lp-hito__titulo">{p.titulo}</h3>
+                <p className="lp-hito__texto">{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Funcionalidades: mosaico asimétrico (6 piezas) ── */}
+      <section className="lp-seccion lp-revelar" id="funcionalidades" aria-labelledby="lp-funciones-titulo">
+        <div className="pub-contenedor">
+          <h2 id="lp-funciones-titulo" className="lp-titulo">Todo el ciclo en un solo sistema.</h2>
+          <ul className="lp-mosaico">
+            <li className="lp-pieza lp-pieza--grande lp-pieza--marino">
+              <Timer size={28} aria-hidden="true" />
+              <h3>Horas que valen</h3>
+              <p>El estudiante registra; el supervisor aprueba o rechaza con motivo. El avance solo cuenta lo aprobado, y al completarlo se avisa a quien debe finalizar.</p>
+            </li>
+            <li className="lp-pieza lp-pieza--violeta">
+              <MessagesSquare size={24} aria-hidden="true" />
+              <h3>Chat por práctica</h3>
+              <p>Estudiante, empresa y coordinación, con adjuntos y pedidos de documentos.</p>
+            </li>
+            <li className="lp-pieza">
+              <ClipboardCheck size={24} aria-hidden="true" />
+              <h3>Plan y bitácora</h3>
+              <p>Plan aprobado al inicio e informes semanales revisados.</p>
+            </li>
+            <li className="lp-pieza">
+              <Handshake size={24} aria-hidden="true" />
+              <h3>Convenios</h3>
+              <p>Sin convenio vigente no hay prácticas. Alertas antes de que venzan.</p>
+            </li>
+            <li className="lp-pieza lp-pieza--cian">
+              <ShieldCheck size={24} aria-hidden="true" />
+              <h3>Riesgo y reportes</h3>
+              <p>Quién va atrasado y por qué, por carrera y por empresa.</p>
+            </li>
+            <li className="lp-pieza lp-pieza--ancha">
+              <div className="lp-pieza__iconos" aria-hidden="true"><CalendarClock size={24} /><Bot size={24} /></div>
+              <div>
+                <h3>Calendario y EduBot</h3>
+                <p>Fechas límite en un calendario y un asistente con IA que responde y registra horas conversando.</p>
               </div>
-              <h3 className="lp-paso__titulo">{p.titulo}</h3>
-              <p className="lp-paso__texto">{p.texto}</p>
             </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    {/* ── Las tres partes ── */}
-    <section className="lp-seccion lp-seccion--tenue" id="partes" aria-labelledby="lp-partes">
-      <div className="pub-contenedor">
-        <header className="lp-cabecera">
-          <p className="lp-rotulo">Para cada parte</p>
-          <h2 id="lp-partes" className="lp-titulo">Cada parte ve lo suyo y actúa cuando le toca.</h2>
-        </header>
-        <ul className="lp-partes">
-          {PARTES.map(p => (
-            <li key={p.clave} className={`lp-parte lp-parte--${p.clave}`}>
-              <div className="lp-parte__franja"><span className="lp-parte__inicial" aria-hidden="true">{p.inicial}</span>{p.nombre}</div>
-              <img src={p.foto} alt="" className="lp-parte__foto" loading="lazy" width="640" height="200" />
-              <div className="lp-parte__cuerpo">
-                <h3 className="lp-parte__lema">{p.lema}</h3>
-                <ul className="lp-parte__puntos">{p.puntos.map(t => <li key={t}>{t}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    {/* ── Funcionalidades ── */}
-    <section className="lp-seccion" id="funcionalidades" aria-labelledby="lp-funciones">
-      <div className="pub-contenedor">
-        <header className="lp-cabecera">
-          <p className="lp-rotulo">Funcionalidades</p>
-          <h2 id="lp-funciones" className="lp-titulo">Todo el ciclo de prácticas en un solo sistema.</h2>
-        </header>
-        <ul className="lp-funciones">
-          {FUNCIONES.map(({ Icono, titulo, texto }) => (
-            <li key={titulo} className="lp-funcion">
-              <Icono size={22} aria-hidden="true" className="lp-funcion__icono" />
-              <h3 className="lp-funcion__titulo">{titulo}</h3>
-              <p className="lp-funcion__texto">{texto}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    {/* ── Constancia verificable ── */}
-    <section className="lp-constancia" aria-labelledby="lp-constancia">
-      <img src={fotoConstancia} alt="" className="lp-constancia__foto" loading="lazy" width="2241" height="702" />
-      <div className="pub-contenedor lp-constancia__contenido">
-        <div className="lp-constancia__ficha">
-          <p className="lp-rotulo">Constancia verificable</p>
-          <h2 id="lp-constancia" className="lp-titulo">Una constancia que cualquiera puede comprobar.</h2>
-          <p className="lp-texto">
-            Al cerrar la práctica, la coordinación emite una constancia en PDF con código QR. Un empleador u otra
-            universidad la verifican en línea, sin llamar a nadie.
-          </p>
-          <ul className="lp-constancia__datos">
-            <li><QrCode size={18} aria-hidden="true" /> Código QR y código de verificación</li>
-            <li><BadgeCheck size={18} aria-hidden="true" /> Horas validadas por la empresa</li>
-            <li><FileCheck2 size={18} aria-hidden="true" /> Se puede anular si hay un error</li>
           </ul>
-          <Link to="/verificar" className="pub-boton pub-boton--secundario">Verificar una constancia <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* ── Llamado final ── */}
-    <section className="lp-final" aria-labelledby="lp-final">
-      <div className="pub-contenedor lp-final__contenido">
-        <h2 id="lp-final" className="lp-final__titulo">Empieza con el código de tu institución.</h2>
-        <p className="lp-final__texto">Pídelo a tu coordinación de prácticas. Con él creas tu cuenta de estudiante o de empresa.</p>
-        <div className="lp-portada__acciones">
-          <Link to="/register" className="pub-boton pub-boton--claro">Crear cuenta</Link>
-          <Link to="/login" className="pub-boton pub-boton--borde-claro">Ya tengo cuenta</Link>
+      {/* ── Constancia verificable ── */}
+      <section className="lp-constancia lp-revelar" aria-labelledby="lp-constancia-titulo">
+        <img src={fotoConstancia} alt="" className="lp-constancia__foto" loading="lazy" width="2241" height="702" />
+        <div className="pub-contenedor lp-constancia__contenido">
+          <div className="lp-constancia__ficha">
+            <span className="lp-constancia__sello" aria-hidden="true"><QrCode size={28} /></span>
+            <h2 id="lp-constancia-titulo" className="lp-titulo">Una constancia que cualquiera puede comprobar.</h2>
+            <p className="lp-texto">Cada constancia lleva un código y un QR. Un empleador u otra universidad la verifican aquí, sin llamar a nadie.</p>
+            <VerificarCodigo />
+          </div>
         </div>
-      </div>
-    </section>
-  </PaginaPublica>
-)
+      </section>
+
+      {/* ── Cierre ── */}
+      <section className="lp-cierre lp-revelar" aria-labelledby="lp-cierre-titulo">
+        <div className="pub-contenedor lp-cierre__contenido">
+          <h2 id="lp-cierre-titulo" className="lp-cierre__titulo">Empieza con el código de tu institución.</h2>
+          <Link to="/register" className="pub-boton pub-boton--claro">Crear cuenta <ArrowRight size={18} aria-hidden="true" /></Link>
+        </div>
+      </section>
+    </PaginaPublica>
+  )
+}
 
 export default LandingPage
