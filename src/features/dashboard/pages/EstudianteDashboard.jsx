@@ -18,7 +18,8 @@ import './EstudianteDashboard.css'
 const siguientePaso = (activa, solicitudes, horas) => {
   if (!solicitudes.length) return { turno: true, titulo: 'Crea tu solicitud de práctica', texto: 'Elige una empresa con convenio vigente y el periodo.', a: '/estudiante/solicitudes', Icono: Plus }
   if (!activa) {
-    if (solicitudes.some(s => s.estado === 'FINALIZADA')) return { turno: true, titulo: 'Evalúa tu práctica y descarga tu constancia', texto: 'Tu práctica terminó: cuéntanos cómo te fue y guarda tu constancia verificable.', a: '/estudiante/seguimiento', Icono: Star }
+    const finalizada = solicitudes.find(s => s.estado === 'FINALIZADA')
+    if (finalizada) return { turno: true, titulo: 'Evalúa tu práctica y descarga tu constancia', texto: 'Tu práctica terminó: cuéntanos cómo te fue y guarda tu constancia verificable.', a: `/estudiante/seguimiento?solicitud=${finalizada.id}&pestana=constancia`, Icono: Star }
     if (solicitudes.some(s => s.estado === 'PENDIENTE')) return { turno: false, titulo: 'Tu solicitud está en revisión', texto: 'Coordinación la aprobará o te dirá qué falta.', a: '/estudiante/solicitudes', Icono: ClipboardList }
     return { turno: true, titulo: 'Crea una nueva solicitud', texto: 'No tienes una práctica activa. Revisa tus solicitudes o crea otra.', a: '/estudiante/solicitudes', Icono: ClipboardList }
   }

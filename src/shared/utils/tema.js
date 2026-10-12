@@ -1,5 +1,6 @@
 // Tema de la interfaz: 'claro' (por defecto), 'oscuro' o 'sistema' (sigue al sistema operativo).
-// Se guarda en este navegador y se aplica como <html data-tema="claro|oscuro">; los colores están en tokens.css.
+// Solo rige dentro del sistema (con sesión): MainLayout lo aplica al montarse y lo quita al salir, así la portada,
+// el acceso y las páginas públicas quedan siempre en claro. Se aplica como <html data-tema="…">; colores en tokens.css.
 const CLAVE = 'edutrack-tema'
 export const TEMAS = ['claro', 'oscuro', 'sistema']
 
@@ -27,8 +28,13 @@ export const guardarTema = (tema) => {
   aplicarTema(tema)
 }
 
-/** Aplica el tema guardado y, con «sistema», lo sigue cuando el sistema operativo cambia. Se llama una vez al arrancar. */
-export const iniciarTema = () => {
+/** Lo usa MainLayout: aplica el tema guardado, lo sigue si es «sistema» y devuelve cómo quitarlo (vuelve a claro). */
+export const activarTemaDelSistema = () => {
   aplicarTema()
-  consultaOscuro?.addEventListener?.('change', () => { if (leerTema() === 'sistema') aplicarTema('sistema') })
+  const alCambiar = () => { if (leerTema() === 'sistema') aplicarTema('sistema') }
+  consultaOscuro?.addEventListener?.('change', alCambiar)
+  return () => {
+    consultaOscuro?.removeEventListener?.('change', alCambiar)
+    delete document.documentElement.dataset.tema
+  }
 }

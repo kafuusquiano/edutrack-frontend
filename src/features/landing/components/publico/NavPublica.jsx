@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import marca from '../../../../assets/images/marca/edutrack-marca.svg'
+import logo from '../../../../assets/images/logo-edutrack.png'
 
 const ENLACES = [
   { etiqueta: 'Cómo funciona',   hash: '#como-funciona' },
@@ -61,7 +61,7 @@ const NavPublica = () => {
     <>
       <header className={`pub-nav${conSombra ? ' es-flotante' : ''}`}>
         <div className="pub-contenedor pub-nav__fila">
-          <Link to="/" className="pub-nav__marca" aria-label="EduTrack, inicio"><img src={marca} alt="" /></Link>
+          <Link to="/" className="pub-nav__marca" aria-label="EduTrack, inicio"><img src={logo} alt="" width="512" height="468" /><span>EduTrack</span></Link>
           <nav aria-label="Principal" className="pub-nav__enlaces">
             <ul>{ENLACES.map(e => <li key={e.etiqueta}><Enlace e={e} className="pub-nav__enlace" /></li>)}</ul>
           </nav>
@@ -80,7 +80,7 @@ const NavPublica = () => {
       <div id="pub-menu" ref={panel} className={`pub-cajon${abierto ? ' es-abierto' : ''}`}
         role="dialog" aria-modal="true" aria-label="Menú" hidden={!abierto}>
         <div className="pub-cajon__cabecera">
-          <img src={marca} alt="EduTrack" className="pub-cajon__marca" />
+          <span className="pub-cajon__marca"><img src={logo} alt="" width="512" height="468" />EduTrack</span>
           <button type="button" className="pub-nav__menu" onClick={() => setAbierto(false)} aria-label="Cerrar menú"><X size={22} /></button>
         </div>
         <ul className="pub-cajon__enlaces">

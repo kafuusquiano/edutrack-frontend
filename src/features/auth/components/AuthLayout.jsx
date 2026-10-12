@@ -1,37 +1,27 @@
 // Marco de las pantallas de acceso (login, registro, recuperar, verificar, activar, completar perfil):
-// a la izquierda la credencial de EduTrack sobre marino; a la derecha la marca y el formulario (children).
+// a la izquierda el panel con el mensaje y la ilustración (el texto va en su propio bloque: nunca tapa la imagen);
+// a la derecha el logo original y el formulario (children).
 import { Link } from 'react-router-dom'
-import marca from '../../../assets/images/marca/edutrack-marca.svg'
-import simboloBlanco from '../../../assets/images/marca/edutrack-simbolo-blanco.svg'
+import logo from '../../../assets/images/logo-edutrack.png'
+import ilustracion from '../../../assets/images/auth-panel.webp'
 import '../pages/auth.css'
-
-const PARTES = [
-  { clave: 'institucion', inicial: 'I', nombre: 'Institución', texto: 'Aprueba, sigue y emite la constancia.' },
-  { clave: 'empresa',     inicial: 'E', nombre: 'Empresa',     texto: 'Recibe al practicante y valida sus horas.' },
-  { clave: 'estudiante',  inicial: 'A', nombre: 'Estudiante',  texto: 'Registra horas, bitácora y documentos.' },
-]
 
 const AuthLayout = ({ children }) => (
   <div className="auth ds">
-    <aside className="auth__panel" aria-hidden="true">
-      <div className="auth__panel-contenido">
-        <img src={simboloBlanco} alt="" className="auth__panel-simbolo" />
-        <p className="auth__panel-titulo">Prácticas preprofesionales, de la solicitud a la constancia.</p>
-        <ul className="auth__partes">
-          {PARTES.map(p => (
-            <li key={p.clave} className={`auth__parte auth__parte--${p.clave}`}>
-              <span className="auth__parte-inicial">{p.inicial}</span>
-              <span className="auth__parte-textos"><strong>{p.nombre}</strong>{p.texto}</span>
-            </li>
-          ))}
-        </ul>
+    <aside className="auth__panel">
+      <div className="auth__panel-texto">
+        <p className="auth__panel-rotulo">EduTrack · Prácticas preprofesionales</p>
+        <p className="auth__panel-titulo">Tu práctica, <span>de la solicitud a la constancia.</span></p>
+        <p className="auth__panel-sub">Horas, bitácora, documentos y evaluación en un solo lugar, junto a tu institución y tu empresa.</p>
       </div>
+      <img src={ilustracion} alt="" className="auth__panel-imagen" width="1625" height="968" />
     </aside>
 
     <main className="auth__form-wrap">
       <div className="auth__form-inner">
         <Link to="/" className="auth__brand" aria-label="EduTrack, ir al inicio">
-          <img src={marca} alt="" className="auth__brand-logo" />
+          <img src={logo} alt="" className="auth__brand-logo" width="512" height="468" />
+          <span className="auth__brand-nombre">EduTrack</span>
         </Link>
         {children}
       </div>

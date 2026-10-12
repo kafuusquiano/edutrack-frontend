@@ -1,6 +1,6 @@
 // Pie de las páginas públicas: marca, enlaces y franjas de las tres partes
 import { Link } from 'react-router-dom'
-import simboloBlanco from '../../../../assets/images/marca/edutrack-simbolo-blanco.svg'
+import logo from '../../../../assets/images/logo-edutrack.png'
 
 const anio = new Date().getFullYear()
 
@@ -10,7 +10,7 @@ const PiePublico = () => (
     <div className="pub-contenedor pub-pie__rejilla">
       <div className="pub-pie__marca">
         <Link to="/" className="pub-pie__logo" aria-label="EduTrack, inicio">
-          <img src={simboloBlanco} alt="" /><span>EduTrack</span>
+          <span className="pub-pie__logo-ficha"><img src={logo} alt="" width="512" height="468" /></span><span>EduTrack</span>
         </Link>
         <p>Gestión y seguimiento de prácticas preprofesionales. Une a la institución, la empresa y el estudiante en un mismo registro.</p>
       </div>

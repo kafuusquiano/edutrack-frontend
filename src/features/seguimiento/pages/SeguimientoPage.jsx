@@ -41,7 +41,8 @@ const SeguimientoPage = () => {
   const [params, setParams] = useSearchParams()
   const { data, loading, error, refetch } = useFetch(getMisSolicitudes)
   const [busqueda, setBusqueda] = useState('')
-  const [pestana, setPestana] = useState(params.get('pestana') || 'plan')
+  // Sin pestaña elegida: «Constancia» si la práctica está finalizada; si no, «Plan»
+  const [pestanaElegida, setPestana] = useState(params.get('pestana'))
   const [versionHoras, setVersionHoras] = useState(0)   // sube al revisar horas: la credencial vuelve a pedir el total
 
   const esEstudiante = user?.rol === ROLES.ESTUDIANTE
@@ -63,7 +64,8 @@ const SeguimientoPage = () => {
     if (params.get('pestana')) setPestana(params.get('pestana'))
   }, [params])
 
-  const elegir = (id) => setParams({ solicitud: id })
+  const pestana = pestanaElegida || (practica?.estado === 'FINALIZADA' ? 'constancia' : 'plan')
+  const elegir = (id) => { setPestana(null); setParams({ solicitud: id }) }
   const activa = practica && ['APROBADA', 'EN_CURSO'].includes(practica.estado)
   const revisor = !esEstudiante
   const unaSola = esEstudiante && practicas.length === 1

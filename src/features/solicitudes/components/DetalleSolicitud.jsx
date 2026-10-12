@@ -1,13 +1,15 @@
 // Detalle de una solicitud abierto en su propia fila: recorrido, datos y acciones según rol y estado.
 // Rechazar o cancelar piden el motivo aquí mismo (sin un diálogo encima de otro).
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Award, Check, X } from 'lucide-react'
 import { Aviso, Avatar, Boton, Campo } from '../../../shared/ui'
 import { BotonVerCv } from '../../curriculum'
 import EstadoSolicitud from './EstadoSolicitud'
 import { PIDEN_MOTIVO } from '../hooks/useSolicitudes'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { RUTAS_POR_ROL } from '../../../config/rutasPorRol'
 import './DetalleSolicitud.css'
 
 /** Cambios que cierran la práctica (todos piden motivo) */
@@ -77,6 +79,14 @@ const DetalleSolicitud = ({ solicitud: d, esEstudiante, esCoordinacion, cambiarE
       </section>
 
       <EstadoSolicitud estadoActual={d.estado} />
+
+      {d.estado === 'FINALIZADA' && RUTAS_POR_ROL[user?.rol]?.seguimiento && (
+        <Aviso tono="ok" titulo={d.finalizadaPor ? `Finalizada por ${d.finalizadaPor}` : 'Práctica finalizada'}
+          accion={<Link className="ds-enlace" to={`${RUTAS_POR_ROL[user.rol].seguimiento}?solicitud=${d.id}&pestana=constancia`}>
+            <Award size={16} aria-hidden="true" /> Ver constancia</Link>}>
+          La constancia verificable ya está emitida.
+        </Aviso>
+      )}
 
       <dl className="dsol__datos">
         <div className="dsol__ancho"><dt>Descripción</dt><dd>{d.descripcion || 'Sin descripción registrada.'}</dd></div>

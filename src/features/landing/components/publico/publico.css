@@ -27,8 +27,9 @@
 .pub-nav { position: sticky; top: 0; z-index: var(--ds-z-barra); background: var(--ds-superficie); border-bottom: 1px solid transparent; transition: border-color var(--ds-dur-2) var(--ds-curva), box-shadow var(--ds-dur-2) var(--ds-curva) }
 .pub-nav.es-flotante { border-bottom-color: var(--ds-linea); box-shadow: var(--ds-sombra-1) }
 .pub-nav__fila { display: flex; align-items: center; gap: var(--ds-e-5); height: 68px }
-.pub-nav__marca { display: inline-flex; border-radius: var(--ds-r-sm) }
-.pub-nav__marca img { height: 34px; width: auto }
+.pub-nav__marca { display: inline-flex; align-items: center; gap: var(--ds-e-2); border-radius: var(--ds-r-sm); text-decoration: none }
+.pub-nav__marca img { height: 38px; width: auto }
+.pub-nav__marca span { font: 800 var(--ds-t-lg)/1 var(--ds-fuente); letter-spacing: -.02em; color: var(--ds-marca-tinta) }
 .pub-nav__marca:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .pub-nav__enlaces { flex: 1 }
 .pub-nav__enlaces ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--ds-e-1) }
@@ -45,7 +46,8 @@
 .pub-cajon[hidden] { display: none }
 .pub-cajon.es-abierto { transform: none }
 .pub-cajon__cabecera { display: flex; align-items: center; justify-content: space-between; padding: var(--ds-e-3) var(--ds-e-4); border-bottom: 1px solid var(--ds-linea) }
-.pub-cajon__marca { height: 30px; width: auto }
+.pub-cajon__marca { display: inline-flex; align-items: center; gap: var(--ds-e-2); font: 800 var(--ds-t-lg)/1 var(--ds-fuente); color: var(--ds-marca-tinta) }
+.pub-cajon__marca img { height: 32px; width: auto }
 .pub-cajon .pub-nav__menu { display: grid }
 .pub-cajon__enlaces { list-style: none; margin: 0; padding: var(--ds-e-2); flex: 1; overflow-y: auto }
 .pub-cajon__enlace { display: flex; align-items: center; min-height: 48px; padding: 0 var(--ds-e-3); border-radius: var(--ds-r-sm); font-weight: 600; color: var(--ds-texto); text-decoration: none }
@@ -61,7 +63,8 @@
 .pub-pie__franjas span:nth-child(3) { background: var(--ds-parte-estudiante) }
 .pub-pie__rejilla { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--ds-e-6); padding-top: var(--ds-e-7); padding-bottom: var(--ds-e-6) }
 .pub-pie__logo { display: inline-flex; align-items: center; gap: var(--ds-e-2); margin-bottom: var(--ds-e-3); font: 800 var(--ds-t-lg)/1 var(--ds-fuente); color: var(--ds-sobre-oscuro); text-decoration: none; border-radius: var(--ds-r-sm) }
-.pub-pie__logo img { width: 30px; height: auto }
+.pub-pie__logo-ficha { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--ds-r-sm); background: var(--ds-superficie) }
+.pub-pie__logo-ficha img { width: 30px; height: auto }
 .pub-pie__marca p { margin: 0; max-width: 36ch; line-height: var(--ds-interlineado) }
 .pub-pie__titulo { margin: 0 0 var(--ds-e-3); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-marca-cian) }
 .pub-pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-e-2) }
@@ -89,7 +92,8 @@
 @media (max-width: 639px) {
   .pub-contenedor { padding: 0 var(--ds-e-4) }
   .pub-nav__fila { height: 60px; gap: var(--ds-e-2) }
-  .pub-nav__marca img { height: 28px }
+  .pub-nav__marca img { height: 32px }
+  .pub-nav__marca span { font-size: var(--ds-t-base) }
   .pub-nav__solo-escritorio { display: none }
   .pub-nav__acciones .pub-boton--primario { min-height: 40px; padding: 0 var(--ds-e-3); font-size: var(--ds-t-sm) }
   .pub-pie__rejilla { grid-template-columns: 1fr; gap: var(--ds-e-5) }
