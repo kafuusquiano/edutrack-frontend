@@ -1,17 +1,20 @@
 // Detalle de un practicante abierto en su propia fila: credencial, recorrido, supervisor y acciones.
 // Rechazar pide el motivo aquí mismo (antes, window.prompt). Mismas reglas por rol y estado que antes del rediseño.
 import { useEffect, useId, useRef, useState } from 'react'
-import { CircleCheckBig, Play, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Award, CircleCheckBig, Play, X } from 'lucide-react'
 import { Aviso, Avatar, Boton, Campo } from '../../../shared/ui'
 import { EstadoSolicitud } from '../../solicitudes'
 import { BotonVerCv } from '../../curriculum'
-import { formatDate } from '../../../shared/utils/formatDate'
+import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
 import './DetallePracticante.css'
 
 const MINIMO_MOTIVO = 5
 
 const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstado, cambiando, cambiarSupervisor }) => {
   const [rechazando, setRechazando] = useState(false)
+  const [finalizando, setFinalizando] = useState(false)
+  const [nota, setNota] = useState('')
   const [motivo, setMotivo] = useState('')
   const [error, setError] = useState('')
   const [fallo, setFallo] = useState('')
@@ -35,6 +38,16 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
     }
   }
 
+  const confirmarFinalizar = async (e) => {
+    e.preventDefault()
+    setFallo('')
+    try {
+      await cambiarEstado(d.id, 'FINALIZADA', undefined, { lanzar: true, nota })
+    } catch (err) {
+      setFallo(err?.response?.data?.message || err?.message || 'No se pudo finalizar la práctica. Inténtalo de nuevo.')
+    }
+  }
+
   const elegirSupervisor = async (e) => {
     setAsignando(true)
     try { await cambiarSupervisor(e.target.value) } finally { setAsignando(false) }
@@ -48,7 +61,8 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
     acciones.push(<Boton key="ini" icono={Play} cargando={cambiando} onClick={() => cambiarEstado(d.id, 'EN_CURSO')}>Iniciar práctica</Boton>)
   }
   if (d.estado === 'EN_CURSO') {
-    acciones.push(<Boton key="fin" icono={CircleCheckBig} cargando={cambiando} onClick={() => cambiarEstado(d.id, 'FINALIZADA')}>Marcar como finalizada</Boton>)
+    acciones.push(<Boton key="fin" icono={CircleCheckBig} variante={d.horasCompletas ? 'primario' : 'secundario'}
+      onClick={() => { setFinalizando(true); setNota(''); setFallo('') }}>Marcar como finalizada</Boton>)
   }
 
   return (
@@ -72,6 +86,16 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
 
       <EstadoSolicitud estadoActual={d.estado} />
 
+      {d.horasCompletas && !finalizando && (
+        <Aviso tono="ok" titulo="Completó sus horas">Ya puedes finalizar la práctica: se emitirá su constancia y se habilitarán las evaluaciones.</Aviso>
+      )}
+      {d.estado === 'FINALIZADA' && (
+        <Aviso tono="info" titulo={d.finalizadaPor ? `Finalizada por ${d.finalizadaPor}` : 'Práctica finalizada'}
+          accion={<Link className="ds-enlace" to={`/${esEmpresa ? 'empresa' : 'supervisor'}/seguimiento?solicitud=${d.id}&pestana=constancia`}><Award size={16} aria-hidden="true" /> Ver constancia</Link>}>
+          {d.finalizadaEn ? `El ${formatDateTime(d.finalizadaEn)}. ` : ''}La constancia ya está emitida.
+        </Aviso>
+      )}
+
       {esEmpresa && ['APROBADA', 'EN_CURSO'].includes(d.estado) && (
         <Campo como="select" etiqueta="Supervisor asignado" className="dprac__supervisor"
           value={d.supervisor ? String(d.supervisor.id) : ''} onChange={elegirSupervisor} disabled={asignando}
@@ -81,7 +105,19 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
         </Campo>
       )}
 
-      {rechazando ? (
+      {finalizando ? (
+        <form className="dprac__cierre" onSubmit={confirmarFinalizar} noValidate>
+          <Aviso tono="info">El estudiante recibirá un correo con quién finalizó la práctica, la fecha, sus horas y el enlace a su constancia.</Aviso>
+          {fallo && <Aviso tono="peligro">{fallo}</Aviso>}
+          <Campo como="textarea" etiqueta="Mensaje para el estudiante (opcional)" rows={3} maxLength={500} value={nota}
+            onChange={(e) => setNota(e.target.value)} placeholder="Ej.: Gracias por tu trabajo en el equipo. ¡Mucho éxito!"
+            ayuda="Va en el correo que recibe el estudiante." />
+          <div className="dprac__acciones">
+            <Boton variante="secundario" onClick={() => setFinalizando(false)} disabled={cambiando}>Volver</Boton>
+            <Boton type="submit" icono={CircleCheckBig} cargando={cambiando}>Finalizar práctica</Boton>
+          </div>
+        </form>
+      ) : rechazando ? (
         <form className="dprac__cierre" onSubmit={confirmarRechazo} noValidate>
           <Aviso tono="pendiente">La práctica quedará rechazada y el estudiante verá el motivo.</Aviso>
           {fallo && <Aviso tono="peligro">{fallo}</Aviso>}

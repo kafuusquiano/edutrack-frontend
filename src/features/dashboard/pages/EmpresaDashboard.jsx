@@ -32,8 +32,11 @@ const vigencia = (c) => {
   return { tono: dias <= 30 ? 'peligro' : dias <= 60 ? 'pendiente' : 'ok', texto: `Vence en ${dias} día${dias === 1 ? '' : 's'}` }
 }
 
-/** Lo que espera a la empresa: iniciar las aprobadas y dar supervisor a las que no tienen */
+/** Lo que espera a la empresa: finalizar las que completaron horas, iniciar las aprobadas y dar supervisor */
 const colaEmpresa = (solicitudes) => [
+  ...solicitudes.filter(s => s.horasCompletas).map(s => ({
+    id: `fin-${s.id}`, s, que: 'Finalizar práctica', detalle: 'Completó sus horas aprobadas: al finalizar se emite su constancia',
+  })),
   ...solicitudes.filter(s => s.estado === 'APROBADA').map(s => ({
     id: `ini-${s.id}`, s, que: 'Iniciar la práctica', detalle: `Aprobada por la institución · empieza el ${formatDate(s.fechaInicio)}`,
   })),
@@ -86,7 +89,7 @@ const EmpresaDashboard = () => {
           acciones={<Link to="/empresa/practicantes" className="ds-enlace">Ver practicantes <ArrowRight size={16} aria-hidden="true" /></Link>}>
           <Tabla etiqueta="Pendientes de la empresa" filas={cola} cargando={cargandoCifras}
             error={solicitudes ? null : errorS} onReintentar={recargarS}
-            vacio={{ titulo: 'Todo al día', texto: 'No hay prácticas por iniciar ni practicantes sin supervisor.' }}
+            vacio={{ titulo: 'Todo al día', texto: 'No hay prácticas por finalizar o iniciar ni practicantes sin supervisor.' }}
             columnas={[
               {
                 clave: 'que', etiqueta: 'Qué falta', principal: true,
@@ -99,7 +102,7 @@ const EmpresaDashboard = () => {
               { clave: 'actua', etiqueta: 'Te toca', render: () => <FranjasPartes actua="empresa" /> },
               {
                 clave: 'ir', etiqueta: 'Dónde', alinear: 'fin',
-                render: () => <Link to="/empresa/practicantes" className="ds-enlace">Abrir practicantes <ArrowRight size={16} aria-hidden="true" /></Link>,
+                render: i => <Link to={`/empresa/practicantes?solicitud=${i.s.id}`} className="ds-enlace">Abrir en practicantes <ArrowRight size={16} aria-hidden="true" /></Link>,
               },
             ]} />
         </Panel>

@@ -43,7 +43,7 @@ const usePracticantes = ({ esEmpresa }) => {
   const limpiarFiltros = () => { setFiltroEstado('TODOS'); setFiltroCarrera(''); setBusqueda('') }
 
   /** Cambia el estado. Rechazar exige motivo (se pide en el detalle). Con lanzar, el error lo muestra el detalle. */
-  const cambiarEstado = async (id, estado, motivo, { lanzar = false } = {}) => {
+  const cambiarEstado = async (id, estado, motivo, { lanzar = false, nota } = {}) => {
     if (enCurso.current) {
       if (lanzar) throw new Error('Hay otro cambio en curso. Espera un momento e inténtalo de nuevo.')
       return
@@ -51,7 +51,7 @@ const usePracticantes = ({ esEmpresa }) => {
     enCurso.current = true
     setCambiando(true)
     try {
-      await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim() })
+      await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim(), nota: nota?.trim() || undefined })
       success(`Práctica ${estado.toLowerCase()} correctamente`)
       setDetalle(null)
       refetch()

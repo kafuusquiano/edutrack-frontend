@@ -1,5 +1,7 @@
 // Practicantes de la empresa (y del supervisor, solo los suyos). Filtros por estado y carrera, búsqueda por
 // nombre y el detalle abierto en la propia fila: iniciar, finalizar, rechazar con motivo y asignar supervisor.
+import { useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import { Avatar, Boton, Campo, EncabezadoPagina, Estado, Filtros, FranjasPartes, Panel, Tabla } from '../../../shared/ui'
@@ -20,9 +22,24 @@ const PracticantesPage = () => {
   const abierta = p.detalle?.id
   const alternar = (fila) => p.setDetalle(abierta === fila.id ? null : fila)
 
+  // Desde una notificación o un correo (?solicitud=ID): la práctica se abre desplegada, una sola vez
+  const [params] = useSearchParams()
+  const desdeEnlace = Number(params.get('solicitud')) || null
+  const abiertaDesdeEnlace = useRef(null)
+  useEffect(() => {
+    if (!desdeEnlace || abiertaDesdeEnlace.current === desdeEnlace || !p.solicitudes.length) return
+    const s = p.solicitudes.find(x => x.id === desdeEnlace)
+    if (s) {
+      abiertaDesdeEnlace.current = desdeEnlace
+      p.setDetalle(s)
+      requestAnimationFrame(() => document.querySelector('.dprac')?.scrollIntoView({ block: 'center' }))
+    }
+  }, [desdeEnlace, p.solicitudes])
+
   const enCurso = p.conteoEstados.EN_CURSO || 0
   const porIniciar = p.conteoEstados.APROBADA || 0
   const finalizadas = p.conteoEstados.FINALIZADA || 0
+  const porFinalizar = p.solicitudes.filter(s => s.horasCompletas).length
 
   const columnas = [
     {
@@ -40,7 +57,12 @@ const PracticantesPage = () => {
     { clave: 'carrera', etiqueta: 'Carrera', render: r => r.estudiante?.carrera || '—' },
     { clave: 'fechaInicio', etiqueta: 'Inicio', render: r => <span className="prc-tabular">{formatDate(r.fechaInicio)}</span> },
     { clave: 'fechaFin', etiqueta: 'Fin', render: r => <span className="prc-tabular">{formatDate(r.fechaFin)}</span> },
-    { clave: 'estado', etiqueta: 'Estado', render: r => <Estado tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado> },
+    {
+      clave: 'estado', etiqueta: 'Estado',
+      render: r => r.horasCompletas
+        ? <Estado tono="ok">Horas completas · por finalizar</Estado>
+        : <Estado tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado>,
+    },
     { clave: 'actua', etiqueta: 'Te toca', render: r => <FranjasPartes actua={parteQueActuaSolicitud(r)} /> },
     {
       clave: 'acciones', etiqueta: 'Detalle', alinear: 'fin',
@@ -70,6 +92,7 @@ const PracticantesPage = () => {
           <dl className="prc-cifras" aria-label="Resumen">
             <div><dt>En curso</dt><dd>{enCurso}</dd></div>
             <div className={porIniciar ? 'es-pendiente' : undefined}><dt>Por iniciar</dt><dd>{porIniciar}</dd></div>
+            <div className={porFinalizar ? 'es-ok' : undefined}><dt>Por finalizar</dt><dd>{porFinalizar}</dd></div>
             <div><dt>Finalizadas</dt><dd>{finalizadas}</dd></div>
           </dl>
         )}

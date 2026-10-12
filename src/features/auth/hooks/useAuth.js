@@ -1,7 +1,7 @@
 // src/features/auth/hooks/useAuth.js
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { rutaInicio } from '../../../config/rutasPorRol'
+import { olvidarDestino, rutaTrasLogin } from '../../../config/rutasPorRol'
 import { login as loginApi, register as registerApi } from '../api/authApi'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { validateLogin, validateRegister } from '../../../shared/utils/validators'
@@ -53,9 +53,10 @@ export const useAuth = () => {
     } finally { setLoading(false) }
   }
 
-  const handleLogout = () => { logout(); navigate('/login') }
+  // La página actual se vuelve a proteger al cerrar sesión: no se guarda como destino del próximo inicio
+  const handleLogout = () => { logout(); navigate('/login'); setTimeout(olvidarDestino, 0) }
 
-  const redirigirPorRol = (rol) => navigate(rutaInicio(rol))
+  const redirigirPorRol = (rol) => navigate(rutaTrasLogin(rol))
 
   return { handleLogin, handleRegister, handleLogout, errors, loading, logout }
 }

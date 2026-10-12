@@ -2,11 +2,12 @@
 .prc { display: grid; gap: var(--ds-e-4) }
 .prc .ui-encabezado { margin-bottom: 0 }
 
-.prc-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-e-3); margin: 0 }
+.prc-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-e-3); margin: 0 }
 .prc-cifras > div { padding: var(--ds-e-3) var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
 .prc-cifras dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
 .prc-cifras dd { margin: 4px 0 0; font: 800 var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
 .prc-cifras .es-pendiente dd { color: var(--ds-pendiente) }
+.prc-cifras .es-ok dd { color: var(--ds-ok) }
 
 .prc-filtros { display: grid; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-5) }
 .prc-filtros + .ui-tabla { border-width: 1px 0 0; border-radius: 0 }
@@ -24,7 +25,7 @@
 .prc-abrir.es-abierto svg { transform: rotate(180deg) }
 
 @media (max-width: 639px) {
-  .prc-cifras { gap: var(--ds-e-2) }
+  .prc-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-e-2) }
   .prc-cifras > div { padding: var(--ds-e-2) var(--ds-e-3) }
   .prc-cifras dd { font-size: var(--ds-t-xl) }
   /* En móvil la tabla ya son fichas: el panel no añade otra caja alrededor */

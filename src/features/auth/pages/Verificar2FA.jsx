@@ -1,7 +1,7 @@
 // src/features/auth/pages/Verificar2FA.jsx
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate, Link } from 'react-router-dom'
-import { rutaInicio } from '../../../config/rutasPorRol'
+import { rutaTrasLogin } from '../../../config/rutasPorRol'
 import { CheckCircle2, AlertCircle, KeyRound, Clock, ShieldCheck } from 'lucide-react'
 import { verificar2FA } from '../api/authApi'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
@@ -38,7 +38,7 @@ const Verificar2FA = () => {
       const res = await verificar2FA({ email, codigo })
       const { token, user } = res.data.data
       login(token, user)
-      navigate(rutaInicio(user.rol))
+      navigate(rutaTrasLogin(user.rol))
     } catch (err) {
       setError(err.response?.data?.message || 'Código incorrecto o expirado')
     } finally { setLoading(false) }

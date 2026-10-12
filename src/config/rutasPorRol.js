@@ -13,6 +13,7 @@ export const RUTAS_POR_ROL = {
     calendario:     '/estudiante/calendario',
     ofertas:        '/estudiante/ofertas',
     practicas:      '/estudiante/seguimiento',
+    evaluaciones:   '/estudiante/evaluaciones',
     horas:          '/estudiante/horas',
   },
   [ROLES.EMPRESA]: {
@@ -26,6 +27,8 @@ export const RUTAS_POR_ROL = {
     calendario:     '/empresa/calendario',
     ofertas:        '/empresa/ofertas',
     practicas:      '/empresa/seguimiento',
+    practicantes:   '/empresa/practicantes',
+    evaluaciones:   '/empresa/evaluaciones',
     horas:          '/empresa/revision',
     revision:       '/empresa/revision',
   },
@@ -39,6 +42,8 @@ export const RUTAS_POR_ROL = {
     seguimiento:    '/supervisor/seguimiento',
     calendario:     '/supervisor/calendario',
     practicas:      '/supervisor/seguimiento',
+    practicantes:   '/supervisor/practicantes',
+    evaluaciones:   '/supervisor/evaluaciones',
     horas:          '/supervisor/revision',
     revision:       '/supervisor/revision',
   },
@@ -82,6 +87,27 @@ export const RUTAS_POR_ROL = {
 
 /** Ruta de inicio tras iniciar sesión; '/' si el rol no tiene rutas (no debería ocurrir). */
 export const rutaInicio = (rol) => RUTAS_POR_ROL[rol]?.inicio || '/'
+
+// Enlace que se intentó abrir sin sesión (p. ej. desde un correo): tras iniciar sesión se vuelve a él.
+// sessionStorage: sobrevive al paso por la verificación en 2 pasos y se borra al cerrar la pestaña.
+const CLAVE_VOLVER = 'edutrack-volver'
+export const recordarDestino = (ruta) => {
+  try { sessionStorage.setItem(CLAVE_VOLVER, ruta) } catch { /* sin almacenamiento: se irá al inicio */ }
+}
+
+/** Al cerrar sesión no se guarda la página en la que se estaba */
+export const olvidarDestino = () => {
+  try { sessionStorage.removeItem(CLAVE_VOLVER) } catch { /* nada */ }
+}
+
+/** Destino tras iniciar sesión: el enlace pendiente si es una ruta del mismo rol; si no, su inicio. */
+export const rutaTrasLogin = (rol) => {
+  let destino = null
+  try { destino = sessionStorage.getItem(CLAVE_VOLVER); sessionStorage.removeItem(CLAVE_VOLVER) } catch { /* nada */ }
+  const inicio = rutaInicio(rol)
+  const seccionRol = inicio.split('/')[1]
+  return destino && destino.startsWith('/') && destino.split('/')[1] === seccionRol ? destino : inicio
+}
 
 
 /**
