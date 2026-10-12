@@ -9,6 +9,8 @@ import useFetch from '../../../shared/hooks/useFetch'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_SOLICITUD } from '../../../config/etiquetas'
+import CarruselInicio from '../components/CarruselInicio'
+import { diapositivasEstudiante } from '../components/diapositivas'
 import './EstudianteDashboard.css'
 
 /**
@@ -101,6 +103,8 @@ const EstudianteDashboard = () => {
     const paso = siguientePaso(activa, solicitudes, horas)
     principal = (
       <>
+        <CarruselInicio etiqueta="Mensajes de tu práctica" diapositivas={diapositivasEstudiante({ activa, solicitudes, horas })} />
+
         <Link to={paso.a} className="ed-paso">
           <span className="ed-paso__icono"><paso.Icono size={20} aria-hidden="true" /></span>
           <span className="ed-paso__textos">

@@ -1,6 +1,6 @@
 // Inicio de la empresa: lo que le toca hacer (iniciar prácticas aprobadas, asignar supervisor), cifras de sus
-// practicantes y sus convenios con la institución. Antes había un carrusel con estudiantes de ejemplo: se quitó
-// porque mostraba datos que no eran reales.
+// practicantes y sus convenios con la institución. Arriba, un carrusel con fotos reales y mensajes armados con sus
+// practicantes (el anterior mostraba estudiantes de ejemplo).
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
@@ -10,6 +10,8 @@ import { getMisSolicitudes } from '../../solicitudes'
 import useFetch from '../../../shared/hooks/useFetch'
 import { diasRestantes, formatDate } from '../../../shared/utils/formatDate'
 import { Avatar, EncabezadoPagina, Estado, EstadoError, Filtros, FranjasPartes, Panel, Tabla } from '../../../shared/ui'
+import CarruselInicio from '../components/CarruselInicio'
+import { diapositivasEmpresa } from '../components/diapositivas'
 import './EmpresaDashboard.css'
 
 const fechaDeHoy = () => {
@@ -74,6 +76,8 @@ const EmpresaDashboard = () => {
     <MainLayout title="Inicio">
       <div className="edb">
         <EncabezadoPagina titulo="Te toca" descripcion={`${fechaDeHoy()}. Tus practicantes y los convenios con la institución.`} />
+
+        {solicitudes && <CarruselInicio etiqueta="Mensajes para tu empresa" diapositivas={diapositivasEmpresa(solicitudes)} />}
 
         <dl className="edb-cifras" aria-label="Resumen de practicantes">
           {cifras.map(c => (
