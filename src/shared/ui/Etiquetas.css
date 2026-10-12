@@ -25,3 +25,6 @@
 .ui-avatar--sm { width: 28px; height: 28px; font-size: 11px }
 .ui-avatar--md { width: 36px; height: 36px; font-size: 13px }
 .ui-avatar--lg { width: 64px; height: 64px; font-size: 22px; border-radius: var(--ds-r-md) }
+
+/* En una credencial, el avatar del estudiante es su franja de parte (cian sólido, tinta marina) */
+.ui-avatar--estudiante { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }

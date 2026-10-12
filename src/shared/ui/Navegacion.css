@@ -11,6 +11,9 @@
   background: var(--ds-marca-500); transform: scaleX(0); transition: transform var(--ds-dur-2) var(--ds-curva);
 }
 .ui-pestanas__item:hover { color: var(--ds-texto) }
+.ui-pestanas__conteo { min-width: 20px; padding: 2px 6px; border-radius: var(--ds-r-full); background: var(--ds-marca-500); color: var(--ds-sobre-oscuro);
+  font: 700 11px/1.2 var(--ds-fuente); font-variant-numeric: tabular-nums; text-align: center }
+.ui-pestanas__conteo.es-cero { background: var(--ds-hundido); color: var(--ds-texto-3) }
 .ui-pestanas__item.es-activa { color: var(--ds-marca-500) }
 .ui-pestanas__item.es-activa::after { transform: scaleX(1) }
 .ui-pestanas__item:focus-visible { outline: none; box-shadow: var(--ds-foco); border-radius: var(--ds-r-sm) }
@@ -35,6 +38,9 @@
 .ui-filtros__busqueda input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 var(--ds-t-base) var(--ds-fuente); color: var(--ds-texto) }
 @media (min-width: 1024px) { .ui-filtros__busqueda input { font-size: var(--ds-t-sm) } }
 @media (max-width: 639px) {
+  .ui-pestanas { scroll-padding-inline: var(--ds-e-4);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent) }
+  .ui-pestanas__item:last-child { margin-right: var(--ds-e-6) }
   .ui-filtros__chip { flex: none }
   .ui-filtros__busqueda { max-width: none }
 }

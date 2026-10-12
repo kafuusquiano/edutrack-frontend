@@ -4,3 +4,4 @@
 export { asignarSupervisor, getMisSolicitudes, getSolicitudes, updateEstadoSolicitud } from './api/solicitudApi'
 export { default as EstadoSolicitud } from './components/EstadoSolicitud'
 export { default as SolicitudesPage } from './pages/SolicitudesPage'
+export { parteQueActuaSolicitud } from './hooks/useSolicitudes'

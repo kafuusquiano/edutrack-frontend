@@ -1,95 +1,169 @@
+// Inicio de coordinación: la cola «Te toca» (qué espera una acción y qué parte debe moverse), estudiantes
+// en riesgo con sus motivos, cifras de la institución y las empresas registradas.
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { AlertTriangle, ArrowRight, ChevronDown } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import { getSolicitudes } from '../../solicitudes'
-import { getKPIs } from '../../reportes'
-import { getEmpresas } from '../../empresa'
-import useFetch from '../../../shared/hooks/useFetch'
-import { IconEmpresas, IconPendientes, IconPracticas, IconSolicitudes } from '../components/coordinador/iconos'
-import { DashHeader, KpiCard, TabBar } from '../components/coordinador/elementos'
-import { TabSolicitudes } from '../components/coordinador/TabSolicitudes'
-import { TabEmpresas } from '../components/coordinador/TabEmpresas'
-import { TabEstudiantes } from '../components/coordinador/TabEstudiantes'
-import { TabResumen } from '../components/coordinador/TabResumen'
-import '../../../shared/styles/dashboard.css'
+import {
+  Aviso, Avatar, Boton, EncabezadoPagina, EstadoError, EstadoVacio, Filtros, FranjasPartes, Panel, Progreso, Tabla,
+} from '../../../shared/ui'
+import useColaCoordinacion from '../hooks/useColaCoordinacion'
 import './CoordinadorDashboard.css'
 
-/* ─────────────────────────────────────────────────────────────
-   DASHBOARD PRINCIPAL
-   ───────────────────────────────────────────────────────────── */
-const CoordinadorDashboard = () => {
-  const [tab, setTab] = useState('resumen')
+const fechaDeHoy = () => {
+  const f = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  return f.charAt(0).toUpperCase() + f.slice(1)
+}
 
-  const { data: kpis,        loading: loadK } = useFetch(getKPIs)
-  const { data: solicitudes, loading: loadS } = useFetch(getSolicitudes)
-  const { data: empresas,    loading: loadE } = useFetch(getEmpresas)
-
-  const finalizadas = useMemo(
-    () => solicitudes?.filter(s => s.estado === 'FINALIZADA').length || 0,
-    [solicitudes]
+const Empresas = ({ empresas, cargando, error, onReintentar }) => {
+  const [busqueda, setBusqueda] = useState('')
+  const filas = useMemo(() => {
+    const q = busqueda.trim().toLowerCase()
+    return q ? empresas.filter(e => `${e.nombre} ${e.sector || ''} ${e.ruc || ''}`.toLowerCase().includes(q)) : empresas
+  }, [empresas, busqueda])
+  return (
+    <Panel relleno={false} className="cd-empresas" titulo="Empresas registradas"
+      descripcion={cargando ? undefined : `${empresas.length} empresa${empresas.length === 1 ? '' : 's'} en la institución`}>
+      {empresas.length > 5 && (
+        <div className="cd-empresas__buscar">
+          <Filtros opciones={[]} valor="" onCambiar={() => {}} busqueda={busqueda} onBuscar={setBusqueda} placeholderBusqueda="Buscar empresa, sector o RUC" />
+        </div>
+      )}
+      {error ? <EstadoError onReintentar={onReintentar}>{error}</EstadoError> : (
+        <Tabla etiqueta="Empresas registradas" filas={filas} cargando={cargando}
+          vacio={{ titulo: busqueda ? 'Ninguna empresa coincide' : 'Aún no hay empresas registradas' }}
+          columnas={[
+            { clave: 'nombre', etiqueta: 'Empresa', principal: true, render: e => <span className="cd-quien"><Avatar nombre={e.nombre} tamano="sm" />{e.nombre}</span> },
+            { clave: 'sector', etiqueta: 'Sector', render: e => e.sector || e.rubro || '—' },
+            { clave: 'ruc', etiqueta: 'RUC', render: e => <span className="cd-tabular">{e.ruc || '—'}</span> },
+            { clave: 'contacto', etiqueta: 'Contacto', render: e => e.contactoNombre || e.contacto || e.contactoEmail || e.email || '—' },
+            { clave: 'telefono', etiqueta: 'Teléfono', render: e => <span className="cd-tabular">{e.telefono || '—'}</span> },
+          ]} />
+      )}
+    </Panel>
   )
+}
+
+const CoordinadorDashboard = () => {
+  const c = useColaCoordinacion()
+  const [abierta, setAbierta] = useState(null)
+  const deCoordinacion = c.cola.filter(i => i.actua === 'institucion').length
+  const n = (v, uno, varios) => (v === 1 ? uno : varios)
+
+  const resumen = [
+    { clave: 'solicitudes', valor: c.resumen.solicitudes, texto: n(c.resumen.solicitudes, 'solicitud por aprobar', 'solicitudes por aprobar'), a: '/coordinador/solicitudes' },
+    { clave: 'planes', valor: c.resumen.planes, texto: n(c.resumen.planes, 'plan por aprobar', 'planes por aprobar'), a: '/coordinador/revision?pestana=planes' },
+    { clave: 'convenios', valor: c.resumen.convenios, texto: n(c.resumen.convenios, 'convenio por vencer', 'convenios por vencer'), a: '/coordinador/convenios' },
+    { clave: 'horas', valor: c.resumen.horas, texto: n(c.resumen.horas, 'registro de horas sin validar', 'registros de horas sin validar'), a: '/coordinador/revision?pestana=horas' },
+    { clave: 'informes', valor: c.resumen.informes, texto: n(c.resumen.informes, 'informe sin revisar', 'informes sin revisar'), a: '/coordinador/revision?pestana=informes' },
+  ]
+
+  const columnas = [
+    {
+      clave: 'tipo', etiqueta: 'Qué falta', principal: true,
+      render: i => (
+        <span className="cd-que">
+          <span className="cd-que__tipo">{i.tipo}{i.urgente && <span className="cd-que__urgente"> · urgente</span>}</span>
+          <span className="cd-que__detalle">{i.detalle}</span>
+        </span>
+      ),
+    },
+    {
+      clave: 'persona', etiqueta: 'Estudiante / empresa',
+      render: i => (
+        <span className="cd-quien">
+          {i.persona ? <><Avatar nombre={i.persona} tamano="sm" /><span className="cd-quien__textos">{i.persona}{i.empresa && <span className="cd-quien__empresa">{i.empresa}</span>}</span></>
+            : <span>{i.empresa || '—'}</span>}
+        </span>
+      ),
+    },
+    { clave: 'actua', etiqueta: 'Te toca', render: i => <FranjasPartes actua={i.actua} /> },
+    {
+      clave: 'abrir', etiqueta: 'Detalle', alinear: 'fin',
+      render: i => (
+        <Boton tamano="sm" variante="fantasma" icono={ChevronDown} className={`cd-abrir${abierta === i.id ? ' es-abierto' : ''}`}
+          aria-expanded={abierta === i.id} onClick={(e) => { e.stopPropagation(); setAbierta(abierta === i.id ? null : i.id) }}>
+          {abierta === i.id ? 'Cerrar' : 'Ver'}
+        </Boton>
+      ),
+    },
+  ]
 
   return (
-    <MainLayout title="Panel Coordinador">
-      <div className="page">
+    <MainLayout title="Inicio">
+      <div className="cd">
+        <EncabezadoPagina titulo="Te toca" descripcion={`${fechaDeHoy()}. Lo que espera una acción y qué parte debe moverse en cada caso.`} />
 
-        <DashHeader />
+        <nav className="cd-resumen" aria-label="Resumen de pendientes">
+          {resumen.map(r => (
+            <Link key={r.a + r.texto} to={r.a} className={`cd-resumen__item${r.valor || c.fallo[r.clave] ? '' : ' es-cero'}`}>
+              <b>{c.cargando || c.fallo[r.clave] ? '—' : r.valor}</b>{r.texto}
+            </Link>
+          ))}
+        </nav>
 
-        {/* KPIs siempre visibles */}
-        <div className="cdb-kpi-grid">
-          <KpiCard
-            icon={<IconSolicitudes />}
-            label="Solicitudes totales"
-            value={kpis?.total ?? 0}
-            sub={`${finalizadas} finalizadas`}
-            mod="blue"
-            loading={loadK}
-          />
-          <KpiCard
-            icon={<IconPendientes />}
-            label="Pendientes de revisar"
-            value={kpis?.pendientes ?? 0}
-            sub="Requieren acción"
-            mod="yellow"
-            loading={loadK}
-          />
-          <KpiCard
-            icon={<IconPracticas />}
-            label="Prácticas en curso"
-            value={kpis?.enCurso ?? 0}
-            sub="Estudiantes activos"
-            mod="green"
-            loading={loadK}
-          />
-          <KpiCard
-            icon={<IconEmpresas />}
-            label="Empresas registradas"
-            value={loadE ? '—' : (empresas?.length ?? 0)}
-            sub={`${kpis?.porVencer ?? 0} convenios por vencer`}
-            mod="purple"
-            loading={loadE}
-          />
+        <div className="cd-rejilla">
+          <Panel relleno={false} className="cd-cola" titulo="Cola de trabajo"
+            descripcion={c.cargando || c.fallidas.length ? undefined : `${deCoordinacion} esperan a coordinación · ${c.cola.length - deCoordinacion} a la empresa`}>
+            {c.fallidas.length > 0 && (
+              <div className="cd-cola__aviso">
+                <Aviso tono="peligro" titulo={`No pudimos cargar: ${c.fallidas.join(', ')}`}
+                  accion={<Boton tamano="sm" variante="secundario" onClick={c.recargarFallidas}>Reintentar</Boton>}>
+                  El resto de la cola sí está al día.
+                </Aviso>
+              </div>
+            )}
+            <Tabla etiqueta="Cola de trabajo de coordinación" columnas={columnas} filas={c.cola} cargando={c.cargando}
+              onFila={(i) => setAbierta(abierta === i.id ? null : i.id)} expandida={abierta}
+              renderExpansion={(i) => (
+                <div className="cd-detalle">
+                  <p className="cd-detalle__quien">Se resuelve en {i.donde}{i.actua === 'empresa' ? ', como respaldo de la empresa' : ''}.</p>
+                  <Link to={i.a} className="ui-boton ui-boton--primario ui-boton--md cd-detalle__accion">
+                    <span>{i.accion}</span><ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+              vacio={c.fallidas.length
+                ? { titulo: 'No pudimos cargar la cola', texto: 'Reintenta desde el aviso de arriba.' }
+                : { titulo: 'Todo al día', texto: 'No hay solicitudes, planes ni convenios esperando a coordinación.' }} />
+          </Panel>
+
+          <Panel className="cd-riesgo" titulo="Estudiantes en riesgo"
+            descripcion="Según horas aprobadas, plan e informes."
+            acciones={<Link to="/coordinador/reportes" className="ds-enlace">Ver reportes <ArrowRight size={16} aria-hidden="true" /></Link>}>
+            {c.errorRiesgo ? <EstadoError onReintentar={c.recargarRiesgo} /> : c.cargandoRiesgo ? (
+              <div className="cd-cargando" aria-label="Cargando estudiantes en riesgo" />
+            ) : c.riesgo.length === 0 ? (
+              <EstadoVacio titulo="Nadie en riesgo">Las prácticas en curso van al ritmo esperado.</EstadoVacio>
+            ) : (
+              <ul className="cd-riesgo__lista">
+                {c.riesgo.slice(0, 5).map(e => (
+                  <li key={e.solicitudId ?? e.id}>
+                    <div className="cd-riesgo__cabecera">
+                      <Avatar nombre={e.nombre} tamano="sm" />
+                      <span className="cd-riesgo__nombre">{e.nombre}<span className="cd-riesgo__empresa">{e.empresa}</span></span>
+                      {e.nivel === 'ALTO' && <span className="cd-riesgo__nivel"><AlertTriangle size={14} aria-hidden="true" /> Alto</span>}
+                    </div>
+                    <Progreso valor={e.horasAcumuladas} total={e.horasRequeridas} compacto etiqueta={`Horas aprobadas de ${e.nombre}`} />
+                    <ul className="cd-riesgo__motivos">{(e.motivos || []).map(m => <li key={m}>{m}</li>)}</ul>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
         </div>
 
-        {/* Tabs */}
-        <TabBar active={tab} onChange={setTab} />
-
-        {/* Contenido por tab */}
-        {tab === 'resumen'     && (
-          <TabResumen
-            solicitudes={solicitudes} loadS={loadS}
-            kpis={kpis}              loadK={loadK}
-          />
-        )}
-        {tab === 'solicitudes' && (
-          <TabSolicitudes solicitudes={solicitudes} loading={loadS} />
-        )}
-        {tab === 'empresas'    && (
-          <TabEmpresas empresas={empresas} loading={loadE} />
-        )}
-        {tab === 'estudiantes' && (
-          <TabEstudiantes solicitudes={solicitudes} loading={loadS} />
+        {c.kpis && (
+          <dl className="cd-cifras" aria-label="Cifras de la institución">
+            <div><dt>Prácticas en curso</dt><dd>{c.kpis.enCurso ?? 0}</dd></div>
+            <div><dt>Finalizadas</dt><dd>{c.kpis.finalizadas ?? 0}</dd></div>
+            <div><dt>Solicitudes en total</dt><dd>{c.kpis.total ?? 0}</dd></div>
+            <div><dt>Convenios</dt><dd>{c.kpis.convenios ?? 0}</dd></div>
+            <div><dt>Empresas</dt><dd>{c.cargandoEmpresas ? '—' : c.empresas.length}</dd></div>
+          </dl>
         )}
 
+        <Empresas empresas={c.empresas} cargando={c.cargandoEmpresas} error={c.errorEmpresas} onReintentar={c.recargarEmpresas} />
       </div>
     </MainLayout>
   )

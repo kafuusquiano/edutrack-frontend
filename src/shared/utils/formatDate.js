@@ -21,6 +21,10 @@ export const formatDateTime = (dateString) => {
 
 export const diasRestantes = (dateString) => {
   if (!dateString) return null
-  const diff = new Date(dateString) - new Date()
-  return Math.ceil(diff / (1000 * 60 * 60 * 24))
+  // La API envía fechas (yyyy-mm-dd): se comparan como días locales. new Date('2026-10-09') sería medianoche UTC,
+  // y en Lima, después de las 19:00, un convenio que vence hoy aparecía como vencido.
+  const [a, m, d] = String(dateString).slice(0, 10).split('-').map(Number)
+  const hoy = new Date()
+  const inicioHoy = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())
+  return Math.round((Date.UTC(a, m - 1, d) - inicioHoy) / 86400000)
 }

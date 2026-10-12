@@ -1,19 +1,19 @@
 // Plan de prácticas: lo redactan estudiante y empresa; la coordinación lo aprueba u observa
 import { useEffect, useState } from 'react'
-import { CheckCircle2, MessageSquareWarning, Send } from 'lucide-react'
+import { CheckCircle2, Pencil, Send } from 'lucide-react'
 import useFetch from '../../../shared/hooks/useFetch'
 import { enviarPlan, getPlan, guardarPlan, revisarPlan } from '../api/seguimientoApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
-import Loader from '../../../shared/components/Loader/Loader'
+import { Aviso, Boton, Campo, EstadoError, EstadoVacio } from '../../../shared/ui'
 import { formatDateTime } from '../../../shared/utils/formatDate'
 import EstadoChip from './EstadoChip'
-import '../../../shared/styles/estados.css'
+import './seguimiento.css'
 
 const VACIO = { objetivos: '', actividades: '', horario: '' }
 
 const PestanaPlan = ({ practica, puedeRedactar }) => {
   const { success, error } = useNotification()
-  const { data: plan, loading, refetch } = useFetch(() => getPlan(practica.id), [practica.id])
+  const { data: plan, loading, error: errorCarga, refetch } = useFetch(() => getPlan(practica.id), [practica.id])
   const [form, setForm] = useState(VACIO)
   const [editando, setEditando] = useState(false)
   const [guardando, setGuardando] = useState(false)
@@ -38,43 +38,31 @@ const PestanaPlan = ({ practica, puedeRedactar }) => {
     }
   }
 
-  if (loading) return <Loader />
+  if (errorCarga) return <EstadoError onReintentar={refetch}>{errorCarga}</EstadoError>
+  if (loading) return <div className="seg-cargando" aria-label="Cargando el plan" />
 
   const editable = plan ? plan.puedeEditar : puedeRedactar
   const mostrarFormulario = editable && (editando || !plan)
 
   if (mostrarFormulario) {
     return (
-      <form className="sg-form" onSubmit={(e) => {
+      <form className="seg-form" onSubmit={(e) => {
         e.preventDefault()
         ejecutar(() => guardarPlan(practica.id, form), 'Plan guardado como borrador')
       }}>
         {plan?.estado === 'OBSERVADO' && plan.observacion && (
-          <div className="sg-aviso sg-aviso--alerta">
-            <MessageSquareWarning size={16} aria-hidden="true" />
-            <div><strong>Observación de la coordinación:</strong> {plan.observacion}</div>
-          </div>
+          <Aviso tono="pendiente" titulo="Observación de la coordinación">{plan.observacion}</Aviso>
         )}
-        <label className="av-campo">
-          <span className="av-campo__label">Objetivos de la práctica</span>
-          <textarea className="av-input av-input--area" rows={4} maxLength={5000} required value={form.objetivos}
-            onChange={e => setForm(f => ({ ...f, objetivos: e.target.value }))}
-            placeholder="¿Qué aprenderá o logrará el estudiante? Ej: desarrollar 3 servicios REST con pruebas" />
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Actividades principales</span>
-          <textarea className="av-input av-input--area" rows={4} maxLength={5000} required value={form.actividades}
-            onChange={e => setForm(f => ({ ...f, actividades: e.target.value }))}
-            placeholder="Tareas que realizará en el área" />
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Horario (opcional)</span>
-          <input className="av-input" maxLength={500} value={form.horario}
-            onChange={e => setForm(f => ({ ...f, horario: e.target.value }))} placeholder="Ej: lunes a viernes de 9:00 a 13:00" />
-        </label>
-        <div className="av-acciones">
-          {plan && <button type="button" className="com-btn com-btn--sec" onClick={() => setEditando(false)}>Cancelar</button>}
-          <button type="submit" className="com-btn com-btn--pri" disabled={guardando}>Guardar borrador</button>
+        <Campo como="textarea" etiqueta="Objetivos de la práctica" rows={4} maxLength={5000} requerido value={form.objetivos}
+          onChange={e => setForm(f => ({ ...f, objetivos: e.target.value }))}
+          placeholder="¿Qué aprenderá o logrará el estudiante? Ej.: desarrollar 3 servicios REST con pruebas" />
+        <Campo como="textarea" etiqueta="Actividades principales" rows={4} maxLength={5000} requerido value={form.actividades}
+          onChange={e => setForm(f => ({ ...f, actividades: e.target.value }))} placeholder="Tareas que realizará en el área" />
+        <Campo etiqueta="Horario (opcional)" maxLength={500} value={form.horario}
+          onChange={e => setForm(f => ({ ...f, horario: e.target.value }))} placeholder="Ej.: lunes a viernes de 9:00 a 13:00" />
+        <div className="seg-acciones">
+          {plan && <Boton variante="secundario" onClick={() => setEditando(false)}>Cancelar</Boton>}
+          <Boton type="submit" cargando={guardando}>Guardar borrador</Boton>
         </div>
       </form>
     )
@@ -82,71 +70,52 @@ const PestanaPlan = ({ practica, puedeRedactar }) => {
 
   if (!plan) {
     return (
-      <div className="sg-vacio">
-        <p className="sg-vacio__titulo">Todavía no hay plan de prácticas</p>
-        <p className="sg-vacio__sub">El estudiante y la empresa lo redactan; luego la coordinación lo aprueba.</p>
-      </div>
+      <EstadoVacio titulo="Todavía no hay plan de prácticas">
+        El estudiante y la empresa lo redactan; luego la coordinación lo aprueba.
+      </EstadoVacio>
     )
   }
 
   return (
-    <div className="sg-plan">
-      <div className="sg-plan__cabecera">
+    <div className="seg-plan">
+      <div className="seg-plan__cabecera">
         <EstadoChip estado={plan.estado} />
-        <span className="sg-meta">
-          {plan.actualizadoPor && `Editado por ${plan.actualizadoPor} · `}{formatDateTime(plan.actualizadoEn)}
-        </span>
+        <span className="seg-meta">{plan.actualizadoPor && `Editado por ${plan.actualizadoPor} · `}{formatDateTime(plan.actualizadoEn)}</span>
       </div>
       {plan.observacion && (
-        <div className={`sg-aviso ${plan.estado === 'APROBADO' ? 'sg-aviso--ok' : 'sg-aviso--alerta'}`}>
-          {plan.estado === 'APROBADO' ? <CheckCircle2 size={16} aria-hidden="true" /> : <MessageSquareWarning size={16} aria-hidden="true" />}
-          <div><strong>{plan.revisadoPor}:</strong> {plan.observacion}</div>
-        </div>
+        <Aviso tono={plan.estado === 'APROBADO' ? 'ok' : 'pendiente'} titulo={plan.revisadoPor}>{plan.observacion}</Aviso>
       )}
-      <section>
-        <h4 className="sg-subtitulo">Objetivos</h4>
-        <p className="av-texto">{plan.objetivos}</p>
-      </section>
-      <section>
-        <h4 className="sg-subtitulo">Actividades</h4>
-        <p className="av-texto">{plan.actividades}</p>
-      </section>
-      {plan.horario && (
-        <section>
-          <h4 className="sg-subtitulo">Horario</h4>
-          <p className="av-texto">{plan.horario}</p>
-        </section>
-      )}
+      <dl className="seg-datos">
+        <div><dt>Objetivos</dt><dd>{plan.objetivos}</dd></div>
+        <div><dt>Actividades</dt><dd>{plan.actividades}</dd></div>
+        {plan.horario && <div><dt>Horario</dt><dd>{plan.horario}</dd></div>}
+      </dl>
 
       {plan.puedeEditar && (
-        <div className="av-acciones">
-          <button type="button" className="com-btn com-btn--sec" onClick={() => setEditando(true)}>Editar</button>
-          <button type="button" className="com-btn com-btn--pri" disabled={guardando}
-            onClick={() => ejecutar(() => enviarPlan(practica.id), 'Plan enviado a la coordinación')}>
-            <Send size={15} aria-hidden="true" /> Enviar a revisión
-          </button>
+        <div className="seg-acciones">
+          <Boton variante="secundario" icono={Pencil} onClick={() => setEditando(true)}>Editar</Boton>
+          <Boton icono={Send} cargando={guardando} onClick={() => ejecutar(() => enviarPlan(practica.id), 'Plan enviado a la coordinación')}>
+            Enviar a revisión
+          </Boton>
         </div>
       )}
 
       {plan.puedeRevisar && (
-        <div className="sg-revision">
-          <label className="av-campo">
-            <span className="av-campo__label">
-              {plan.estado === 'APROBADO' ? 'Pedir cambios (reabre el plan)' : 'Comentario (obligatorio para observar)'}
-            </span>
-            <textarea className="av-input av-input--area" rows={2} maxLength={1000} value={comentario}
-              onChange={e => setComentario(e.target.value)} placeholder="Qué debe corregirse o un comentario de aprobación" />
-          </label>
-          <div className="av-acciones">
-            <button type="button" className="com-btn com-btn--peligro" disabled={guardando || !comentario.trim()}
+        <div className="seg-revision">
+          <Campo como="textarea" rows={2} maxLength={1000} value={comentario} onChange={e => setComentario(e.target.value)}
+            etiqueta={plan.estado === 'APROBADO' ? 'Pedir cambios (reabre el plan)' : 'Comentario'}
+            ayuda={plan.estado === 'APROBADO' ? undefined : 'Obligatorio para observar; opcional al aprobar.'}
+            placeholder="Qué debe corregirse o un comentario de aprobación" />
+          <div className="seg-acciones">
+            <Boton variante="secundario" disabled={!comentario.trim()} cargando={guardando}
               onClick={() => ejecutar(() => revisarPlan(practica.id, false, comentario), 'Plan observado: se avisó al estudiante y la empresa')}>
               Observar
-            </button>
+            </Boton>
             {plan.estado === 'ENVIADO' && (
-              <button type="button" className="com-btn com-btn--ok" disabled={guardando}
+              <Boton icono={CheckCircle2} cargando={guardando}
                 onClick={() => ejecutar(() => revisarPlan(practica.id, true, comentario), 'Plan aprobado')}>
-                <CheckCircle2 size={15} aria-hidden="true" /> Aprobar plan
-              </button>
+                Aprobar plan
+              </Boton>
             )}
           </div>
         </div>

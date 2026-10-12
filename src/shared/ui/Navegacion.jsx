@@ -1,7 +1,6 @@
 // Navegación dentro de una pantalla: Pestanas (cambian de vista) y Filtros (acotan una lista, con conteo).
 import { useRef } from 'react'
 import { Search } from 'lucide-react'
-import { Contador } from './Etiquetas'
 import './Navegacion.css'
 
 /** opciones: [{ valor, etiqueta, conteo? }]. Flechas izquierda/derecha mueven entre pestañas. */
@@ -25,7 +24,7 @@ export const Pestanas = ({ opciones, valor, onCambiar, etiqueta, className = '' 
         return (
           <button key={o.valor} type="button" role="tab" aria-selected={activa} tabIndex={alcanzable ? 0 : -1}
             className={`ui-pestanas__item${activa ? ' es-activa' : ''}`} onClick={() => onCambiar(o.valor)}>
-            {o.etiqueta}<Contador valor={o.conteo} />
+            {o.etiqueta}{o.conteo != null && <span className={`ui-pestanas__conteo${o.conteo ? '' : ' es-cero'}`}>{o.conteo}</span>}
           </button>
         )
       })}

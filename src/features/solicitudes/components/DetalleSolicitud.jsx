@@ -63,7 +63,7 @@ const DetalleSolicitud = ({ solicitud: d, esEstudiante, esCoordinacion, cambiarE
       <section className="dsol__credencial" aria-label="Credencial de la práctica">
         <div className="dsol__franja">Práctica preprofesional</div>
         <div className="dsol__titular">
-          <Avatar nombre={d.estudiante?.nombre || d.empresa?.nombre} tamano="lg" />
+          <Avatar nombre={d.estudiante?.nombre || d.empresa?.nombre} tamano="lg" className={d.estudiante ? 'ui-avatar--estudiante' : undefined} />
           <div className="dsol__titular-textos">
             <p className="dsol__nombre">{d.estudiante?.nombre || d.empresa?.nombre || '—'}</p>
             <p className="dsol__periodo">{formatDate(d.fechaInicio)} — {formatDate(d.fechaFin)}</p>

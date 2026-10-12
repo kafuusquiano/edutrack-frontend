@@ -1,38 +1,48 @@
 // src/features/seguimiento/pages/SeguimientoPage.jsx
-// Seguimiento de una práctica: plan, bitácora, horas y constancia (?solicitud=ID en la URL)
+// Seguimiento de una práctica: plan, bitácora, horas y constancia (?solicitud=ID&pestana=… en la URL)
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Search } from 'lucide-react'
+import { ListChecks, Search } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import useFetch from '../../../shared/hooks/useFetch'
-import { getMisSolicitudes } from '../../solicitudes'
+import { getMisSolicitudes, parteQueActuaSolicitud } from '../../solicitudes'
+import { derivarHoras, getTotalHoras } from '../../horas'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { ROLES } from '../../../config/constants'
 import { formatDate } from '../../../shared/utils/formatDate'
-import Loader from '../../../shared/components/Loader/Loader'
+import { Avatar, EncabezadoPagina, EstadoError, EstadoVacio, FranjasPartes, Panel, Pestanas, Progreso } from '../../../shared/ui'
 import EstadoChip from '../components/EstadoChip'
 import PestanaPlan from '../components/PestanaPlan'
 import PestanaBitacora from '../components/PestanaBitacora'
 import PestanaHoras from '../components/PestanaHoras'
 import PestanaConstancia from '../components/PestanaConstancia'
-import '../../../shared/styles/paneles.css'
-import '../../../shared/styles/estados.css'
+import '../components/seguimiento.css'
 
 // Las prácticas que tienen seguimiento (no las pendientes ni las rechazadas)
 const CON_SEGUIMIENTO = ['APROBADA', 'EN_CURSO', 'FINALIZADA', 'CANCELADA']
 const PESTANAS = [
-  { clave: 'plan',       etiqueta: 'Plan de prácticas' },
-  { clave: 'bitacora',   etiqueta: 'Bitácora' },
-  { clave: 'horas',      etiqueta: 'Horas' },
-  { clave: 'constancia', etiqueta: 'Constancia' },
+  { valor: 'plan',       etiqueta: 'Plan de prácticas' },
+  { valor: 'bitacora',   etiqueta: 'Bitácora' },
+  { valor: 'horas',      etiqueta: 'Horas' },
+  { valor: 'constancia', etiqueta: 'Constancia' },
 ]
+
+/** Horas aprobadas de la práctica en la credencial (las requeridas vienen de la práctica, no de quien mira) */
+const HorasCredencial = ({ practica, version }) => {
+  const { user } = useAuthContext()
+  const { data, loading, error } = useFetch(() => getTotalHoras(practica.id), [practica.id, version])
+  if (loading || error || !data) return null
+  const h = derivarHoras(data, user)
+  return <Progreso valor={h.aprobadas} total={h.requeridas} compacto etiqueta="Horas aprobadas de la práctica" />
+}
 
 const SeguimientoPage = () => {
   const { user } = useAuthContext()
   const [params, setParams] = useSearchParams()
-  const { data, loading } = useFetch(getMisSolicitudes)
+  const { data, loading, error, refetch } = useFetch(getMisSolicitudes)
   const [busqueda, setBusqueda] = useState('')
   const [pestana, setPestana] = useState(params.get('pestana') || 'plan')
+  const [versionHoras, setVersionHoras] = useState(0)   // sube al revisar horas: la credencial vuelve a pedir el total
 
   const esEstudiante = user?.rol === ROLES.ESTUDIANTE
   const esCoordinacion = user?.rol === ROLES.COORDINADOR || user?.rol === ROLES.ADMIN_INSTITUCION
@@ -56,80 +66,95 @@ const SeguimientoPage = () => {
   const elegir = (id) => setParams({ solicitud: id })
   const activa = practica && ['APROBADA', 'EN_CURSO'].includes(practica.estado)
   const revisor = !esEstudiante
+  const unaSola = esEstudiante && practicas.length === 1
+
+  let contenido
+  if (error) contenido = <Panel><EstadoError onReintentar={refetch}>{error}</EstadoError></Panel>
+  else if (loading) contenido = <div className="seg-cargando seg-cargando--alto" aria-label="Cargando prácticas" />
+  else if (!practicas.length) {
+    contenido = (
+      <Panel>
+        <EstadoVacio icono={ListChecks} titulo="No hay prácticas en seguimiento">
+          Las prácticas aparecen aquí cuando la coordinación las aprueba.
+        </EstadoVacio>
+      </Panel>
+    )
+  } else {
+    contenido = (
+      <div className={`seg-layout${unaSola ? ' seg-layout--una' : ''}`}>
+        {!unaSola && (
+          <aside className="seg-lista" aria-label="Prácticas">
+            {practicas.length > 5 && (
+              <label className="seg-lista__buscar">
+                <Search size={16} aria-hidden="true" />
+                <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar" aria-label="Buscar práctica" />
+              </label>
+            )}
+            <ul>
+              {filtradas.map(s => (
+                <li key={s.id}>
+                  <button type="button" className={`seg-lista__item${s.id === practica?.id ? ' es-activa' : ''}`}
+                    onClick={() => elegir(s.id)} aria-current={s.id === practica?.id ? 'true' : undefined}>
+                    <Avatar nombre={esEstudiante ? s.empresa?.nombre : s.estudiante?.nombre} tamano="sm" />
+                    <span className="seg-lista__textos">
+                      <span className="seg-lista__titulo">{esEstudiante ? s.empresa?.nombre : s.estudiante?.nombre}</span>
+                      <span className="seg-meta">{esEstudiante ? `${formatDate(s.fechaInicio)} — ${formatDate(s.fechaFin)}` : s.empresa?.nombre}</span>
+                    </span>
+                    <span className="seg-lista__estado">
+                      <EstadoChip estado={s.estado} />
+                      <FranjasPartes actua={parteQueActuaSolicitud(s)} />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
+        {practica && (
+          <section className="seg-detalle" aria-label="Detalle de la práctica">
+            {/* Credencial de la práctica: la persona y las tres partes */}
+            <header className="seg-credencial">
+              <div className="seg-credencial__franja">
+                <span>{user?.institucionNombre || 'Práctica preprofesional'}</span>
+                <span className="seg-credencial__estado">
+                  <EstadoChip estado={practica.estado} />
+                  <FranjasPartes actua={parteQueActuaSolicitud(practica)} />
+                </span>
+              </div>
+              <div className="seg-credencial__cuerpo">
+                <Avatar nombre={esEstudiante ? user?.nombre : practica.estudiante?.nombre} foto={esEstudiante ? user?.fotoPerfil : undefined} tamano="lg" className="ui-avatar--estudiante" />
+                <div className="seg-credencial__textos">
+                  <h2 className="seg-credencial__nombre">{esEstudiante ? user?.nombre : practica.estudiante?.nombre}</h2>
+                  <p className="seg-meta">{formatDate(practica.fechaInicio)} — {formatDate(practica.fechaFin)}</p>
+                  <HorasCredencial practica={practica} version={versionHoras} />
+                </div>
+              </div>
+              <dl className="seg-partes">
+                <div className="seg-parte seg-parte--empresa"><dt>Empresa</dt><dd>{practica.empresa?.nombre || '—'}</dd></div>
+                {practica.supervisor && <div className="seg-parte seg-parte--empresa"><dt>Supervisor</dt><dd>{practica.supervisor.nombre}</dd></div>}
+              </dl>
+            </header>
+
+            <Pestanas etiqueta="Secciones del seguimiento" valor={pestana} onCambiar={setPestana} opciones={PESTANAS} />
+
+            <div className="seg-detalle__contenido" role="tabpanel">
+              {pestana === 'plan' && <PestanaPlan practica={practica} puedeRedactar={activa && !esCoordinacion} />}
+              {pestana === 'bitacora' && <PestanaBitacora practica={practica} esEstudiante={esEstudiante} puedeRevisar={revisor && activa} />}
+              {pestana === 'horas' && <PestanaHoras practica={practica} puedeRevisar={revisor && activa} onHorasRevisadas={() => setVersionHoras(v => v + 1)} />}
+              {pestana === 'constancia' && <PestanaConstancia practica={practica} esCoordinacion={esCoordinacion} />}
+            </div>
+          </section>
+        )}
+      </div>
+    )
+  }
 
   return (
     <MainLayout title="Seguimiento">
-      <div className="av-pagina">
-        <div className="av-cabecera">
-          <div>
-            <h2 className="av-cabecera__titulo">Seguimiento de prácticas</h2>
-            <p className="av-cabecera__sub">Plan de trabajo, bitácora semanal, horas validadas y constancia</p>
-          </div>
-        </div>
-
-        {loading ? <Loader /> : practicas.length === 0 ? (
-          <div className="av-vacio">
-            <p className="av-vacio__titulo">No hay prácticas en seguimiento</p>
-            <p className="av-vacio__sub">Las prácticas aparecen aquí cuando la coordinación las aprueba.</p>
-          </div>
-        ) : (
-          <div className={`sg-layout${esEstudiante && practicas.length === 1 ? ' sg-layout--una' : ''}`}>
-            {!(esEstudiante && practicas.length === 1) && (
-              <aside className="sg-lista" aria-label="Prácticas">
-                {practicas.length > 5 && (
-                  <div className="msj-buscar">
-                    <Search size={14} aria-hidden="true" />
-                    <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar" aria-label="Buscar práctica" />
-                  </div>
-                )}
-                <ul>
-                  {filtradas.map(s => (
-                    <li key={s.id}>
-                      <button type="button" className={`sg-lista__item${s.id === practica?.id ? ' sg-lista__item--activa' : ''}`}
-                        onClick={() => elegir(s.id)} aria-current={s.id === practica?.id ? 'true' : undefined}>
-                        <span className="sg-lista__titulo">{esEstudiante ? s.empresa?.nombre : s.estudiante?.nombre}</span>
-                        <span className="sg-meta">{esEstudiante ? `${formatDate(s.fechaInicio)} — ${formatDate(s.fechaFin)}` : s.empresa?.nombre}</span>
-                        <EstadoChip estado={s.estado} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </aside>
-            )}
-
-            {practica && (
-              <section className="sg-detalle" aria-label="Detalle de la práctica">
-                <header className="sg-detalle__cabecera">
-                  <div>
-                    <h3>{esEstudiante ? practica.empresa?.nombre : practica.estudiante?.nombre}</h3>
-                    <p className="sg-meta">
-                      {esEstudiante ? '' : `${practica.empresa?.nombre} · `}
-                      {formatDate(practica.fechaInicio)} — {formatDate(practica.fechaFin)}
-                      {practica.supervisor && ` · Supervisor: ${practica.supervisor.nombre}`}
-                    </p>
-                  </div>
-                  <EstadoChip estado={practica.estado} />
-                </header>
-
-                <div className="av-filtros" role="tablist">
-                  {PESTANAS.map(p => (
-                    <button key={p.clave} type="button" role="tab" aria-selected={pestana === p.clave}
-                      className={`av-filtro${pestana === p.clave ? ' av-filtro--activo' : ''}`} onClick={() => setPestana(p.clave)}>
-                      {p.etiqueta}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="sg-detalle__contenido" role="tabpanel">
-                  {pestana === 'plan' && <PestanaPlan practica={practica} puedeRedactar={activa && !esCoordinacion} />}
-                  {pestana === 'bitacora' && <PestanaBitacora practica={practica} esEstudiante={esEstudiante} puedeRevisar={revisor && activa} />}
-                  {pestana === 'horas' && <PestanaHoras practica={practica} puedeRevisar={revisor && activa} />}
-                  {pestana === 'constancia' && <PestanaConstancia practica={practica} esCoordinacion={esCoordinacion} />}
-                </div>
-              </section>
-            )}
-          </div>
-        )}
+      <div className="sg">
+        <EncabezadoPagina titulo="Seguimiento" descripcion="Plan de trabajo, bitácora semanal, horas validadas y constancia de cada práctica." />
+        {contenido}
       </div>
     </MainLayout>
   )

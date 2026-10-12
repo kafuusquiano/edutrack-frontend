@@ -1,33 +1,29 @@
 // Horas de la práctica: progreso (solo cuentan las aprobadas) y registros con su revisión
 import useFetch from '../../../shared/hooks/useFetch'
-import { getHorasBySolicitud, getTotalHoras } from '../../horas'
-import Loader from '../../../shared/components/Loader/Loader'
+import { derivarHoras, getHorasBySolicitud, getTotalHoras } from '../../horas'
+import { useAuthContext } from '../../../shared/sesion/AuthContext'
+import { EstadoError, Progreso } from '../../../shared/ui'
 import ListaHorasRevision from './ListaHorasRevision'
-import '../../../shared/styles/estados.css'
+import './seguimiento.css'
 
-const PestanaHoras = ({ practica, puedeRevisar }) => {
-  const { data: total, refetch: refetchTotal } = useFetch(() => getTotalHoras(practica.id), [practica.id])
-  const { data: registros, loading, refetch } = useFetch(() => getHorasBySolicitud(practica.id), [practica.id])
-  if (loading) return <Loader />
+const PestanaHoras = ({ practica, puedeRevisar, onHorasRevisadas }) => {
+  const { user } = useAuthContext()
+  const { data: total, loading: cargandoTotal, error: errorTotal, refetch: refetchTotal } = useFetch(() => getTotalHoras(practica.id), [practica.id])
+  const { data: registros, loading, error, refetch } = useFetch(() => getHorasBySolicitud(practica.id), [practica.id])
+  const horas = derivarHoras(total, user)
 
-  const aprobadas = total?.aprobadas ?? 0
-  const requeridas = total?.requeridas ?? 0
-  const pct = requeridas ? Math.min(100, Math.round((aprobadas / requeridas) * 100)) : 0
+  if (error || errorTotal) return <EstadoError onReintentar={() => { refetch(); refetchTotal() }}>{error || errorTotal}</EstadoError>
+  // Hasta que llegue el total de esta práctica no se dibuja el progreso (sería el de otra o el valor por defecto)
+  if (loading || cargandoTotal) return <div className="seg-cargando" aria-label="Cargando horas" />
 
   return (
-    <div className="sg-pestana">
-      <div className="sg-progreso">
-        <div className="sg-progreso__texto">
-          <strong>{aprobadas} de {requeridas} horas aprobadas</strong>
-          {total?.pendientes > 0 && <span className="sg-meta">{total.pendientes} h esperan revisión</span>}
-        </div>
-        <div className="av-barra__pista" role="progressbar" aria-valuenow={aprobadas} aria-valuemin={0} aria-valuemax={requeridas}
-          aria-label="Horas aprobadas">
-          <div className="av-barra__relleno" style={{ width: `${pct}%` }} />
-        </div>
+    <div className="seg-pestana">
+      <div className="seg-progreso">
+        <Progreso valor={horas.aprobadas} total={horas.requeridas} etiqueta="Horas aprobadas de la práctica" />
+        {horas.pendientes > 0 && <p className="seg-meta">{horas.pendientes} h esperan revisión. Solo cuentan las aprobadas.</p>}
       </div>
       <ListaHorasRevision registros={registros || []} puedeRevisar={puedeRevisar}
-        onCambio={() => { refetch(); refetchTotal() }} />
+        onCambio={() => { refetch(); refetchTotal(); onHorasRevisadas?.() }} />
     </div>
   )
 }

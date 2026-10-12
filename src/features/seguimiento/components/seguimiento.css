@@ -1,0 +1,122 @@
+/* Seguimiento y Por revisar (feature seguimiento) */
+.sg { display: grid; gap: var(--ds-e-4) }
+.sg .ui-encabezado { margin-bottom: 0 }
+.seg-meta { font-size: var(--ds-t-xs); color: var(--ds-texto-3); margin: 0 }
+.seg-cargando { height: 120px; border-radius: var(--ds-r-sm); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
+.seg-cargando--alto { height: 260px; border-radius: var(--ds-r-md) }
+.seg-acciones { display: flex; flex-wrap: wrap; gap: var(--ds-e-2) }
+.seg-form { display: grid; gap: var(--ds-e-4) }
+.seg-datos { display: grid; gap: var(--ds-e-3); margin: 0 }
+.seg-datos dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+.seg-datos dd { margin: 4px 0 0; font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); color: var(--ds-texto); white-space: pre-line; max-width: 75ch }
+
+/* Lista de prácticas + detalle */
+.seg-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--ds-e-4); align-items: start }
+.seg-layout--una { grid-template-columns: minmax(0, 1fr) }
+.seg-lista { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; position: sticky; top: calc(var(--ds-barra-alto) + var(--ds-e-4)) }
+.seg-lista ul { list-style: none; margin: 0; padding: var(--ds-e-1) 0; max-height: calc(100dvh - 200px); overflow-y: auto }
+.seg-lista__buscar { display: flex; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-2) var(--ds-e-3); border-bottom: 1px solid var(--ds-linea); color: var(--ds-texto-3) }
+.seg-lista__buscar input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 var(--ds-t-base) var(--ds-fuente); color: var(--ds-texto) }
+.seg-lista__item {
+  display: flex; align-items: center; gap: var(--ds-e-3); width: 100%; padding: var(--ds-e-3);
+  border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  transition: background-color var(--ds-dur-1) var(--ds-curva);
+}
+.seg-lista__item:hover { background: var(--ds-superficie-2) }
+.seg-lista__item.es-activa { background: var(--ds-marca-50) }
+.seg-lista__item:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ds-marca-500) }
+.seg-lista__textos { flex: 1; min-width: 0; display: grid; gap: 2px }
+.seg-lista__titulo { font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.seg-lista__item .seg-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.seg-lista__estado { display: grid; justify-items: end; gap: 6px; flex: none }
+.seg-credencial__estado { display: inline-flex; align-items: center; gap: var(--ds-e-2) }
+.seg-credencial__estado .ui-franjas { box-shadow: 0 0 0 1px rgba(255,255,255,.35) }
+
+.seg-detalle { display: grid; gap: var(--ds-e-4); min-width: 0 }
+.seg-detalle__contenido { min-width: 0 }
+.seg-credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.seg-credencial__franja { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: 8px var(--ds-e-4);
+  background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta);
+  font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.seg-credencial__franja .ui-estado { background: var(--ds-superficie); text-transform: none; letter-spacing: 0 }
+.seg-credencial__cuerpo { display: flex; align-items: center; gap: var(--ds-e-4); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3) }
+.seg-credencial__textos { flex: 1; min-width: 0; display: grid; gap: 6px; max-width: 420px }
+.seg-credencial__nombre { margin: 0; font: 800 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
+.seg-partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ds-e-2); margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4) }
+.seg-parte { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
+.seg-parte dt { display: grid; place-items: center; padding: 0 10px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.seg-parte dd { margin: 0; padding: 9px var(--ds-e-3); font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.seg-parte--empresa dt { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+
+/* Pestañas */
+.seg-pestana, .seg-bitacora, .seg-plan, .seg-constancia { display: grid; gap: var(--ds-e-4) }
+.seg-plan__cabecera { display: flex; align-items: center; gap: var(--ds-e-3); flex-wrap: wrap }
+.seg-revision { display: grid; gap: var(--ds-e-3); padding-top: var(--ds-e-4); border-top: 1px solid var(--ds-linea) }
+.seg-revision__campo { min-width: 0 }
+.seg-revision--compacta { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding-top: var(--ds-e-3) }
+.seg-informe { display: grid; gap: var(--ds-e-3); padding: var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
+.seg-informe__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3); flex-wrap: wrap }
+.seg-informe__cabecera h4 { margin: 0; font: 600 var(--ds-t-sm)/1.3 var(--ds-fuente) }
+.seg-progreso { display: grid; gap: var(--ds-e-2); padding: var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
+
+/* Revisión de horas */
+.seg-horas { display: grid; gap: var(--ds-e-3) }
+.seg-horas__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-e-3);
+  padding: var(--ds-e-3); background: var(--ds-superficie-2); border-radius: var(--ds-r-sm) }
+.seg-horas__acciones { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ds-e-2) }
+.seg-horas__motivo { min-width: 220px }
+.seg-check { display: inline-flex; align-items: center; gap: var(--ds-e-2); font-size: var(--ds-t-sm); font-weight: 600; cursor: pointer }
+.seg-check input, .seg-hora__check { width: 18px; height: 18px; accent-color: var(--ds-marca-500); cursor: pointer }
+.seg-horas__lista { list-style: none; margin: 0; padding: 0; display: grid; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.seg-hora { display: flex; gap: var(--ds-e-3); align-items: flex-start; padding: var(--ds-e-3) var(--ds-e-4) }
+.seg-hora + .seg-hora { border-top: 1px solid var(--ds-linea) }
+.seg-hora.es-elegida { background: var(--ds-marca-50) }
+.seg-hora__check { margin-top: 2px; flex: none }
+.seg-hora__check--hueco { display: inline-block; width: 18px }
+.seg-hora__cuerpo { flex: 1; min-width: 0; display: grid; gap: 4px }
+.seg-hora__fila { display: flex; align-items: center; gap: var(--ds-e-3); flex-wrap: wrap }
+.seg-hora__fecha { font-variant-numeric: tabular-nums; font-size: var(--ds-t-sm) }
+.seg-hora__horas { margin-left: auto; min-width: 4ch; text-align: right; font-weight: 700; font-size: var(--ds-t-sm); font-variant-numeric: tabular-nums }
+.seg-hora__desc { margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
+.seg-hora__motivo { margin: 0; font-size: var(--ds-t-xs); color: var(--ds-peligro) }
+
+/* Constancia como credencial verificable */
+.seg-constancia__credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; max-width: 720px }
+.seg-constancia__franja { display: flex; align-items: center; gap: var(--ds-e-2); padding: 10px var(--ds-e-4);
+  background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); font: 700 var(--ds-t-sm)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.seg-constancia__codigo { margin-left: auto; padding: 4px 8px; border-radius: 3px; background: var(--ds-superficie); color: var(--ds-marca-900);
+  font: 700 var(--ds-t-xs)/1 var(--ds-fuente-mono); letter-spacing: .06em }
+.es-anulada .seg-constancia__franja { background: var(--ds-neutro) }
+.seg-constancia__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start }
+.seg-constancia__qr { display: grid; justify-items: center; gap: 4px; margin: var(--ds-e-4) var(--ds-e-4) var(--ds-e-4) 0 }
+.seg-constancia__qr img { display: block; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm) }
+.seg-constancia__qr figcaption { font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+.seg-constancia__qr.es-anulada img { opacity: .35 }
+.seg-anular.ui-boton--fantasma { color: var(--ds-peligro) }
+.seg-anular.ui-boton--fantasma:hover:not(:disabled) { background: var(--ds-peligro-fondo) }
+.seg-constancia__datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-e-4); margin: 0; padding: var(--ds-e-4) }
+.seg-constancia__datos dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+.seg-constancia__datos dd { margin: 4px 0 0; font-size: var(--ds-t-sm); font-weight: 600 }
+.seg-constancia__cifra { font-size: var(--ds-t-xl) !important; font-variant-numeric: tabular-nums }
+.seg-constancia__motivo { padding: 0 var(--ds-e-4) var(--ds-e-4) }
+
+/* Por revisar */
+.seg-bandeja { display: grid; gap: var(--ds-e-3) }
+.seg-grupo { display: grid; gap: var(--ds-e-3) }
+.seg-grupo .ui-panel__cabecera { margin-bottom: 0; align-items: center }
+.seg-grupo__titulo { display: inline-flex; align-items: center; gap: var(--ds-e-2) }
+.seg-grupo .ui-panel__acciones { align-items: center }
+
+@media (max-width: 1023px) {
+  .seg-layout { grid-template-columns: minmax(0, 1fr) }
+  .seg-lista { position: static }
+  .seg-lista ul { max-height: 280px }
+}
+@media (max-width: 639px) {
+  .seg-constancia__cuerpo { grid-template-columns: 1fr }
+  .seg-constancia__qr { margin: 0 var(--ds-e-4) var(--ds-e-4); justify-items: start }
+  .seg-credencial__nombre { font-size: var(--ds-t-lg) }
+  .seg-revision--compacta { grid-template-columns: 1fr }
+  .seg-horas__motivo { min-width: 0; width: 100% }
+  .seg-horas__acciones { width: 100% }
+}

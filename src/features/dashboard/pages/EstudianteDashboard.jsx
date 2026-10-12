@@ -39,7 +39,7 @@ const Credencial = ({ practica, horas, cargando, error, onReintentar }) => {
       </header>
       <div className="ed-credencial__cuerpo">
         <div className="ed-credencial__titular">
-          <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} tamano="lg" />
+          <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} tamano="lg" className="ui-avatar--estudiante" />
           <div>
             <p className="ed-credencial__nombre">{user?.nombre}</p>
             <p className="ed-credencial__periodo">{formatDate(practica.fechaInicio)} — {formatDate(practica.fechaFin)}</p>
