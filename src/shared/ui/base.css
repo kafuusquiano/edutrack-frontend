@@ -7,10 +7,10 @@
   accent-color: var(--ds-marca-500); caret-color: var(--ds-marca-500);
   -webkit-tap-highlight-color: transparent;
 }
-.ds ::selection { background: var(--ds-marca-50); color: var(--ds-marca-900) }
+.ds ::selection { background: var(--ds-marca-50); color: var(--ds-marca-tinta) }
 .ds a { text-underline-offset: 3px }
 .ds :focus-visible { outline: 2px solid var(--ds-marca-500); outline-offset: 2px }
-.ds * { scrollbar-width: thin; scrollbar-color: #C3CBD8 transparent }
+.ds * { scrollbar-width: thin; scrollbar-color: var(--ds-barra-desplazamiento) transparent }
 
 /* Solo para lectores de pantalla */
 .ds-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }

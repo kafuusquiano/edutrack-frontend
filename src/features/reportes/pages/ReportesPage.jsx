@@ -92,13 +92,13 @@ const ReportesPage = () => {
                     <div className="rp-grafico" aria-hidden="true">
                       <ResponsiveContainer width="100%" height={240}>
                         <BarChart data={datos} margin={{ top: 20, right: 8, left: -20, bottom: 0 }} barSize={40}>
-                          <CartesianGrid stroke={COLORES_GRAFICO.linea} vertical={false} />
-                          <XAxis dataKey="nombre" tick={{ fontSize: 12, fill: COLORES_GRAFICO.texto3 }} axisLine={false} tickLine={false} />
-                          <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: COLORES_GRAFICO.texto3 }} axisLine={false} tickLine={false} />
-                          <Tooltip content={<Globo />} cursor={{ fill: 'rgba(1, 25, 97, .04)' }} />
+                          <CartesianGrid stroke="var(--ds-linea)" vertical={false} />
+                          <XAxis dataKey="nombre" tick={{ fontSize: 12, fill: 'var(--ds-texto-3)' }} axisLine={false} tickLine={false} />
+                          <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--ds-texto-3)' }} axisLine={false} tickLine={false} />
+                          <Tooltip content={<Globo />} cursor={{ fill: 'var(--ds-superficie-2)' }} />
                           <Bar dataKey="valor" radius={[4, 4, 0, 0]} isAnimationActive={false}>
                             {datos.map(d => <Cell key={d.clave} fill={d.color} />)}
-                            <LabelList dataKey="valor" position="top" style={{ fontSize: 12, fontWeight: 700, fill: '#1A1F2E' }} />
+                            <LabelList dataKey="valor" position="top" style={{ fontSize: 12, fontWeight: 700, fill: 'var(--ds-texto)' }} />
                           </Bar>
                         </BarChart>
                       </ResponsiveContainer>

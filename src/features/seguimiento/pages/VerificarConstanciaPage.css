@@ -5,7 +5,7 @@
 .ver-buscador input::placeholder { color: var(--ds-texto-3); font-weight: 400 }
 .ver-buscador input:focus { outline: none; box-shadow: 0 0 0 3px var(--ds-marca-cian) }
 .ver-buscador button { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-height: 48px; padding: 0 var(--ds-e-5); border: 0; border-radius: var(--ds-r-sm);
-  background: var(--ds-marca-500); color: var(--ds-sobre-oscuro); font: 600 var(--ds-t-base) var(--ds-fuente); cursor: pointer }
+  background: var(--ds-marca-500); color: var(--ds-sobre-acento); font: 600 var(--ds-t-base) var(--ds-fuente); cursor: pointer }
 .ver-buscador button:hover:not(:disabled) { background: var(--ds-marca-700) }
 .ver-buscador button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-900), 0 0 0 4px var(--ds-marca-cian) }
 .ver-buscador button:disabled { opacity: .7; cursor: progress }
@@ -16,7 +16,7 @@
 
 /* Resultado como credencial: franja de estado y las tres partes de la práctica */
 .ver-credencial { border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; background: var(--ds-superficie); box-shadow: var(--ds-sombra-2) }
-.ver-credencial__franja { display: flex; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-3) var(--ds-e-5); background: var(--ds-ok); color: var(--ds-sobre-oscuro);
+.ver-credencial__franja { display: flex; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-3) var(--ds-e-5); background: var(--ds-ok); color: var(--ds-sobre-acento);
   font: 700 var(--ds-t-sm)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
 .ver-credencial.es-anulada .ver-credencial__franja { background: var(--ds-peligro) }
 .ver-credencial__sub { margin: 0; padding: var(--ds-e-3) var(--ds-e-5) 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }

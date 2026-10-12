@@ -1,8 +1,8 @@
 # Deuda técnica — frontend
 
-Prioridad = (Impacto + Riesgo) × (6 − Esfuerzo), cada factor de 1 a 5. Revisado en la auditoría de octubre 2026.
+Prioridad = (Impacto + Riesgo) × (6 − Esfuerzo), cada factor de 1 a 5. Revisado en la auditoría y al cerrar el rediseño (octubre 2026).
 
-## Resuelta (fases 2–4 de la auditoría)
+## Resuelta (auditoría y rediseño)
 
 | Deuda | Tipo | Resolución |
 |---|---|---|
@@ -17,21 +17,26 @@ Prioridad = (Impacto + Riesgo) × (6 − Esfuerzo), cada factor de 1 a 5. Revisa
 | `Solicitudespage.css` con mayúscula distinta (rompía el build en Linux) | Infraestructura | Renombrado |
 | Sin límites de error | Resiliencia | `LimiteDeError` por feature |
 
+| Kit de estilos con prefijos históricos (`av-`, `sg-`, `com-`, `cdb-`) y CSS grandes (`dashboard.css`, `paneles.css`, `estados.css`, `landing-tokens.css`) | Diseño | Rediseño (fases 2–7): componentes en `shared/ui`, tokens `--ds-*`; los archivos heredados se borraron |
+| `window.prompt` / `window.confirm` para motivos y confirmaciones | UX | Motivo en la fila (Solicitudes, Practicantes) y `ModalConfirmacion` |
+| Lógica de las páginas grandes en el componente | Código | Hooks por feature: `useSolicitudes`, `useHoras`, `usePracticantes`, `useColaCoordinacion`, `useEdubot` |
+| Datos de ejemplo presentados como reales (carrusel de estudiantes destacados, pestaña «Tendencia», textos de relleno en la portada) | Producto | Quitados en el rediseño |
+
 ## Pendiente
 
 | # | Deuda | Tipo | I | R | E | Prioridad | Por qué / plan |
 |---|---|---|---|---|---|---|---|
-| 1 | Kit de estilos con prefijos históricos (`av-`, `sg-`, `com-`) en `shared/styles` | Diseño | 3 | 2 | 3 | 15 | Convertirlo en componentes del design system en el rediseño |
-| 2 | `window.prompt` para el motivo de rechazo/cancelación | UX | 3 | 1 | 2 | 16 | Modal propio en el rediseño |
-| 3 | CSS grandes (`dashboard.css` 594, `CoordinadorDashboard.css` 537, `auth.css` 464 líneas) | Diseño | 2 | 1 | 3 | 9 | Se reemplazan con el rediseño |
-| 4 | Lógica de las páginas grandes (`SolicitudesPage`, `PracticantesPage`, `HorasPage` ~370–400 líneas) en el componente | Código | 2 | 2 | 3 | 12 | Pasar estado y acciones a hooks de la feature (`useSolicitudes`, `useHoras`) al rediseñar cada pantalla |
-| 5 | Sin ESLint | Código | 2 | 2 | 2 | 16 | Añadir ESLint con reglas de React y hooks |
+| 1 | Sin ESLint | Código | 2 | 2 | 2 | 16 | Añadir ESLint con reglas de React y hooks |
+| 2 | Los `index.js` de algunas features exportan páginas: el panel de inicio arrastra trozos de `SupervisoresPage`/`ReportesPage` | Rendimiento | 2 | 1 | 2 | 12 | Separar índices de páginas y de piezas reutilizables |
+| 3 | Las barras del gráfico de Reportes usan colores fijos (Recharts no resuelve `var()` en atributos) | Diseño | 1 | 1 | 2 | 8 | Leer el token con `getComputedStyle` si el tema oscuro necesita otros tonos |
+| 4 | Fecha mínima de avisos y ofertas calculada en UTC (`toISOString`): de noche en Perú no deja elegir hoy | UX | 2 | 1 | 1 | 15 | Usar `hoyLocal()` de `features/horas` (cambio de comportamiento: pendiente de aprobación) |
+| 5 | El widget del EduBot y los contadores mantienen sus features en la carga inicial | Rendimiento | 1 | 1 | 2 | 8 | Exportar índices más finos si la carga inicial vuelve a crecer |
 | 6 | Sin TypeScript | Código | 2 | 2 | 5 | 4 | Fuera de alcance; valorar si crece el equipo |
-| 7 | El widget del EduBot y los contadores mantienen sus features en la carga inicial | Rendimiento | 1 | 1 | 2 | 8 | Exportar índices más finos si la carga inicial vuelve a crecer |
 
 ## Convenciones de nombres
 
 - **Dominio en español** (`HorasPage`, `getMisSolicitudes`, `ETIQUETA_ESTADO_SOLICITUD`); los componentes
-  heredados en inglés (`LoginForm`, `Button`) se renombran solo al modificarlos por otra razón.
+  heredados en inglés (`LoginForm`, `RegisterForm`) se renombran solo al modificarlos por otra razón.
+- Clases CSS con prefijo corto por pantalla (`prc-`, `avs-`, `msj-`…) y `ui-` solo en `shared/ui`.
 - Componentes en `PascalCase`, hooks `useAlgo`, constantes `MAYÚSCULAS`, archivos de API `<dominio>Api.js`.
 - Una feature expone lo público en su `index.js`; lo demás es interno.

@@ -12,13 +12,13 @@
 
 .ui-contador {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
-  border-radius: var(--ds-r-full); background: var(--ds-marca-500); color: var(--ds-sobre-oscuro);
+  border-radius: var(--ds-r-full); background: var(--ds-marca-500); color: var(--ds-sobre-acento);
   font: 700 11px/1 var(--ds-fuente); font-variant-numeric: tabular-nums;
 }
 
 .ui-avatar {
   display: inline-grid; place-items: center; flex: none; overflow: hidden;
-  border-radius: var(--ds-r-sm); background: #E4F4FD; color: var(--ds-marca-900);
+  border-radius: var(--ds-r-sm); background: var(--ds-avatar-fondo); color: var(--ds-marca-tinta);
   font-weight: 700; font-family: var(--ds-fuente);
 }
 .ui-avatar img { width: 100%; height: 100%; object-fit: cover }

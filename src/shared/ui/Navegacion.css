@@ -11,7 +11,7 @@
   background: var(--ds-marca-500); transform: scaleX(0); transition: transform var(--ds-dur-2) var(--ds-curva);
 }
 .ui-pestanas__item:hover { color: var(--ds-texto) }
-.ui-pestanas__conteo { min-width: 20px; padding: 2px 6px; border-radius: var(--ds-r-full); background: var(--ds-marca-500); color: var(--ds-sobre-oscuro);
+.ui-pestanas__conteo { min-width: 20px; padding: 2px 6px; border-radius: var(--ds-r-full); background: var(--ds-marca-500); color: var(--ds-sobre-acento);
   font: 700 11px/1.2 var(--ds-fuente); font-variant-numeric: tabular-nums; text-align: center }
 .ui-pestanas__conteo.es-cero { background: var(--ds-hundido); color: var(--ds-texto-3) }
 .ui-pestanas__item.es-activa { color: var(--ds-marca-500) }

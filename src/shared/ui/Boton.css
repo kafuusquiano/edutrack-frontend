@@ -16,7 +16,7 @@
 .ui-boton--solo-icono { padding: 0; width: 40px }
 .ui-boton--sm.ui-boton--solo-icono { width: 32px }
 
-.ui-boton--primario { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.ui-boton--primario { background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .ui-boton--primario:hover:not(:disabled) { background: var(--ds-marca-700) }
 
 .ui-boton--secundario { background: var(--ds-superficie); color: var(--ds-texto); border-color: var(--ds-linea-control) }
@@ -25,8 +25,8 @@
 .ui-boton--fantasma { background: transparent; color: var(--ds-marca-500) }
 .ui-boton--fantasma:hover:not(:disabled) { background: var(--ds-marca-50) }
 
-.ui-boton--peligro { background: var(--ds-peligro); color: var(--ds-sobre-oscuro) }
-.ui-boton--peligro:hover:not(:disabled) { background: #8F1C13 }
+.ui-boton--peligro { background: var(--ds-peligro); color: var(--ds-sobre-acento) }
+.ui-boton--peligro:hover:not(:disabled) { background: var(--ds-peligro-hover) }
 
 .ui-boton__giro { animation: ui-giro 0.8s linear infinite }
 @keyframes ui-giro { to { transform: rotate(360deg) } }

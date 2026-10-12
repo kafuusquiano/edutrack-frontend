@@ -42,16 +42,6 @@ export const ETIQUETA_ESTADO_SOLICITUD = {
   CANCELADA:  'Cancelada',
 }
 
-/** Color del badge de estado en los paneles (clases --yellow, --blue... de dashboard.css) */
-export const COLOR_ESTADO_SOLICITUD = {
-  PENDIENTE:  'yellow',
-  APROBADA:   'blue',
-  EN_CURSO:   'green',
-  RECHAZADA:  'red',
-  FINALIZADA: 'gray',
-  CANCELADA:  'red',
-}
-
 /** Tono del sistema de diseño para cada estado (shared/ui Estado): ok | pendiente | peligro | info | neutro */
 export const TONO_ESTADO_SOLICITUD = {
   PENDIENTE:  'pendiente',

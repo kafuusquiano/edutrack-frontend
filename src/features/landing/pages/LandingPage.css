@@ -22,7 +22,7 @@
   font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-sobre-oscuro) }
 .lp-portada__parte { padding-right: var(--ds-e-3); align-items: center; gap: var(--ds-e-2) }
 .lp-portada__inicial { display: grid; place-items: center; width: 32px; height: 32px; font-size: var(--ds-t-base) }
-.lp-portada__parte--institucion .lp-portada__inicial { background: var(--ds-superficie); color: var(--ds-marca-900) }
+.lp-portada__parte--institucion .lp-portada__inicial { background: var(--ds-superficie); color: var(--ds-marca-tinta) }
 .lp-portada__parte--empresa .lp-portada__inicial { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
 .lp-portada__parte--estudiante .lp-portada__inicial { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }
 
@@ -30,7 +30,7 @@
 .lp-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ds-e-4); counter-reset: paso }
 .lp-paso { display: grid; align-content: start; gap: var(--ds-e-2); padding-top: var(--ds-e-4); border-top: 2px solid var(--ds-marca-900) }
 .lp-paso__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-2); margin-bottom: var(--ds-e-1) }
-.lp-paso__numero { font: 700 var(--ds-t-2xl)/1 var(--ds-fuente-rotulo); color: var(--ds-marca-900); font-variant-numeric: tabular-nums }
+.lp-paso__numero { font: 700 var(--ds-t-2xl)/1 var(--ds-fuente-rotulo); color: var(--ds-marca-tinta); font-variant-numeric: tabular-nums }
 .lp-paso__titulo { margin: 0; font: 700 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto) }
 .lp-paso__texto { margin: 0; font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); color: var(--ds-texto-2) }
 

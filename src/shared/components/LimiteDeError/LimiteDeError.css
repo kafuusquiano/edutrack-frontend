@@ -1,38 +1,15 @@
-/* Límite de error (ver LimiteDeError.jsx) — usa solo los tokens de globals.css */
-.limite-error {
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-6) var(--space-4);
-  background: var(--color-bg);
-}
-
-.limite-error__caja {
-  max-width: 28rem;
-  padding: var(--space-8) var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg, 12px);
-  background: var(--color-surface);
-  text-align: center;
-}
-
-.limite-error__titulo { font-size: var(--text-lg); font-weight: 700; color: var(--color-text); margin-bottom: var(--space-2); }
-.limite-error__texto { font-size: var(--text-sm); color: var(--color-text-soft); line-height: 1.5; margin-bottom: var(--space-6); }
-.limite-error__acciones { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
-
+/* Límite de error (ver LimiteDeError.jsx) — solo tokens --ds- de tokens.css (cargado en App.jsx) */
+.limite-error { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: var(--ds-e-6) var(--ds-e-4); background: var(--ds-fondo); font-family: var(--ds-fuente) }
+.limite-error__caja { width: 100%; max-width: 440px; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); background: var(--ds-superficie); overflow: hidden; box-shadow: var(--ds-sombra-2) }
+.limite-error__franja { padding: 8px var(--ds-e-4); background: var(--ds-peligro); color: var(--ds-sobre-acento); font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.limite-error__cuerpo { padding: var(--ds-e-5) var(--ds-e-5) var(--ds-e-6) }
+.limite-error__titulo { margin: 0 0 var(--ds-e-2); font: 800 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto) }
+.limite-error__texto { margin: 0 0 var(--ds-e-5); font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); color: var(--ds-texto-2) }
+.limite-error__acciones { display: flex; gap: var(--ds-e-2); flex-wrap: wrap }
 .limite-error__btn {
-  display: inline-flex;
-  align-items: center;
-  padding: .55rem 1rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  color: var(--color-text-soft);
-  font: inherit;
-  font-size: .8125rem;
-  font-weight: 600;
-  cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--ds-e-4);
+  border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm); background: var(--ds-superficie);
+  color: var(--ds-texto); font: 600 var(--ds-t-sm) var(--ds-fuente); cursor: pointer;
 }
-.limite-error__btn--pri { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-.limite-error__btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.limite-error__btn--pri { background: var(--ds-marca-500); border-color: var(--ds-marca-500); color: var(--ds-sobre-acento) }
+.limite-error__btn:focus-visible { outline: none; box-shadow: var(--ds-foco) }

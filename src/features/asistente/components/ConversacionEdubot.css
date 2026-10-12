@@ -33,7 +33,7 @@
 .ebc-icono { background: none; color: var(--ds-texto-2) }
 .ebc-icono:hover:not(:disabled) { background: var(--ds-hundido); color: var(--ds-marca-500) }
 .ebc-icono.es-activo { background: var(--ds-peligro-fondo); color: var(--ds-peligro) }
-.ebc-enviar { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.ebc-enviar { background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .ebc-enviar:hover:not(:disabled) { background: var(--ds-marca-700) }
 .ebc-enviar:disabled { background: var(--ds-hundido); color: var(--ds-texto-3); cursor: not-allowed }
 .ebc-icono:focus-visible, .ebc-enviar:focus-visible { outline: none; box-shadow: var(--ds-foco) }

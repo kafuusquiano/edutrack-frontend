@@ -1,8 +1,9 @@
 /* ══════════════════════════════════════════════════════════════════════════
    tokens.css — Sistema de diseño de EduTrack (dirección «Fotocheck institucional»)
    Fuente de verdad de color, tipografía, espacio, radios, sombras y movimiento.
-   Prefijo --ds- mientras convive con los tokens heredados de globals.css y
-   landing-tokens.css; esos se retiran pantalla por pantalla (ver ADR-003).
+   Prefijo --ds-. Los tokens heredados (--color-, --et-) se retiraron en la fase 7 (ver ADR-003).
+   Tema oscuro: opcional (Configuración → Apariencia), en html[data-tema="oscuro"] o, con «Sistema»,
+   según prefers-color-scheme. La barra y las franjas siguen marinas en los dos temas.
 
    Reglas:
    - Las tres partes (institución, empresa, estudiante) se pintan SOLO como franja.
@@ -18,6 +19,11 @@
   --ds-marca-400: #027FFC;   /* acento: solo gráficos y texto ≥ 18 px (3,9:1) */
   --ds-marca-cian: #60BFF2;  /* detalles sobre marino */
   --ds-marca-50:  #E6EEFF;   /* fondo tenue del primario (selección, ítem activo) */
+  --ds-marca-tinta: #011961; /* el marino usado como color de texto (títulos de marca, códigos) */
+  --ds-sobre-acento: #FFFFFF; /* texto sobre rellenos de acento: botón primario, peligro, contadores */
+  --ds-avatar-fondo: #E4F4FD; /* avatar con iniciales (tinta: --ds-marca-tinta) */
+  --ds-peligro-hover: #8F1C13; /* hover del botón de peligro */
+  --ds-barra-desplazamiento: #C3CBD8;
 
   /* ── Partes de la práctica (franjas) ── */
   --ds-parte-institucion:       #011961;
@@ -91,6 +97,42 @@
   --ds-barra-alto: 56px;
   --ds-riel-ancho: 248px;
   /* Puntos de corte (referencia; en @media se escriben en px): 640 · 1024 · 1280 */
+}
+
+/* ── Tema oscuro ──
+   Mismas reglas de contraste: texto ≥ 4,5:1 sobre --ds-superficie y --ds-fondo; el primario se aclara
+   para leerse como enlace y su relleno lleva tinta oscura (--ds-sobre-acento). */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --ds-marca-700: #9DBFFF;
+  --ds-marca-500: #6EA0FF;
+  --ds-marca-400: #6EA0FF;
+  --ds-marca-50:  #1B2A55;
+  --ds-marca-tinta: #C9D7FF;
+  --ds-sobre-acento: #0B1020;
+  --ds-avatar-fondo: #1B2A55;
+  --ds-peligro-hover: #FFB0A8;
+  --ds-barra-desplazamiento: #3A4670;
+
+  --ds-fondo:        #0B1020;
+  --ds-superficie:   #121933;
+  --ds-superficie-2: #18213F;
+  --ds-hundido:      #1F2948;
+  --ds-linea:        #2A3557;
+  --ds-linea-control:#7482A8;
+  --ds-texto:        #E8ECF7;
+  --ds-texto-2:      #B8C2DA;
+  --ds-texto-3:      #9AA6C4;
+
+  --ds-ok:          #5FD39D;  --ds-ok-fondo:        #0F2E22;
+  --ds-pendiente:   #F2B75B;  --ds-pendiente-fondo: #33260C;
+  --ds-peligro:     #FF8A80;  --ds-peligro-fondo:   #3A1714;
+  --ds-info:        #8DB5FF;  --ds-info-fondo:      #15244D;
+  --ds-neutro:      #B8C2DA;  --ds-neutro-fondo:    #1F2948;
+
+  --ds-sombra-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --ds-sombra-2: 0 4px 16px rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .3);
+  --ds-sombra-3: 0 24px 48px rgba(0, 0, 0, .55), 0 4px 12px rgba(0, 0, 0, .35);
 }
 
 @media (prefers-reduced-motion: reduce) {

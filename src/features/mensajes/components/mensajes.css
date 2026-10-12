@@ -196,7 +196,7 @@
 .msj-compositor__icono:focus-visible, .msj-compositor__enviar:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .msj-compositor__icono { background: none; color: var(--ds-texto-2) }
 .msj-compositor__icono:hover:not(:disabled) { background: var(--ds-hundido); color: var(--ds-marca-500) }
-.msj-compositor__enviar { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.msj-compositor__enviar { background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .msj-compositor__enviar:hover:not(:disabled) { background: var(--ds-marca-700) }
 .msj-compositor__enviar:disabled { background: var(--ds-hundido); color: var(--ds-texto-3); cursor: not-allowed }
 .msj-compositor__limite { margin: 4px 0 0 48px; font-size: var(--ds-t-xs); color: var(--ds-texto-3) }

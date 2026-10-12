@@ -30,7 +30,7 @@
 .pf-foto__marco:disabled { cursor: progress }
 .pf-foto__img { width: 100%; height: 100%; object-fit: cover }
 .pf-foto__camara { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-  background: var(--ds-superficie); color: var(--ds-marca-900); box-shadow: var(--ds-sombra-1) }
+  background: var(--ds-superficie); color: var(--ds-marca-tinta); box-shadow: var(--ds-sombra-1) }
 .pf-foto__giro { animation: ui-giro .8s linear infinite }
 @keyframes ui-giro { to { transform: rotate(360deg) } }
 .pf-foto__acciones { display: flex; align-items: center; gap: var(--ds-e-1) }

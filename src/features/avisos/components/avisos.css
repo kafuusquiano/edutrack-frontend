@@ -1,4 +1,4 @@
-/* Avisos (feature avisos) — prefijo avs- (el antiguo av- sigue en shared/styles/paneles.css para otras pantallas) */
+/* Avisos (feature avisos) — prefijo avs- */
 .avs { display: grid; gap: var(--ds-e-4) }
 .avs .ui-encabezado { margin-bottom: 0 }
 .avs-cargando { height: 180px; border-radius: var(--ds-r-md); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
@@ -27,7 +27,7 @@
 .avs-aviso__estado { flex: none; display: flex; align-items: center; gap: var(--ds-e-2) }
 .avs-punto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ds-marca-500) }
 .avs-importante { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 3px;
-  background: var(--ds-peligro); color: var(--ds-sobre-oscuro);
+  background: var(--ds-peligro); color: var(--ds-sobre-acento);
   font: 700 11px/1.2 var(--ds-fuente-rotulo); letter-spacing: .08em; text-transform: uppercase }
 .avs-flecha { color: var(--ds-texto-3); transition: transform var(--ds-dur-2) var(--ds-curva) }
 .avs-flecha.es-abierta { transform: rotate(180deg) }

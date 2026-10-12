@@ -36,3 +36,12 @@
   .cfg-acciones { flex-direction: column-reverse }
   .cfg-acciones .ui-boton { width: 100% }
 }
+
+/* Apariencia */
+.cfg-tema { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-e-2); margin: 0; padding: 0; border: 0; min-width: 0; max-width: 480px }
+.cfg-tema__opcion { display: grid; justify-items: center; gap: 6px; padding: var(--ds-e-3); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm);
+  background: var(--ds-superficie); color: var(--ds-texto-2); font-size: var(--ds-t-sm); font-weight: 600; cursor: pointer;
+  transition: border-color var(--ds-dur-1) var(--ds-curva), background-color var(--ds-dur-1) var(--ds-curva) }
+.cfg-tema__opcion:hover { border-color: var(--ds-marca-500) }
+.cfg-tema__opcion.es-activa { border-color: var(--ds-marca-500); background: var(--ds-marca-50); color: var(--ds-marca-tinta); box-shadow: inset 0 0 0 1px var(--ds-marca-500) }
+.cfg-tema__opcion:has(input:focus-visible) { box-shadow: var(--ds-foco) }

@@ -1,61 +1,23 @@
-/* Estilos Loader */
-/* ══════════════════════════════════════════════
-   Loader.css
-   src/components/common/Loader/Loader.css
-   ══════════════════════════════════════════════ */
-
-/* ── Fullscreen ── */
+/* Carga de una pantalla o sección (ver Loader.jsx) */
 .loader--fullscreen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #f8fafc;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-e-4);
+  background: var(--ds-fondo);
 }
-
-/* ── Inline (dentro de sección) ── */
 .loader--inline {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-12) var(--space-4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-e-3);
+  padding: var(--ds-e-7) var(--ds-e-4);
 }
-
-/* ── Spinner ── */
 .loader__spinner {
-  border-radius: 50%;
-  border-style: solid;
-  border-color: var(--color-primary) var(--color-primary) transparent transparent;
-  animation: loader-spin 0.7s linear infinite;
+  border-radius: 50%; border-style: solid;
+  border-color: var(--ds-marca-500) var(--ds-marca-500) var(--ds-hundido) var(--ds-hundido);
+  animation: loader-girar .7s linear infinite;
 }
+.loader__spinner--lg { width: 40px; height: 40px; border-width: 4px }
+.loader__spinner--sm { width: 28px; height: 28px; border-width: 3px }
+.loader__text--lg, .loader__text--sm { font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 
-.loader__spinner--lg {
-  width: 3rem;
-  height: 3rem;
-  border-width: 4px;
-  margin-bottom: var(--space-4);
-}
-
-.loader__spinner--sm {
-  width: 2rem;
-  height: 2rem;
-  border-width: 3px;
-  margin-bottom: var(--space-3);
-}
-
-/* ── Texto ── */
-.loader__text--lg {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.loader__text--sm {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-@keyframes loader-spin {
-  to { transform: rotate(360deg); }
+@keyframes loader-girar { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .loader__spinner { animation-duration: 2s }
 }

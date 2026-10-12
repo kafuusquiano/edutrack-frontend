@@ -91,3 +91,9 @@ Se usa un solo juego, `lucide-react`. Los SVG en línea de las pantallas se reem
   - los cambios de marca se hacen en un solo archivo.
 - **Más difícil:** durante la migración conviven tres juegos de tokens (`--color-*`, `--et-*` y `--ds-*`).
 - **Pendiente:** la Fase 7 retira `globals.css` heredado, `landing-tokens.css`, `paneles.css`, `estados.css` y `dashboard.css`, y quita el prefijo si conviene. El modo oscuro se añade redefiniendo los `--ds-*`.
+
+## Actualización (fase 7, octubre 2026)
+
+- Retirados `landing-tokens.css`, `paneles.css`, `estados.css`, `dashboard.css`, `insignia.css` y los componentes `Button`, `Input`, `Modal`, `Table`. `globals.css` queda como reset que usa los `--ds-*`.
+- El prefijo `--ds-` se mantiene: es corto y evita choques con variables de librerías.
+- Modo oscuro opcional bajo `:root[data-tema="oscuro"]` (claro por defecto; «Sistema» sigue a `prefers-color-scheme`). Dos tokens nuevos lo hacen posible sin tocar pantallas: `--ds-marca-tinta` (marino como color de texto) y `--ds-sobre-acento` (texto sobre rellenos de acento). La barra y las franjas siguen marinas en los dos temas.

@@ -1,8 +1,11 @@
 // src/shared/context/NotificationContext.jsx
+// Avisos flotantes (toasts) de éxito, error o información. Se anuncian a lectores de pantalla sin mover el foco.
 import { createContext, useContext, useState } from 'react'
+import { CheckCircle2, Info, X, XCircle } from 'lucide-react'
 import '../components/Toast/Toast.css'
 
 const NotificationContext = createContext(null)
+const ICONO = { success: CheckCircle2, error: XCircle, info: Info }
 
 export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([])
@@ -11,7 +14,8 @@ export const NotificationProvider = ({ children }) => {
     const id = Date.now() + Math.random()
     setNotifications(prev =>
       prev.some(n => n.message === message && n.type === type) ? prev : [...prev, { id, message, type }])
-    setTimeout(() => removeNotification(id), 4000)
+    // Los errores quedan más tiempo: suelen pedir leer y actuar
+    setTimeout(() => removeNotification(id), type === 'error' ? 7000 : 4000)
   }
 
   const removeNotification = (id) =>
@@ -25,14 +29,19 @@ export const NotificationProvider = ({ children }) => {
     <NotificationContext.Provider value={{ notifications, success, error, info, removeNotification }}>
       {children}
 
-      {/* Toast container */}
-      <div className="toast-container">
-        {notifications.map(n => (
-          <div key={n.id} className={`toast toast--${n.type}`}>
-            <span className="toast__msg">{n.message}</span>
-            <button className="toast__close" onClick={() => removeNotification(n.id)}>✕</button>
-          </div>
-        ))}
+      <div className="toast-container" aria-live="polite">
+        {notifications.map(n => {
+          const Icono = ICONO[n.type] || Info
+          return (
+            <div key={n.id} className={`toast toast--${n.type}`} role={n.type === 'error' ? 'alert' : 'status'}>
+              <Icono className="toast__icono" size={18} aria-hidden="true" />
+              <span className="toast__msg">{n.message}</span>
+              <button type="button" className="toast__close" onClick={() => removeNotification(n.id)} aria-label="Cerrar aviso">
+                <X size={16} aria-hidden="true" />
+              </button>
+            </div>
+          )
+        })}
       </div>
     </NotificationContext.Provider>
   )

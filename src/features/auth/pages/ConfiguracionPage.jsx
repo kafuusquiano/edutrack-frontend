@@ -1,7 +1,7 @@
 // src/features/auth/pages/ConfiguracionPage.jsx
 // Configuración de la cuenta: seguridad (2 pasos y contraseña), privacidad (ARCO) y, para estudiantes, EduBot.
 import { useState } from 'react'
-import { Check, Eye, EyeOff, KeyRound, Send, ShieldCheck, ShieldOff } from 'lucide-react'
+import { Check, Eye, EyeOff, KeyRound, Monitor, Moon, Send, ShieldCheck, ShieldOff, Sun } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { useAuth } from '../hooks/useAuth'
@@ -10,6 +10,7 @@ import { toggle2FA, solicitarCodigoPassword, cambiarPassword } from '../api/cuen
 import { SeccionAsistenteConfig } from '../../asistente'
 import SeccionPrivacidad from '../components/SeccionPrivacidad'
 import { passwordSegura } from '../../../shared/utils/politicaPassword'
+import { guardarTema, leerTema } from '../../../shared/utils/tema'
 import RequisitosPassword from '../../../shared/components/RequisitosPassword/RequisitosPassword'
 import { Aviso, Boton, Campo, EncabezadoPagina, Estado, Panel } from '../../../shared/ui'
 import './Configuracion.css'
@@ -144,6 +145,30 @@ const CambiarPasswordSection = () => {
   )
 }
 
+/* ── Apariencia (tema) ── */
+const OPCIONES_TEMA = [
+  { valor: 'claro',   etiqueta: 'Claro',   Icono: Sun },
+  { valor: 'oscuro',  etiqueta: 'Oscuro',  Icono: Moon },
+  { valor: 'sistema', etiqueta: 'Sistema', Icono: Monitor },
+]
+
+const SeccionApariencia = () => {
+  const [tema, setTema] = useState(leerTema)
+  const elegir = (valor) => { setTema(valor); guardarTema(valor) }
+  return (
+    <fieldset className="cfg-tema">
+      <legend className="ds-oculto">Tema</legend>
+      {OPCIONES_TEMA.map(({ valor, etiqueta, Icono }) => (
+        <label key={valor} className={`cfg-tema__opcion${tema === valor ? ' es-activa' : ''}`}>
+          <input type="radio" name="tema" value={valor} checked={tema === valor} onChange={() => elegir(valor)} className="ds-oculto" />
+          <Icono size={20} aria-hidden="true" />
+          <span>{etiqueta}</span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
 /* ── Página ── */
 const ConfiguracionPage = () => {
   const { user, updateUser } = useAuthContext()
@@ -161,6 +186,10 @@ const ConfiguracionPage = () => {
               <Toggle2FASection user={user} onToggle={(v) => updateUser({ dosFactores: v })} />
               <CambiarPasswordSection />
             </div>
+          </Panel>
+
+          <Panel titulo="Apariencia" descripcion="Se guarda en este navegador. «Sistema» sigue la configuración de tu dispositivo.">
+            <SeccionApariencia />
           </Panel>
 
           {/* Privacidad (derechos ARCO) — visible para todos los roles */}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-12T00:00:00Z",
+  "title": "Design System: EduTrack",
+  "extensions": {
+    "colorMeta": {
+      "marca-500": { "role": "primary", "displayName": "Azul del logo", "canonical": "#0053F4", "tonalRamp": ["#011961", "#012C9F", "#0053F4", "#027FFC", "#60BFF2", "#E6EEFF"] },
+      "marca-900": { "role": "secondary", "displayName": "Marino institucional", "canonical": "#011961" },
+      "parte-institucion": { "role": "tertiary", "displayName": "Parte institución", "canonical": "#011961" },
+      "parte-empresa": { "role": "tertiary", "displayName": "Parte empresa (violeta)", "canonical": "#5B3CC4" },
+      "parte-estudiante": { "role": "tertiary", "displayName": "Parte estudiante (cian)", "canonical": "#2E9BD6" },
+      "fondo": { "role": "neutral", "displayName": "Fondo frío", "canonical": "#F4F6FA" },
+      "superficie": { "role": "neutral", "displayName": "Cartulina", "canonical": "#FFFFFF" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Título de página", "purpose": "EncabezadoPagina; uno por pantalla." },
+      "label": { "displayName": "Rótulo condensado", "purpose": "Bandas de parte, cabeceras de tabla, grupos del riel. Solo mayúsculas." },
+      "figure": { "displayName": "Cifra", "purpose": "Cifras destacadas, siempre tabulares." }
+    },
+    "darkTheme": {
+      "selector": ":root[data-tema=\"oscuro\"]",
+      "source": "src/shared/styles/tokens.css",
+      "notes": "Redefine solo --ds-*. marca-900 y las partes no cambian. sobre-acento pasa a #0B1020 porque el primario se aclara a #6EA0FF."
+    },
+    "shadows": [
+      { "name": "sombra-1", "value": "0 1px 2px rgba(1, 25, 97, .06)", "purpose": "Apoyo mínimo: nav pública flotante, burbujas del asistente." },
+      { "name": "sombra-2", "value": "0 4px 16px rgba(1, 25, 97, .08), 0 1px 3px rgba(1, 25, 97, .06)", "purpose": "Menús desplegables." },
+      { "name": "sombra-3", "value": "0 24px 48px rgba(1, 25, 97, .18), 0 4px 12px rgba(1, 25, 97, .08)", "purpose": "Diálogos." },
+      { "name": "foco", "value": "0 0 0 2px var(--ds-superficie), 0 0 0 4px var(--ds-marca-500)", "purpose": "Anillo de foco de controles." }
+    ],
+    "motion": [
+      { "name": "curva", "value": "cubic-bezier(.2, .7, .2, 1)", "purpose": "Curva única de transición." },
+      { "name": "dur-1", "value": "120ms", "purpose": "Hover y presionado." },
+      { "name": "dur-2", "value": "200ms", "purpose": "Expandir fila, abrir menú, franja activa." },
+      { "name": "dur-3", "value": "280ms", "purpose": "Diálogos. Todas valen 0 con prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "movil", "value": "640px" },
+      { "name": "tableta", "value": "1024px" },
+      { "name": "escritorio", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario", "kind": "button", "refersTo": "boton-primario",
+      "description": "Acción principal; uno por zona de acción.",
+      "html": "<button class=\"ds-boton ds-boton--primario\">Aprobar</button>",
+      "css": ".ds-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; font: 600 0.875rem/1 'Inter Variable', 'Inter', system-ui, sans-serif; border: 1px solid transparent; border-radius: var(--ds-r-sm, 6px); cursor: pointer; transition: background-color 120ms cubic-bezier(.2,.7,.2,1); } .ds-boton--primario { background: var(--ds-marca-500, #0053F4); color: var(--ds-sobre-acento, #FFFFFF); } .ds-boton--primario:hover { background: var(--ds-marca-700, #012C9F); } .ds-boton:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0053F4; } .ds-boton:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Botón secundario", "kind": "button", "refersTo": "boton-secundario",
+      "description": "Acciones de apoyo.",
+      "html": "<button class=\"ds-boton-sec\">Ver detalle</button>",
+      "css": ".ds-boton-sec { min-height: 40px; padding: 0 16px; font: 600 0.875rem/1 'Inter Variable', 'Inter', system-ui, sans-serif; background: var(--ds-superficie, #FFFFFF); color: var(--ds-texto, #1A1F2E); border: 1px solid var(--ds-linea-control, #8A94A6); border-radius: 6px; cursor: pointer; } .ds-boton-sec:hover { background: var(--ds-superficie-2, #F7F9FF); border-color: var(--ds-texto-2, #4A5468); } .ds-boton-sec:focus-visible { outline: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0053F4; }"
+    },
+    {
+      "name": "Campo", "kind": "input", "refersTo": "campo",
+      "description": "Input con etiqueta encima.",
+      "html": "<label class=\"ds-campo\"><span class=\"ds-campo__etiqueta\">Horas</span><input class=\"ds-campo__control\" placeholder=\"0\"></label>",
+      "css": ".ds-campo { display: grid; gap: 6px; } .ds-campo__etiqueta { font: 600 0.875rem/1.3 'Inter Variable', 'Inter', system-ui, sans-serif; color: #1A1F2E; } .ds-campo__control { min-height: 40px; padding: 9px 12px; font: 400 0.875rem/1.4 'Inter Variable', 'Inter', system-ui, sans-serif; color: #1A1F2E; background: #FFFFFF; border: 1px solid #8A94A6; border-radius: 6px; } .ds-campo__control:hover { border-color: #4A5468; } .ds-campo__control:focus-visible { outline: none; border-color: #0053F4; box-shadow: 0 0 0 3px #E6EEFF; }"
+    },
+    {
+      "name": "Estado", "kind": "chip", "refersTo": "estado-ok",
+      "description": "Estado con punto y texto; nunca solo color.",
+      "html": "<span class=\"ds-estado ds-estado--ok\"><span class=\"ds-estado__punto\"></span>Aprobada</span> <span class=\"ds-estado ds-estado--pendiente\"><span class=\"ds-estado__punto\"></span>Pendiente</span>",
+      "css": ".ds-estado { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 0.75rem/1.2 'Inter Variable', 'Inter', system-ui, sans-serif; } .ds-estado__punto { width: 6px; height: 6px; border-radius: 50%; background: currentColor; } .ds-estado--ok { color: #12704A; background: #E3F4EC; } .ds-estado--pendiente { color: #8A5300; background: #FFF4D6; }"
+    },
+    {
+      "name": "Franjas de parte", "kind": "custom", "refersTo": "banda-empresa",
+      "description": "Marcador I / E / A al final de cada fila; la parte que debe actuar se enciende.",
+      "html": "<span class=\"ds-franjas\"><span class=\"ds-franjas__parte\">I</span><span class=\"ds-franjas__parte ds-franjas__parte--empresa es-activa\">E</span><span class=\"ds-franjas__parte\">A</span></span>",
+      "css": ".ds-franjas { display: inline-flex; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #DDE3EC; } .ds-franjas__parte { display: grid; place-items: center; width: 22px; height: 26px; font: 700 11px/1 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; color: #5F6B80; background: #EDF0F5; transition: width 200ms cubic-bezier(.2,.7,.2,1); } .ds-franjas__parte.es-activa { width: 30px; } .ds-franjas__parte--empresa.es-activa { background: #5B3CC4; color: #FFFFFF; }"
+    },
+    {
+      "name": "Banda de rol", "kind": "chip", "refersTo": "banda-estudiante",
+      "description": "Rol del usuario como banda de credencial.",
+      "html": "<span class=\"ds-banda\">Estudiante</span>",
+      "css": ".ds-banda { display: inline-flex; padding: 5px 8px; border-radius: 3px; font: 700 0.75rem/1 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; background: #2E9BD6; color: #011961; }"
+    },
+    {
+      "name": "Panel", "kind": "card", "refersTo": "panel",
+      "description": "Contenedor plano con borde, sin sombra.",
+      "html": "<section class=\"ds-panel\"><h3 class=\"ds-panel__titulo\">Horas aprobadas</h3><p class=\"ds-panel__desc\">Solo cuentan las horas aprobadas.</p></section>",
+      "css": ".ds-panel { background: #FFFFFF; border: 1px solid #DDE3EC; border-radius: 10px; padding: 24px; } .ds-panel__titulo { margin: 0; font: 700 1rem/1.3 'Inter Variable', 'Inter', system-ui, sans-serif; color: #1A1F2E; } .ds-panel__desc { margin: 2px 0 0; font-size: 0.875rem; color: #4A5468; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Fotocheck institucional",
+    "overview": "Cada práctica tiene tres partes: institución, empresa y estudiante. Cada parte lleva su banda de color, como el fotocheck de una credencial. La pantalla siempre deja ver qué parte debe actuar ahora. Todo lo demás es neutro: cartulina blanca sobre un fondo frío, tablas densas y cifras tabulares.",
+    "keyCharacteristics": [
+      "Barra superior marina en los dos temas, con la banda del rol del usuario.",
+      "Tres microfranjas (I / E / A) al final de cada fila; la parte que debe actuar va encendida.",
+      "Rótulos condensados en mayúsculas sobre una sans de trabajo para los datos.",
+      "Retícula de 8 px, 6 tamaños de letra, 4 radios, 3 sombras.",
+      "Contraste AA en todo: texto ≥ 4,5:1, bordes de controles ≥ 3:1, en claro y en oscuro."
+    ],
+    "rules": [
+      { "name": "The Franja Rule", "body": "Los colores de parte se pintan solo como franja o banda.", "section": "colors" },
+      { "name": "The Estado con Texto Rule", "body": "Un estado nunca es solo color; siempre lleva su palabra.", "section": "colors" },
+      { "name": "The Neutros Cargan Rule", "body": "Las tablas y los paneles son neutros; el color se explica como parte, estado o acción.", "section": "colors" },
+      { "name": "The Cifra Tabular Rule", "body": "Toda cifra que se compara usa tabular-nums.", "section": "typography" },
+      { "name": "The Rótulo Condensado Rule", "body": "Barlow va solo en mayúsculas, en rótulos cortos.", "section": "typography" },
+      { "name": "The Plano Rule", "body": "Paneles y tablas no llevan sombra; solo flota lo que de verdad flota.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar solo tokens --ds-*.",
+      "Do importar componentes de src/shared/ui y textos de estado de config/etiquetas.js.",
+      "Do mostrar en cada fila qué parte debe actuar con FranjasPartes.",
+      "Do acompañar todo estado con su palabra.",
+      "Do usar marca-tinta para texto marino y sobre-acento para texto sobre rellenos de acento.",
+      "Do usar cifras tabulares en tablas, contadores y progreso.",
+      "Do respetar prefers-reduced-motion.",
+      "Do usar un solo juego de íconos: lucide-react.",
+      "Do comprobar AA en los dos temas."
+    ],
+    "donts": [
+      "Don't usar los colores de parte fuera de franjas y bandas.",
+      "Don't usar color como única señal de un estado.",
+      "Don't usar marca-400 para texto de menos de 18 px.",
+      "Don't fijar hex en el CSS de una pantalla ni #FFF sobre un relleno de acento.",
+      "Don't poner sombra a paneles o tablas.",
+      "Don't usar carruseles.",
+      "Don't usar fotos de stock ni ilustraciones genéricas; solo fotos reales del proyecto, y solo en la landing pública.",
+      "Don't añadir rótulos encima de los títulos de sección (antetítulos).",
+      "Don't añadir puntos de corte fuera de 640 / 1024 / 1280."
+    ]
+  }
+}

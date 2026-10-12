@@ -10,7 +10,7 @@
 .auth__partes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-e-2) }
 .auth__parte { display: flex; align-items: stretch; border-radius: var(--ds-r-sm); overflow: hidden; background: rgba(255, 255, 255, .06) }
 .auth__parte-inicial { display: grid; place-items: center; width: 44px; flex: none; font: 700 var(--ds-t-lg)/1 var(--ds-fuente-rotulo) }
-.auth__parte--institucion .auth__parte-inicial { background: var(--ds-superficie); color: var(--ds-marca-900) }
+.auth__parte--institucion .auth__parte-inicial { background: var(--ds-superficie); color: var(--ds-marca-tinta) }
 .auth__parte--empresa .auth__parte-inicial { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
 .auth__parte--estudiante .auth__parte-inicial { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }
 .auth__parte-textos { display: grid; gap: 2px; padding: var(--ds-e-2) var(--ds-e-3); font-size: var(--ds-t-sm); color: var(--ds-sobre-oscuro-2) }
@@ -68,7 +68,7 @@ select.auth__input { appearance: none; cursor: pointer }
 
 .auth__submit {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-e-2); width: 100%; min-height: 44px; margin-top: var(--ds-e-1);
-  border: 0; border-radius: var(--ds-r-sm); background: var(--ds-marca-500); color: var(--ds-sobre-oscuro);
+  border: 0; border-radius: var(--ds-r-sm); background: var(--ds-marca-500); color: var(--ds-sobre-acento);
   font: 600 var(--ds-t-base) var(--ds-fuente); cursor: pointer; transition: background-color var(--ds-dur-1) var(--ds-curva);
 }
 .auth__submit:hover:not(:disabled) { background: var(--ds-marca-700) }
@@ -93,7 +93,7 @@ select.auth__input { appearance: none; cursor: pointer }
 .auth__steps { display: flex; align-items: center; margin-bottom: var(--ds-e-5) }
 .auth__step { display: flex; align-items: center; gap: 6px; font-size: var(--ds-t-xs); font-weight: 600; color: var(--ds-texto-3); white-space: nowrap }
 .auth__step-num { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--ds-hundido); color: var(--ds-texto-2); font-size: 11px; font-weight: 700 }
-.auth__step--active { color: var(--ds-marca-900) }
+.auth__step--active { color: var(--ds-marca-tinta) }
 .auth__step--active .auth__step-num { background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
 .auth__step--done .auth__step-num { background: var(--ds-ok-fondo); color: var(--ds-ok) }
 .auth__step-line { flex: 1; min-width: 16px; height: 1px; margin: 0 var(--ds-e-2); background: var(--ds-linea) }

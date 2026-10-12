@@ -11,13 +11,13 @@
   border: 1px solid transparent; border-radius: var(--ds-r-sm); font: 600 var(--ds-t-base) var(--ds-fuente); text-decoration: none; white-space: nowrap;
   transition: background-color var(--ds-dur-1) var(--ds-curva), border-color var(--ds-dur-1) var(--ds-curva), color var(--ds-dur-1) var(--ds-curva) }
 .pub-boton:focus-visible { outline: none; box-shadow: var(--ds-foco) }
-.pub-boton--primario { background: var(--ds-marca-500); color: var(--ds-sobre-oscuro) }
+.pub-boton--primario { background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .pub-boton--primario:hover { background: var(--ds-marca-700) }
 .pub-boton--secundario { border-color: var(--ds-linea-control); background: var(--ds-superficie); color: var(--ds-texto) }
 .pub-boton--secundario:hover { border-color: var(--ds-marca-500); color: var(--ds-marca-500) }
 .pub-boton--texto { padding: 0 var(--ds-e-3); color: var(--ds-texto) }
 .pub-boton--texto:hover { color: var(--ds-marca-500) }
-.pub-boton--claro { background: var(--ds-superficie); color: var(--ds-marca-900) }
+.pub-boton--claro { background: var(--ds-superficie); color: var(--ds-marca-tinta) }
 .pub-boton--claro:hover { background: var(--ds-marca-50) }
 .pub-boton--borde-claro { border-color: rgba(255, 255, 255, .55); color: var(--ds-sobre-oscuro) }
 .pub-boton--borde-claro:hover { border-color: var(--ds-sobre-oscuro); background: rgba(255, 255, 255, .08) }
@@ -33,7 +33,7 @@
 .pub-nav__enlaces { flex: 1 }
 .pub-nav__enlaces ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--ds-e-1) }
 .pub-nav__enlace { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--ds-e-3); border-radius: var(--ds-r-sm); font-size: var(--ds-t-sm); font-weight: 500; color: var(--ds-texto-2); text-decoration: none }
-.pub-nav__enlace:hover { color: var(--ds-marca-900); background: var(--ds-superficie-2) }
+.pub-nav__enlace:hover { color: var(--ds-marca-tinta); background: var(--ds-superficie-2) }
 .pub-nav__enlace:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .pub-nav__acciones { display: flex; align-items: center; gap: var(--ds-e-2); margin-left: auto }
 .pub-nav__menu { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-texto); cursor: pointer }

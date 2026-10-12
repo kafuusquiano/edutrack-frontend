@@ -27,7 +27,7 @@
 .adm-codigo__franja { padding: 8px var(--ds-e-4); background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta);
   font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
 .adm-codigo__cuerpo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-2) }
-.adm-codigo__valor { font: 700 var(--ds-t-2xl)/1 var(--ds-fuente-mono); letter-spacing: .12em; color: var(--ds-marca-900); overflow-wrap: anywhere }
+.adm-codigo__valor { font: 700 var(--ds-t-2xl)/1 var(--ds-fuente-mono); letter-spacing: .12em; color: var(--ds-marca-tinta); overflow-wrap: anywhere }
 .adm-codigo__nota { margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4); font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 
 @media (max-width: 639px) {
