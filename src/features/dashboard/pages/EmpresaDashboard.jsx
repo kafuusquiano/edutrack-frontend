@@ -1,142 +1,131 @@
-import { useState, useMemo } from 'react'
+// Inicio de la empresa: lo que le toca hacer (iniciar prácticas aprobadas, asignar supervisor), cifras de sus
+// practicantes y sus convenios con la institución. Antes había un carrusel con estudiantes de ejemplo: se quitó
+// porque mostraba datos que no eran reales.
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Users, Star, Award, Briefcase } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import { ConvenioCard, getConvenios } from '../../convenios'
+import { getConvenios } from '../../convenios'
 import { getMisSolicitudes } from '../../solicitudes'
 import useFetch from '../../../shared/hooks/useFetch'
-import { Carousel } from '../components/empresa/BannerCarousel'
-import '../../../shared/styles/dashboard.css'
+import { diasRestantes, formatDate } from '../../../shared/utils/formatDate'
+import { Avatar, EncabezadoPagina, Estado, EstadoError, Filtros, FranjasPartes, Panel, Tabla } from '../../../shared/ui'
 import './EmpresaDashboard.css'
 
-/* ── KPI card con ícono SVG ── */
-const KpiCard = ({ label, value, mod, icon }) => (
-  <div className={`kpi-card kpi-card--${mod} kpi-card--svg`}>
-    <div className="kpi-card__icon">{icon}</div>
-    <p className="kpi-card__value">{value}</p>
-    <p className="kpi-card__label">{label}</p>
-  </div>
-)
+const fechaDeHoy = () => {
+  const f = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  return f.charAt(0).toUpperCase() + f.slice(1)
+}
 
 /* ── Filtros de convenios ── */
 const FILTROS_CONV = [
-  { key: 'ALL',     label: 'Todos'   },
-  { key: 'VIGENTE', label: 'Vigentes'},
-  { key: 'VENCIDO', label: 'Vencidos'},
-  { key: 'PROXIMO', label: 'Próximos'},
+  { valor: 'ALL',     etiqueta: 'Todos'    },
+  { valor: 'VIGENTE', etiqueta: 'Vigentes' },
+  { valor: 'VENCIDO', etiqueta: 'Vencidos' },
+  { valor: 'PROXIMO', etiqueta: 'Próximos' },
 ]
 
-/* ── Dashboard ── */
-const EmpresaDashboard = () => {
-  const { data: convenios,   loading: loadC } = useFetch(getConvenios)
-  const { data: solicitudes, loading: loadS } = useFetch(getMisSolicitudes)
+/** Cuánto le queda a un convenio, con el tono que avisa a tiempo (30 y 60 días, como antes) */
+const vigencia = (c) => {
+  const dias = diasRestantes(c.fechaFin)
+  if (dias <= 0) return { tono: 'peligro', texto: 'Vencido' }
+  return { tono: dias <= 30 ? 'peligro' : dias <= 60 ? 'pendiente' : 'ok', texto: `Vence en ${dias} día${dias === 1 ? '' : 's'}` }
+}
 
-  const pendientes = solicitudes?.filter(s => s.estado === 'PENDIENTE').length || 0
-  const enCurso = solicitudes?.filter(
-    s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA'
-  ).length || 0
-  
-  const [filtro,   setFiltro]   = useState('ALL')
+/** Lo que espera a la empresa: iniciar las aprobadas y dar supervisor a las que no tienen */
+const colaEmpresa = (solicitudes) => [
+  ...solicitudes.filter(s => s.estado === 'APROBADA').map(s => ({
+    id: `ini-${s.id}`, s, que: 'Iniciar la práctica', detalle: `Aprobada por la institución · empieza el ${formatDate(s.fechaInicio)}`,
+  })),
+  ...solicitudes.filter(s => s.estado === 'EN_CURSO' && !s.supervisor).map(s => ({
+    id: `sup-${s.id}`, s, que: 'Asignar supervisor', detalle: 'Nadie valida todavía sus horas ni su bitácora',
+  })),
+]
+
+const EmpresaDashboard = () => {
+  const { data: convenios, loading: cargandoC, error: errorC, refetch: recargarC } = useFetch(getConvenios, [], { silencioso: true })
+  const { data: solicitudes, loading: cargandoS, error: errorS, refetch: recargarS } = useFetch(getMisSolicitudes, [], { silencioso: true })
+  const [filtro, setFiltro] = useState('ALL')
   const [busqueda, setBusqueda] = useState('')
+
+  const lista = solicitudes || []
+  const cuenta = (estado) => lista.filter(s => s.estado === estado).length
+  const cifras = [
+    { clave: 'curso', texto: 'En curso', valor: cuenta('EN_CURSO') },
+    { clave: 'iniciar', texto: 'Por iniciar', valor: cuenta('APROBADA'), aviso: true },
+    { clave: 'revision', texto: 'En revisión de la institución', valor: cuenta('PENDIENTE') },
+    { clave: 'fin', texto: 'Finalizadas', valor: cuenta('FINALIZADA') },
+  ]
+  const cola = useMemo(() => colaEmpresa(solicitudes || []), [solicitudes])
 
   const conveniosFiltrados = useMemo(() => {
     if (!convenios) return []
-    return convenios.filter(c => {
-      const matchEstado = filtro === 'ALL' || c.estado === filtro
-      const term        = busqueda.toLowerCase()
-      const matchBusq   = !term || Object.values(c)
-        .filter(v => typeof v === 'string')
-        .some(v => v.toLowerCase().includes(term))
-      return matchEstado && matchBusq
-    })
+    const q = busqueda.trim().toLowerCase()
+    return convenios.filter(c => (filtro === 'ALL' || c.estado === filtro)
+      && (!q || Object.values(c).filter(v => typeof v === 'string').some(v => v.toLowerCase().includes(q))))
   }, [convenios, filtro, busqueda])
 
+  const cargandoCifras = cargandoS && !solicitudes
+
   return (
-    <MainLayout title="Panel Empresa">
-      <div className="page">
+    <MainLayout title="Inicio">
+      <div className="edb">
+        <EncabezadoPagina titulo="Te toca" descripcion={`${fechaDeHoy()}. Tus practicantes y los convenios con la institución.`} />
 
-        {/* ── Bloque: estudiantes destacados ── */}
-        <section className="edc-section">
-          <div className="edc-section__header">
-            <Award size={15} strokeWidth={2.5} className="edc-section__icon" />
-            <span className="edc-section__title">Estudiantes Destacados</span>
-          </div>
-          <Carousel />
-        </section>
-
-        {/* ── Mis Convenios ── */}
-        <div className="panel">
-          <div className="panel__header">
-            <h3 className="panel__title">Mis Convenios</h3>
-            <span className="cdb-table__count">
-              {loadC ? '—' : `${conveniosFiltrados.length} convenios`}
-            </span>
-          </div>
-
-          {/* Búsqueda */}
-          <div className="cdb-search-wrap">
-            <span className="cdb-search-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-            </span>
-            <input
-              className="cdb-search"
-              placeholder="Buscar convenio…"
-              value={busqueda}
-              onChange={e => setBusqueda(e.target.value)}
-            />
-          </div>
-
-          {/* Pills de filtro */}
-          <div className="cdb-pills">
-            {FILTROS_CONV.map(f => {
-              const count = f.key === 'ALL'
-                ? convenios?.length ?? 0
-                : convenios?.filter(c => c.estado === f.key).length ?? 0
-              return (
-                <button
-                  key={f.key}
-                  className={`cdb-pill${filtro === f.key ? ' cdb-pill--active' : ''}`}
-                  onClick={() => setFiltro(f.key)}
-                >
-                  {f.label}
-                  <span className="cdb-pill__count">{count}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          {loadC ? (
-            <div className="cv-loading">
-              <div className="cv-skeleton" />
-              <div className="cv-skeleton cv-skeleton--short" />
+        <dl className="edb-cifras" aria-label="Resumen de practicantes">
+          {cifras.map(c => (
+            <div key={c.clave} className={c.aviso && c.valor ? 'es-pendiente' : undefined}>
+              <dt>{c.texto}</dt>
+              <dd>{cargandoCifras || (errorS && !solicitudes) ? '—' : c.valor}</dd>
             </div>
-          ) : conveniosFiltrados.length === 0 ? (
-            <div className="empty-state">
-              <Briefcase size={36} strokeWidth={1.25} style={{ color: 'var(--color-text-muted)' }} />
-              <p className="empty-state__text">Sin convenios para este filtro</p>
-            </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem' }}>
-              {conveniosFiltrados.map(c => <ConvenioCard key={c.id} convenio={c} />)}
-            </div>
+          ))}
+        </dl>
+
+        <Panel relleno={false} titulo="Pendientes de la empresa"
+          descripcion={cargandoCifras ? undefined : cola.length ? `${cola.length} pendiente${cola.length === 1 ? '' : 's'}` : undefined}
+          acciones={<Link to="/empresa/practicantes" className="ds-enlace">Ver practicantes <ArrowRight size={16} aria-hidden="true" /></Link>}>
+          <Tabla etiqueta="Pendientes de la empresa" filas={cola} cargando={cargandoCifras}
+            error={solicitudes ? null : errorS} onReintentar={recargarS}
+            vacio={{ titulo: 'Todo al día', texto: 'No hay prácticas por iniciar ni practicantes sin supervisor.' }}
+            columnas={[
+              {
+                clave: 'que', etiqueta: 'Qué falta', principal: true,
+                render: i => <span className="edb-que"><span className="edb-que__tipo">{i.que}</span><span className="edb-que__detalle">{i.detalle}</span></span>,
+              },
+              {
+                clave: 'estudiante', etiqueta: 'Practicante',
+                render: i => <span className="edb-persona"><Avatar nombre={i.s.estudiante?.nombre} tamano="sm" decorativo />{i.s.estudiante?.nombre || '—'}</span>,
+              },
+              { clave: 'actua', etiqueta: 'Te toca', render: () => <FranjasPartes actua="empresa" /> },
+              {
+                clave: 'ir', etiqueta: 'Dónde', alinear: 'fin',
+                render: () => <Link to="/empresa/practicantes" className="ds-enlace">Abrir practicantes <ArrowRight size={16} aria-hidden="true" /></Link>,
+              },
+            ]} />
+        </Panel>
+
+        <Panel relleno={false} titulo="Mis convenios"
+          descripcion={cargandoC && !convenios ? undefined : `${conveniosFiltrados.length} convenio${conveniosFiltrados.length === 1 ? '' : 's'}`}>
+          {errorC && !convenios ? <EstadoError onReintentar={recargarC}>{errorC}</EstadoError> : (
+            <>
+              <div className="edb-filtros">
+                <Filtros etiqueta="Filtrar convenios" valor={filtro} onCambiar={setFiltro}
+                  opciones={FILTROS_CONV.map(f => ({
+                    ...f, conteo: !convenios ? undefined : f.valor === 'ALL' ? convenios.length : convenios.filter(c => c.estado === f.valor).length,
+                  }))}
+                  busqueda={busqueda} onBuscar={setBusqueda} placeholderBusqueda="Buscar convenio" />
+              </div>
+              <Tabla etiqueta="Mis convenios" filas={conveniosFiltrados} cargando={cargandoC && !convenios}
+                vacio={{ titulo: 'Sin convenios para este filtro', texto: busqueda || filtro !== 'ALL' ? 'Prueba con otro filtro o borra la búsqueda.' : 'La institución registra los convenios con tu empresa.' }}
+                columnas={[
+                  { clave: 'descripcion', etiqueta: 'Convenio', principal: true, render: c => c.descripcion || '—' },
+                  { clave: 'fechaInicio', etiqueta: 'Inicio', render: c => <span className="edb-tabular">{formatDate(c.fechaInicio)}</span> },
+                  { clave: 'fechaFin', etiqueta: 'Fin', render: c => <span className="edb-tabular">{formatDate(c.fechaFin)}</span> },
+                  { clave: 'vigencia', etiqueta: 'Vigencia', render: c => { const v = vigencia(c); return <Estado tono={v.tono}>{v.texto}</Estado> } },
+                ]} />
+            </>
           )}
-        </div>
-
-        {/* ── Accesos rápidos ── */}
-        <div className="quick-grid">
-          <Link to="/empresa/practicantes" className="quick-link quick-link--purple">
-            <Users size={20} strokeWidth={1.75} className="quick-link__icon" />
-            <span>Ver Practicantes</span>
-          </Link>
-          <Link to="/empresa/evaluaciones" className="quick-link quick-link--yellow">
-            <Star size={20} strokeWidth={1.75} className="quick-link__icon" />
-            <span>Evaluar Practicantes</span>
-          </Link>
-        </div>
-
+        </Panel>
       </div>
     </MainLayout>
   )

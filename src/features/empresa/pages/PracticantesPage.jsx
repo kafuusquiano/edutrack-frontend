@@ -1,385 +1,112 @@
-import { useState, useMemo } from 'react'
-import { Search, SlidersHorizontal, X, Users, CheckCircle2, Flag, Play, CircleCheckBig } from 'lucide-react'
+// Practicantes de la empresa (y del supervisor, solo los suyos). Filtros por estado y carrera, búsqueda por
+// nombre y el detalle abierto en la propia fila: iniciar, finalizar, rechazar con motivo y asignar supervisor.
+import { ChevronDown } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import Table from '../../../shared/components/Table/Table'
-import Modal from '../../../shared/components/Modal/Modal'
-import Button from '../../../shared/components/Button/Button'
-import { EstadoSolicitud, getMisSolicitudes, updateEstadoSolicitud, asignarSupervisor } from '../../solicitudes'
-import { getSupervisores } from '../api/empresaApi'
+import { Avatar, Boton, Campo, EncabezadoPagina, Estado, Filtros, FranjasPartes, Panel, Tabla } from '../../../shared/ui'
+import { parteQueActuaSolicitud } from '../../solicitudes'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
-import { BotonVerCv } from '../../curriculum'
 import { ROLES } from '../../../config/constants'
-import useFetch from '../../../shared/hooks/useFetch'
-import { useNotification } from '../../../shared/context/NotificationContext'
 import { formatDate } from '../../../shared/utils/formatDate'
-import { COLOR_ESTADO_SOLICITUD, ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD } from '../../../config/etiquetas'
-import { FilterSelect } from '../components/FilterSelect'
-import { CeldaEstudiante } from '../components/CeldaEstudiante'
-import '../../../shared/styles/dashboard.css'
+import { ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_SOLICITUD } from '../../../config/etiquetas'
+import usePracticantes from '../hooks/usePracticantes'
+import DetallePracticante from '../components/DetallePracticante'
 import './PracticantesPage.css'
 
-/* ── Mapeo de badge por estado ── */
-const BADGE_MOD = COLOR_ESTADO_SOLICITUD
-
-const ESTADO_OPTS = [
-  { value: '', label: 'Todos los estados' },
-  ...ESTADOS_SOLICITUD_EN_ORDEN.map(value => ({ value, label: ETIQUETA_ESTADO_SOLICITUD[value] })),
-]
-
-/* ── Página principal ── */
 const PracticantesPage = () => {
-  const { success, error } = useNotification()
   const { user } = useAuthContext()
   // La empresa (administrador) asigna supervisores y puede rechazar; el supervisor solo ve sus asignadas
   const esEmpresa = user?.rol === ROLES.EMPRESA
-  const { data: supervisores } = useFetch(
-    esEmpresa ? getSupervisores : () => Promise.resolve({ data: [] })
-  )
-  const supervisorOpts = [
-    { value: '', label: 'Sin supervisor asignado' },
-    ...(supervisores || []).filter(s => s.activo).map(s => ({ value: String(s.id), label: s.nombre })),
-  ]
+  const p = usePracticantes({ esEmpresa })
+  const abierta = p.detalle?.id
+  const alternar = (fila) => p.setDetalle(abierta === fila.id ? null : fila)
 
-  const cambiarSupervisor = async (valor) => {
-    try {
-      const res = await asignarSupervisor(detalle.id, valor ? Number(valor) : null)
-      setDetalle(res.data.data)
-      success(valor ? 'Supervisor asignado' : 'Supervisor quitado')
-      refetch()
-    } catch (err) {
-      error(err.response?.data?.message || 'No se pudo asignar el supervisor')
-    }
-  }
+  const enCurso = p.conteoEstados.EN_CURSO || 0
+  const porIniciar = p.conteoEstados.APROBADA || 0
+  const finalizadas = p.conteoEstados.FINALIZADA || 0
 
-  /* Estado de UI */
-  const [detalle,       setDetalle]       = useState(null)
-  const [searchOpen,    setSearchOpen]    = useState(false)
-  const [filtersOpen,   setFiltersOpen]   = useState(false)
-  const [searchText,    setSearchText]    = useState('')
-  const [filterEstado,  setFilterEstado]  = useState('')
-  const [filterCarrera, setFilterCarrera] = useState('')
-
-  /* Datos */
-  // Solo las solicitudes de esta empresa (el backend filtra por rol)
-  const { data: solicitudes, loading, refetch } = useFetch(getMisSolicitudes)
-
-  /* Carreras únicas para el selector */
-  const carreraOpts = useMemo(() => {
-    const set = new Set(
-      (solicitudes || []).map(s => s.estudiante?.carrera).filter(Boolean)
-    )
-    return [
-      { value: '', label: 'Todas las carreras' },
-      ...[...set].sort().map(c => ({ value: c, label: c })),
-    ]
-  }, [solicitudes])
-
-  /* Filtrado reactivo */
-  const filtered = useMemo(() => {
-    if (!solicitudes) return []
-    const q = searchText.toLowerCase()
-    return solicitudes.filter(s => {
-      const nombre   = (s.estudiante?.nombre  || '').toLowerCase()
-      const carrera  = s.estudiante?.carrera  || ''
-      const matchQ   = !q             || nombre.includes(q)
-      const matchE   = !filterEstado  || s.estado  === filterEstado
-      const matchC   = !filterCarrera || carrera   === filterCarrera
-      return matchQ && matchE && matchC
-    })
-  }, [solicitudes, searchText, filterEstado, filterCarrera])
-
-  const hasFilters = searchText || filterEstado || filterCarrera
-
-  const clearAll = () => {
-    setSearchText(''); setFilterEstado(''); setFilterCarrera('')
-    setSearchOpen(false); setFiltersOpen(false)
-  }
-
-/* Cambio de estado de solicitud */
-const cambiarEstado = async (id, estado) => {
-  // Rechazar o cancelar exige un motivo: se le comunica al estudiante
-  let motivo
-  if (estado === 'RECHAZADA' || estado === 'CANCELADA') {
-    // TODO: REDISEÑO — modal propio para pedir el motivo (hoy window.prompt del navegador)
-    motivo = window.prompt('Indica el motivo (se le comunicará al estudiante):')
-    if (!motivo || !motivo.trim()) return
-  }
-  try {
-    await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim() })
-    success(`Práctica ${estado.toLowerCase()} correctamente`)
-    setDetalle(null)
-    refetch()
-  } catch (err) {
-    const mensaje = err?.response?.data?.message || 'Error al actualizar la práctica'
-    error(mensaje)
-  }
-}
-
-  /* Columnas de la tabla */
   const columnas = [
     {
-      key: 'estudiante',
-      label: 'Estudiante',
-      render: r => <CeldaEstudiante row={r} />,
-    },
-    {
-      key: 'carrera',
-      label: 'Carrera',
-      render: r => <span className="prac-carrera">{r.estudiante?.carrera || '—'}</span>,
-    },
-    {
-      key: 'fechaInicio',
-      label: 'Inicio',
-      render: r => <span className="prac-date">{formatDate(r.fechaInicio)}</span>,
-    },
-    {
-      key: 'fechaFin',
-      label: 'Fin',
-      render: r => <span className="prac-date">{formatDate(r.fechaFin)}</span>,
-    },
-    {
-      key: 'estado',
-      label: 'Estado',
+      clave: 'estudiante', etiqueta: 'Estudiante', principal: true,
       render: r => (
-        <span className={`badge badge--${BADGE_MOD[r.estado]}`}>
-          {r.estado.replace('_', ' ')}
+        <span className="prc-persona">
+          <Avatar nombre={r.estudiante?.nombre} tamano="sm" decorativo />
+          <span className="prc-persona__textos">
+            <span className="prc-persona__nombre">{r.estudiante?.nombre || '—'}</span>
+            {r.estudiante?.email && <span className="prc-persona__correo">{r.estudiante.email}</span>}
+          </span>
         </span>
       ),
     },
+    { clave: 'carrera', etiqueta: 'Carrera', render: r => r.estudiante?.carrera || '—' },
+    { clave: 'fechaInicio', etiqueta: 'Inicio', render: r => <span className="prc-tabular">{formatDate(r.fechaInicio)}</span> },
+    { clave: 'fechaFin', etiqueta: 'Fin', render: r => <span className="prc-tabular">{formatDate(r.fechaFin)}</span> },
+    { clave: 'estado', etiqueta: 'Estado', render: r => <Estado tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado> },
+    { clave: 'actua', etiqueta: 'Te toca', render: r => <FranjasPartes actua={parteQueActuaSolicitud(r)} /> },
     {
-      key: 'acciones',
-      label: 'Acciones',
+      clave: 'acciones', etiqueta: 'Detalle', alinear: 'fin',
       render: r => (
-        <Button size="sm" variant="outline" onClick={() => setDetalle(r)}>
-          Ver detalle
-        </Button>
+        <Boton tamano="sm" variante="fantasma" icono={ChevronDown} className={`prc-abrir${abierta === r.id ? ' es-abierto' : ''}`}
+          aria-expanded={abierta === r.id} onClick={(e) => { e.stopPropagation(); alternar(r) }}>
+          {abierta === r.id ? 'Cerrar' : 'Ver detalle'}
+        </Boton>
       ),
     },
   ]
 
-  /* KPIs */
-  const total       = solicitudes?.length || 0
-  const enCurso     = solicitudes?.filter(s => s.estado === 'EN_CURSO' || s.estado === 'APROBADA').length || 0
-  const finalizados = solicitudes?.filter(s => s.estado === 'FINALIZADA').length || 0
+  const opcionesFiltro = [
+    { valor: 'TODOS', etiqueta: 'Todos', conteo: p.cargando ? undefined : p.solicitudes.length },
+    ...ESTADOS_SOLICITUD_EN_ORDEN.map(e => ({ valor: e, etiqueta: ETIQUETA_ESTADO_SOLICITUD[e], conteo: p.cargando ? undefined : (p.conteoEstados[e] ?? 0) })),
+  ]
 
   return (
     <MainLayout title="Practicantes">
-      <div className="page">
+      <div className="prc">
+        <EncabezadoPagina titulo="Practicantes"
+          descripcion={esEmpresa
+            ? 'Practicantes de tu empresa. Inicia las prácticas aprobadas y asigna a cada una su supervisor.'
+            : 'Practicantes que tienes a cargo.'} />
 
-        {/* ── Header ── */}
-        <div className="page-header">
-          <div className="page-header__info">
-            <h2 className="page-header__title">Practicantes</h2>
-            <p className="page-header__sub">Gestiona los practicantes de tu empresa</p>
-          </div>
-
-          {/* Barra de herramientas */}
-          <div className="prac-toolbar">
-            {/* Búsqueda */}
-            <button
-              className={`prac-tool-btn${searchOpen ? ' prac-tool-btn--on' : ''}`}
-              onClick={() => { setSearchOpen(v => !v); setFiltersOpen(false) }}
-              title="Buscar practicante"
-              aria-label="Abrir búsqueda"
-            >
-              <Search size={17} strokeWidth={2.25} />
-            </button>
-
-            {/* Filtros */}
-            <button
-              className={`prac-tool-btn${filtersOpen ? ' prac-tool-btn--on' : ''}${hasFilters && !filtersOpen ? ' prac-tool-btn--badge' : ''}`}
-              onClick={() => { setFiltersOpen(v => !v); setSearchOpen(false) }}
-              title="Filtros"
-              aria-label="Abrir filtros"
-            >
-              <SlidersHorizontal size={17} strokeWidth={2.25} />
-              {hasFilters && <span className="prac-badge-dot" />}
-            </button>
-
-            {/* Limpiar filtros */}
-            {hasFilters && (
-              <button className="prac-clear-btn" onClick={clearAll}>
-                <X size={13} strokeWidth={2.5} />
-                Limpiar
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* ── Barra de búsqueda expandible ── */}
-        {searchOpen && (
-          <div className="prac-search">
-            <Search size={15} className="prac-search__icon" strokeWidth={2} />
-            <input
-              autoFocus
-              type="text"
-              placeholder="Buscar por nombre del estudiante…"
-              value={searchText}
-              onChange={e => setSearchText(e.target.value)}
-              className="prac-search__input"
-            />
-            {searchText && (
-              <button
-                className="prac-search__clear"
-                onClick={() => setSearchText('')}
-                aria-label="Borrar búsqueda"
-              >
-                <X size={14} strokeWidth={2.5} />
-              </button>
-            )}
-          </div>
+        {!p.cargando && !p.errorCarga && p.solicitudes.length > 0 && (
+          <dl className="prc-cifras" aria-label="Resumen">
+            <div><dt>En curso</dt><dd>{enCurso}</dd></div>
+            <div className={porIniciar ? 'es-pendiente' : undefined}><dt>Por iniciar</dt><dd>{porIniciar}</dd></div>
+            <div><dt>Finalizadas</dt><dd>{finalizadas}</dd></div>
+          </dl>
         )}
 
-        {/* ── Panel de filtros ── */}
-        {filtersOpen && (
-          <div className="prac-filters">
-            <div className="prac-filter-group">
-              <label className="prac-filter-label">Estado</label>
-              <FilterSelect
-                value={filterEstado}
-                onChange={setFilterEstado}
-                options={ESTADO_OPTS}
-              />
-            </div>
-            <div className="prac-filter-group">
-              <label className="prac-filter-label">Carrera</label>
-              <FilterSelect
-                value={filterCarrera}
-                onChange={setFilterCarrera}
-                options={carreraOpts}
-              />
+        <Panel relleno={false}>
+          <div className="prc-filtros">
+            <Filtros etiqueta="Filtrar por estado" valor={p.filtroEstado} onCambiar={p.setFiltroEstado} opciones={opcionesFiltro}
+              busqueda={p.busqueda} onBuscar={p.setBusqueda} placeholderBusqueda="Buscar por nombre del estudiante" />
+            <div className="prc-filtros__fila">
+              {p.carreras.length > 1 && (
+                <Campo como="select" etiqueta="Carrera" className="prc-carrera" value={p.filtroCarrera} onChange={e => p.setFiltroCarrera(e.target.value)}>
+                  <option value="">Todas las carreras</option>
+                  {p.carreras.map(c => <option key={c} value={c}>{c}</option>)}
+                </Campo>
+              )}
+              {p.hayFiltros && !p.cargando && (
+                <p className="prc-resultado">
+                  {p.filtradas.length} resultado{p.filtradas.length !== 1 ? 's' : ''}
+                  <Boton tamano="sm" variante="fantasma" onClick={p.limpiarFiltros}>Limpiar filtros</Boton>
+                </p>
+              )}
             </div>
           </div>
-        )}
-
-        {/* ── KPIs ── */}
-        <div className="kpi-grid kpi-grid--3">
-          <div className="kpi-card kpi-card--blue kpi-card--svg">
-            <div className="kpi-card__icon">
-              <Users size={22} strokeWidth={1.75} />
-            </div>
-            <p className="kpi-card__value">{total}</p>
-            <p className="kpi-card__label">Total practicantes</p>
-          </div>
-
-          <div className="kpi-card kpi-card--green kpi-card--svg">
-            <div className="kpi-card__icon">
-              <CheckCircle2 size={22} strokeWidth={1.75} />
-            </div>
-            <p className="kpi-card__value">{enCurso}</p>
-            <p className="kpi-card__label">En curso</p>
-          </div>
-
-          <div className="kpi-card kpi-card--gray kpi-card--svg">
-            <div className="kpi-card__icon">
-              <Flag size={22} strokeWidth={1.75} />
-            </div>
-            <p className="kpi-card__value">{finalizados}</p>
-            <p className="kpi-card__label">Finalizados</p>
-          </div>
-        </div>
-
-        {/* ── Tabla ── */}
-        <div className="panel">
-          {hasFilters && (
-            <p className="prac-result-info">
-              {filtered.length === 0
-                ? 'Sin resultados para los filtros aplicados'
-                : `${filtered.length} resultado${filtered.length !== 1 ? 's' : ''} encontrado${filtered.length !== 1 ? 's' : ''}`
-              }
-            </p>
-          )}
-          <Table
-            columns={columnas}
-            data={filtered}
-            loading={loading}
-            emptyMessage={
-              hasFilters
-                ? 'Sin resultados para los filtros aplicados'
-                : 'No hay practicantes registrados'
-            }
-          />
-        </div>
-
-        {/* ── Modal: Detalle del practicante ── */}
-        <Modal
-          isOpen={!!detalle}
-          onClose={() => setDetalle(null)}
-          title="Detalle del Practicante"
-          size="lg"
-        >
-          {detalle && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <EstadoSolicitud estadoActual={detalle.estado} />
-
-              <div className="detail-grid">
-                {[
-                  { label: 'Estudiante', val: detalle.estudiante?.nombre },
-                  { label: 'Carrera',   val: detalle.estudiante?.carrera || '—' },
-                  { label: 'Correo',    val: detalle.estudiante?.email   || '—' },
-                  {
-                    label: 'Período',
-                    val: `${formatDate(detalle.fechaInicio)} — ${formatDate(detalle.fechaFin)}`,
-                  },
-                  ...(esEmpresa ? [] : [{ label: 'Supervisor', val: detalle.supervisor?.nombre || '—' }]),
-                ].map(f => (
-                  <div key={f.label} className="detail-cell">
-                    <p className="detail-cell__label">{f.label}</p>
-                    <p className="detail-cell__val">{f.val}</p>
-                  </div>
-                ))}
-              </div>
-
-              {detalle.estudiante?.tieneCv && (
-                <BotonVerCv estudianteId={detalle.estudiante.id} size="md" fullWidth />
-              )}
-
-              {esEmpresa && ['APROBADA', 'EN_CURSO'].includes(detalle.estado) && (
-                <div className="detail-cell">
-                  <p className="detail-cell__label">Supervisor asignado</p>
-                  <FilterSelect
-                    value={detalle.supervisor ? String(detalle.supervisor.id) : ''}
-                    onChange={cambiarSupervisor}
-                    options={supervisorOpts}
-                  />
-                </div>
-              )}
-
-              {detalle.estado === 'APROBADA' && (
-                <Button
-                  variant="primary"
-                  fullWidth
-                  onClick={() => cambiarEstado(detalle.id, 'EN_CURSO')}
-                >
-                  <Play size={15} style={{ marginRight: '.35rem' }} />
-                  Iniciar práctica
-                </Button>
-              )}
-              {esEmpresa && detalle.estado === 'APROBADA' && (
-                <Button
-                  variant="danger"
-                  fullWidth
-                  onClick={() => {
-                    cambiarEstado(detalle.id, 'RECHAZADA')
-                  }}
-                >
-                  Rechazar practicante
-                </Button>
-              )}
-              {detalle.estado === 'EN_CURSO' && (
-                <Button
-                  variant="success"
-                  fullWidth
-                  onClick={() => cambiarEstado(detalle.id, 'FINALIZADA')}
-                >
-                  <CircleCheckBig size={15} style={{ marginRight: '.35rem' }} />
-                  Marcar como finalizada
-                </Button>
-              )}
-            </div>
-          )}
-        </Modal>
-
+          <Tabla etiqueta="Practicantes" columnas={columnas} filas={p.filtradas}
+            cargando={p.cargando} error={p.errorCarga} onReintentar={p.recargar}
+            onFila={alternar} expandida={abierta}
+            renderExpansion={(f) => (
+              <DetallePracticante practica={abierta === f.id ? p.detalle : f} esEmpresa={esEmpresa}
+                supervisores={p.supervisoresActivos} cambiarEstado={p.cambiarEstado} cambiando={p.cambiando}
+                cambiarSupervisor={p.cambiarSupervisor} />
+            )}
+            vacio={p.hayFiltros
+              ? { titulo: 'Ningún practicante coincide', texto: 'Prueba con otro estado o carrera, o borra la búsqueda.' }
+              : { titulo: 'Aún no hay practicantes', texto: esEmpresa
+                ? 'Aparecerán cuando la coordinación apruebe una solicitud de práctica en tu empresa.'
+                : 'Aparecerán cuando la empresa te asigne un practicante.' }} />
+        </Panel>
       </div>
     </MainLayout>
   )

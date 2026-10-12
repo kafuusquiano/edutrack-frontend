@@ -1,18 +1,13 @@
-/* SupervisoresPage */
-.sup-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
+/* Supervisores (ver SupervisoresPage.jsx) — prefijo spv- */
+.spv { display: grid; gap: var(--ds-e-4) }
+.spv .ui-encabezado { margin-bottom: 0 }
+.spv-persona { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-width: 0; font-weight: 600 }
+.spv-correo { overflow-wrap: anywhere }
+.spv-espera { font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+.spv-desactivar.ui-boton--fantasma { color: var(--ds-peligro) }
+.spv-desactivar.ui-boton--fantasma:hover:not(:disabled) { background: var(--ds-peligro-fondo) }
+.spv-form { display: grid; gap: var(--ds-e-4) }
 
-.sup-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.sup-hint {
-  font-size: var(--text-xs);
-  color: var(--color-text-soft);
-  line-height: 1.5;
+@media (max-width: 639px) {
+  .spv > .ui-panel { background: transparent; border: 0; overflow: visible }
 }

@@ -1,211 +1,38 @@
-/* ══════════════════════════════════════════════
-   PracticantesPage.css
-   Estilos exclusivos de la página de practicantes:
-   barra de herramientas, búsqueda, filtros y tabla.
-   ══════════════════════════════════════════════ */
+/* Practicantes (ver PracticantesPage.jsx) — prefijo prc- */
+.prc { display: grid; gap: var(--ds-e-4) }
+.prc .ui-encabezado { margin-bottom: 0 }
 
-/* ── Barra de herramientas (header derecho) ── */
-.prac-toolbar {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  flex-shrink: 0;
-}
+.prc-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-e-3); margin: 0 }
+.prc-cifras > div { padding: var(--ds-e-3) var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
+.prc-cifras dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
+.prc-cifras dd { margin: 4px 0 0; font: 800 var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
+.prc-cifras .es-pendiente dd { color: var(--ds-pendiente) }
 
-/* Botón ícono cuadrado */
-.prac-tool-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-soft);
-  cursor: pointer;
-  transition: border-color .15s, background .15s, color .15s, box-shadow .15s;
-}
-.prac-tool-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37,99,235,.08);
-}
-/* Estado activo (panel abierto) */
-.prac-tool-btn--on {
-  background: #eff6ff;
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-/* Punto indicador de filtros activos */
-.prac-badge-dot {
-  position: absolute;
-  top: .35rem;
-  right: .35rem;
-  width: .4375rem;
-  height: .4375rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  border: 1.5px solid var(--color-surface);
-}
+.prc-filtros { display: grid; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-5) }
+.prc-filtros + .ui-tabla { border-width: 1px 0 0; border-radius: 0 }
+.prc-filtros__fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ds-e-3) }
+.prc-filtros__fila:empty { display: none }
+.prc-carrera { min-width: 220px; max-width: 320px }
+.prc-resultado { display: flex; align-items: center; gap: var(--ds-e-2); margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 
-/* Botón de limpiar filtros */
-.prac-clear-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  padding: .35rem .75rem;
-  border-radius: var(--radius);
-  border: 1px solid #fecaca;
-  background: #fff1f2;
-  color: var(--color-danger, #b91c1c);
-  font-size: .75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background .15s;
-  white-space: nowrap;
-}
-.prac-clear-btn:hover { background: #ffe4e6; }
-
-/* ── Barra de búsqueda expandible ── */
-.prac-search {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  background: var(--color-surface);
-  border: 1.5px solid var(--color-primary);
-  border-radius: var(--radius);
-  padding: .5rem .875rem;
-  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
-  transition: box-shadow .15s;
-}
-.prac-search__icon  { color: var(--color-primary); flex-shrink: 0; }
-.prac-search__input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  font-size: .875rem;
-  color: var(--color-text);
-  outline: none;
-  font-family: var(--font);
-  min-width: 0;
-}
-.prac-search__input::placeholder { color: var(--color-text-muted); }
-.prac-search__clear {
-  display: flex;
-  align-items: center;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  padding: .125rem;
-  border-radius: .25rem;
-  transition: color .15s, background .15s;
-  flex-shrink: 0;
-}
-.prac-search__clear:hover { color: var(--color-danger); background: #fee2e2; }
-
-/* ── Panel de filtros ── */
-.prac-filters {
-  display: flex;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  flex-wrap: wrap;
-}
-
-.prac-filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  flex: 1;
-  min-width: 160px;
-}
-.prac-filter-label {
-  font-size: .6875rem;
-  font-weight: 600;
-  color: var(--color-text-soft);
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
-
-/* Select con flecha personalizada */
-.prac-select-wrap {
-  position: relative;
-}
-.prac-select {
-  width: 100%;
-  appearance: none;
-  -webkit-appearance: none;
-  padding: .5rem 2rem .5rem .75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg);
-  font-size: .875rem;
-  color: var(--color-text);
-  font-family: var(--font);
-  cursor: pointer;
-  transition: border-color .15s, box-shadow .15s;
-  outline: none;
-}
-.prac-select:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
-}
-.prac-select__arrow {
-  position: absolute;
-  right: .625rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-text-soft);
-  pointer-events: none;
-}
-
-/* ── Contador de resultados ── */
-.prac-result-info {
-  font-size: .8125rem;
-  color: var(--color-text-soft);
-  margin-bottom: .875rem;
-  padding-bottom: .75rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* ── Avatar de estudiante en tabla ── */
-.prac-avatar {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: #dbeafe;
-  color: #1d4ed8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .75rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-/* ── Tipografía de tabla ── */
-.prac-carrera {
-  font-size: .8125rem;
-  color: var(--color-text-soft);
-}
-.prac-date {
-  font-size: .8125rem;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
-/* ── Responsive ── */
-@media (max-width: 767px) {
-  .prac-filters { flex-direction: column; gap: .75rem; }
-  .prac-filter-group { min-width: unset; }
-}
+.prc-persona { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-width: 0 }
+.prc-persona__textos { display: grid; min-width: 0 }
+.prc-persona__nombre { font-weight: 600 }
+.prc-persona__correo { font-size: var(--ds-t-xs); color: var(--ds-texto-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.prc-tabular { font-variant-numeric: tabular-nums }
+.prc-abrir svg { transition: transform var(--ds-dur-2) var(--ds-curva) }
+.prc-abrir.es-abierto svg { transform: rotate(180deg) }
 
 @media (max-width: 639px) {
-  .prac-toolbar { gap: .375rem; }
-  .prac-tool-btn { width: 2rem; height: 2rem; }
-  .prac-clear-btn { font-size: .6875rem; padding: .3rem .6rem; }
+  .prc-cifras { gap: var(--ds-e-2) }
+  .prc-cifras > div { padding: var(--ds-e-2) var(--ds-e-3) }
+  .prc-cifras dd { font-size: var(--ds-t-xl) }
+  /* En móvil la tabla ya son fichas: el panel no añade otra caja alrededor */
+  .prc > .ui-panel { background: transparent; border: 0; overflow: visible }
+  .prc-filtros { padding: 0 0 var(--ds-e-3) }
+  .prc-filtros + .ui-tabla { border: 0 }
+  .prc-carrera { min-width: 0; max-width: none; width: 100% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prc-abrir svg { transition: none }
 }

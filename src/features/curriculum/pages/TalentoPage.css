@@ -1,73 +1,32 @@
-/* TalentoPage */
-.talento-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
+/* Talento (ver TalentoPage.jsx) — prefijo tal- */
+.tal { display: grid; gap: var(--ds-e-4) }
+.tal .ui-encabezado { margin-bottom: 0 }
+.tal-cargando { height: 220px; border-radius: var(--ds-r-md); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
 
-.talento-buscar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  max-width: 24rem;
-  padding: 0 var(--space-3);
-  height: 2.5rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  color: var(--color-text-muted);
+.tal-barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-3) }
+.tal-buscar {
+  flex: 1 1 280px; max-width: 420px; display: flex; align-items: center; gap: var(--ds-e-2); min-height: 40px; padding: 0 var(--ds-e-3);
+  background: var(--ds-superficie); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm); color: var(--ds-texto-3);
 }
-.talento-buscar:focus-within { border-color: var(--color-primary); }
-.talento-buscar input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  font: inherit;
-  font-size: var(--text-sm);
-  color: var(--color-text);
-}
+.tal-buscar:focus-within { border-color: var(--ds-marca-500); box-shadow: 0 0 0 3px var(--ds-marca-50) }
+.tal-buscar input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 var(--ds-t-base) var(--ds-fuente); color: var(--ds-texto) }
+.tal-total { margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); font-variant-numeric: tabular-nums }
 
-.talento-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: var(--space-4);
-}
+/* Fichas: fotocheck del estudiante con la franja cian de su parte */
+.tal-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--ds-e-3) }
+.tal-ficha { display: flex; flex-direction: column; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.tal-ficha__franja { padding: 6px var(--ds-e-4); background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta);
+  font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.tal-ficha__cuerpo { flex: 1; display: flex; align-items: flex-start; gap: var(--ds-e-3); padding: var(--ds-e-4) }
+.tal-ficha__textos { min-width: 0; display: grid; gap: 2px }
+.tal-ficha__nombre { margin: 0; font: 700 var(--ds-t-base)/1.3 var(--ds-fuente); color: var(--ds-texto); overflow-wrap: anywhere }
+.tal-ficha__carrera { margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
+.tal-ficha__fecha { margin: 4px 0 0; font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+.tal-ficha__pie { padding: 0 var(--ds-e-4) var(--ds-e-4) }
 
-.talento-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+@media (max-width: 639px) {
+  .tal-buscar { max-width: none }
 }
-
-.talento-card__avatar {
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-lt);
-  color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  .tal-cargando { animation: none }
 }
-.talento-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
-
-.talento-card__info { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; width: 100%; }
-.talento-card__nombre {
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--color-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.talento-card__carrera { font-size: var(--text-sm); color: var(--color-text-soft); }
-.talento-card__fecha { font-size: var(--text-xs); color: var(--color-text-muted); }

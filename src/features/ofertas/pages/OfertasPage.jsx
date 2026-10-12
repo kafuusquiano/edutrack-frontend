@@ -2,47 +2,41 @@
 // Estudiante: ofertas abiertas para su carrera y postular. Empresa: publicar y ver postulantes. Coordinación: moderar.
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Briefcase, CalendarDays, FileText, MapPin, Plus, Search, Users } from 'lucide-react'
+import { Briefcase, CalendarDays, MapPin, Pencil, Plus, Search, Send, Users } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import Modal from '../../../shared/components/Modal/Modal'
-import Loader from '../../../shared/components/Loader/Loader'
 import useFetch from '../../../shared/hooks/useFetch'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { cerrarOferta, crearOferta, editarOferta, getOfertas, getPostulantes, postularOferta } from '../api/ofertaApi'
-import { getArchivoCv } from '../../curriculum'
-import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
+import { BotonVerCv } from '../../curriculum'
 import { ROLES } from '../../../config/constants'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { EstadoChip } from '../../seguimiento'
+import {
+  Aviso, Avatar, Boton, Campo, Dialogo, EncabezadoPagina, Estado, EstadoError, EstadoVacio, ModalConfirmacion, Panel,
+} from '../../../shared/ui'
 import FormularioOferta from '../components/FormularioOferta'
-import '../../../shared/styles/paneles.css'
-import '../../../shared/styles/estados.css'
 import './ofertas.css'
 
 const MODALIDAD = { PRESENCIAL: 'Presencial', HIBRIDA: 'Híbrida', REMOTA: 'Remota' }
 
 const Postulantes = ({ oferta }) => {
-  const { error } = useNotification()
-  const { data, loading } = useFetch(() => getPostulantes(oferta.id), [oferta.id])
-  if (loading) return <Loader />
-  if (!data?.length) return <p className="sg-meta">Todavía no hay postulantes.</p>
+  const { data, loading, error, refetch } = useFetch(() => getPostulantes(oferta.id), [oferta.id], { silencioso: true })
+  if (error && !data) return <EstadoError onReintentar={refetch}>{error}</EstadoError>
+  if (loading && !data) return <div className="ofr-cargando ofr-cargando--bajo" role="status" aria-label="Cargando postulantes" />
+  if (!data?.length) return <p className="ofr-nota">Todavía no hay postulantes.</p>
   return (
-    <ul className="of-postulantes">
+    <ul className="ofr-postulantes">
       {data.map(s => (
-        <li key={s.id}>
-          <div>
-            <p className="of-postulante__nombre">{s.estudiante?.nombre}</p>
-            <p className="sg-meta">{s.estudiante?.carrera} · {s.descripcion}</p>
+        <li key={s.id} className="ofr-postulante">
+          <Avatar nombre={s.estudiante?.nombre} tamano="sm" className="ui-avatar--estudiante" decorativo />
+          <div className="ofr-postulante__textos">
+            <p className="ofr-postulante__nombre">{s.estudiante?.nombre}</p>
+            <p className="ofr-nota">{[s.estudiante?.carrera, s.descripcion].filter(Boolean).join(' · ')}</p>
           </div>
-          <div className="of-postulante__acciones">
+          <div className="ofr-postulante__acciones">
             <EstadoChip estado={s.estado} />
-            {s.estudiante?.tieneCv && (
-              <button type="button" className="com-btn com-btn--sec com-btn--sm"
-                onClick={() => abrirArchivo(() => getArchivoCv(s.estudiante.id)).catch(() => error('No se pudo abrir el CV'))}>
-                <FileText size={14} aria-hidden="true" /> CV
-              </button>
-            )}
+            {s.estudiante?.tieneCv && <BotonVerCv estudianteId={s.estudiante.id} nombre={s.estudiante.nombre} />}
           </div>
         </li>
       ))}
@@ -50,37 +44,44 @@ const Postulantes = ({ oferta }) => {
   )
 }
 
+const EstadoOferta = ({ oferta }) => (oferta.yaPostule ? <Estado tono="ok">Postulaste</Estado>
+  : oferta.admitePostulaciones ? <Estado tono="info">Abierta</Estado>
+  : <Estado tono="neutro">Cerrada</Estado>)
+
 const TarjetaOferta = ({ oferta, rol, onAbrir }) => (
-  <button type="button" className="av-card of-tarjeta" onClick={onAbrir}>
-    <div className="of-tarjeta__cabecera">
-      <div>
-        <h3 className="of-tarjeta__titulo">{oferta.titulo}</h3>
-        <p className="sg-meta">{oferta.empresaNombre}{oferta.area ? ` · ${oferta.area}` : ''}</p>
+  <li className="ofr-tarjeta">
+    <div className="ofr-tarjeta__franja">{oferta.empresaNombre}</div>
+    <div className="ofr-tarjeta__cuerpo">
+      <div className="ofr-tarjeta__cabecera">
+        <h2 className="ofr-tarjeta__titulo">
+          {/* El botón cubre toda la tarjeta: un solo punto de foco por oferta */}
+          <button type="button" className="ofr-tarjeta__abrir" onClick={onAbrir}>{oferta.titulo}</button>
+        </h2>
+        <EstadoOferta oferta={oferta} />
       </div>
-      {oferta.yaPostule ? <span className="sg-chip sg-chip--ok">Postulaste</span>
-        : oferta.admitePostulaciones ? <span className="sg-chip sg-chip--info">Abierta</span>
-        : <span className="sg-chip sg-chip--neutro">Cerrada</span>}
+      {oferta.area && <p className="ofr-nota">{oferta.area}</p>}
+      <p className="ofr-tarjeta__desc">{oferta.descripcion}</p>
+      <ul className="ofr-tarjeta__datos">
+        <li><MapPin size={14} aria-hidden="true" /> {MODALIDAD[oferta.modalidad]}</li>
+        <li><CalendarDays size={14} aria-hidden="true" /> Hasta el {formatDate(oferta.cierrePostulacion)}</li>
+        <li><Briefcase size={14} aria-hidden="true" /> {oferta.vacantes} vacante{oferta.vacantes === 1 ? '' : 's'}</li>
+        {rol !== ROLES.ESTUDIANTE && <li><Users size={14} aria-hidden="true" /> {oferta.postulantes ?? 0} postulante{oferta.postulantes === 1 ? '' : 's'}</li>}
+      </ul>
     </div>
-    <p className="of-tarjeta__desc">{oferta.descripcion}</p>
-    <div className="of-tarjeta__datos">
-      <span><MapPin size={13} aria-hidden="true" /> {MODALIDAD[oferta.modalidad]}</span>
-      <span><CalendarDays size={13} aria-hidden="true" /> Hasta el {formatDate(oferta.cierrePostulacion)}</span>
-      <span><Briefcase size={13} aria-hidden="true" /> {oferta.vacantes} vacante{oferta.vacantes === 1 ? '' : 's'}</span>
-      {rol !== ROLES.ESTUDIANTE && <span><Users size={13} aria-hidden="true" /> {oferta.postulantes ?? 0} postulante{oferta.postulantes === 1 ? '' : 's'}</span>}
-    </div>
-  </button>
+  </li>
 )
 
 const OfertasPage = () => {
   const { user } = useAuthContext()
   const { success, error } = useNotification()
   const [params, setParams] = useSearchParams()
-  const { data, loading, refetch } = useFetch(getOfertas)
+  const { data, loading, error: errorCarga, refetch } = useFetch(getOfertas, [], { silencioso: true })
   const [busqueda, setBusqueda] = useState('')
   const [modalidad, setModalidad] = useState('')
   const [formulario, setFormulario] = useState(null)   // null | {} (nueva) | oferta (editar)
   const [mensaje, setMensaje] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [cerrando, setCerrando] = useState(false)
 
   const rol = user?.rol
   const esEstudiante = rol === ROLES.ESTUDIANTE
@@ -112,78 +113,80 @@ const OfertasPage = () => {
     }
   }
 
+  const hayFiltros = busqueda.trim() !== '' || modalidad !== ''
+  const total = data?.length || 0
+
   return (
     <MainLayout title="Ofertas">
-      <div className="av-pagina">
-        <div className="av-cabecera">
-          <div>
-            <h2 className="av-cabecera__titulo">{esEmpresa ? 'Mis ofertas de prácticas' : 'Ofertas de prácticas'}</h2>
-            <p className="av-cabecera__sub">
-              {esEstudiante ? 'Vacantes de empresas con convenio vigente con tu institución, para tu carrera'
-                : esEmpresa ? 'Publica vacantes: les llegan a los estudiantes de las carreras que elijas'
-                : 'Ofertas publicadas por las empresas en convenio'}
-            </p>
-          </div>
-          {esEmpresa && (
-            <button type="button" className="com-btn com-btn--pri" onClick={() => setFormulario({})}>
-              <Plus size={16} aria-hidden="true" /> Nueva oferta
-            </button>
-          )}
-        </div>
+      <div className="ofr">
+        <EncabezadoPagina titulo={esEmpresa ? 'Mis ofertas de prácticas' : 'Ofertas de prácticas'}
+          descripcion={esEstudiante ? 'Vacantes de empresas con convenio vigente con tu institución, para tu carrera.'
+            : esEmpresa ? 'Publica vacantes: les llegan a los estudiantes de las carreras que elijas.'
+            : 'Ofertas publicadas por las empresas en convenio.'}
+          acciones={esEmpresa && <Boton icono={Plus} onClick={() => setFormulario({})}>Nueva oferta</Boton>} />
 
-        <div className="of-filtros">
-          <div className="msj-buscar of-buscar">
-            <Search size={14} aria-hidden="true" />
-            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar puesto, empresa o área" aria-label="Buscar oferta" />
-          </div>
-          <select className="av-input of-select" value={modalidad} onChange={e => setModalidad(e.target.value)} aria-label="Modalidad">
-            <option value="">Todas las modalidades</option>
-            {Object.entries(MODALIDAD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-
-        {loading ? <Loader /> : ofertas.length === 0 ? (
-          <div className="av-vacio">
-            <span className="av-vacio__icono"><Briefcase size={34} strokeWidth={1.5} aria-hidden="true" /></span>
-            <p className="av-vacio__titulo">{esEmpresa ? 'Aún no publicaste ofertas' : 'No hay ofertas por ahora'}</p>
-            <p className="av-vacio__sub">{esEstudiante ? 'Te avisaremos cuando una empresa publique una vacante para tu carrera.' : ''}</p>
-          </div>
-        ) : (
-          <div className="of-grilla">
-            {ofertas.map(o => <TarjetaOferta key={o.id} oferta={o} rol={rol} onAbrir={() => setParams({ oferta: o.id })} />)}
+        {total > 0 && (
+          <div className="ofr-filtros">
+            <label className="ofr-buscar">
+              <Search size={16} aria-hidden="true" />
+              <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar puesto, empresa o área" aria-label="Buscar oferta" />
+            </label>
+            <Campo como="select" etiqueta="Modalidad" className="ofr-modalidad" value={modalidad} onChange={e => setModalidad(e.target.value)}>
+              <option value="">Todas las modalidades</option>
+              {Object.entries(MODALIDAD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </Campo>
+            {hayFiltros && (
+              <p className="ofr-total" aria-live="polite">
+                {ofertas.length} de {total}
+                <Boton tamano="sm" variante="fantasma" onClick={() => { setBusqueda(''); setModalidad('') }}>Limpiar filtros</Boton>
+              </p>
+            )}
           </div>
         )}
 
-        <Modal isOpen={Boolean(abierta)} onClose={() => setParams({})} title={abierta?.titulo || ''} size="lg">
+        {errorCarga && !data ? <Panel><EstadoError onReintentar={refetch}>{errorCarga}</EstadoError></Panel>
+          : loading && !data ? <div className="ofr-cargando" role="status" aria-label="Cargando ofertas" />
+          : ofertas.length === 0 ? (
+            <Panel>
+              <EstadoVacio icono={Briefcase}
+                titulo={hayFiltros ? 'Ninguna oferta coincide' : esEmpresa ? 'Aún no publicaste ofertas' : 'No hay ofertas por ahora'}>
+                {hayFiltros ? 'Prueba con otra búsqueda o modalidad.'
+                  : esEstudiante ? 'Te avisaremos cuando una empresa publique una vacante para tu carrera.'
+                  : esEmpresa ? 'Publica una vacante con «Nueva oferta» y elige a qué carreras les llega.' : undefined}
+              </EstadoVacio>
+            </Panel>
+          ) : (
+            <ul className="ofr-grilla">
+              {ofertas.map(o => <TarjetaOferta key={o.id} oferta={o} rol={rol} onAbrir={() => setParams({ oferta: o.id })} />)}
+            </ul>
+          )}
+
+        <Dialogo abierto={Boolean(abierta)} onCerrar={() => setParams({})} titulo={abierta?.titulo || ''} tamano="lg"
+          descripcion={abierta && [abierta.empresaNombre, abierta.empresaSector, MODALIDAD[abierta.modalidad],
+            `${abierta.vacantes} vacante${abierta.vacantes === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}>
           {abierta && (
-            <div className="of-detalle">
-              <p className="sg-meta">
-                {abierta.empresaNombre}{abierta.empresaSector ? ` · ${abierta.empresaSector}` : ''} · {MODALIDAD[abierta.modalidad]}
-                {' · '}{abierta.vacantes} vacante{abierta.vacantes === 1 ? '' : 's'}
-              </p>
-              <section><h4 className="sg-subtitulo">Descripción</h4><p className="av-texto">{abierta.descripcion}</p></section>
-              {abierta.requisitos && <section><h4 className="sg-subtitulo">Requisitos</h4><p className="av-texto">{abierta.requisitos}</p></section>}
-              <dl className="sg-constancia__datos">
+            <div className="ofr-detalle">
+              <EstadoOferta oferta={abierta} />
+              <section><h3 className="ofr-subtitulo">Descripción</h3><p className="ofr-texto">{abierta.descripcion}</p></section>
+              {abierta.requisitos && <section><h3 className="ofr-subtitulo">Requisitos</h3><p className="ofr-texto">{abierta.requisitos}</p></section>}
+              <dl className="ofr-datos">
                 <div><dt>Práctica</dt><dd>{formatDate(abierta.fechaInicio)} — {formatDate(abierta.fechaFin)}</dd></div>
                 <div><dt>Postulaciones hasta</dt><dd>{formatDate(abierta.cierrePostulacion)}</dd></div>
                 <div><dt>Carreras</dt><dd>{abierta.carreras?.length ? abierta.carreras.join(', ') : 'Todas'}</dd></div>
               </dl>
 
               {esEstudiante && (abierta.yaPostule ? (
-                <div className="sg-aviso sg-aviso--ok">Ya postulaste. La coordinación revisará tu solicitud y la empresa verá tu CV.</div>
+                <Aviso tono="ok">Ya postulaste. La coordinación revisará tu solicitud y la empresa verá tu CV.</Aviso>
               ) : abierta.admitePostulaciones && (
-                <div className="sg-revision">
-                  <label className="av-campo">
-                    <span className="av-campo__label">Mensaje para la empresa (opcional)</span>
-                    <input className="av-input" maxLength={255} value={mensaje} onChange={e => setMensaje(e.target.value)}
-                      placeholder="Por qué te interesa" />
-                  </label>
-                  <p className="msj-doc__ayuda">La empresa podrá ver tu CV si lo subiste a tu perfil. Puedes tener hasta 3 postulaciones pendientes.</p>
-                  <div className="av-acciones">
-                    <button type="button" className="com-btn com-btn--pri" disabled={enviando}
+                <div className="ofr-postular">
+                  <Campo etiqueta="Mensaje para la empresa (opcional)" maxLength={255} value={mensaje}
+                    onChange={e => setMensaje(e.target.value)} placeholder="Por qué te interesa"
+                    ayuda="La empresa podrá ver tu CV si lo subiste a tu perfil. Puedes tener hasta 3 postulaciones pendientes." />
+                  <div className="ofr-acciones">
+                    <Boton icono={Send} cargando={enviando}
                       onClick={() => accion(() => postularOferta(abierta.id, mensaje), 'Postulación enviada')}>
                       Postular
-                    </button>
+                    </Boton>
                   </div>
                 </div>
               ))}
@@ -191,27 +194,37 @@ const OfertasPage = () => {
               {(esEmpresa || esCoordinacion) && (
                 <>
                   <section>
-                    <h4 className="sg-subtitulo">Postulantes</h4>
+                    <h3 className="ofr-subtitulo">Postulantes</h3>
                     <Postulantes oferta={abierta} />
                   </section>
                   {abierta.estado === 'ABIERTA' && (
-                    <div className="av-acciones">
+                    <div className="ofr-acciones">
                       {esEmpresa && (
-                        <button type="button" className="com-btn com-btn--sec" onClick={() => { setFormulario(abierta); setParams({}) }}>Editar</button>
+                        <Boton variante="secundario" icono={Pencil} onClick={() => { setFormulario(abierta); setParams({}) }}>Editar</Boton>
                       )}
-                      <button type="button" className="com-btn com-btn--peligro" disabled={enviando}
-                        onClick={() => accion(() => cerrarOferta(abierta.id), 'Oferta cerrada').then(ok => ok && setParams({}))}>
+                      <Boton variante="peligro" onClick={() => setCerrando(true)}>
                         {esCoordinacion ? 'Retirar oferta' : 'Cerrar oferta'}
-                      </button>
+                      </Boton>
                     </div>
                   )}
                 </>
               )}
             </div>
           )}
-        </Modal>
+        </Dialogo>
 
-        <Modal isOpen={Boolean(formulario)} onClose={() => setFormulario(null)} title={formulario?.id ? 'Editar oferta' : 'Nueva oferta'} size="lg">
+        <ModalConfirmacion abierto={cerrando && Boolean(abierta)} onCerrar={() => setCerrando(false)} peligro
+          titulo={esCoordinacion ? 'Retirar oferta' : 'Cerrar oferta'}
+          textoConfirmar={esCoordinacion ? 'Retirar oferta' : 'Cerrar oferta'}
+          mensaje="La oferta dejará de recibir postulaciones. Los postulantes actuales se mantienen."
+          onConfirmar={async () => {
+            const ok = await accion(() => cerrarOferta(abierta.id), 'Oferta cerrada')
+            setCerrando(false)
+            if (ok) setParams({})
+          }} />
+
+        <Dialogo abierto={Boolean(formulario)} onCerrar={() => setFormulario(null)} titulo={formulario?.id ? 'Editar oferta' : 'Nueva oferta'} tamano="lg"
+          descripcion="Requiere un convenio vigente con la institución que cubra hasta el fin de la práctica.">
           {formulario && (
             <FormularioOferta inicial={formulario} onCancelar={() => setFormulario(null)}
               onGuardar={async (datos) => {
@@ -220,7 +233,7 @@ const OfertasPage = () => {
                 if (ok) setFormulario(null)
               }} />
           )}
-        </Modal>
+        </Dialogo>
       </div>
     </MainLayout>
   )

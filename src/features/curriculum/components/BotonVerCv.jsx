@@ -1,12 +1,12 @@
 // Abre el CV (privado) de un estudiante. El backend decide si quien lo pide tiene acceso.
 import { useState } from 'react'
 import { FileText } from 'lucide-react'
-import Button from '../../../shared/components/Button/Button'
+import { Boton } from '../../../shared/ui'
 import { getArchivoCv } from '../api/cvApi'
 import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
 import { useNotification } from '../../../shared/context/NotificationContext'
 
-const BotonVerCv = ({ estudianteId, size = 'sm', fullWidth = false }) => {
+const BotonVerCv = ({ estudianteId, tamano = 'sm', anchoCompleto = false, nombre }) => {
   const { error } = useNotification()
   const [abriendo, setAbriendo] = useState(false)
 
@@ -20,10 +20,10 @@ const BotonVerCv = ({ estudianteId, size = 'sm', fullWidth = false }) => {
   }
 
   return (
-    <Button size={size} variant="outline" fullWidth={fullWidth} onClick={ver} disabled={abriendo}>
-      <FileText size={14} style={{ marginRight: '.35rem' }} />
-      {abriendo ? 'Abriendo…' : 'Ver CV'}
-    </Button>
+    <Boton tamano={tamano} variante="secundario" icono={FileText} anchoCompleto={anchoCompleto} cargando={abriendo} onClick={ver}
+      aria-label={nombre ? `Ver CV de ${nombre}` : undefined}>
+      Ver CV
+    </Boton>
   )
 }
 

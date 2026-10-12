@@ -1,6 +1,8 @@
 // Publicar o editar una oferta (empresa)
 import { useState } from 'react'
+import { Send } from 'lucide-react'
 import { CARRERAS } from '../../../config/constants'
+import { Boton, Campo } from '../../../shared/ui'
 
 const hoy = () => new Date().toISOString().slice(0, 10)
 const VACIA = {
@@ -23,67 +25,40 @@ const FormularioOferta = ({ inicial, onGuardar, onCancelar }) => {
   }
 
   return (
-    <form className="av-form" onSubmit={enviar}>
-      <label className="av-campo">
-        <span className="av-campo__label">Puesto</span>
-        <input className="av-input" required maxLength={150} value={form.titulo} onChange={set('titulo')} placeholder="Ej: Practicante de desarrollo backend" />
-      </label>
-      <label className="av-campo">
-        <span className="av-campo__label">Descripción</span>
-        <textarea className="av-input av-input--area" required rows={4} maxLength={5000} value={form.descripcion} onChange={set('descripcion')}
-          placeholder="Qué hará el practicante, en qué equipo y qué aprenderá" />
-      </label>
-      <label className="av-campo">
-        <span className="av-campo__label">Requisitos (opcional)</span>
-        <textarea className="av-input av-input--area" rows={2} maxLength={3000} value={form.requisitos || ''} onChange={set('requisitos')} />
-      </label>
-      <div className="of-fila">
-        <label className="av-campo">
-          <span className="av-campo__label">Área</span>
-          <input className="av-input" maxLength={100} value={form.area || ''} onChange={set('area')} placeholder="Ej: Tecnología" />
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Modalidad</span>
-          <select className="av-input" value={form.modalidad} onChange={set('modalidad')}>
-            <option value="PRESENCIAL">Presencial</option>
-            <option value="HIBRIDA">Híbrida</option>
-            <option value="REMOTA">Remota</option>
-          </select>
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Vacantes</span>
-          <input className="av-input" type="number" min={1} max={100} required value={form.vacantes} onChange={set('vacantes')} />
-        </label>
+    <form className="ofr-form" onSubmit={enviar}>
+      <Campo etiqueta="Puesto" requerido maxLength={150} value={form.titulo} onChange={set('titulo')} placeholder="Ej.: Practicante de desarrollo backend" />
+      <Campo como="textarea" etiqueta="Descripción" requerido rows={4} maxLength={5000} value={form.descripcion} onChange={set('descripcion')}
+        placeholder="Qué hará el practicante, en qué equipo y qué aprenderá" />
+      <Campo como="textarea" etiqueta="Requisitos (opcional)" rows={2} maxLength={3000} value={form.requisitos || ''} onChange={set('requisitos')} />
+      <div className="ofr-fila">
+        <Campo etiqueta="Área" maxLength={100} value={form.area || ''} onChange={set('area')} placeholder="Ej.: Tecnología" />
+        <Campo como="select" etiqueta="Modalidad" value={form.modalidad} onChange={set('modalidad')}>
+          <option value="PRESENCIAL">Presencial</option>
+          <option value="HIBRIDA">Híbrida</option>
+          <option value="REMOTA">Remota</option>
+        </Campo>
+        <Campo etiqueta="Vacantes" type="number" inputMode="numeric" min={1} max={100} requerido value={form.vacantes} onChange={set('vacantes')} />
       </div>
-      <div className="of-fila">
-        <label className="av-campo">
-          <span className="av-campo__label">Postulaciones hasta</span>
-          <input className="av-input" type="date" required min={hoy()} value={form.cierrePostulacion} onChange={set('cierrePostulacion')} />
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Inicio de la práctica</span>
-          <input className="av-input" type="date" required min={form.cierrePostulacion || hoy()} value={form.fechaInicio} onChange={set('fechaInicio')} />
-        </label>
-        <label className="av-campo">
-          <span className="av-campo__label">Fin de la práctica</span>
-          <input className="av-input" type="date" required min={form.fechaInicio || hoy()} value={form.fechaFin} onChange={set('fechaFin')} />
-        </label>
+      <div className="ofr-fila">
+        <Campo etiqueta="Postulaciones hasta" type="date" requerido min={hoy()} value={form.cierrePostulacion} onChange={set('cierrePostulacion')} />
+        <Campo etiqueta="Inicio de la práctica" type="date" requerido min={form.cierrePostulacion || hoy()} value={form.fechaInicio} onChange={set('fechaInicio')} />
+        <Campo etiqueta="Fin de la práctica" type="date" requerido min={form.fechaInicio || hoy()} value={form.fechaFin} onChange={set('fechaFin')} />
       </div>
-      <fieldset className="av-campo">
-        <legend className="av-campo__label">Carreras (sin elegir ninguna, la ven todas)</legend>
-        <div className="av-alcances">
+      <fieldset className="ofr-carreras">
+        <legend className="ofr-carreras__titulo">Carreras</legend>
+        <p className="ofr-nota">{form.carreras.length ? `La verán ${form.carreras.length === 1 ? '1 carrera' : `${form.carreras.length} carreras`}.` : 'Sin elegir ninguna, la ven todas las carreras.'}</p>
+        <div className="ofr-carreras__lista">
           {CARRERAS.map(c => (
-            <label key={c} className={`av-alcance${form.carreras.includes(c) ? ' av-alcance--activo' : ''}`}>
+            <label key={c} className={`ofr-carrera${form.carreras.includes(c) ? ' es-activa' : ''}`}>
               <input type="checkbox" checked={form.carreras.includes(c)} onChange={() => alternarCarrera(c)} />
               {c}
             </label>
           ))}
         </div>
       </fieldset>
-      <p className="msj-doc__ayuda">Requiere un convenio vigente con la institución que cubra hasta el fin de la práctica.</p>
-      <div className="av-acciones">
-        <button type="button" className="com-btn com-btn--sec" onClick={onCancelar}>Cancelar</button>
-        <button type="submit" className="com-btn com-btn--pri" disabled={guardando}>{inicial?.id ? 'Guardar cambios' : 'Publicar oferta'}</button>
+      <div className="ofr-acciones">
+        <Boton variante="secundario" onClick={onCancelar} disabled={guardando}>Cancelar</Boton>
+        <Boton type="submit" icono={inicial?.id ? undefined : Send} cargando={guardando}>{inicial?.id ? 'Guardar cambios' : 'Publicar oferta'}</Boton>
       </div>
     </form>
   )
