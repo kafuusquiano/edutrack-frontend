@@ -1,6 +1,8 @@
 // Movimiento de la portada: scroll suave (Lenis) y escenas ligadas al scroll (GSAP + ScrollTrigger).
 // Todo vive dentro de gsap.matchMedia: con «reducir movimiento» no se crea nada y la página queda estática y completa;
 // en el celular no se fijan secciones (solo apariciones suaves). Al desmontar se revierte todo.
+// También lleva a las secciones (#como-funciona, #partes, #funcionalidades): al entrar con el enlace y al pulsar los
+// enlaces de la barra, contando el espacio que añaden las escenas fijas y la altura de la barra.
 import { useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,7 +11,8 @@ import Lenis from 'lenis'
 gsap.registerPlugin(ScrollTrigger)
 
 // Las escenas fijas empiezan bajo la barra pública (68 px, ver publico.css)
-const BAJO_BARRA = 'top 68px'
+const ALTO_BARRA = 68
+const BAJO_BARRA = `top ${ALTO_BARRA}px`
 
 const CONDICIONES = {
   movimiento: '(prefers-reduced-motion: no-preference)',
@@ -22,6 +25,34 @@ const useAnimacionesPortada = (raiz) => {
     const el = raiz.current
     if (!el) return undefined
     const mm = gsap.matchMedia()
+    let lenisActual = null
+
+    // Bajar a una sección: con Lenis si está activo; si no, con el scroll nativo
+    const irA = (id, inmediato = false) => {
+      const destino = id && document.getElementById(id)
+      if (!destino) return false
+      // La barra mide 68 px en escritorio y 60 px en el celular
+      const barra = document.querySelector('.pub-nav')?.offsetHeight || ALTO_BARRA
+      if (lenisActual) lenisActual.scrollTo(destino, { offset: -barra, immediate: inmediato, duration: 1.2 })
+      else {
+        const y = destino.getBoundingClientRect().top + window.scrollY - barra
+        window.scrollTo({ top: y, behavior: inmediato ? 'auto' : 'smooth' })
+      }
+      return true
+    }
+
+    // Enlaces a secciones de esta página («#partes» o «/#partes»), en la barra, el menú móvil o el pie
+    const alPulsar = (e) => {
+      const enlace = e.target.closest?.('a[href^="#"], a[href^="/#"]')
+      if (!enlace || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return
+      const id = enlace.getAttribute('href').split('#')[1]
+      if (!id || !document.getElementById(id)) return
+      e.preventDefault()
+      window.history.replaceState(null, '', `#${id}`)
+      // Dos cuadros: deja que el menú móvil se cierre y libere el scroll antes de moverse
+      requestAnimationFrame(() => requestAnimationFrame(() => irA(id)))
+    }
+    document.addEventListener('click', alPulsar)
 
     mm.add(CONDICIONES, (ctx) => {
       const { movimiento, ancho, medio } = ctx.conditions
@@ -29,7 +60,8 @@ const useAnimacionesPortada = (raiz) => {
       const q = gsap.utils.selector(el)
 
       // ── Scroll suave: Lenis mueve el scroll nativo y ScrollTrigger lee cada cuadro ──
-      const lenis = new Lenis({ anchors: true, lerp: 0.11 })
+      const lenis = new Lenis({ lerp: 0.11 })
+      lenisActual = lenis
       lenis.on('scroll', ScrollTrigger.update)
       const alCuadro = (t) => lenis.raf(t * 1000)
       gsap.ticker.add(alCuadro)
@@ -39,14 +71,19 @@ const useAnimacionesPortada = (raiz) => {
       const portada = q('.lx-portada')[0]
       if (portada && medio) {
         portada.classList.add('es-animada')
+        // El marco empieza justo debajo del texto (se mide: el titular cambia de alto según la pantalla)
+        const escena = q('.lx-portada__escena')[0]
+        const texto = q('.lx-portada__texto')[0]
+        const margen = () => Math.max(20, escena.clientWidth * 0.05)
+        const arriba = () => Math.min(texto.offsetTop + texto.offsetHeight + 28, escena.clientHeight * 0.62)
         gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: portada, start: BAJO_BARRA, end: '+=170%', scrub: 0.6, pin: true, anticipatePin: 1 },
+          scrollTrigger: { trigger: portada, start: BAJO_BARRA, end: '+=170%', scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
         })
           .to(q('.lx-portada__texto'), { yPercent: -35, autoAlpha: 0, duration: 0.35 }, 0)
           .fromTo(q('.lx-portada__marco'),
-            { clipPath: 'inset(46% 5% 6% 5% round 28px)' },
-            { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.5 }, 0)
+            { clipPath: () => `inset(${arriba()}px ${margen()}px ${margen()}px ${margen()}px round 28px)` },
+            { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.5 }, 0)
           .fromTo(q('.lx-portada__foto'), { scale: 1.22 }, { scale: 1, duration: 0.6 }, 0)
           .to(q('.lx-portada__marco'), { autoAlpha: 0, duration: 0.25 }, 0.62)
           .fromTo(q('.lx-portada__marca .lx-marca'), { scale: 1.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35 }, 0.58)
@@ -120,6 +157,7 @@ const useAnimacionesPortada = (raiz) => {
       window.addEventListener('load', recalcular)
 
       return () => {
+        lenisActual = null
         window.removeEventListener('load', recalcular)
         portada?.classList.remove('es-animada')
         pasos?.classList.remove('es-horizontal')
@@ -128,7 +166,18 @@ const useAnimacionesPortada = (raiz) => {
       }
     })
 
-    return () => mm.revert()
+    // Entrada con enlace a una sección (/#funcionalidades): esperar a que las escenas fijas midan su espacio
+    const hash = window.location.hash.slice(1)
+    let espera = null
+    if (hash) {
+      espera = setTimeout(() => { ScrollTrigger.refresh(); irA(hash, true) }, 60)
+    }
+
+    return () => {
+      clearTimeout(espera)
+      document.removeEventListener('click', alPulsar)
+      mm.revert()
+    }
   }, [raiz])
 }
 

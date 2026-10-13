@@ -102,13 +102,7 @@ const LandingPage = () => {
           <div className="lx-portada__escena">
             <div className="lx-contenedor lx-portada__texto">
               <h1 id="lx-titulo" className="lx-portada__titulo">Tu práctica, de la solicitud <span>a la constancia.</span></h1>
-              <div className="lx-portada__fila">
-                <p className="lx-portada__sub">Estudiantes, empresas e instituciones en un mismo registro: horas validadas, seguimiento semanal y una constancia que cualquiera puede verificar.</p>
-                <div className="lx-portada__acciones">
-                  <Link to="/register" className="pub-boton pub-boton--primario">Crear cuenta <ArrowRight size={18} aria-hidden="true" /></Link>
-                  <Link to="/login" className="pub-boton pub-boton--secundario">Iniciar sesión</Link>
-                </div>
-              </div>
+              <p className="lx-portada__sub">Estudiantes, empresas e instituciones en un mismo registro: horas validadas, seguimiento semanal y una constancia que cualquiera puede verificar.</p>
             </div>
             <div className="lx-portada__marco">
               <img src={fotoCampus} alt="" className="lx-portada__foto" width="1983" height="793" fetchpriority="high" />
