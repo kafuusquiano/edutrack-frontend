@@ -31,7 +31,7 @@
 .lpc-diapositiva.es-actual .lpc-acciones { animation-delay: 180ms }
 @keyframes lpc-subir { from { opacity: 0; transform: translateY(14px) } }
 
-.lpc-controles { grid-area: 1 / 1; align-self: end; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ds-e-4); padding-bottom: var(--ds-e-6); pointer-events: none }
+.lpc-controles { position: relative; z-index: 2; grid-area: 1 / 1; align-self: end; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ds-e-4); padding-bottom: var(--ds-e-6); pointer-events: none }
 .lpc-controles > * { pointer-events: auto }
 .lpc-pestanas { display: flex; gap: var(--ds-e-5) }
 .lpc-pestana { display: grid; gap: var(--ds-e-2); min-width: 120px; padding: var(--ds-e-2) 0; border: 0; background: none; text-align: left;

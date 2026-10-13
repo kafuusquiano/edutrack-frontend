@@ -31,7 +31,8 @@
 @keyframes ci-acercar { from { transform: scale(1.05) } to { transform: scale(1) } }
 
 /* Controles: puntos con progreso a la izquierda, botones a la derecha */
-.ci-controles { grid-area: 1 / 1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3);
+/* position + z-index: las diapositivas son posicionadas y, sin esto, tapan los controles y se comen los clics */
+.ci-controles { position: relative; z-index: 2; grid-area: 1 / 1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3);
   padding: 0 var(--ds-e-5) var(--ds-e-4) var(--ds-e-6); pointer-events: none }
 .ci-controles > * { pointer-events: auto }
 .ci-puntos { display: flex; align-items: center; gap: 2px }
