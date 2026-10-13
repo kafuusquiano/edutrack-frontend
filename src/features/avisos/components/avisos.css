@@ -4,7 +4,14 @@
 .avs-cargando { height: 180px; border-radius: var(--ds-r-md); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
 .avs-cargando--detalle { height: 420px }
 
-.avs-bandeja { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: var(--ds-e-4); align-items: start }
+.avs-bandeja { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-e-4); align-items: start }
+/* Con un aviso abierto: lista angosta a la izquierda y lectura a la derecha (solo en pantallas anchas) */
+@media (min-width: 900px) {
+  .avs-bandeja.con-detalle { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) }
+}
+/* Sin aviso abierto la lista ocupa el ancho y crece con su contenido */
+.avs-bandeja:not(.con-detalle) .avs-columna { position: static; max-height: none; min-height: 0 }
+.avs-bandeja:not(.con-detalle) .avs-items { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)) }
 
 /* ── Lista ── */
 .avs-columna { position: sticky; top: var(--ds-e-4); display: flex; flex-direction: column; max-height: calc(100dvh - 170px); min-height: 320px;
@@ -48,13 +55,11 @@
 
 /* ── Lectura ── */
 .avs-lectura { min-width: 0 }
-.avs-lectura__vacia { display: grid; place-items: center; gap: var(--ds-e-2); min-height: 320px; border: 1px dashed var(--ds-linea-control); border-radius: var(--ds-r-md);
-  color: var(--ds-texto-3); font-size: var(--ds-t-sm); text-align: center; align-content: center }
 .avs-detalle { display: grid; gap: var(--ds-e-5); padding: clamp(var(--ds-e-4), 3vw, var(--ds-e-6)); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md);
   background: var(--ds-superficie) }
 @media (prefers-reduced-motion: no-preference) { .avs-detalle { animation: avs-entrar 220ms var(--ds-curva) } }
 @keyframes avs-entrar { from { opacity: 0; transform: translateY(6px) } }
-.avs-volver { display: none; align-items: center; gap: 6px; justify-self: start; min-height: 40px; padding: 0 var(--ds-e-2); margin: calc(var(--ds-e-2) * -1) 0 0 calc(var(--ds-e-2) * -1);
+.avs-volver { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 40px; padding: 0 var(--ds-e-2); margin: calc(var(--ds-e-2) * -1) 0 0 calc(var(--ds-e-2) * -1);
   border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-marca-500); font: 600 var(--ds-t-sm) var(--ds-fuente); cursor: pointer }
 .avs-volver:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .avs-detalle__cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-2) var(--ds-e-3); padding-bottom: var(--ds-e-4); border-bottom: 1px solid var(--ds-linea) }
@@ -131,11 +136,8 @@
 
 /* Celular y tableta: una sola columna; con un aviso abierto se muestra solo la lectura */
 @media (max-width: 899px) {
-  .avs-bandeja { grid-template-columns: minmax(0, 1fr) }
   .avs-columna { position: static; max-height: none; min-height: 0 }
   .avs-bandeja.con-detalle .avs-columna { display: none }
-  .avs-bandeja:not(.con-detalle) .avs-lectura { display: none }
-  .avs-volver { display: inline-flex }
 }
 @media (max-width: 639px) {
   .avs-detalle { padding: var(--ds-e-4) }

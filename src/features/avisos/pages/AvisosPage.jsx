@@ -1,7 +1,7 @@
 // src/features/avisos/pages/AvisosPage.jsx
-// Bandeja de avisos en dos columnas: la lista a la izquierda y el aviso completo a la derecha (en el celular, el
-// aviso abre en su propia vista con «Todos los avisos» para volver). El aviso elegido va en la URL (?aviso=ID),
-// así las notificaciones y los correos abren el aviso correcto.
+// Bandeja de avisos: al entrar solo se ve la lista; al elegir un aviso, este se abre a la derecha (en el celular, en
+// su propia vista) y «Todos los avisos» lo cierra. El aviso elegido va en la URL (?aviso=ID), así las
+// notificaciones y los correos abren el aviso correcto.
 //   Estudiante: recibidos. Empresa y supervisor: recibidos y enviados. Coordinación: enviados.
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -19,9 +19,6 @@ import DetalleAviso from '../components/DetalleAviso'
 import RedactarAviso from '../components/RedactarAviso'
 import '../components/avisos.css'
 
-const ANCHO_DOS_COLUMNAS = '(min-width: 900px)'
-const dosColumnas = () => window.matchMedia?.(ANCHO_DOS_COLUMNAS).matches ?? true
-
 const FILTROS_RECIBIDOS = [
   { clave: 'todos',      etiqueta: 'Todos',      cumple: () => true },
   { clave: 'sin-leer',   etiqueta: 'Sin leer',   cumple: a => !a.leidoEn },
@@ -37,7 +34,7 @@ const Cargando = () => (
 
 /**
  * Lista + detalle. avisos: los de la bandeja; enviados: modo de quien envió.
- * El aviso abierto sale de ?aviso=ID; en pantallas anchas, sin elección, se abre el primero.
+ * El aviso abierto sale de ?aviso=ID; sin elección solo se muestra la lista.
  */
 const Bandeja = ({ avisos, enviados, filtros, filtro, onFiltro, conteo, vacio, onAbrir, onCompletar, completando, onRetirar }) => {
   const [params, setParams] = useSearchParams()
@@ -45,16 +42,11 @@ const Bandeja = ({ avisos, enviados, filtros, filtro, onFiltro, conteo, vacio, o
   const lista = filtros ? avisos.filter(filtros.find(f => f.clave === filtro).cumple) : avisos
   const abierto = avisos.find(a => a.id === elegido) || null
 
-  const elegir = (id, reemplazar = false) => {
+  const elegir = (id) => {
     const sig = new URLSearchParams(params)
     if (id) sig.set('aviso', String(id)); else sig.delete('aviso')
-    setParams(sig, { replace: reemplazar })
+    setParams(sig)
   }
-
-  // En pantallas anchas siempre hay un aviso abierto (como en una bandeja de correo)
-  useEffect(() => {
-    if (!abierto && lista.length && dosColumnas()) elegir(lista[0].id, true)
-  }, [abierto, lista.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (abierto) onAbrir?.(abierto) }, [abierto?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -80,13 +72,13 @@ const Bandeja = ({ avisos, enviados, filtros, filtro, onFiltro, conteo, vacio, o
               etiqueta={enviados ? 'Avisos enviados' : 'Avisos recibidos'} />}
       </div>
 
-      <div className="avs-lectura">
-        {abierto
-          ? <DetalleAviso key={abierto.id} aviso={abierto} enviado={enviados} onVolver={() => elegir(null)}
-              onCompletar={hecho => onCompletar?.(abierto, hecho)} completando={completando === abierto.id}
-              onRetirar={() => onRetirar?.(abierto)} />
-          : <div className="avs-lectura__vacia"><Megaphone size={28} aria-hidden="true" />Elige un aviso para leerlo.</div>}
-      </div>
+      {abierto && (
+        <div className="avs-lectura">
+          <DetalleAviso key={abierto.id} aviso={abierto} enviado={enviados} onVolver={() => elegir(null)}
+            onCompletar={hecho => onCompletar?.(abierto, hecho)} completando={completando === abierto.id}
+            onRetirar={() => onRetirar?.(abierto)} />
+        </div>
+      )}
     </div>
   )
 }
