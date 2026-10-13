@@ -53,6 +53,9 @@ const useAnimacionesPortada = (raiz) => {
       requestAnimationFrame(() => requestAnimationFrame(() => irA(id)))
     }
     document.addEventListener('click', alPulsar)
+    // Atrás / adelante del navegador entre secciones: el salto nativo dejaría la sección bajo la barra
+    const alCambiarHash = () => irA(window.location.hash.slice(1), true)
+    window.addEventListener('hashchange', alCambiarHash)
 
     mm.add(CONDICIONES, (ctx) => {
       const { movimiento, ancho, medio } = ctx.conditions
@@ -168,14 +171,13 @@ const useAnimacionesPortada = (raiz) => {
 
     // Entrada con enlace a una sección (/#funcionalidades): esperar a que las escenas fijas midan su espacio
     const hash = window.location.hash.slice(1)
-    let espera = null
-    if (hash) {
-      espera = setTimeout(() => { ScrollTrigger.refresh(); irA(hash, true) }, 60)
-    }
+    // Se repite tras cargar imágenes y fuentes: el navegador y el recálculo de las escenas mueven el scroll
+    const esperas = hash ? [60, 450, 1100].map(ms => setTimeout(() => { if (ms === 60) ScrollTrigger.refresh(); irA(hash, true) }, ms)) : []
 
     return () => {
-      clearTimeout(espera)
+      esperas.forEach(clearTimeout)
       document.removeEventListener('click', alPulsar)
+      window.removeEventListener('hashchange', alCambiarHash)
       mm.revert()
     }
   }, [raiz])
