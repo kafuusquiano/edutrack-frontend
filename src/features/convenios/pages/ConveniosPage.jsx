@@ -1,8 +1,8 @@
-// Convenios de la institución con las empresas: crear, activar o desactivar y eliminar.
+// Convenios de la institución con las empresas: crear, renovar (alargar la fecha de fin), activar o desactivar y eliminar.
 import { useState, useEffect, useId } from 'react'
-import { Plus, Power, Trash2 } from 'lucide-react'
+import { Plus, Power, RefreshCw, Trash2 } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
-import { getConvenios, createConvenio, deleteConvenio, toggleConvenio } from '../api/convenioApi'
+import { getConvenios, createConvenio, deleteConvenio, renovarConvenio, toggleConvenio } from '../api/convenioApi'
 import useFetch from '../../../shared/hooks/useFetch'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { formatDate, diasRestantes } from '../../../shared/utils/formatDate'
@@ -21,6 +21,16 @@ const vigencia = (fechaFin) => {
 
 const VACIO = { empresaId: '', descripcion: '', fechaInicio: '', fechaFin: '' }
 
+/* ── Fechas locales en formato YYYY-MM-DD (sin pasar por UTC: no se corre un día) ── */
+const aISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const deISO = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) }
+const hoyISO = () => aISO(new Date())
+const sumarDias = (s, n) => { const d = deISO(s); d.setDate(d.getDate() + n); return aISO(d) }
+const sumarMeses = (s, n) => { const d = deISO(s); d.setMonth(d.getMonth() + n); return aISO(d) }
+// La renovación cuenta desde la fecha de fin actual o desde hoy si ya venció
+const baseRenovacion = (c) => (c.fechaFin > hoyISO() ? c.fechaFin : hoyISO())
+const PLAZOS = [{ meses: 6, texto: '6 meses' }, { meses: 12, texto: '1 año' }, { meses: 24, texto: '2 años' }]
+
 const ConveniosPage = () => {
   const { success, error } = useNotification()
   const [modalOpen, setModalOpen] = useState(false)
@@ -31,6 +41,10 @@ const ConveniosPage = () => {
   const [filtro, setFiltro] = useState('todos')
   const [busqueda, setBusqueda] = useState('')
   const idForm = useId()
+  const idRenovar = useId()
+  const [renovando, setRenovando] = useState(null)   // convenio que se renueva
+  const [nuevaFin, setNuevaFin] = useState('')
+  const [guardandoRenovacion, setGuardandoRenovacion] = useState(false)
 
   const { data: convenios, loading: loadC, error: errorC, refetch } = useFetch(getConvenios, [], { silencioso: true })
 
@@ -64,6 +78,24 @@ const ConveniosPage = () => {
       cerrarFormulario(); refetch()
     } catch { error('Error al crear el convenio') }
     finally  { setLoading(false) }
+  }
+
+  /* ── Renovar: nueva fecha de fin (por defecto, un año más) ── */
+  const abrirRenovar = (c) => { setRenovando(c); setNuevaFin(sumarMeses(baseRenovacion(c), 12)) }
+  const cerrarRenovar = () => { if (!guardandoRenovacion) { setRenovando(null); setNuevaFin('') } }
+  const onRenovar = async (e) => {
+    e.preventDefault()
+    if (!nuevaFin) return
+    setGuardandoRenovacion(true)
+    try {
+      await renovarConvenio(renovando.id, nuevaFin)
+      success(`Convenio con ${renovando.empresa?.nombre || 'la empresa'} renovado hasta el ${formatDate(nuevaFin)}`)
+      setRenovando(null); setNuevaFin(''); refetch()
+    } catch (err) {
+      error(err.response?.data?.message || 'No se pudo renovar el convenio')
+    } finally {
+      setGuardandoRenovacion(false)
+    }
   }
 
   /* ── Activar / desactivar y eliminar (el diálogo muestra el error si falla) ── */
@@ -102,6 +134,10 @@ const ConveniosPage = () => {
       clave: 'acciones', etiqueta: 'Acciones', alinear: 'fin',
       render: r => (
         <span className="cnv-acciones">
+          <Boton tamano="sm" variante={diasRestantes(r.fechaFin) <= 30 ? 'primario' : 'secundario'} icono={RefreshCw} onClick={() => abrirRenovar(r)}
+            aria-label={`Renovar convenio con ${r.empresa?.nombre || 'la empresa'}`}>
+            Renovar
+          </Boton>
           <Boton tamano="sm" variante="secundario" icono={Power} onClick={() => setConfirm({ type: 'toggle', convenio: r })}>
             {r.activo ? 'Desactivar' : 'Activar'}
           </Boton>
@@ -163,6 +199,32 @@ const ConveniosPage = () => {
             <Campo etiqueta="Fin" type="date" name="fechaFin" value={form.fechaFin} min={form.fechaInicio || undefined} onChange={onChange} requerido />
           </div>
         </form>
+      </Dialogo>
+
+      <Dialogo abierto={Boolean(renovando)} onCerrar={cerrarRenovar} cerrable={!guardandoRenovacion}
+        titulo={`Renovar convenio${renovando?.empresa?.nombre ? ` con ${renovando.empresa.nombre}` : ''}`}
+        descripcion={renovando ? `${diasRestantes(renovando.fechaFin) <= 0 ? 'Venció' : 'Vence'} el ${formatDate(renovando.fechaFin)}. Elige hasta cuándo se amplía; vuelve a quedar vigente y activo.` : undefined}
+        pie={<>
+          <Boton variante="secundario" onClick={cerrarRenovar} disabled={guardandoRenovacion}>Cancelar</Boton>
+          <Boton type="submit" form={idRenovar} icono={RefreshCw} cargando={guardandoRenovacion} disabled={!nuevaFin}>Renovar convenio</Boton>
+        </>}>
+        {renovando && (
+          <form id={idRenovar} onSubmit={onRenovar} className="cnv-form">
+            <div className="cnv-plazos" role="group" aria-label="Ampliar por">
+              {PLAZOS.map(p => {
+                const fecha = sumarMeses(baseRenovacion(renovando), p.meses)
+                return (
+                  <button key={p.meses} type="button" className={`cnv-plazo${nuevaFin === fecha ? ' es-activo' : ''}`}
+                    aria-pressed={nuevaFin === fecha} onClick={() => setNuevaFin(fecha)}>
+                    <strong>+ {p.texto}</strong><span>hasta el {formatDate(fecha)}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <Campo etiqueta="Nueva fecha de fin" type="date" value={nuevaFin} requerido
+              min={sumarDias(baseRenovacion(renovando), 1)} onChange={e => setNuevaFin(e.target.value)} />
+          </form>
+        )}
       </Dialogo>
 
       <ModalConfirmacion abierto={confirm?.type === 'toggle'} onCerrar={() => setConfirm(null)}

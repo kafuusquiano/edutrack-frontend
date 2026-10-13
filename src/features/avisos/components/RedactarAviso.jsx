@@ -1,5 +1,6 @@
 // Formulario de un aviso nuevo: destinatarios según el rol (estudiantes y, para coordinación o empresa, también
 // empresas o supervisores), opciones y adjuntos (también videos)
+import { hoyISO } from '../../../shared/utils/formatDate'
 import { useMemo, useState } from 'react'
 import { Search, Send } from 'lucide-react'
 import useFetch from '../../../shared/hooks/useFetch'
@@ -32,7 +33,8 @@ const GRUPOS = [
 const plural = (n) => `${n} ${n === 1 ? 'persona' : 'personas'}`
 
 const MAX_CUERPO = 5000
-const hoy = () => new Date().toISOString().slice(0, 10)
+// Fecha local (no UTC): después de las 19:00 en Perú, la UTC ya es mañana y no dejaba elegir hoy
+const hoy = hoyISO
 
 const RedactarAviso = ({ onEnviado, onCancelar }) => {
   const { success, error } = useNotification()

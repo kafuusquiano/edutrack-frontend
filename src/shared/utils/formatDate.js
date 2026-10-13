@@ -1,7 +1,27 @@
 // Utilidades de formato de fechas
+
+/**
+ * Convierte lo que envía la API en Date. Una fecha sin hora ('2027-04-12') se toma como día LOCAL: new Date() la
+ * leería como medianoche UTC y en Perú (UTC-5) se mostraba el día anterior (11/04) en todo el sistema.
+ */
+export const aFecha = (valor) => {
+  const s = String(valor)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [a, m, d] = s.split('-').map(Number)
+    return new Date(a, m - 1, d)
+  }
+  return new Date(valor)
+}
+
+/** Hoy en formato yyyy-mm-dd según el reloj local (toISOString daría la fecha UTC: después de las 19:00, mañana) */
+export const hoyISO = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 export const formatDate = (dateString) => {
   if (!dateString) return '—'
-  return new Date(dateString).toLocaleDateString('es-PE', {
+  return aFecha(dateString).toLocaleDateString('es-PE', {
     day:   '2-digit',
     month: '2-digit',
     year:  'numeric',

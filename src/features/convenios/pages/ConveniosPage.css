@@ -32,3 +32,14 @@
   .cnv-desc { max-width: none }
   .cnv-fechas { grid-template-columns: 1fr }
 }
+
+/* Renovar: plazos rápidos */
+.cnv-plazos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-e-2) }
+.cnv-plazo { display: grid; gap: 2px; padding: var(--ds-e-3); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm); background: var(--ds-superficie);
+  text-align: left; font: inherit; color: var(--ds-texto); cursor: pointer; transition: border-color var(--ds-dur-1) var(--ds-curva), background-color var(--ds-dur-1) var(--ds-curva) }
+.cnv-plazo strong { font-size: var(--ds-t-base) }
+.cnv-plazo span { font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
+.cnv-plazo:hover { border-color: var(--ds-marca-500) }
+.cnv-plazo.es-activo { border-color: var(--ds-marca-500); background: var(--ds-marca-50); box-shadow: inset 0 0 0 1px var(--ds-marca-500) }
+.cnv-plazo:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+@media (max-width: 479px) { .cnv-plazos { grid-template-columns: minmax(0, 1fr) } }

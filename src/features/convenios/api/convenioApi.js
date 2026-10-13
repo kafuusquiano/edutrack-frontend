@@ -6,3 +6,4 @@ export const createConvenio  = (data)     => axiosInstance.post('/convenios', da
 export const deleteConvenio  = (id)       => axiosInstance.delete(`/convenios/${id}`)
 export const getConveniosPorVencer = ()   => axiosInstance.get('/convenios/por-vencer')
 export const toggleConvenio  = (id) => axiosInstance.patch(`/convenios/${id}/toggle`)
+export const renovarConvenio = (id, fechaFin) => axiosInstance.patch(`/convenios/${id}/renovar`, { fechaFin })

@@ -1,10 +1,12 @@
 // Publicar o editar una oferta (empresa)
+import { hoyISO } from '../../../shared/utils/formatDate'
 import { useState } from 'react'
 import { Send } from 'lucide-react'
 import { CARRERAS } from '../../../config/constants'
 import { Boton, Campo } from '../../../shared/ui'
 
-const hoy = () => new Date().toISOString().slice(0, 10)
+// Fecha local (no UTC): después de las 19:00 en Perú, la UTC ya es mañana y no dejaba elegir hoy
+const hoy = hoyISO
 const VACIA = {
   titulo: '', descripcion: '', requisitos: '', area: '', modalidad: 'PRESENCIAL', vacantes: 1,
   carreras: [], fechaInicio: '', fechaFin: '', cierrePostulacion: '',
