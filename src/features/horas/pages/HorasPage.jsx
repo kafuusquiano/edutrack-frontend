@@ -20,6 +20,11 @@ const HorasPage = () => {
   const [porEliminar, setPorEliminar] = useState(null)
   const [filtro, setFiltro] = useState('TODOS')
   const practica = h.solicitudActiva
+  // Práctica aprobada que aún no empieza: no hay días válidos (las horas se registran desde el inicio hasta hoy)
+  const aunNoEmpieza = Boolean(practica?.fechaInicio && practica.fechaInicio > hoyLocal())
+  const puedeRegistrar = h.estaActiva && !aunNoEmpieza
+  // Último día que se puede elegir: hoy, o el fin de la práctica si ya pasó
+  const maxFecha = practica?.fechaFin && practica.fechaFin < hoyLocal() ? practica.fechaFin : hoyLocal()
   // Mientras llega el total de la práctica elegida no se muestran las cifras de la anterior
   const totalListo = !h.cargandoTotal && !h.errorTotal
   const promedio = h.diasRegistrados > 0 ? (h.total / h.diasRegistrados).toFixed(1) : '0'
@@ -90,6 +95,12 @@ const HorasPage = () => {
         {h.errorTotal && <Panel><EstadoError titulo="No pudimos cargar tus horas" onReintentar={h.recargarTotal}>{h.errorTotal}</EstadoError></Panel>}
         {h.cargandoTotal && <Panel><div className="hp-cargando" aria-label="Cargando tus horas" /></Panel>}
 
+        {h.estaActiva && aunNoEmpieza && (
+          <Aviso tono="info" titulo={`Tu práctica empieza el ${formatDate(practica.fechaInicio)}`}>
+            Podrás registrar horas desde ese día. Mientras tanto, prepara tu plan de prácticas en Seguimiento.
+          </Aviso>
+        )}
+
         {totalListo && h.completada && (
           <Aviso tono="ok" titulo={practica.estado === 'FINALIZADA' ? 'Práctica completada' : `Tienes las ${h.horasRequeridas} horas aprobadas`}
             accion={<Link to="/estudiante/evaluaciones" className="ds-enlace"><Star size={16} aria-hidden="true" /> Ir a evaluaciones</Link>}>
@@ -123,7 +134,7 @@ const HorasPage = () => {
             cargando={h.cargandoRegistros} error={h.errorRegistros} onReintentar={h.recargarRegistros}
             vacio={filtro !== 'TODOS'
               ? { titulo: `No tienes registros ${ETIQUETA_ESTADO_HORAS[filtro].toLowerCase()}s`, accion: <Boton variante="fantasma" onClick={() => setFiltro('TODOS')}>Ver todos</Boton> }
-              : { titulo: 'Aún no has registrado horas', texto: h.estaActiva ? 'Usa «Registrar horas» al terminar cada jornada.' : undefined }} />
+              : { titulo: 'Aún no has registrado horas', texto: puedeRegistrar ? 'Usa «Registrar horas» al terminar cada jornada.' : undefined }} />
         </Panel>
       </>
     )
@@ -136,7 +147,7 @@ const HorasPage = () => {
         <EncabezadoPagina
           titulo="Mis horas"
           descripcion="Registra lo que haces cada día. Solo cuentan las horas que aprueba tu empresa o supervisor."
-          acciones={h.estaActiva && totalListo && !h.completada && <Boton icono={Plus} onClick={h.abrirNuevo}>Registrar horas</Boton>}
+          acciones={puedeRegistrar && totalListo && !h.completada && <Boton icono={Plus} onClick={h.abrirNuevo}>Registrar horas</Boton>}
         />
 
         {h.todasSolicitudes.length > 1 && (
@@ -159,7 +170,7 @@ const HorasPage = () => {
         <form id="hp-formulario" className="hp-form" onSubmit={h.guardar}>
           <div className="hp-form__fila">
             <Campo etiqueta="Fecha" type="date" name="fecha" value={h.form.fecha} onChange={h.onChange} requerido
-              min={practica?.fechaInicio} max={hoyLocal()} />
+              min={practica?.fechaInicio} max={maxFecha} />
             <Campo etiqueta="Horas" type="number" name="horas" value={h.form.horas} onChange={h.onChange} requerido
               placeholder="Ej.: 8" min="1" max={MAX_HORAS_DIA} inputMode="numeric" />
           </div>
