@@ -4,6 +4,7 @@ import useFetch from '../../../shared/hooks/useFetch'
 import { getDestinatarios } from '../api/avisosApi'
 import { Avatar, Estado, EstadoError, EstadoVacio, Pestanas } from '../../../shared/ui'
 import { formatDateTime } from '../../../shared/utils/formatDate'
+import { detallePersona } from '../utils/etiquetas'
 import './avisos.css'
 
 const FILTROS = [
@@ -32,7 +33,7 @@ const ListaDestinatarios = ({ aviso }) => {
               <Avatar nombre={d.nombre} tamano="sm" decorativo />
               <span className="avs-destinatario__textos">
                 <span className="avs-destinatario__nombre">{d.nombre}</span>
-                {d.carrera && <span className="avs-destinatario__carrera">{d.carrera}</span>}
+                <span className="avs-destinatario__carrera">{detallePersona(d)}</span>
               </span>
               <span className="avs-destinatario__estado">
                 <Estado tono={d.leidoEn ? 'ok' : 'neutro'}>{d.leidoEn ? `Leído ${formatDateTime(d.leidoEn)}` : 'Sin leer'}</Estado>

@@ -1,16 +1,16 @@
-// Zona para adjuntar archivos (clic o arrastrar) con la lista de los elegidos
+// Zona para adjuntar archivos (clic o arrastrar) con la lista de los elegidos. conVideo: también MP4, MOV y WebM (avisos)
 import { useRef, useState } from 'react'
-import { Paperclip, X } from 'lucide-react'
-import { ACCEPT, MAX_ADJUNTOS, agregarArchivos, tamanoLegible } from '../utils/archivos'
+import { Film, Paperclip, X } from 'lucide-react'
+import { ACCEPT, ACCEPT_CON_VIDEO, MAX_ADJUNTOS, agregarArchivos, esVideo, tamanoLegible } from '../utils/archivos'
 import './comunicacion.css'
 
-const SelectorArchivos = ({ archivos, onChange, disabled = false }) => {
+const SelectorArchivos = ({ archivos, onChange, disabled = false, conVideo = false }) => {
   const input = useRef(null)
   const [arrastrando, setArrastrando] = useState(false)
   const [errores, setErrores] = useState([])
 
   const agregar = (lista) => {
-    const resultado = agregarArchivos(archivos, Array.from(lista))
+    const resultado = agregarArchivos(archivos, Array.from(lista), { conVideo })
     setErrores(resultado.errores)
     onChange(resultado.lista)
   }
@@ -35,14 +35,16 @@ const SelectorArchivos = ({ archivos, onChange, disabled = false }) => {
         <Paperclip size={16} aria-hidden="true" />
         <span>
           <strong>Adjuntar archivos</strong> o arrastrarlos aquí
-          <small>PDF, imágenes, Word o Excel · hasta 10 MB · máximo {MAX_ADJUNTOS}</small>
+          <small>{conVideo
+            ? `PDF, imágenes, Word, Excel o video (MP4, MOV, WebM) · 10 MB, videos 50 MB · máximo ${MAX_ADJUNTOS}`
+            : `PDF, imágenes, Word o Excel · hasta 10 MB · máximo ${MAX_ADJUNTOS}`}</small>
         </span>
       </button>
       <input
         ref={input}
         type="file"
         multiple
-        accept={ACCEPT}
+        accept={conVideo ? ACCEPT_CON_VIDEO : ACCEPT}
         hidden
         onChange={(e) => { agregar(e.target.files); e.target.value = '' }}
       />
@@ -57,6 +59,7 @@ const SelectorArchivos = ({ archivos, onChange, disabled = false }) => {
         <ul className="sel-archivos__lista">
           {archivos.map((a, i) => (
             <li key={`${a.name}-${i}`} className="sel-archivos__item">
+              {esVideo(a) && <Film size={14} aria-hidden="true" className="sel-archivos__video" />}
               <span className="sel-archivos__nombre">{a.name}</span>
               <span className="sel-archivos__peso">{tamanoLegible(a.size)}</span>
               <button type="button" className="sel-archivos__quitar" aria-label={`Quitar ${a.name}`}
