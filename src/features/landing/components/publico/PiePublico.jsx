@@ -1,4 +1,4 @@
-// Pie de las páginas públicas: marca, enlaces y franjas de las tres partes
+// Pie de las páginas públicas: marca, enlaces, franjas de las tres partes y la palabra EDUTRACK de cierre
 import { Link } from 'react-router-dom'
 import logo from '../../../../assets/images/logo-edutrack.png'
 
@@ -40,6 +40,7 @@ const PiePublico = () => (
       </nav>
     </div>
     <div className="pub-contenedor pub-pie__final">© {anio} EduTrack. Todos los derechos reservados.</div>
+    <p className="pub-pie__gigante" aria-hidden="true">EDUTRACK</p>
   </footer>
 )
 

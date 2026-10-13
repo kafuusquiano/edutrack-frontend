@@ -72,6 +72,9 @@
 .pub-pie a:hover { color: var(--ds-sobre-oscuro); text-decoration: underline; text-underline-offset: 3px }
 .pub-pie a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-cian); border-radius: 2px }
 .pub-pie__final { padding-top: var(--ds-e-4); padding-bottom: var(--ds-e-5); border-top: 1px solid rgba(255, 255, 255, .12); font-size: var(--ds-t-xs) }
+.pub-pie { overflow: hidden }
+.pub-pie__gigante { margin: 0 0 -.14em; font: 900 clamp(4rem, 20.5vw, 21rem)/.8 var(--ds-fuente); letter-spacing: -.065em; text-align: center; white-space: nowrap; user-select: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .02) 85%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
 
 /* Cabecera de páginas internas públicas (contacto, legales, verificar) */
 .pub-cabecera { background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
