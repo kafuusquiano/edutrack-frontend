@@ -5,14 +5,13 @@ import { Link } from 'react-router-dom'
 import { Clock, Pencil, Plus, Trash2, Star } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import {
-  Aviso, Boton, Campo, Dialogo, EncabezadoPagina, Estado, EstadoError, EstadoVacio, Filtros, FranjasPartes,
+  Aviso, Boton, Campo, Confeti, Dialogo, EncabezadoPagina, Estado, EstadoError, EstadoVacio, Filtros, FranjasPartes,
   ModalConfirmacion, Panel, Progreso, Tabla,
 } from '../../../shared/ui'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { ETIQUETA_ESTADO_HORAS, ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_HORAS } from '../../../config/etiquetas'
 import useHoras, { MAX_HORAS_DIA } from '../hooks/useHoras'
 import { estadoRegistro, hoyLocal, parteQueActuaRegistro } from '../utils/horas'
-import { Confetti } from '../components/Confetti'
 import './HorasPage.css'
 
 const HorasPage = () => {
@@ -142,7 +141,7 @@ const HorasPage = () => {
 
   return (
     <MainLayout title="Mis horas">
-      <Confetti active={h.celebrating} />
+      <Confeti activo={h.celebrating} />
       <div className="hp">
         <EncabezadoPagina
           titulo="Mis horas"

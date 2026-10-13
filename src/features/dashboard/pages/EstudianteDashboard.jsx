@@ -1,4 +1,5 @@
 // Inicio del estudiante: qué le toca hacer ahora y su práctica como credencial (las tres partes y sus horas).
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ClipboardList, Clock, FolderOpen, ListChecks, Plus, Star } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
@@ -10,6 +11,8 @@ import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_SOLICITUD } from '../../../config/etiquetas'
 import CarruselInicio from '../components/CarruselInicio'
+import CelebracionPractica, { practicaPorCelebrar } from '../components/CelebracionPractica'
+import { useEventosTiempoReal } from '../../../shared/realtime/TiempoRealContext'
 import { diapositivasEstudiante } from '../components/diapositivas'
 import './EstudianteDashboard.css'
 
@@ -86,6 +89,10 @@ const EstudianteDashboard = () => {
   const { user } = useAuthContext()
   const { data: rawData, loading, error, refetch } = useFetch(getMisSolicitudes)
   const solicitudes = Array.isArray(rawData) ? rawData : []
+  // Si la empresa finaliza la práctica con el Inicio abierto, llega su notificación: se recargan las solicitudes
+  useEventosTiempoReal(['NOTIFICACION'], refetch)
+  const [celebrar, setCelebrar] = useState(null)
+  useEffect(() => { if (rawData) setCelebrar(practicaPorCelebrar(solicitudes)) }, [rawData]) // eslint-disable-line react-hooks/exhaustive-deps
   const activa = solicitudes.find(s => s.estado === 'EN_CURSO') || solicitudes.find(s => s.estado === 'APROBADA')
   const otras = solicitudes.filter(s => s.id !== activa?.id)
   // Las horas de la práctica activa: las usan la credencial y «Te toca» (con horas completas no se pide registrar más)
@@ -94,7 +101,7 @@ const EstudianteDashboard = () => {
   const nombre = user?.nombre?.split(' ')[0]
 
   let principal
-  if (loading || (activa && total.loading && !total.data)) {
+  if ((loading && !rawData) || (activa && total.loading && !total.data)) {
     principal = <div className="ed-cargando ed-cargando--alto" aria-label="Cargando tu práctica" />
   } else if (error) {
     // Sin datos no se sugiere nada: crear otra solicitud por un error de red duplicaría la práctica
@@ -160,6 +167,7 @@ const EstudianteDashboard = () => {
           descripcion={user?.institucionNombre ? `Tus prácticas en ${user.institucionNombre}.` : 'Tus prácticas preprofesionales.'} />
         {principal}
       </div>
+      {celebrar && <CelebracionPractica practica={celebrar} nombre={nombre} onCerrar={() => setCelebrar(null)} />}
     </MainLayout>
   )
 }

@@ -1,0 +1,14 @@
+/* Celebración de práctica finalizada (CelebracionPractica.jsx) — prefijo cel- */
+.cel { display: grid; justify-items: center; gap: var(--ds-e-4); text-align: center }
+.cel__medalla { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #2E6BFF 0%, var(--ds-marca-500) 45%, var(--ds-marca-900) 100%); color: #FFFFFF;
+  box-shadow: 0 0 0 8px var(--ds-marca-50), 0 18px 40px rgba(1, 25, 97, .3) }
+@media (prefers-reduced-motion: no-preference) {
+  .cel__medalla { animation: cel-entrar 700ms cubic-bezier(.23, 1, .32, 1) both, cel-brillo 2.4s ease-in-out 700ms infinite }
+}
+@keyframes cel-entrar { from { opacity: 0; transform: scale(.6) rotate(-14deg) } }
+@keyframes cel-brillo { 50% { box-shadow: 0 0 0 14px var(--ds-marca-50), 0 18px 40px rgba(1, 25, 97, .3) } }
+.cel__texto { margin: 0; max-width: 44ch; font-size: var(--ds-t-base); line-height: 1.6; color: var(--ds-texto-2) }
+.cel__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-e-2) }
+.cel__acciones .ui-boton { text-decoration: none }
+@media (max-width: 479px) { .cel__acciones .ui-boton { flex: 1 1 100% } }

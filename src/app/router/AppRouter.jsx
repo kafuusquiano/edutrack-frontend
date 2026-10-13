@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import PrivateRoute from './PrivateRoute'
 import TemaSegunSesion from './TemaSegunSesion'
+import PrecargaPantallas from './PrecargaPantallas'
 import { RUTAS_PUBLICAS, RUTAS_PRIVADAS } from './rutas'
 import LimiteDeError from '../../shared/components/LimiteDeError/LimiteDeError'
 import Loader from '../../shared/components/Loader/Loader'
@@ -26,6 +27,7 @@ const SiModuloActivo = ({ modulo, children }) => {
 const AppRouter = () => (
   <BrowserRouter>
     <TemaSegunSesion />
+    <PrecargaPantallas />
     {/* Mientras se descarga el código de una feature (primera visita) */}
     <Suspense fallback={<Loader fullScreen />}>
     <Routes>

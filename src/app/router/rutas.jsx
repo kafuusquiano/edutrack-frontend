@@ -9,7 +9,12 @@ import { ContactoPage, LandingPage, PrivacidadPage, TerminosPage } from '../../f
 
 // Carga diferida: el código de cada feature se descarga la primera vez que se visita una de sus pantallas
 // (el acceso y las páginas legales van en la carga inicial; la portada se descarga aparte por su animación)
-const diferida = (cargar, nombre) => lazy(() => cargar().then(m => ({ default: m[nombre] })))
+const diferida = (cargar, nombre) => {
+  const Pagina = lazy(() => cargar().then(m => ({ default: m[nombre] })))
+  // Para precargar el código de la pantalla antes de que se visite (ver PrecargaPantallas)
+  Pagina.precargar = cargar
+  return Pagina
+}
 
 const AdminInstitucionPage = diferida(() => import('../../features/admin'), 'AdminInstitucionPage')
 const AdminUsuariosPage = diferida(() => import('../../features/admin'), 'AdminUsuariosPage')

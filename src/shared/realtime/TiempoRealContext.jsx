@@ -29,6 +29,7 @@ export const TiempoRealProvider = ({ children, consultas = {} }) => {
   const clienteRef = useRef(null)
   const oyentes    = useRef(new Set())
   const espera     = useRef(null)
+  const conexiones = useRef(0)
   const [conectado,  setConectado]  = useState(false)
   const [contadores, setContadores] = useState({ notificaciones: 0, mensajes: 0, avisos: 0 })
 
@@ -69,7 +70,8 @@ export const TiempoRealProvider = ({ children, consultas = {} }) => {
           oyentes.current.forEach(fn => fn(evento))
           if (CON_CONTADORES.includes(evento.tipo)) refrescarPronto()
         })
-        refrescarContadores()
+        // Al reconectar se pudieron perder eventos: se vuelve a contar. La primera vez ya contó el efecto de entrada
+        if (conexiones.current++ > 0) refrescarContadores()
       },
       onWebSocketClose: () => setConectado(false),
       onStompError:     () => setConectado(false),
@@ -83,16 +85,22 @@ export const TiempoRealProvider = ({ children, consultas = {} }) => {
     }
   }, [user?.id])
 
-  // Contadores al entrar y, como respaldo, cada cierto tiempo (más seguido si no hay WebSocket)
+  // Contadores al entrar (una sola vez por sesión; antes se pedían tres veces al cargar)
   useEffect(() => {
+    conexiones.current = 0
     if (!user) {
       setContadores({ notificaciones: 0, mensajes: 0, avisos: 0 })
-      return undefined
+      return
     }
     refrescarContadores()
+  }, [user?.id, refrescarContadores]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Respaldo: cada cierto tiempo (más seguido si no hay WebSocket); cambiar de modo no vuelve a contar enseguida
+  useEffect(() => {
+    if (!user) return undefined
     const intervalo = setInterval(refrescarContadores, conectado ? CONSULTA_CON_CONEXION_MS : CONSULTA_SIN_CONEXION_MS)
     return () => clearInterval(intervalo)
-  }, [user?.id, conectado, refrescarContadores])
+  }, [user?.id, conectado, refrescarContadores]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Escucha todos los eventos; devuelve la función para dejar de escuchar. */
   const suscribir = useCallback((fn) => {
