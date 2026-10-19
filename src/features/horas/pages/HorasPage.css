@@ -17,7 +17,7 @@ button.hp-cifra:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 button.hp-cifra.es-activa { border-color: var(--ds-marca-500); background: var(--ds-marca-50) }
 .hp-cifra__rotulo { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
 button.hp-cifra .hp-cifra__rotulo { color: var(--ds-marca-500) }
-.hp-cifra__valor { font: 700 var(--ds-t-lg)/1.1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
+.hp-cifra__valor { font: 600 var(--ds-t-lg)/1.1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
 
 .hp-filtros { padding: var(--ds-e-4) var(--ds-e-5) }
 .hp-filtros + .ui-tabla { border-width: 1px 0 0; border-radius: 0 }

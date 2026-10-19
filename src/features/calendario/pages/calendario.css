@@ -7,12 +7,12 @@
 .cal-tipo--aviso    { --cal-fondo: var(--ds-pendiente-fondo); --cal-tinta: var(--ds-pendiente); --cal-marca: var(--ds-pendiente) }
 .cal-tipo--inicio   { --cal-fondo: var(--ds-ok-fondo);        --cal-tinta: var(--ds-ok);        --cal-marca: var(--ds-ok) }
 .cal-tipo--fin      { --cal-fondo: var(--ds-info-fondo);      --cal-tinta: var(--ds-info);      --cal-marca: var(--ds-info) }
-.cal-tipo--informe  { --cal-fondo: var(--ds-parte-estudiante); --cal-tinta: var(--ds-parte-estudiante-tinta); --cal-marca: var(--ds-parte-estudiante) }
-.cal-tipo--convenio { --cal-fondo: var(--ds-parte-institucion); --cal-tinta: var(--ds-parte-institucion-tinta); --cal-marca: var(--ds-parte-institucion) }
-.cal-tipo--oferta   { --cal-fondo: var(--ds-parte-empresa);   --cal-tinta: var(--ds-parte-empresa-tinta); --cal-marca: var(--ds-parte-empresa) }
+.cal-tipo--informe  { --cal-fondo: var(--ds-parte-estudiante-fondo); --cal-tinta: var(--ds-parte-estudiante-texto); --cal-marca: var(--ds-parte-estudiante) }
+.cal-tipo--convenio { --cal-fondo: var(--ds-parte-institucion-fondo); --cal-tinta: var(--ds-parte-institucion-texto); --cal-marca: var(--ds-parte-institucion) }
+.cal-tipo--oferta   { --cal-fondo: var(--ds-parte-empresa-fondo); --cal-tinta: var(--ds-parte-empresa-texto); --cal-marca: var(--ds-parte-empresa) }
 
 .cal-mes__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-2); margin-bottom: var(--ds-e-3) }
-.cal-mes__titulo { margin: 0; font: 700 var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
+.cal-mes__titulo { margin: 0; font: 600 var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
 .cal-mes__titulo::first-letter { text-transform: uppercase }
 .cal-mes__nav { display: flex; align-items: center; gap: var(--ds-e-1) }
 
@@ -24,7 +24,7 @@
 .cal-celda.es-fuera { background: var(--ds-superficie-2) }
 .cal-celda.es-fuera .cal-celda__numero { color: var(--ds-texto-3); font-weight: 400 }
 .cal-celda__numero { align-self: flex-start; display: inline-grid; place-items: center; min-width: 24px; height: 24px; font-size: var(--ds-t-xs); font-weight: 600; color: var(--ds-texto); font-variant-numeric: tabular-nums }
-.cal-celda.es-hoy .cal-celda__numero { border-radius: 50%; background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.cal-celda.es-hoy .cal-celda__numero { border-radius: 50%; background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .cal-celda__mas { font-size: 11px; color: var(--ds-texto-3) }
 .cal-evento { display: block; width: 100%; min-height: 20px; padding: 2px 5px; border: 0; border-radius: 3px; background: var(--cal-fondo); color: var(--cal-tinta);
   font: 600 11px/1.3 var(--ds-fuente); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer }

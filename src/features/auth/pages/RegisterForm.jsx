@@ -57,9 +57,8 @@ const RegisterForm = () => {
   return (
     <AuthLayout titulo="Crear cuenta">
 
-          <p className="auth__instruction">
-            Completa los campos para <strong>crear tu cuenta.</strong>
-          </p>
+          <h1 className="auth__heading">Tu práctica empieza con una cuenta.</h1>
+          <p className="auth__instruction">Completa los campos para crear tu cuenta.</p>
 
           {(errors.general || googleError) && (
             <div className="auth__error">{errors.general || googleError}</div>
@@ -204,7 +203,7 @@ const RegisterForm = () => {
             </button>
           </form>
 
-          <div className="auth__divider"><span>o regístrate con</span></div>
+          <div className="auth__divider"><span>o</span></div>
 
           <GoogleBoton onSuccess={handleGoogleSuccess} text="signup_with"
             onError={() => setGoogleError('Error al conectar con Google. Intenta de nuevo.')} />

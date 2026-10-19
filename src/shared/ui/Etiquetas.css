@@ -4,11 +4,9 @@
   --tono: var(--ds-neutro); --tono-fondo: var(--ds-neutro-fondo);
   display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: var(--ds-r-full);
   background: var(--tono-fondo); color: var(--tono);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tono) 26%, transparent);
-  font: 600 12.5px/1 var(--ds-fuente); letter-spacing: .005em; white-space: nowrap; font-variant-numeric: tabular-nums;
+  font: 500 12px/1 var(--ds-fuente); white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-.ui-estado__punto { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tono) 20%, transparent) }
+.ui-estado__punto { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
 .ui-estado__icono { flex: none; margin-left: -1px }
 .ui-estado--ok        { --tono: var(--ds-ok);        --tono-fondo: var(--ds-ok-fondo) }
 .ui-estado--pendiente { --tono: var(--ds-pendiente); --tono-fondo: var(--ds-pendiente-fondo) }
@@ -17,12 +15,6 @@
 .ui-estado--neutro    { --tono: var(--ds-neutro);    --tono-fondo: var(--ds-neutro-fondo) }
 /* Práctica finalizada: el logro, en el color de la marca */
 .ui-estado--logro     { --tono: var(--ds-marca-500); --tono-fondo: var(--ds-marca-50) }
-/* En curso: el punto late (algo está pasando ahora) */
-@media (prefers-reduced-motion: no-preference) {
-  .ui-estado--info .ui-estado__punto::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor;
-    animation: ui-estado-latido 2s cubic-bezier(.23, 1, .32, 1) infinite }
-}
-@keyframes ui-estado-latido { 0% { opacity: .55; transform: scale(1) } 70%, 100% { opacity: 0; transform: scale(2.6) } }
 
 .ui-contador {
   display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
@@ -41,4 +33,4 @@
 .ui-avatar--lg { width: 64px; height: 64px; font-size: 22px; border-radius: var(--ds-r-md) }
 
 /* En una credencial, el avatar del estudiante es su franja de parte (cian sólido, tinta marina) */
-.ui-avatar--estudiante { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }
+.ui-avatar--estudiante { background: var(--ds-parte-estudiante-fondo); color: var(--ds-parte-estudiante-texto) }

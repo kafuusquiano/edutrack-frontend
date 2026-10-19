@@ -2,7 +2,7 @@
 .np { display: grid; gap: var(--ds-e-4) }
 .np .ui-encabezado { margin-bottom: 0 }
 .np-cargando { height: 240px; border-radius: var(--ds-r-md); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
-.np-lista { list-style: none; margin: 0; padding: 0; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.np-lista { list-style: none; margin: 0; padding: 0; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden }
 .np-item { display: flex; align-items: flex-start; gap: var(--ds-e-3); padding: var(--ds-e-3) var(--ds-e-4) }
 .np-item + .np-item { border-top: 1px solid var(--ds-linea) }
 .np-item.es-nueva { background: var(--ds-superficie-2) }

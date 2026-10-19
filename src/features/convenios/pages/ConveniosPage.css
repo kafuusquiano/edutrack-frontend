@@ -5,14 +5,14 @@
 .cnv-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-e-3); margin: 0 }
 .cnv-cifras > div { padding: var(--ds-e-3) var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
 .cnv-cifras dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
-.cnv-cifras dd { margin: 4px 0 0; font: 800 var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
+.cnv-cifras dd { margin: 4px 0 0; font: 600 var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
 .cnv-cifras .es-pendiente dd { color: var(--ds-pendiente) }
 
 .cnv-filtros { padding: var(--ds-e-4) var(--ds-e-5) }
 .cnv-filtros + .ui-tabla { border-width: 1px 0 0; border-radius: 0 }
 .cnv-empresa { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-width: 0; font-weight: 600 }
 /* Avatar con el violeta de la parte empresa */
-.cnv-avatar.ui-avatar { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.cnv-avatar.ui-avatar { background: var(--ds-parte-empresa-fondo); color: var(--ds-parte-empresa-texto) }
 .cnv-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 36ch }
 .cnv-tabular { font-variant-numeric: tabular-nums; white-space: nowrap }
 .cnv-acciones { display: inline-flex; align-items: center; gap: var(--ds-e-1) }

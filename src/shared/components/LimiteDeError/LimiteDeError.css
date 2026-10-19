@@ -1,9 +1,9 @@
 /* Límite de error (ver LimiteDeError.jsx) — solo tokens --ds- de tokens.css (cargado en App.jsx) */
 .limite-error { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: var(--ds-e-6) var(--ds-e-4); background: var(--ds-fondo); font-family: var(--ds-fuente) }
 .limite-error__caja { width: 100%; max-width: 440px; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); background: var(--ds-superficie); overflow: hidden; box-shadow: var(--ds-sombra-2) }
-.limite-error__franja { padding: 8px var(--ds-e-4); background: var(--ds-peligro); color: var(--ds-sobre-acento); font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+.limite-error__franja { padding: 8px var(--ds-e-4); background: var(--ds-peligro); color: var(--ds-sobre-acento); font: 500 13px/1 var(--ds-fuente); }
 .limite-error__cuerpo { padding: var(--ds-e-5) var(--ds-e-5) var(--ds-e-6) }
-.limite-error__titulo { margin: 0 0 var(--ds-e-2); font: 800 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto) }
+.limite-error__titulo { margin: 0 0 var(--ds-e-2); font: 600 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto) }
 .limite-error__texto { margin: 0 0 var(--ds-e-5); font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); color: var(--ds-texto-2) }
 .limite-error__acciones { display: flex; gap: var(--ds-e-2); flex-wrap: wrap }
 .limite-error__btn {

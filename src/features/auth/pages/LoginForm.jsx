@@ -46,9 +46,8 @@ const LoginForm = () => {
   return (
     <AuthLayout titulo="Iniciar sesión">
 
-          <p className="auth__instruction">
-            Ingresa tus datos para <strong>iniciar sesión.</strong>
-          </p>
+          <h1 className="auth__heading">Inicia sesión en EduTrack</h1>
+          <p className="auth__instruction">Ingresa tus datos para continuar.</p>
 
           {(errors.general || googleError) && (
             <div className="auth__error">{errors.general || googleError}</div>
@@ -83,7 +82,7 @@ const LoginForm = () => {
             </div>
 
             <div className="auth__forgot">
-              <Link to="/recuperar-password">Restablecer contraseña</Link>
+              <Link to="/recuperar-password">¿Olvidaste tu contraseña?</Link>
             </div>
 
             <button type="submit" disabled={loading} className="auth__submit">
@@ -91,7 +90,7 @@ const LoginForm = () => {
             </button>
           </form>
 
-          <div className="auth__divider"><span>o continúa con</span></div>
+          <div className="auth__divider"><span>o</span></div>
 
           <GoogleBoton onSuccess={handleGoogleSuccess} text="signin_with"
             onError={() => setGoogleError('Error al conectar con Google.')} />

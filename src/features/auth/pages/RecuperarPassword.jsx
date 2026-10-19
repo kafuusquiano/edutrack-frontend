@@ -22,22 +22,12 @@ const Steps = ({ current }) => {
   const steps = ['Correo', 'Código', 'Listo']
   return (
     <div className="auth__steps">
-      {steps.map((label, i) => {
-        const idx   = i + 1
-        const active = current === idx
-        const done   = current > idx
-        return (
-          <div key={label} className={`auth__paso${i < steps.length - 1 ? ' auth__paso--con-linea' : ''}`}>
-            <div className={`auth__step${active?' auth__step--active':''}${done?' auth__step--done':''}`}>
-              <span className="auth__step-num">
-                {done ? <Check size={11} /> : idx}
-              </span>
-              <span>{label}</span>
-            </div>
-            {i < steps.length - 1 && <div className="auth__step-line" />}
-          </div>
-        )
-      })}
+      <p className="auth__steps-texto">Paso {current} de {steps.length} · {steps[current - 1]}</p>
+      <div className="auth__steps-barra" aria-hidden="true">
+        {steps.map((label, i) => (
+          <span key={label} className={current === i + 1 ? 'es-actual' : current > i + 1 ? 'es-hecho' : ''} />
+        ))}
+      </div>
     </div>
   )
 }

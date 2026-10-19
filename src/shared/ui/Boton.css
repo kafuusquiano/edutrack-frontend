@@ -1,17 +1,17 @@
+/* Botones con el criterio de Geist: principal relleno (azul de marca), secundario blanco con anillo de 1 px,
+   fantasma neutro. Solo cambian color y fondo (150 ms); no se desplazan ni se levantan. */
 .ui-boton {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-e-2);
   min-height: 40px; padding: 0 var(--ds-e-4);
-  font: 600 var(--ds-t-sm)/1 var(--ds-fuente);
-  border: 1px solid transparent; border-radius: var(--ds-r-sm);
+  font: 500 var(--ds-t-sm)/1 var(--ds-fuente);
+  border: 0; border-radius: var(--ds-r-md);
   cursor: pointer; white-space: nowrap; text-decoration: none;
-  transition: background-color var(--ds-dur-1) var(--ds-curva), border-color var(--ds-dur-1) var(--ds-curva),
-              color var(--ds-dur-1) var(--ds-curva), transform var(--ds-dur-1) var(--ds-curva);
+  transition: background-color var(--ds-dur-1) ease, box-shadow var(--ds-dur-1) ease, color var(--ds-dur-1) ease;
 }
 .ui-boton:focus-visible { outline: none; box-shadow: var(--ds-foco) }
-.ui-boton:active:not(:disabled):not([aria-busy="true"]) { transform: translateY(1px) }
-.ui-boton:disabled { cursor: not-allowed; opacity: .55 }
+.ui-boton:disabled { cursor: not-allowed; opacity: .5 }
 .ui-boton[aria-busy="true"] { cursor: progress }
-.ui-boton--sm { min-height: 32px; padding: 0 var(--ds-e-3); font-size: var(--ds-t-xs) }
+.ui-boton--sm { min-height: 32px; padding: 0 var(--ds-e-3); font-size: 13px; border-radius: var(--ds-r-sm) }
 .ui-boton--completo { width: 100% }
 .ui-boton--solo-icono { padding: 0; width: 40px }
 .ui-boton--sm.ui-boton--solo-icono { width: 32px }
@@ -19,11 +19,12 @@
 .ui-boton--primario { background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .ui-boton--primario:hover:not(:disabled) { background: var(--ds-marca-700) }
 
-.ui-boton--secundario { background: var(--ds-superficie); color: var(--ds-texto); border-color: var(--ds-linea-control) }
-.ui-boton--secundario:hover:not(:disabled) { background: var(--ds-superficie-2); border-color: var(--ds-texto-2) }
+.ui-boton--secundario { background: var(--ds-superficie); color: var(--ds-texto); box-shadow: var(--ds-anillo) }
+.ui-boton--secundario:hover:not(:disabled) { background: var(--ds-hundido) }
+.ui-boton--secundario:focus-visible { box-shadow: var(--ds-anillo), var(--ds-foco) }
 
-.ui-boton--fantasma { background: transparent; color: var(--ds-marca-500) }
-.ui-boton--fantasma:hover:not(:disabled) { background: var(--ds-marca-50) }
+.ui-boton--fantasma { background: transparent; color: var(--ds-texto-2) }
+.ui-boton--fantasma:hover:not(:disabled) { background: var(--ds-hundido); color: var(--ds-texto) }
 
 .ui-boton--peligro { background: var(--ds-peligro); color: var(--ds-sobre-acento) }
 .ui-boton--peligro:hover:not(:disabled) { background: var(--ds-peligro-hover) }

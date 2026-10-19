@@ -1,6 +1,5 @@
 /* Fuentes servidas desde el propio proyecto (sin Google Fonts en tiempo de ejecución).
-   Inter variable para datos y lectura; Barlow Semi Condensed solo para franjas y rótulos.
+   Geist y Geist Mono (las de Vercel, licencia OFL): Geist para todo; Mono para códigos y cifras de verificación.
    El navegador descarga cada archivo solo cuando una regla lo usa (unicode-range por subconjunto). */
-@import '@fontsource-variable/inter/index.css';
-@import '@fontsource/barlow-semi-condensed/600.css';
-@import '@fontsource/barlow-semi-condensed/700.css';
+@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/geist-mono/index.css';

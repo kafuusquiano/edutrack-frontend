@@ -4,19 +4,20 @@
 .ed-cargando { height: 40px; border-radius: var(--ds-r-sm); background: var(--ds-hundido); animation: ui-pulso 1.2s ease-in-out infinite }
 .ed-cargando--alto { height: 240px; border-radius: var(--ds-r-md) }
 
-/* Lo que le toca hacer: en la franja del estudiante */
+/* Lo que le toca hacer: superficie blanca con borde; el azul solo en el icono */
 .ed-paso {
   display: flex; align-items: center; gap: var(--ds-e-4); padding: var(--ds-e-4) var(--ds-e-5);
-  background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta); border-radius: var(--ds-r-md); text-decoration: none;
-  transition: background-color var(--ds-dur-1) var(--ds-curva);
+  background: var(--ds-superficie); color: var(--ds-texto); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); text-decoration: none;
+  transition: border-color var(--ds-dur-1) ease, background-color var(--ds-dur-1) ease;
 }
-.ed-paso:hover { background: var(--ds-parte-estudiante-hover) }
-.ed-paso:focus-visible { outline: 2px solid var(--ds-marca-900); outline-offset: 3px }
-.ed-paso__icono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ds-r-sm);
-  background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.ed-paso:hover { border-color: var(--ds-linea-fuerte); background: var(--ds-superficie-2) }
+.ed-paso:focus-visible { outline: 2px solid var(--ds-marca-500); outline-offset: 3px }
+.ed-paso__icono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ds-r-md);
+  background: var(--ds-marca-50); color: var(--ds-marca-500) }
 .ed-paso__textos { flex: 1; min-width: 0; display: grid; gap: 2px }
-.ed-paso__titulo { font: 700 var(--ds-t-lg)/1.25 var(--ds-fuente); letter-spacing: -.01em }
-.ed-paso__texto { font-size: var(--ds-t-sm) }
+.ed-paso__titulo { font: 600 var(--ds-t-lg)/1.25 var(--ds-fuente); letter-spacing: -.01em }
+.ed-paso__texto { font-size: var(--ds-t-sm); color: var(--ds-texto-3) }
+.ed-paso__flecha { color: var(--ds-texto-3) }
 .ed-paso__flecha { flex: none; transition: transform var(--ds-dur-2) var(--ds-curva) }
 .ed-paso:hover .ed-paso__flecha { transform: translateX(3px) }
 
@@ -24,29 +25,29 @@
 .ed-lateral { display: grid; gap: var(--ds-e-4); min-width: 0 }
 
 /* Credencial (fotocheck) de la práctica */
-.ed-credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; min-width: 0 }
+.ed-credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden; min-width: 0 }
 .ed-credencial__franja {
   display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: 10px var(--ds-e-5);
-  background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta);
-  font: 700 var(--ds-t-sm)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea);
+  font: 500 13px/1 var(--ds-fuente);
 }
-.ed-credencial__franja .ui-estado { background: var(--ds-superficie); text-transform: none; letter-spacing: 0 }
+.ed-credencial__franja .ui-estado { text-transform: none; letter-spacing: 0 }
 .ed-credencial__cuerpo { display: grid; gap: var(--ds-e-4); padding: var(--ds-e-5) }
 .ed-credencial__titular { display: flex; align-items: center; gap: var(--ds-e-4); min-width: 0 }
 .ed-credencial__titular > div { min-width: 0 }
-.ed-credencial__nombre { margin: 0; font: 800 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
+.ed-credencial__nombre { margin: 0; font: 600 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
 .ed-credencial__periodo { margin: 4px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); font-variant-numeric: tabular-nums }
 .ed-partes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-e-2); margin: 0 }
 .ed-parte { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
 .ed-parte dt { display: grid; place-items: center; padding: 0 10px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
 .ed-parte dd { margin: 0; padding: 10px var(--ds-e-3); font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.ed-parte--institucion dt { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
-.ed-parte--empresa dt { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.ed-parte--institucion dt { background: var(--ds-parte-institucion-fondo); color: var(--ds-parte-institucion-texto) }
+.ed-parte--empresa dt { background: var(--ds-parte-empresa-fondo); color: var(--ds-parte-empresa-texto) }
 .ed-nota { margin: 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 .ed-credencial .ds-enlace { justify-self: start }
 
 /* Accesos y otras solicitudes */
-.ed-accesos { display: grid; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.ed-accesos { display: grid; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden }
 .ed-acceso {
   display: flex; align-items: center; gap: var(--ds-e-3); min-height: 52px; padding: 0 var(--ds-e-4);
   color: var(--ds-texto); font-weight: 600; font-size: var(--ds-t-sm); text-decoration: none;

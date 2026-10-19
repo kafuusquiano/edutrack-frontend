@@ -18,11 +18,11 @@
 
 /* Tarjetas: la franja violeta es la empresa que publica */
 .ofr-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--ds-e-3) }
-.ofr-tarjeta { position: relative; display: flex; flex-direction: column; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden;
+.ofr-tarjeta { position: relative; display: flex; flex-direction: column; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden;
   transition: border-color var(--ds-dur-1) var(--ds-curva), box-shadow var(--ds-dur-1) var(--ds-curva) }
-.ofr-tarjeta:hover { border-color: var(--ds-marca-500); box-shadow: var(--ds-sombra-2) }
+.ofr-tarjeta:hover { border-color: var(--ds-linea-fuerte) }
 .ofr-tarjeta:focus-within { box-shadow: var(--ds-foco) }
-.ofr-tarjeta__franja { padding: 6px var(--ds-e-4); background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta);
+.ofr-tarjeta__franja { padding: 6px var(--ds-e-4); background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea);
   font: 700 11px/1.2 var(--ds-fuente-rotulo); letter-spacing: .08em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .ofr-tarjeta__cuerpo { flex: 1; display: flex; flex-direction: column; gap: var(--ds-e-2); padding: var(--ds-e-4) }
 .ofr-tarjeta__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3) }
@@ -65,7 +65,7 @@
 .ofr-carrera { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--ds-e-3);
   border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-full); font-size: var(--ds-t-sm); font-weight: 600; color: var(--ds-texto-2); cursor: pointer }
 .ofr-carrera input { accent-color: var(--ds-marca-500) }
-.ofr-carrera.es-activa { border-color: var(--ds-marca-900); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.ofr-carrera.es-activa { border-color: color-mix(in srgb, var(--ds-marca-500) 40%, transparent); background: var(--ds-marca-50); color: var(--ds-marca-500) }
 .ofr-carrera.es-activa input { accent-color: var(--ds-marca-cian) }
 .ofr-carrera:focus-within { box-shadow: var(--ds-foco) }
 

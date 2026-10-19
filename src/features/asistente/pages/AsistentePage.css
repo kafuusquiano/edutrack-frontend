@@ -3,7 +3,7 @@
   /* Alto de la ventana menos la barra superior y el relleno de .layout__main (24 + 32) */
   height: calc(100dvh - var(--ds-barra-alto) - 56px); min-height: 30rem }
 .asp .ui-encabezado { margin-bottom: 0 }
-.asp-chat { display: flex; flex-direction: column; min-height: 0; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.asp-chat { display: flex; flex-direction: column; min-height: 0; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden }
 /* El botón flotante no se muestra aquí: esta página ya es EduBot */
 body:has(.asp) .chatwidget__fab, body:has(.asp) .chatwidget__panel { display: none }
 

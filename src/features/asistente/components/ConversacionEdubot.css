@@ -5,9 +5,9 @@
 
 .ebc-msj { display: flex; align-items: flex-end; gap: var(--ds-e-2); max-width: 88% }
 .ebc-msj.es-propio { align-self: flex-end; flex-direction: row-reverse }
-.ebc-msj__avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ds-marca-900); color: var(--ds-marca-cian) }
+.ebc-msj__avatar { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ds-marca-50); color: var(--ds-marca-500) }
 .ebc-msj__burbuja { padding: var(--ds-e-2) var(--ds-e-3); border-radius: 12px 12px 12px 4px; background: var(--ds-superficie); border: 1px solid var(--ds-linea); color: var(--ds-texto); box-shadow: var(--ds-sombra-1) }
-.es-propio .ebc-msj__burbuja { border-radius: 12px 12px 4px 12px; background: var(--ds-marca-900); border-color: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.es-propio .ebc-msj__burbuja { border-radius: 12px 12px 4px 12px; background: var(--ds-marca-500); border-color: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .ebc-msj__texto { margin: 0; font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); white-space: pre-wrap; overflow-wrap: anywhere }
 .ebc-msj__accion { display: inline-flex; align-items: center; gap: 4px; margin-top: var(--ds-e-1); padding: 2px 8px; border-radius: var(--ds-r-full);
   background: var(--ds-ok-fondo); color: var(--ds-ok); font-size: var(--ds-t-xs); font-weight: 600 }

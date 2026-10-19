@@ -13,7 +13,7 @@
   background: var(--ds-hundido); color: var(--ds-texto-3);
 }
 .es-paso--hecho .es-paso__marca { background: var(--ds-marca-500); color: var(--ds-sobre-acento) }
-.es-paso--actual .es-paso__marca { background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); box-shadow: 0 0 0 4px var(--ds-marca-50) }
+.es-paso--actual .es-paso__marca { background: var(--ds-marca-500); color: var(--ds-sobre-acento); box-shadow: 0 0 0 4px var(--ds-marca-50) }
 .es-paso__texto { font-size: var(--ds-t-xs); font-weight: 600; color: var(--ds-texto-3) }
 .es-paso--hecho .es-paso__texto { color: var(--ds-texto-2) }
 .es-paso--actual .es-paso__texto { color: var(--ds-texto) }

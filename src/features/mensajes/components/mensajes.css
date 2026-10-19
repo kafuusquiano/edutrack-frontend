@@ -17,7 +17,7 @@
 /* ── Lista ── */
 .msj-lista { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--ds-linea) }
 .msj-lista__cabecera { display: grid; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3); border-bottom: 1px solid var(--ds-linea) }
-.msj-lista__titulo { margin: 0; font: 700 var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
+.msj-lista__titulo { margin: 0; font: 600 var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
 .msj-buscar {
   display: flex; align-items: center; gap: var(--ds-e-2); min-height: 40px; padding: 0 var(--ds-e-3);
   border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm); color: var(--ds-texto-3);
@@ -58,8 +58,8 @@
   font: 700 11px/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase;
   vertical-align: 2px;
 }
-.msj-canal--COORDINACION { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
-.msj-canal--EMPRESA { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.msj-canal--COORDINACION { background: var(--ds-parte-institucion-fondo); color: var(--ds-parte-institucion-texto) }
+.msj-canal--EMPRESA { background: var(--ds-parte-empresa-fondo); color: var(--ds-parte-empresa-texto) }
 .msj-chat__canal { display: block; margin-bottom: 2px }
 .msj-chat__canal .msj-canal { vertical-align: 0 }
 .msj-etiqueta {
@@ -125,14 +125,14 @@
   background: var(--ds-superficie); border: 1px solid var(--ds-linea);
   color: var(--ds-texto); box-shadow: var(--ds-sombra-1);
 }
-.msj-burbuja--propia { border-radius: 12px 12px 4px 12px; background: var(--ds-marca-900); border-color: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.msj-burbuja--propia { border-radius: 12px 12px 4px 12px; background: var(--ds-marca-500); border-color: var(--ds-marca-500); color: var(--ds-sobre-acento) }
 .msj-burbuja--eliminada { background: none; border-style: dashed; box-shadow: none; color: var(--ds-texto-3); font-style: italic }
 .msj-texto { margin: 0; font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); white-space: pre-wrap; overflow-wrap: anywhere }
 .msj-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 2px; font-size: 11px; color: var(--ds-texto-3); font-variant-numeric: tabular-nums }
-.msj-burbuja--propia .msj-meta { color: var(--ds-sobre-oscuro-2) }
+.msj-burbuja--propia .msj-meta { color: color-mix(in srgb, var(--ds-sobre-acento) 82%, transparent) }
 .msj-burbuja--propia .msj-visto { color: var(--ds-marca-cian) }
-.msj-burbuja--propia .adj-chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .35); color: var(--ds-sobre-oscuro) }
-.msj-burbuja--propia .adj-chip svg, .msj-burbuja--propia .adj-chip__peso { color: var(--ds-sobre-oscuro-2) }
+.msj-burbuja--propia .adj-chip { background: color-mix(in srgb, var(--ds-sobre-acento) 12%, transparent); border-color: color-mix(in srgb, var(--ds-sobre-acento) 35%, transparent); color: var(--ds-sobre-acento) }
+.msj-burbuja--propia .adj-chip svg, .msj-burbuja--propia .adj-chip__peso { color: color-mix(in srgb, var(--ds-sobre-acento) 82%, transparent) }
 .msj-burbuja--propia .adj-chip:hover { background: rgba(255, 255, 255, .18) }
 
 .msj-acciones {

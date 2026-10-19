@@ -1,15 +1,16 @@
-.ui-panel { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); padding: var(--ds-e-5); min-width: 0 }
+/* Panel: superficie blanca con borde de 1 px, radio 12, sin sombra. Encabezado de página al estilo de Geist. */
+.ui-panel { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); padding: var(--ds-e-5); min-width: 0 }
 .ui-panel--sin-relleno { padding: 0; overflow: hidden }
 .ui-panel--sin-relleno > .ui-panel__cabecera { padding: var(--ds-e-4) var(--ds-e-5); margin: 0; border-bottom: 1px solid var(--ds-linea) }
 .ui-panel__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3); margin-bottom: var(--ds-e-4); flex-wrap: wrap }
 .ui-panel__titulos { min-width: 0 }
-.ui-panel__titulo { margin: 0; font: 700 var(--ds-t-base)/1.3 var(--ds-fuente); color: var(--ds-texto) }
-.ui-panel__desc { margin: 2px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); text-wrap: pretty }
+.ui-panel__titulo { margin: 0; font: 600 var(--ds-t-base)/1.3 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
+.ui-panel__desc { margin: 2px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-3); text-wrap: pretty }
 .ui-panel__acciones { display: flex; gap: var(--ds-e-2); flex-wrap: wrap }
 @media (max-width: 639px) { .ui-panel:not(.ui-panel--sin-relleno) { padding: var(--ds-e-4) } }
 
-.ui-encabezado { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ds-e-4); flex-wrap: wrap; margin-bottom: var(--ds-e-5) }
+.ui-encabezado { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ds-e-4); flex-wrap: wrap; margin-bottom: var(--ds-e-6) }
 .ui-encabezado__titulos { min-width: 0 }
-.ui-encabezado__titulo { margin: 0; font: 800 var(--ds-t-xl)/1.2 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto); text-wrap: balance }
-.ui-encabezado__desc { margin: var(--ds-e-1) 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); max-width: 70ch; text-wrap: pretty }
+.ui-encabezado__titulo { margin: 0; font: 600 clamp(1.5rem, 2.2vw, 2rem)/1.2 var(--ds-fuente); letter-spacing: -.035em; color: var(--ds-texto); text-wrap: balance }
+.ui-encabezado__desc { margin: var(--ds-e-2) 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-3); max-width: 70ch; text-wrap: pretty }
 .ui-encabezado__acciones { display: flex; gap: var(--ds-e-2); flex-wrap: wrap }

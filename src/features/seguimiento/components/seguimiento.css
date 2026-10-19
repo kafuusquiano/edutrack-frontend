@@ -13,7 +13,7 @@
 /* Lista de prácticas + detalle */
 .seg-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--ds-e-4); align-items: start }
 .seg-layout--una { grid-template-columns: minmax(0, 1fr) }
-.seg-lista { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; position: sticky; top: calc(var(--ds-barra-alto) + var(--ds-e-4)) }
+.seg-lista { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden; position: sticky; top: calc(var(--ds-barra-alto) + var(--ds-e-4)) }
 .seg-lista ul { list-style: none; margin: 0; padding: var(--ds-e-1) 0; max-height: calc(100dvh - 200px); overflow-y: auto }
 .seg-lista__buscar { display: flex; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-2) var(--ds-e-3); border-bottom: 1px solid var(--ds-linea); color: var(--ds-texto-3) }
 .seg-lista__buscar input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 400 var(--ds-t-base) var(--ds-fuente); color: var(--ds-texto) }
@@ -34,19 +34,19 @@
 
 .seg-detalle { display: grid; gap: var(--ds-e-4); min-width: 0 }
 .seg-detalle__contenido { min-width: 0 }
-.seg-credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.seg-credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden }
 .seg-credencial__franja { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: 8px var(--ds-e-4);
-  background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta);
-  font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
-.seg-credencial__franja .ui-estado { background: var(--ds-superficie); text-transform: none; letter-spacing: 0 }
+  background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea);
+  font: 500 13px/1 var(--ds-fuente); }
+.seg-credencial__franja .ui-estado { text-transform: none; letter-spacing: 0 }
 .seg-credencial__cuerpo { display: flex; align-items: center; gap: var(--ds-e-4); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3) }
 .seg-credencial__textos { flex: 1; min-width: 0; display: grid; gap: 6px; max-width: 420px }
-.seg-credencial__nombre { margin: 0; font: 800 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
+.seg-credencial__nombre { margin: 0; font: 600 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
 .seg-partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ds-e-2); margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4) }
 .seg-parte { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
 .seg-parte dt { display: grid; place-items: center; padding: 0 10px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
 .seg-parte dd { margin: 0; padding: 9px var(--ds-e-3); font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.seg-parte--empresa dt { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
+.seg-parte--empresa dt { background: var(--ds-parte-empresa-fondo); color: var(--ds-parte-empresa-texto) }
 
 /* Pestañas */
 .seg-pestana, .seg-bitacora, .seg-plan, .seg-constancia { display: grid; gap: var(--ds-e-4) }
@@ -67,7 +67,7 @@
 .seg-horas__motivo { min-width: 220px }
 .seg-check { display: inline-flex; align-items: center; gap: var(--ds-e-2); font-size: var(--ds-t-sm); font-weight: 600; cursor: pointer }
 .seg-check input, .seg-hora__check { width: 18px; height: 18px; accent-color: var(--ds-marca-500); cursor: pointer }
-.seg-horas__lista { list-style: none; margin: 0; padding: 0; display: grid; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
+.seg-horas__lista { list-style: none; margin: 0; padding: 0; display: grid; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden }
 .seg-hora { display: flex; gap: var(--ds-e-3); align-items: flex-start; padding: var(--ds-e-3) var(--ds-e-4) }
 .seg-hora + .seg-hora { border-top: 1px solid var(--ds-linea) }
 .seg-hora.es-elegida { background: var(--ds-marca-50) }
@@ -81,12 +81,12 @@
 .seg-hora__motivo { margin: 0; font-size: var(--ds-t-xs); color: var(--ds-peligro) }
 
 /* Constancia como credencial verificable */
-.seg-constancia__credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden; max-width: 720px }
+.seg-constancia__credencial { background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden; max-width: 720px }
 .seg-constancia__franja { display: flex; align-items: center; gap: var(--ds-e-2); padding: 10px var(--ds-e-4);
-  background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); font: 700 var(--ds-t-sm)/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
+  background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea); font: 500 13px/1 var(--ds-fuente); }
 .seg-constancia__codigo { margin-left: auto; padding: 4px 8px; border-radius: 3px; background: var(--ds-superficie); color: var(--ds-marca-tinta);
   font: 700 var(--ds-t-xs)/1 var(--ds-fuente-mono); letter-spacing: .06em }
-.es-anulada .seg-constancia__franja { background: var(--ds-neutro) }
+.es-anulada .seg-constancia__franja { color: var(--ds-texto-3) }
 .seg-constancia__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start }
 .seg-constancia__qr { display: grid; justify-items: center; gap: 4px; margin: var(--ds-e-4) var(--ds-e-4) var(--ds-e-4) 0 }
 .seg-constancia__qr img { display: block; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm) }

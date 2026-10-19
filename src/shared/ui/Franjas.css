@@ -1,10 +1,10 @@
 .ui-franjas {
   display: inline-flex; flex: none; vertical-align: middle;
-  border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px var(--ds-linea);
+  border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--ds-linea);
 }
 .ui-franjas__parte {
   display: grid; place-items: center; width: 22px; height: 26px;
-  font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .02em;
+  font: 600 11px/1 var(--ds-fuente-rotulo);
   color: var(--ds-texto-3); background: var(--ds-hundido);
   transition: width var(--ds-dur-2) var(--ds-curva), background-color var(--ds-dur-2) var(--ds-curva);
 }
@@ -13,13 +13,14 @@
 .ui-franjas__parte--empresa.es-activa     { background: var(--ds-parte-empresa);     color: var(--ds-parte-empresa-tinta) }
 .ui-franjas__parte--estudiante.es-activa  { background: var(--ds-parte-estudiante);  color: var(--ds-parte-estudiante-tinta) }
 
+/* Rol de la cuenta (barra superior): insignia pequeña, sin mayúsculas */
 .ui-banda {
-  display: inline-flex; align-items: center; gap: var(--ds-e-1);
-  padding: 5px var(--ds-e-2); border-radius: 3px;
-  font: 700 var(--ds-t-xs)/1 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: var(--ds-e-1); height: 20px;
+  padding: 0 8px; border-radius: var(--ds-r-full);
+  font: 500 var(--ds-t-xs)/1 var(--ds-fuente);
 }
-/* Sobre la barra marina la institución va en blanco: el marino no se vería y el cian es del estudiante */
-/* Blanca con tinta marina en los dos temas: va sobre la barra marina */
-.ui-banda--institucion { background: var(--ds-parte-institucion-tinta); color: var(--ds-parte-institucion) }
-.ui-banda--empresa     { background: var(--ds-parte-empresa); color: var(--ds-parte-empresa-tinta) }
-.ui-banda--estudiante  { background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta) }
+.ui-banda--institucion { background: var(--ds-marca-50); color: var(--ds-marca-tinta) }
+.ui-banda--empresa     { background: color-mix(in srgb, var(--ds-parte-empresa) 12%, var(--ds-superficie)); color: var(--ds-parte-empresa) }
+.ui-banda--estudiante  { background: color-mix(in srgb, var(--ds-parte-estudiante) 14%, var(--ds-superficie)); color: #0B5F8F }
+:root[data-tema="oscuro"] .ui-banda--estudiante { color: var(--ds-parte-estudiante) }
+:root[data-tema="oscuro"] .ui-banda--empresa { color: #B9A8F2 }

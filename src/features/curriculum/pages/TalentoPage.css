@@ -14,8 +14,8 @@
 
 /* Fichas: fotocheck del estudiante con la franja cian de su parte */
 .tal-grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--ds-e-3) }
-.tal-ficha { display: flex; flex-direction: column; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md); overflow: hidden }
-.tal-ficha__franja { padding: 6px var(--ds-e-4); background: var(--ds-parte-estudiante); color: var(--ds-parte-estudiante-tinta);
+.tal-ficha { display: flex; flex-direction: column; background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); overflow: hidden }
+.tal-ficha__franja { padding: 6px var(--ds-e-4); background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea);
   font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }
 .tal-ficha__cuerpo { flex: 1; display: flex; align-items: flex-start; gap: var(--ds-e-3); padding: var(--ds-e-4) }
 .tal-ficha__textos { min-width: 0; display: grid; gap: 2px }

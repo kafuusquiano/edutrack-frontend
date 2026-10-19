@@ -28,7 +28,7 @@
   background: var(--ds-superficie); font: 600 var(--ds-t-sm) var(--ds-fuente); color: var(--ds-texto-2); font-variant-numeric: tabular-nums; cursor: pointer }
 .evf-nps__opcion:hover { border-color: var(--ds-marca-500); color: var(--ds-marca-500) }
 .evf-nps__opcion:focus-visible { outline: none; box-shadow: var(--ds-foco) }
-.evf-nps__opcion.es-activa { border-color: var(--ds-marca-900); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro) }
+.evf-nps__opcion.es-activa { border-color: color-mix(in srgb, var(--ds-marca-500) 40%, transparent); background: var(--ds-marca-50); color: var(--ds-marca-500) }
 
 @media (max-width: 479px) {
   .evf-nps__escala { grid-template-columns: repeat(6, minmax(0, 1fr)) }

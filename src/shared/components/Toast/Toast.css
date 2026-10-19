@@ -1,4 +1,4 @@
-/* Avisos flotantes (ver shared/context/NotificationContext.jsx): superficie marina, icono del estado con su color */
+/* Avisos flotantes (ver shared/context/NotificationContext.jsx): superficie blanca con anillo, icono del estado con su color */
 .toast-container {
   position: fixed; top: calc(var(--ds-barra-alto) + var(--ds-e-3)); right: var(--ds-e-4); z-index: var(--ds-z-aviso);
   display: flex; flex-direction: column; gap: var(--ds-e-2); width: min(400px, calc(100vw - 2 * var(--ds-e-4)));
@@ -6,23 +6,23 @@
 }
 .toast {
   display: flex; align-items: flex-start; gap: var(--ds-e-3); padding: var(--ds-e-3) var(--ds-e-2) var(--ds-e-3) var(--ds-e-4);
-  border-radius: var(--ds-r-md); background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); box-shadow: var(--ds-sombra-3);
+  border-radius: var(--ds-r-lg); background: var(--ds-superficie); color: var(--ds-texto); box-shadow: var(--ds-sombra-3);
   font: 500 var(--ds-t-sm)/1.45 var(--ds-fuente); pointer-events: auto;
   animation: toast-entrar var(--ds-dur-3) var(--ds-curva);
 }
 .toast__icono { flex: none; margin-top: 1px }
-.toast--success .toast__icono { color: #7FD6AE }   /* verde claro: 4,5:1 sobre marino */
-.toast--error .toast__icono { color: #FFA59C }     /* rojo claro: 4,5:1 sobre marino */
-.toast--info .toast__icono { color: var(--ds-marca-cian) }
+.toast--success .toast__icono { color: var(--ds-ok) }
+.toast--error .toast__icono { color: var(--ds-peligro) }
+.toast--info .toast__icono { color: var(--ds-marca-500) }
 .toast__msg { flex: 1; min-width: 0; padding-top: 1px; overflow-wrap: anywhere }
 .toast__close {
   flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -4px; border-radius: var(--ds-r-sm);
-  color: var(--ds-sobre-oscuro-2); transition: background-color var(--ds-dur-1) var(--ds-curva), color var(--ds-dur-1) var(--ds-curva);
+  color: var(--ds-texto-3); transition: background-color var(--ds-dur-1) ease, color var(--ds-dur-1) ease;
 }
-.toast__close:hover { background: rgba(255, 255, 255, .1); color: var(--ds-sobre-oscuro) }
-.toast__close:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-cian) }
+.toast__close:hover { background: var(--ds-hundido); color: var(--ds-texto) }
+.toast__close:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 
-@keyframes toast-entrar { from { opacity: 0; transform: translateY(-6px) } }
+@keyframes toast-entrar { from { opacity: 0; transform: scale(.97) } }
 
 @media (max-width: 639px) {
   .toast-container { top: auto; bottom: var(--ds-e-4); left: var(--ds-e-4); right: var(--ds-e-4); width: auto }

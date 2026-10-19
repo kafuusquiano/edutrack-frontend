@@ -1,57 +1,59 @@
-/* Barra superior marina (ver Navbar.jsx) */
+/* Barra superior blanca con línea inferior, al estilo de Vercel (ver Navbar.jsx) */
 .barra {
   grid-area: barra;
   position: sticky; top: 0; z-index: var(--ds-z-barra);
   display: flex; align-items: center; gap: var(--ds-e-3);
   height: var(--ds-barra-alto); padding: 0 var(--ds-e-4) 0 var(--ds-e-5);
-  background: var(--ds-marca-900); color: var(--ds-sobre-oscuro);
+  background: color-mix(in srgb, var(--ds-superficie) 88%, transparent); color: var(--ds-texto);
+  border-bottom: 1px solid var(--ds-linea);
+  -webkit-backdrop-filter: saturate(180%) blur(8px); backdrop-filter: saturate(180%) blur(8px);
 }
 .barra__marca { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; border-radius: var(--ds-r-sm) }
-.barra__marca-logo { display: block; width: auto; height: 34px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)) }
-.barra__marca-nombre { font: 800 17px/1 var(--ds-fuente); letter-spacing: -.02em }
-.barra__marca:focus-visible, .barra__icono:focus-visible, .barra__cuenta:focus-visible { outline: 2px solid var(--ds-marca-cian); outline-offset: 2px }
+.barra__marca-logo { display: block; width: auto; height: 30px }
+.barra__marca-nombre { font: 600 17px/1 var(--ds-fuente); letter-spacing: -.03em; color: var(--ds-marca-tinta) }
+.barra__marca:focus-visible, .barra__icono:focus-visible, .barra__cuenta:focus-visible { outline: 2px solid var(--ds-marca-500); outline-offset: 2px }
 .barra__institucion {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding-left: var(--ds-e-3); border-left: 1px solid rgba(255, 255, 255, .18);
-  font-size: var(--ds-t-sm); color: var(--ds-sobre-oscuro-2);
+  padding-left: var(--ds-e-3); border-left: 1px solid var(--ds-linea-fuerte);
+  font-size: var(--ds-t-sm); color: var(--ds-texto-3);
 }
 .barra__acciones { margin-left: auto; display: flex; align-items: center; gap: var(--ds-e-1) }
 .barra__desplegable { position: relative }
 
 .barra__icono {
   position: relative; display: grid; place-items: center; width: 40px; height: 40px;
-  border: 0; border-radius: var(--ds-r-sm); background: transparent; color: var(--ds-sobre-oscuro); cursor: pointer;
-  transition: background-color var(--ds-dur-1) var(--ds-curva);
+  border: 0; border-radius: var(--ds-r-md); background: transparent; color: var(--ds-texto-2); cursor: pointer;
+  transition: background-color var(--ds-dur-1) ease, color var(--ds-dur-1) ease;
 }
-.barra__icono:hover, .barra__icono.es-abierto { background: rgba(255, 255, 255, .1) }
+.barra__icono:hover, .barra__icono.es-abierto { background: var(--ds-hundido); color: var(--ds-texto) }
 .barra__menu { display: none; margin-left: calc(-1 * var(--ds-e-2)) }
-.barra__contador { position: absolute; top: 3px; right: 1px; box-shadow: 0 0 0 2px var(--ds-marca-900); background: var(--ds-peligro) }
+.barra__contador { position: absolute; top: 3px; right: 1px; box-shadow: 0 0 0 2px var(--ds-superficie); background: var(--ds-marca-500) }
 
 .barra__cuenta {
   display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 var(--ds-e-2) 0 6px;
-  border: 0; border-radius: var(--ds-r-sm); background: transparent; color: inherit; cursor: pointer;
-  transition: background-color var(--ds-dur-1) var(--ds-curva);
+  border: 0; border-radius: var(--ds-r-md); background: transparent; color: inherit; cursor: pointer;
+  transition: background-color var(--ds-dur-1) ease;
 }
-.barra__cuenta:hover, .barra__cuenta.es-abierto { background: rgba(255, 255, 255, .1) }
+.barra__cuenta:hover, .barra__cuenta.es-abierto { background: var(--ds-hundido) }
 .barra__cuenta-textos { display: grid; justify-items: start; gap: 3px }
-.barra__cuenta-nombre { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 var(--ds-t-sm)/1.1 var(--ds-fuente) }
-.barra__cuenta .ui-banda { padding: 3px 6px; font-size: 10px }
-.barra__cuenta-flecha { color: var(--ds-sobre-oscuro-2); transition: transform var(--ds-dur-2) var(--ds-curva) }
+.barra__cuenta-nombre { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--ds-t-sm)/1.1 var(--ds-fuente) }
+.barra__cuenta .ui-banda { height: 18px; padding: 0 6px; font-size: 11px }
+.barra__cuenta-flecha { color: var(--ds-texto-3); transition: transform var(--ds-dur-2) var(--ds-curva) }
 .barra__cuenta.es-abierto .barra__cuenta-flecha { transform: rotate(180deg) }
 
 /* Paneles desplegables */
 .barra__panel {
   position: absolute; top: calc(100% + 8px); right: 0; z-index: var(--ds-z-menu);
   background: var(--ds-superficie); color: var(--ds-texto); border: 1px solid var(--ds-linea);
-  border-radius: var(--ds-r-md); box-shadow: var(--ds-sombra-3); overflow: hidden;
-  animation: barra-abrir var(--ds-dur-2) var(--ds-curva);
+  border-radius: var(--ds-r-lg); box-shadow: var(--ds-sombra-3); overflow: hidden;
+  transform-origin: top right; animation: barra-abrir var(--ds-dur-2) var(--ds-curva);
 }
-@keyframes barra-abrir { from { opacity: 0; transform: translateY(-4px) } }
+@keyframes barra-abrir { from { opacity: 0; transform: scale(.97) } }
 .barra__panel--notif { width: 360px }
 .barra__panel--cuenta { width: 300px; padding-bottom: var(--ds-e-2) }
 .barra__panel-cabecera { display: flex; align-items: center; justify-content: space-between; padding: var(--ds-e-3) var(--ds-e-4); border-bottom: 1px solid var(--ds-linea) }
-.barra__panel-titulo { font-weight: 700; font-size: var(--ds-t-sm) }
-.barra__panel-enlace { font-size: var(--ds-t-xs); font-weight: 600; color: var(--ds-marca-500); text-decoration: none }
+.barra__panel-titulo { font-weight: 600; font-size: var(--ds-t-sm) }
+.barra__panel-enlace { font-size: var(--ds-t-xs); font-weight: 500; color: var(--ds-marca-500); text-decoration: none }
 .barra__panel-enlace:hover { text-decoration: underline }
 
 .barra__notif-vacio { display: grid; justify-items: center; gap: var(--ds-e-2); padding: var(--ds-e-6) var(--ds-e-4); color: var(--ds-texto-3); font-size: var(--ds-t-sm) }
@@ -60,22 +62,21 @@
 .barra__notif + .barra__notif { border-top: 1px solid var(--ds-linea) }
 .barra__notif-cuerpo { flex: 1; min-width: 0; display: flex; gap: var(--ds-e-3); padding: var(--ds-e-3) 0 var(--ds-e-3) var(--ds-e-4); color: inherit; text-decoration: none }
 .barra__notif-cuerpo:hover .barra__notif-titulo { color: var(--ds-marca-500) }
-.barra__notif-icono { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--ds-r-sm) }
-.barra__notif-icono--info { background: var(--ds-info-fondo); color: var(--ds-info) }
-.barra__notif-icono--pendiente { background: var(--ds-pendiente-fondo); color: var(--ds-pendiente) }
-.barra__notif-icono--ok { background: var(--ds-ok-fondo); color: var(--ds-ok) }
+.barra__notif-icono { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--ds-r-md); box-shadow: var(--ds-anillo) }
+.barra__notif-icono--info { color: var(--ds-info) }
+.barra__notif-icono--pendiente { color: var(--ds-pendiente) }
+.barra__notif-icono--ok { color: var(--ds-ok) }
 .barra__notif-textos { min-width: 0; display: grid; gap: 2px }
-.barra__notif-titulo { font-weight: 600; font-size: var(--ds-t-sm); transition: color var(--ds-dur-1) var(--ds-curva) }
+.barra__notif-titulo { font-weight: 500; font-size: var(--ds-t-sm); transition: color var(--ds-dur-1) var(--ds-curva) }
 .barra__notif-msg { font-size: var(--ds-t-xs); color: var(--ds-texto-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
 .barra__notif-leer { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: var(--ds-e-2);
   border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-texto-3); cursor: pointer }
 .barra__notif-leer:hover { background: var(--ds-hundido); color: var(--ds-texto) }
 
 /* Menú de la cuenta: credencial */
-.barra__credencial { display: flex; gap: var(--ds-e-3); padding: var(--ds-e-4); margin-bottom: var(--ds-e-2); border-bottom: 1px solid var(--ds-linea); background: var(--ds-superficie-2) }
+.barra__credencial { display: flex; gap: var(--ds-e-3); padding: var(--ds-e-4); margin-bottom: var(--ds-e-2); border-bottom: 1px solid var(--ds-linea) }
 .barra__credencial-datos { min-width: 0; display: grid; justify-items: start; gap: 3px; align-content: start }
-.barra__credencial .ui-banda--institucion { background: var(--ds-parte-institucion); color: var(--ds-parte-institucion-tinta) }
-.barra__credencial-nombre { font-weight: 700; font-size: var(--ds-t-sm); margin-top: 3px }
+.barra__credencial-nombre { font-weight: 600; font-size: var(--ds-t-sm); margin-top: 3px }
 .barra__credencial-email, .barra__credencial-inst { max-width: 100%; font-size: var(--ds-t-xs); color: var(--ds-texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .barra__opcion {
   display: flex; align-items: center; gap: var(--ds-e-3); width: calc(100% - 16px); margin: 0 var(--ds-e-2); min-height: 40px; padding: 0 var(--ds-e-3);
@@ -83,7 +84,7 @@
   font: 500 var(--ds-t-sm) var(--ds-fuente); text-align: left;
 }
 .barra__opcion svg { color: var(--ds-texto-3) }
-.barra__opcion:hover, .barra__opcion:focus-visible { background: var(--ds-superficie-2); outline: none }
+.barra__opcion:hover, .barra__opcion:focus-visible { background: var(--ds-hundido); outline: none }
 .barra__opcion--salir { color: var(--ds-peligro) }
 .barra__opcion--salir svg { color: var(--ds-peligro) }
 

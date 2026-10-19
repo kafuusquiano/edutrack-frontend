@@ -1,5 +1,5 @@
 .ui-dialogo { position: fixed; inset: 0; z-index: var(--ds-z-dialogo); display: grid; place-items: center; padding: var(--ds-e-4) }
-.ui-dialogo__fondo { position: absolute; inset: 0; background: rgba(1, 25, 97, .45); animation: ui-aparecer var(--ds-dur-2) var(--ds-curva) }
+.ui-dialogo__fondo { position: absolute; inset: 0; background: rgba(0, 0, 0, .32); animation: ui-aparecer var(--ds-dur-2) var(--ds-curva) }
 .ui-dialogo__caja {
   position: relative; width: 100%; max-height: calc(100dvh - 32px); display: flex; flex-direction: column;
   background: var(--ds-superficie); color: var(--ds-texto); border-radius: var(--ds-r-lg); box-shadow: var(--ds-sombra-3);
@@ -8,8 +8,8 @@
 .ui-dialogo__caja:focus { outline: none }
 .ui-dialogo__caja--sm { max-width: 420px } .ui-dialogo__caja--md { max-width: 560px } .ui-dialogo__caja--lg { max-width: 760px }
 .ui-dialogo__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-5) var(--ds-e-5) var(--ds-e-3) }
-.ui-dialogo__titulo { margin: 0; font: 700 var(--ds-t-lg)/1.3 var(--ds-fuente); letter-spacing: -.01em; text-wrap: balance }
-.ui-dialogo__desc { margin: var(--ds-e-1) 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); line-height: var(--ds-interlineado) }
+.ui-dialogo__titulo { margin: 0; font: 600 var(--ds-t-lg)/1.3 var(--ds-fuente); letter-spacing: -.02em; text-wrap: balance }
+.ui-dialogo__desc { margin: var(--ds-e-1) 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-3); line-height: var(--ds-interlineado) }
 .ui-dialogo__cuerpo { padding: 0 var(--ds-e-5) var(--ds-e-4); overflow-y: auto }
 .ui-dialogo__cuerpo:empty { display: none }
 .ui-dialogo__form { display: grid; gap: var(--ds-e-3) }
@@ -27,39 +27,37 @@
 /* ── Subpantalla (formularios dentro del layout con sesión) y panel de confirmación ── */
 .ui-sub { width: 100%; margin: 0 auto }
 .ui-sub--sm { max-width: 560px } .ui-sub--md { max-width: 720px } .ui-sub--lg { max-width: 880px }
-.ui-sub__volver { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0 0 var(--ds-e-3) calc(var(--ds-e-2) * -1); padding: 0 var(--ds-e-2);
-  border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-marca-500); font: 600 var(--ds-t-sm) var(--ds-fuente); cursor: pointer;
+.ui-sub__volver { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0 0 var(--ds-e-3) calc(var(--ds-e-2) * -1); padding: 0 var(--ds-e-2);
+  border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-texto-3); font: 500 var(--ds-t-sm) var(--ds-fuente); cursor: pointer;
   transition: background-color var(--ds-dur-1) var(--ds-curva) }
-.ui-sub__volver:hover { background: var(--ds-marca-50) }
+.ui-sub__volver:hover { background: var(--ds-hundido); color: var(--ds-texto) }
 .ui-sub__volver:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .ui-sub__volver svg { transition: transform 200ms var(--ds-curva) }
-.ui-sub__volver:hover svg { transform: translateX(-3px) }
-.ui-sub__tarjeta { background: var(--ds-superficie); color: var(--ds-texto); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); box-shadow: var(--ds-sombra-1) }
+.ui-sub__tarjeta { background: var(--ds-superficie); color: var(--ds-texto); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg) }
 .ui-sub__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-6) var(--ds-e-6) var(--ds-e-4) }
-.ui-sub .ui-dialogo__titulo { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -.02em }
+.ui-sub .ui-dialogo__titulo { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -.03em }
 .ui-dialogo__titulo:focus { outline: none }
 .ui-sub__cuerpo { padding: 0 var(--ds-e-6) var(--ds-e-6) }
 .ui-sub__cuerpo:has(> form[hidden]:only-child) { display: none }
 /* Botones al pie, siempre a la vista en formularios largos */
 .ui-sub__pie { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: flex-end; gap: var(--ds-e-2); padding: var(--ds-e-4) var(--ds-e-6);
-  border-top: 1px solid var(--ds-linea); background: var(--ds-superficie); border-radius: 0 0 var(--ds-r-lg) var(--ds-r-lg) }
+  border-top: 1px solid var(--ds-linea); background: var(--ds-superficie-2); border-radius: 0 0 var(--ds-r-lg) var(--ds-r-lg) }
 
 /* Panel de confirmación: compacto, con una franja de acento arriba; la pantalla sigue visible e inactiva */
 .ui-sub--panel { margin-bottom: var(--ds-e-5) }
-.ui-sub--panel .ui-sub__tarjeta { position: relative; overflow: hidden; box-shadow: var(--ds-sombra-2); border-color: var(--ds-linea) }
-.ui-sub--panel .ui-sub__tarjeta::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--ds-marca-500) }
-.ui-sub--panel.ui-sub--peligro .ui-sub__tarjeta::before { background: var(--ds-peligro) }
+.ui-sub--panel .ui-sub__tarjeta { border-color: var(--ds-linea-fuerte) }
+.ui-sub--panel.ui-sub--peligro .ui-sub__tarjeta { border-color: color-mix(in srgb, var(--ds-peligro) 35%, var(--ds-linea)) }
 .ui-sub--panel .ui-sub__cabecera { padding: var(--ds-e-5) var(--ds-e-5) var(--ds-e-3) }
 .ui-sub--panel .ui-dialogo__titulo { font-size: var(--ds-t-lg) }
 .ui-sub--panel .ui-sub__cuerpo { padding: 0 var(--ds-e-5) var(--ds-e-4) }
 .ui-sub--panel .ui-sub__pie { position: static; padding: var(--ds-e-3) var(--ds-e-5); background: var(--ds-superficie-2) }
 /* Pantalla inactiva detrás de un panel: se nota sin oscurecer */
-.layout__pantalla[inert] { opacity: .55; filter: saturate(.7); transition: opacity 200ms var(--ds-curva) }
+.layout__pantalla[inert] { opacity: .5; transition: opacity 200ms ease }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ui-sub { animation: ui-sub-entrar 240ms cubic-bezier(.23, 1, .32, 1) }
+  .ui-sub { animation: ui-sub-entrar 200ms ease-out }
 }
-@keyframes ui-sub-entrar { from { opacity: 0; transform: translateY(8px) } }
+@keyframes ui-sub-entrar { from { opacity: 0 } }
 
 @media (max-width: 639px) {
   .ui-sub__cabecera { padding: var(--ds-e-5) var(--ds-e-4) var(--ds-e-3) }

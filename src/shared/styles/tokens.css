@@ -1,138 +1,145 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   tokens.css — Sistema de diseño de EduTrack (dirección «Fotocheck institucional»)
-   Fuente de verdad de color, tipografía, espacio, radios, sombras y movimiento.
-   Prefijo --ds-. Los tokens heredados (--color-, --et-) se retiraron en la fase 7 (ver ADR-003).
-   Tema oscuro: opcional (Configuración → Apariencia), en html[data-tema="oscuro"] o, con «Sistema»,
-   según prefers-color-scheme. La barra y las franjas siguen marinas en los dos temas.
+   tokens.css — Sistema de diseño de EduTrack (criterio visual de vercel.com / Geist)
+   Fuente de verdad de color, tipografía, espacio, radios, sombras y movimiento. Prefijo --ds-.
+   Tema oscuro: opcional (Configuración → Apariencia), en html[data-tema="oscuro"].
 
-   Reglas:
-   - Las tres partes (institución, empresa, estudiante) se pintan SOLO como franja.
-   - Los estados usan tinta oscura sobre fondo tenue y siempre van con texto.
-   - Todo texto ≥ 4,5:1; bordes de controles ≥ 3:1 (medido en la Fase 1).
+   Criterio de color:
+   - Base neutra: fondo gris muy claro (#FAFAFA), superficies blancas, texto casi negro.
+   - El azul de marca es SOLO acento: botón principal, logo, estado activo, enlaces y foco.
+   - Nada de fondos grandes pintados; el marino queda para el logo y títulos de marca.
+   - Las tres partes (institución, empresa, estudiante) solo en detalles pequeños (letras I/E/A, avatares).
+   - Bordes de 1 px (líneas y anillos); casi sin sombras: solo menús, diálogos y avisos flotantes.
+   - Texto ≥ 4,5:1; borde de los campos ≥ 3:1.
    ══════════════════════════════════════════════════════════════════════════ */
 
 :root {
   /* ── Marca (logo) ── */
-  --ds-marca-900: #011961;   /* marino: barra superior, títulos de marca */
-  --ds-marca-700: #012C9F;   /* hover y presionado del primario */
-  --ds-marca-500: #0053F4;   /* primario: acciones, enlaces, foco */
-  --ds-marca-400: #027FFC;   /* acento: solo gráficos y texto ≥ 18 px (3,9:1) */
-  --ds-marca-cian: #60BFF2;  /* detalles sobre marino */
-  --ds-marca-50:  #E6EEFF;   /* fondo tenue del primario (selección, ítem activo) */
-  --ds-marca-tinta: #011961; /* el marino usado como color de texto (títulos de marca, códigos) */
+  --ds-marca-900: #011961;   /* marino: logo y títulos de marca (no como fondo grande) */
+  --ds-marca-700: #0045CC;   /* hover y presionado del primario */
+  --ds-marca-500: #0053F4;   /* primario: botón principal, estado activo, enlaces, foco */
+  --ds-marca-400: #027FFC;   /* acento: solo gráficos */
+  --ds-marca-cian: #60BFF2;  /* detalles */
+  --ds-marca-50:  #EEF3FF;   /* fondo tenue del primario (selección) */
+  --ds-marca-tinta: #011961; /* el marino como color de texto (logo, códigos) */
   --ds-sobre-acento: #FFFFFF; /* texto sobre rellenos de acento: botón primario, peligro, contadores */
-  --ds-avatar-fondo: #E4F4FD; /* avatar con iniciales (tinta: --ds-marca-tinta) */
+  --ds-avatar-fondo: #F2F2F2; /* avatar con iniciales */
   --ds-peligro-hover: #8F1C13; /* hover del botón de peligro */
-  --ds-barra-desplazamiento: #C3CBD8;
+  --ds-barra-desplazamiento: #D4D4D4;
 
-  /* ── Partes de la práctica (franjas) ── */
+  /* ── Partes de la práctica (solo detalles: letras I/E/A) ── */
   --ds-parte-institucion:       #011961;
   --ds-parte-institucion-tinta: #FFFFFF;
   --ds-parte-empresa:           #5B3CC4;
   --ds-parte-empresa-tinta:     #FFFFFF;
   --ds-parte-estudiante:        #2E9BD6;
   --ds-parte-estudiante-tinta:  #011961;
-  --ds-parte-estudiante-hover:  #4AAAE0;   /* más claro: con la tinta marina mantiene 6,2:1 */
+  --ds-parte-estudiante-hover:  #4AAAE0;
+  /* Versión tenue (fondo + texto legible) para chips, avatares y etiquetas de cada parte */
+  --ds-parte-institucion-fondo: #EEF1F8;  --ds-parte-institucion-texto: #011961;
+  --ds-parte-empresa-fondo:     #F2EFFB;  --ds-parte-empresa-texto:     #5B3CC4;
+  --ds-parte-estudiante-fondo:  #EAF5FB;  --ds-parte-estudiante-texto:  #0B5F8F;
 
-  /* ── Neutros (fondo frío, tinte hacia el marino) ── */
-  --ds-fondo:        #F4F6FA;
-  --ds-superficie:   #FFFFFF;
-  --ds-superficie-2: #F7F9FF;   /* fila enfocada, cabecera de tabla */
-  --ds-hundido:      #EDF0F5;   /* pistas de barras, controles apagados */
-  --ds-linea:        #DDE3EC;   /* divisores (decorativos) */
-  --ds-linea-control:#8A94A6;   /* borde de campos y botones secundarios (3,1:1) */
-  --ds-texto:        #1A1F2E;
-  --ds-texto-2:      #4A5468;
-  --ds-texto-3:      #5F6B80;
+  /* ── Neutros (escala gris de Geist) ── */
+  --ds-fondo:        #FAFAFA;   /* fondo de página */
+  --ds-superficie:   #FFFFFF;   /* tarjetas, paneles, campos */
+  --ds-superficie-2: #FAFAFA;   /* cabecera de tabla, fila al pasar el ratón */
+  --ds-hundido:      #F2F2F2;   /* pistas de barras, ítem activo del menú, botón secundario al pasar */
+  --ds-linea:        #EBEBEB;   /* bordes y divisores de 1 px */
+  --ds-linea-fuerte: #D4D4D4;   /* borde al pasar el ratón */
+  --ds-linea-control:#8F8F8F;   /* borde de campos (3,2:1) */
+  --ds-texto:        #171717;
+  --ds-texto-2:      #4D4D4D;
+  --ds-texto-3:      #666666;
   --ds-sobre-oscuro: #FFFFFF;
   --ds-sobre-oscuro-2: #B9C6E8;
 
   /* ── Estados: tinta / fondo ── */
-  --ds-ok:          #12704A;  --ds-ok-fondo:        #E3F4EC;
-  --ds-pendiente:   #8A5300;  --ds-pendiente-fondo: #FFF4D6;
-  --ds-peligro:     #B42318;  --ds-peligro-fondo:   #FDE8E6;
-  --ds-info:        #0043C4;  --ds-info-fondo:      #E6EEFF;
-  --ds-neutro:      #4A5468;  --ds-neutro-fondo:    #EDF0F5;
+  --ds-ok:          #107A47;  --ds-ok-fondo:        #EAF7EF;
+  --ds-pendiente:   #8A5300;  --ds-pendiente-fondo: #FFF6E0;
+  --ds-peligro:     #C51F18;  --ds-peligro-fondo:   #FEEDEC;
+  --ds-info:        #0047D6;  --ds-info-fondo:      #EEF3FF;
+  --ds-neutro:      #4D4D4D;  --ds-neutro-fondo:    #F2F2F2;
 
-  /* ── Tipografía ── */
-  --ds-fuente:       'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
-  --ds-fuente-rotulo:'Barlow Semi Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
-  --ds-fuente-mono:  ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  /* Escala de 6 tamaños (antes 91) */
-  --ds-t-xs:   0.75rem;    /* 12 · rótulos, metadatos */
-  --ds-t-sm:   0.875rem;   /* 14 · texto de interfaz, tablas */
+  /* ── Tipografía: Geist (la de Vercel) ── */
+  --ds-fuente:       'Geist Variable', 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --ds-fuente-rotulo:'Geist Variable', 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --ds-fuente-mono:  'Geist Mono Variable', 'Geist Mono', ui-monospace, Consolas, monospace;
+  --ds-t-xs:   0.75rem;    /* 12 · metadatos */
+  --ds-t-sm:   0.875rem;   /* 14 · texto de interfaz, tablas, menú */
   --ds-t-base: 1rem;       /* 16 · lectura */
   --ds-t-lg:   1.25rem;    /* 20 · títulos de sección */
-  --ds-t-xl:   1.5rem;     /* 24 · título de página */
-  --ds-t-2xl:  2rem;       /* 32 · cifras destacadas */
+  --ds-t-xl:   1.5rem;     /* 24 · título de página (móvil) */
+  --ds-t-2xl:  2rem;       /* 32 · título de página, cifras */
   --ds-interlineado: 1.5;
-  --ds-rotulo-espaciado: 0.08em;
+  --ds-rotulo-espaciado: 0;
 
   /* ── Espacio (retícula de 8 px; 4 para ajustes finos) ── */
   --ds-e-1: 4px;  --ds-e-2: 8px;  --ds-e-3: 12px; --ds-e-4: 16px;
   --ds-e-5: 24px; --ds-e-6: 32px; --ds-e-7: 48px; --ds-e-8: 64px;
 
-  /* ── Radios (4 en total, antes 45) ── */
-  --ds-r-sm: 6px;      /* controles, píldoras de rótulo */
-  --ds-r-md: 10px;     /* tarjetas, paneles, tablas */
-  --ds-r-lg: 16px;     /* diálogos, hojas inferiores */
-  --ds-r-full: 999px;  /* chips, contadores, avatares */
+  /* ── Radios ── */
+  --ds-r-sm: 6px;      /* botones pequeños, píldoras */
+  --ds-r-md: 8px;      /* botones, campos */
+  --ds-r-lg: 12px;     /* tarjetas, paneles, tablas, subpantallas */
+  --ds-r-full: 999px;  /* estados, contadores, avatares */
 
-  /* ── Sombras (3, antes 58) ── */
-  --ds-sombra-1: 0 1px 2px rgba(1, 25, 97, .06);
-  --ds-sombra-2: 0 4px 16px rgba(1, 25, 97, .08), 0 1px 3px rgba(1, 25, 97, .06);
-  --ds-sombra-3: 0 24px 48px rgba(1, 25, 97, .18), 0 4px 12px rgba(1, 25, 97, .08);
+  /* ── Sombras: casi ninguna. Anillo de 1 px en vez de borde; elevación solo en lo que flota ── */
+  --ds-anillo: 0 0 0 1px var(--ds-linea);
+  --ds-sombra-1: 0 0 0 1px var(--ds-linea);
+  --ds-sombra-2: 0 0 0 1px rgba(0, 0, 0, .08), 0 4px 8px -4px rgba(0, 0, 0, .04), 0 16px 24px -8px rgba(0, 0, 0, .06);
+  --ds-sombra-3: 0 0 0 1px rgba(0, 0, 0, .08), 0 1px 1px rgba(0, 0, 0, .02), 0 8px 16px -4px rgba(0, 0, 0, .04), 0 24px 32px -8px rgba(0, 0, 0, .06);
 
-  /* ── Foco y movimiento ── */
+  /* ── Foco y movimiento (solo cambios de color/fondo; nada se levanta) ── */
   --ds-foco: 0 0 0 2px var(--ds-superficie), 0 0 0 4px var(--ds-marca-500);
-  --ds-curva: cubic-bezier(.2, .7, .2, 1);
-  --ds-dur-1: 120ms;  /* hover, presionado */
-  --ds-dur-2: 200ms;  /* expandir fila, abrir menú */
-  --ds-dur-3: 280ms;  /* diálogos */
+  --ds-curva: cubic-bezier(.23, 1, .32, 1);
+  --ds-dur-1: 150ms;  /* hover, presionado */
+  --ds-dur-2: 200ms;  /* expandir, abrir menú */
+  --ds-dur-3: 240ms;  /* subpantallas */
 
   /* ── Capas ── */
   --ds-z-menu: 30; --ds-z-barra: 40; --ds-z-dialogo: 100; --ds-z-aviso: 110;
 
   /* ── Estructura ── */
-  --ds-barra-alto: 56px;
-  --ds-riel-ancho: 248px;
+  --ds-barra-alto: 64px;
+  --ds-riel-ancho: 240px;
   /* Puntos de corte (referencia; en @media se escriben en px): 640 · 1024 · 1280 */
 }
 
-/* ── Tema oscuro ──
-   Mismas reglas de contraste: texto ≥ 4,5:1 sobre --ds-superficie y --ds-fondo; el primario se aclara
-   para leerse como enlace y su relleno lleva tinta oscura (--ds-sobre-acento). */
+/* ── Tema oscuro (escala oscura de Geist) ── */
 :root[data-tema="oscuro"] {
   color-scheme: dark;
   --ds-marca-700: #9DBFFF;
   --ds-marca-500: #6EA0FF;
   --ds-marca-400: #6EA0FF;
-  --ds-marca-50:  #1B2A55;
+  --ds-marca-50:  #0F1B3D;
   --ds-marca-tinta: #C9D7FF;
-  --ds-sobre-acento: #0B1020;
-  --ds-avatar-fondo: #1B2A55;
+  --ds-sobre-acento: #0A0A0A;
+  --ds-avatar-fondo: #1F1F1F;
   --ds-peligro-hover: #FFB0A8;
-  --ds-barra-desplazamiento: #3A4670;
+  --ds-barra-desplazamiento: #3D3D3D;
+  --ds-parte-institucion-fondo: #141B33;  --ds-parte-institucion-texto: #C9D7FF;
+  --ds-parte-empresa-fondo:     #1D1736;  --ds-parte-empresa-texto:     #BCA9F5;
+  --ds-parte-estudiante-fondo:  #0F2431;  --ds-parte-estudiante-texto:  #7CC6EE;
 
-  --ds-fondo:        #0B1020;
-  --ds-superficie:   #121933;
-  --ds-superficie-2: #18213F;
-  --ds-hundido:      #1F2948;
-  --ds-linea:        #2A3557;
-  --ds-linea-control:#7482A8;
-  --ds-texto:        #E8ECF7;
-  --ds-texto-2:      #B8C2DA;
-  --ds-texto-3:      #9AA6C4;
+  --ds-fondo:        #0A0A0A;
+  --ds-superficie:   #111111;
+  --ds-superficie-2: #161616;
+  --ds-hundido:      #1F1F1F;
+  --ds-linea:        #2E2E2E;
+  --ds-linea-fuerte: #454545;
+  --ds-linea-control:#7C7C7C;
+  --ds-texto:        #EDEDED;
+  --ds-texto-2:      #A1A1A1;
+  --ds-texto-3:      #8F8F8F;
 
-  --ds-ok:          #5FD39D;  --ds-ok-fondo:        #0F2E22;
-  --ds-pendiente:   #F2B75B;  --ds-pendiente-fondo: #33260C;
-  --ds-peligro:     #FF8A80;  --ds-peligro-fondo:   #3A1714;
-  --ds-info:        #8DB5FF;  --ds-info-fondo:      #15244D;
-  --ds-neutro:      #B8C2DA;  --ds-neutro-fondo:    #1F2948;
+  --ds-ok:          #5FD39D;  --ds-ok-fondo:        #0B2318;
+  --ds-pendiente:   #F2B75B;  --ds-pendiente-fondo: #2A1F0A;
+  --ds-peligro:     #FF8A80;  --ds-peligro-fondo:   #2E1210;
+  --ds-info:        #8DB5FF;  --ds-info-fondo:      #0F1B3D;
+  --ds-neutro:      #A1A1A1;  --ds-neutro-fondo:    #1F1F1F;
 
-  --ds-sombra-1: 0 1px 2px rgba(0, 0, 0, .35);
-  --ds-sombra-2: 0 4px 16px rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .3);
-  --ds-sombra-3: 0 24px 48px rgba(0, 0, 0, .55), 0 4px 12px rgba(0, 0, 0, .35);
+  --ds-sombra-2: 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 24px -8px rgba(0, 0, 0, .5);
+  --ds-sombra-3: 0 0 0 1px rgba(255, 255, 255, .1), 0 24px 32px -8px rgba(0, 0, 0, .6);
 }
 
 @media (prefers-reduced-motion: reduce) {

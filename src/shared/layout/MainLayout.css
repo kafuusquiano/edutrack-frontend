@@ -9,7 +9,7 @@
 .layout__main {
   grid-area: main; min-width: 0;
   width: 100%; max-width: 1440px;
-  padding: var(--ds-e-5) var(--ds-e-6) var(--ds-e-6);
+  padding: var(--ds-e-6) var(--ds-e-7) var(--ds-e-8);
   overflow-x: clip;  /* una tabla ancha de una pantalla antigua no desplaza toda la página */
 }
 .layout__main:focus { outline: none }
@@ -17,13 +17,13 @@
 .layout__subpantallas:empty { display: none }
 .layout__subpantallas > .ui-sub:not(:last-child) { display: none }
 .layout__pantalla[hidden] { display: none }
-.layout__fondo { position: fixed; inset: 0; z-index: calc(var(--ds-z-dialogo) - 1); background: rgba(1, 25, 97, .45); animation: layout-aparecer var(--ds-dur-2) var(--ds-curva) }
+.layout__fondo { position: fixed; inset: 0; z-index: calc(var(--ds-z-dialogo) - 1); background: rgba(0, 0, 0, .32); animation: layout-aparecer var(--ds-dur-2) var(--ds-curva) }
 @keyframes layout-aparecer { from { opacity: 0 } }
 
 .layout__saltar {
   position: fixed; top: var(--ds-e-2); left: var(--ds-e-2); z-index: var(--ds-z-aviso);
   padding: var(--ds-e-2) var(--ds-e-4); border-radius: var(--ds-r-sm);
-  background: var(--ds-superficie); color: var(--ds-marca-500); font-weight: 600; text-decoration: none;
+  background: var(--ds-superficie); color: var(--ds-marca-500); font-weight: 500; text-decoration: none; box-shadow: var(--ds-sombra-2);
   clip-path: inset(50%); white-space: nowrap;   /* oculto hasta recibir el foco con Tab */
 }
 .layout__saltar:focus { clip-path: none }

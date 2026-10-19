@@ -1,72 +1,62 @@
-/* Carrusel del Inicio (ver CarruselInicio.jsx) — prefijo ci-. Marino en los dos temas: el texto va sobre el velo */
-.ci { position: relative; isolation: isolate; display: grid; min-height: clamp(232px, 24vw, 300px); border-radius: var(--ds-r-lg);
-  overflow: hidden; background: var(--ds-marca-900); color: var(--ds-sobre-oscuro); box-shadow: var(--ds-sombra-1) }
+/* Carrusel del Inicio (ver CarruselInicio.jsx) — prefijo ci-. Tarjeta blanca dividida: texto a la izquierda y la foto a la
+   derecha, sin velo de color (criterio Vercel: superficie neutra, el azul solo en la acción). En móvil la foto va arriba. */
+.ci { position: relative; isolation: isolate; display: grid; border-radius: var(--ds-r-lg);
+  overflow: hidden; background: var(--ds-superficie); color: var(--ds-texto); border: 1px solid var(--ds-linea) }
 
-.ci-diapositiva { grid-area: 1 / 1; position: relative; display: flex; align-items: center; opacity: 0; visibility: hidden;
-  transition: opacity 700ms var(--ds-curva), visibility 0s 700ms }
-.ci-diapositiva.es-actual { opacity: 1; visibility: visible; transition: opacity 700ms var(--ds-curva), visibility 0s }
-.ci-foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40% }
-/* Velo marino a la izquierda: contraste AA del texto sin tapar a las personas de la foto */
-/* Velo más ligero (la foto se ve en ~64 % del banner, antes ~46 %) y una sombra localizada solo detrás del texto.
-   Calculado con las 13 fotos: el texto blanco queda en ≥ 4,5:1 (AA) en el peor caso. */
-.ci-diapositiva::before { content: ''; position: absolute; inset: 0; z-index: -1;
-  background:
-    radial-gradient(ellipse 34% 80% at 22% 55%, rgba(1, 25, 97, .5) 0%, rgba(1, 25, 97, .26) 45%, rgba(1, 25, 97, 0) 100%),
-    linear-gradient(90deg, rgba(1, 25, 97, .72) 0%, rgba(1, 25, 97, .6) 30%, rgba(1, 25, 97, .14) 52%, rgba(1, 25, 97, 0) 70%) }
-.ci-titulo, .ci-texto { text-shadow: 0 1px 2px rgba(1, 10, 40, .35), 0 2px 18px rgba(1, 10, 40, .35) }
+.ci-diapositiva { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 0s 400ms }
+.ci-diapositiva.es-actual { opacity: 1; visibility: visible; transition: opacity 400ms ease, visibility 0s }
+.ci-foto { grid-column: 2; grid-row: 1; display: block; width: 100%; height: 100%; min-height: clamp(240px, 22vw, 300px);
+  object-fit: cover; object-position: 70% 40%; border-left: 1px solid var(--ds-linea) }
 
-.ci-contenido { display: grid; justify-items: start; gap: var(--ds-e-3); max-width: min(520px, 62%); padding: var(--ds-e-6) var(--ds-e-6) 64px }
-.ci-titulo { margin: 0; font: 800 clamp(1.375rem, 2.2vw, 1.875rem)/1.12 var(--ds-fuente); letter-spacing: -.02em; text-wrap: balance }
-.ci-texto { margin: 0; max-width: 46ch; font-size: var(--ds-t-base); line-height: 1.55; color: var(--ds-sobre-oscuro-2); text-wrap: pretty }
-.ci-accion { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-height: 44px; margin-top: var(--ds-e-1); padding: 0 var(--ds-e-5);
-  border-radius: var(--ds-r-full); background: #FFFFFF; color: var(--ds-marca-900); font: 700 var(--ds-t-sm) var(--ds-fuente); text-decoration: none;
-  transition: transform 160ms var(--ds-curva), background-color var(--ds-dur-1) var(--ds-curva) }
-.ci-accion:hover { background: #E8F1FF }
-.ci-accion:active { transform: scale(.97) }
-.ci-accion:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-900), 0 0 0 4px var(--ds-marca-cian) }
+.ci-contenido { grid-column: 1; grid-row: 1; align-self: center; display: grid; justify-items: start; gap: var(--ds-e-3);
+  padding: var(--ds-e-6) var(--ds-e-6) 72px }
+.ci-titulo { margin: 0; font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.15 var(--ds-fuente); letter-spacing: -.035em; color: var(--ds-texto); text-wrap: balance }
+.ci-texto { margin: 0; max-width: 46ch; font-size: var(--ds-t-sm); line-height: 1.6; color: var(--ds-texto-3); text-wrap: pretty }
+.ci-accion { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-height: 40px; margin-top: var(--ds-e-1); padding: 0 var(--ds-e-4);
+  border-radius: var(--ds-r-md); background: var(--ds-marca-500); color: var(--ds-sobre-acento); font: 500 var(--ds-t-sm) var(--ds-fuente); text-decoration: none;
+  transition: background-color var(--ds-dur-1) ease }
+.ci-accion:hover { background: var(--ds-marca-700) }
+.ci-accion:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 
-/* Entrada del texto de la diapositiva actual: corta y escalonada */
+/* Entrada del texto de la diapositiva actual: solo opacidad, corta */
 @media (prefers-reduced-motion: no-preference) {
-  .ci-diapositiva.es-actual .ci-contenido > * { animation: ci-subir 520ms var(--ds-curva) both }
-  .ci-diapositiva.es-actual .ci-contenido > :nth-child(2) { animation-delay: 60ms }
-  .ci-diapositiva.es-actual .ci-contenido > :nth-child(3) { animation-delay: 120ms }
-  .ci-diapositiva.es-actual .ci-foto { animation: ci-acercar 8s var(--ds-curva) both }
+  .ci-diapositiva.es-actual .ci-contenido > * { animation: ci-aparecer 400ms ease-out both }
+  .ci-diapositiva.es-actual .ci-contenido > :nth-child(2) { animation-delay: 50ms }
+  .ci-diapositiva.es-actual .ci-contenido > :nth-child(3) { animation-delay: 100ms }
 }
-@keyframes ci-subir { from { opacity: 0; transform: translateY(10px) } }
-@keyframes ci-acercar { from { transform: scale(1.05) } to { transform: scale(1) } }
+@keyframes ci-aparecer { from { opacity: 0 } }
 
-/* Controles: puntos con progreso a la izquierda, botones a la derecha */
+/* Controles: puntos con progreso bajo el texto, botones sobre la esquina de la foto */
 /* position + z-index: las diapositivas son posicionadas y, sin esto, tapan los controles y se comen los clics */
 .ci-controles { position: relative; z-index: 2; grid-area: 1 / 1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-3);
-  padding: 0 var(--ds-e-5) var(--ds-e-4) var(--ds-e-6); pointer-events: none }
+  padding: 0 var(--ds-e-4) var(--ds-e-4) calc(var(--ds-e-6) - 4px); pointer-events: none }
 .ci-controles > * { pointer-events: auto }
 .ci-puntos { display: flex; align-items: center; gap: 2px }
-.ci-punto { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer }
-.ci-punto span { position: relative; display: block; width: 24px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .32); overflow: hidden;
-  transition: width 240ms var(--ds-curva) }
-.ci-punto.es-actual span { width: 32px }
-.ci-punto.es-actual span::after { content: ''; position: absolute; inset: 0; background: var(--ds-marca-cian); transform-origin: left;
+.ci-punto { display: grid; place-items: center; width: 28px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer }
+.ci-punto span { position: relative; display: block; width: 20px; height: 3px; border-radius: 2px; background: var(--ds-linea-fuerte); overflow: hidden;
+  transition: width 200ms var(--ds-curva) }
+.ci-punto.es-actual span { width: 28px }
+.ci-punto.es-actual span::after { content: ''; position: absolute; inset: 0; background: var(--ds-texto); transform-origin: left;
   animation: ci-progreso var(--ci-intervalo, 7s) linear both }
 .ci.es-quieto .ci-punto.es-actual span::after { animation: none }
-.ci-punto:hover span { background: rgba(255, 255, 255, .6) }
+.ci-punto:hover span { background: var(--ds-texto-3) }
 .ci-punto:focus-visible { outline: none }
-.ci-punto:focus-visible span { box-shadow: 0 0 0 2px var(--ds-marca-900), 0 0 0 4px var(--ds-marca-cian) }
+.ci-punto:focus-visible span { box-shadow: var(--ds-foco) }
 @keyframes ci-progreso { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 
 .ci-botones { display: flex; gap: var(--ds-e-1) }
-.ci-boton { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%;
-  background: rgba(1, 25, 97, .45); color: var(--ds-sobre-oscuro); cursor: pointer;
-  transition: background-color var(--ds-dur-1) var(--ds-curva), transform 160ms var(--ds-curva) }
-.ci-boton:hover { background: rgba(255, 255, 255, .16) }
-.ci-boton:active { transform: scale(.95) }
-.ci-boton:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-marca-900), 0 0 0 4px var(--ds-marca-cian) }
+.ci-boton { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: var(--ds-superficie); color: var(--ds-texto-2); box-shadow: var(--ds-anillo); cursor: pointer;
+  transition: background-color var(--ds-dur-1) ease, color var(--ds-dur-1) ease, transform 160ms ease-out }
+.ci-boton:hover { background: var(--ds-hundido); color: var(--ds-texto) }
+.ci-boton:active { transform: scale(.96) }
+.ci-boton:focus-visible { outline: none; box-shadow: var(--ds-anillo), var(--ds-foco) }
 
 @media (max-width: 767px) {
-  .ci { min-height: 340px }
-  .ci-diapositiva { align-items: flex-end }
-  .ci-diapositiva::before { background: linear-gradient(180deg, rgba(1, 25, 97, .08) 0%, rgba(1, 25, 97, .2) 30%, rgba(1, 25, 97, .74) 58%, rgba(1, 25, 97, .92) 100%) }
-  .ci-foto { object-position: 60% 30% }
-  .ci-contenido { max-width: none; padding: var(--ds-e-5) var(--ds-e-5) 64px }
+  .ci-diapositiva { grid-template-columns: minmax(0, 1fr) }
+  .ci-foto { grid-column: 1; grid-row: 1; height: 180px; min-height: 0; border-left: 0; border-bottom: 1px solid var(--ds-linea); object-position: 60% 30% }
+  .ci-contenido { grid-row: 2; align-self: start; padding: var(--ds-e-5) var(--ds-e-5) 64px }
   .ci-controles { padding: 0 var(--ds-e-3) var(--ds-e-3) var(--ds-e-4) }
 }
 @media (prefers-reduced-motion: reduce) {

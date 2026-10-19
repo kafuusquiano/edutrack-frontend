@@ -10,20 +10,20 @@
 .riel__seccion + .riel__seccion { margin-top: var(--ds-e-2) }
 .riel__grupo {
   padding: var(--ds-e-3) var(--ds-e-3) 6px;
-  font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-texto-3);
+  font: 500 12px/1 var(--ds-fuente); color: var(--ds-texto-3);
 }
 .riel__enlace {
-  display: flex; align-items: center; gap: var(--ds-e-3); min-height: 38px; padding: 0 var(--ds-e-3);
-  border-radius: var(--ds-r-sm); color: var(--ds-texto-2); text-decoration: none;
+  display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 var(--ds-e-3);
+  border-radius: var(--ds-r-md); color: var(--ds-texto-2); text-decoration: none;
   font: 500 var(--ds-t-sm)/1.2 var(--ds-fuente);
-  transition: background-color var(--ds-dur-1) var(--ds-curva), color var(--ds-dur-1) var(--ds-curva);
+  transition: background-color var(--ds-dur-1) ease, color var(--ds-dur-1) ease;
 }
 .riel__enlace svg { flex: none; color: var(--ds-texto-3); transition: color var(--ds-dur-1) var(--ds-curva) }
 .riel__texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.riel__enlace:hover { background: var(--ds-superficie-2); color: var(--ds-texto) }
+.riel__enlace:hover { background: var(--ds-hundido); color: var(--ds-texto) }
 .riel__enlace:hover svg { color: var(--ds-texto-2) }
 .riel__enlace:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ds-marca-500) }
-.riel__enlace.es-activo { background: var(--ds-marca-50); color: var(--ds-info); font-weight: 600 }
+.riel__enlace.es-activo { background: var(--ds-hundido); color: var(--ds-texto); font-weight: 500 }
 .riel__enlace.es-activo svg { color: var(--ds-marca-500) }
 
 .riel__cajon-cabecera { display: none }
@@ -40,15 +40,15 @@
   .riel--abierto { transform: none; visibility: visible; transition: transform var(--ds-dur-3) var(--ds-curva), visibility 0s }
   .riel__cajon-cabecera {
     display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-4);
-    background: var(--ds-marca-900); color: var(--ds-sobre-oscuro);
+    border-bottom: 1px solid var(--ds-linea); color: var(--ds-texto);
   }
   .riel__quien { flex: 1; min-width: 0; display: grid; justify-items: start; gap: 6px }
-  .riel__nombre { max-width: 100%; font-weight: 600; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .riel__nombre { max-width: 100%; font-weight: 500; font-size: var(--ds-t-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
   .riel__cerrar {
     display: grid; place-items: center; width: 40px; height: 40px; flex: none;
-    border: 0; border-radius: var(--ds-r-sm); background: transparent; color: var(--ds-sobre-oscuro); cursor: pointer;
+    border: 0; border-radius: var(--ds-r-md); background: transparent; color: var(--ds-texto-2); cursor: pointer;
   }
-  .riel__cerrar:hover { background: rgba(255, 255, 255, .1) }
-  .riel__cerrar:focus-visible { outline: 2px solid var(--ds-marca-cian); outline-offset: 0 }
+  .riel__cerrar:hover { background: var(--ds-hundido); color: var(--ds-texto) }
+  .riel__cerrar:focus-visible { outline: 2px solid var(--ds-marca-500); outline-offset: 0 }
   .riel__enlace { min-height: 44px; font-size: var(--ds-t-base) }
 }
