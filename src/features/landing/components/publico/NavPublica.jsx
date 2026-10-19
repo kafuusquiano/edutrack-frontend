@@ -65,7 +65,7 @@ const NavPublica = () => {
             <ul>{ENLACES.map(e => <li key={e.etiqueta}><Enlace e={e} className="pub-nav__enlace" /></li>)}</ul>
           </nav>
           <div className="pub-nav__acciones">
-            <Link to="/login" className="pub-boton pub-boton--texto pub-nav__solo-escritorio">Iniciar sesión</Link>
+            <Link to="/login" className="pub-boton pub-boton--secundario pub-nav__solo-escritorio">Iniciar sesión</Link>
             <Link to="/register" className="pub-boton pub-boton--primario">Crear cuenta</Link>
             <button ref={boton} type="button" className="pub-nav__menu" onClick={() => setAbierto(true)}
               aria-label="Abrir menú" aria-expanded={abierto} aria-controls="pub-menu">

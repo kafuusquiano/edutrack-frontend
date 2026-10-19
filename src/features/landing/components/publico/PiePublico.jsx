@@ -1,4 +1,4 @@
-// Pie de las páginas públicas: marca, enlaces, franjas de las tres partes y la palabra EDUTRACK de cierre
+// Pie de las páginas públicas, como el de Vercel: fondo claro con línea superior, marca pequeña y columnas de enlaces
 import { Link } from 'react-router-dom'
 import logo from '../../../../assets/images/logo-edutrack.png'
 
@@ -6,11 +6,10 @@ const anio = new Date().getFullYear()
 
 const PiePublico = () => (
   <footer className="pub-pie">
-    <div className="pub-pie__franjas" aria-hidden="true"><span /><span /><span /></div>
     <div className="pub-contenedor pub-pie__rejilla">
       <div className="pub-pie__marca">
         <Link to="/" className="pub-pie__logo" aria-label="EduTrack, inicio">
-          <span className="pub-pie__logo-ficha"><img src={logo} alt="" width="512" height="468" /></span><span>EduTrack</span>
+          <img src={logo} alt="" width="512" height="468" /><span>EduTrack</span>
         </Link>
         <p>Gestión y seguimiento de prácticas preprofesionales. Une a la institución, la empresa y el estudiante en un mismo registro.</p>
       </div>
@@ -40,7 +39,6 @@ const PiePublico = () => (
       </nav>
     </div>
     <div className="pub-contenedor pub-pie__final">© {anio} EduTrack. Todos los derechos reservados.</div>
-    <p className="pub-pie__gigante" aria-hidden="true">EDUTRACK</p>
   </footer>
 )
 

@@ -1,8 +1,8 @@
 /* Páginas legales (ver DocumentoLegal.jsx) — prefijo leg- */
-.leg-fecha { margin: var(--ds-e-4) 0 0; font-size: var(--ds-t-sm); color: var(--ds-sobre-oscuro-2) }
-.leg-fecha strong { color: var(--ds-sobre-oscuro) }
+.leg-fecha { margin: var(--ds-e-4) 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-3) }
+.leg-fecha strong { font-weight: 500; color: var(--ds-texto) }
 .leg { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--ds-e-7); align-items: start }
-.leg-indice { position: sticky; top: calc(68px + var(--ds-e-4)); padding: var(--ds-e-4); background: var(--ds-fondo); border-radius: var(--ds-r-md) }
+.leg-indice { position: sticky; top: calc(64px + var(--ds-e-4)); padding: var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg) }
 .leg-indice__titulo { margin: 0 0 var(--ds-e-2); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--ds-texto-3) }
 .leg-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px }
 .leg-indice a { display: block; padding: 6px var(--ds-e-2); border-radius: var(--ds-r-sm); font-size: var(--ds-t-sm); color: var(--ds-texto-2); text-decoration: none }
