@@ -23,3 +23,47 @@
 }
 @keyframes ui-aparecer { from { opacity: 0 } }
 @keyframes ui-subir { from { opacity: 0; transform: translateY(12px) scale(.98) } }
+
+/* ── Subpantalla (formularios dentro del layout con sesión) y panel de confirmación ── */
+.ui-sub { width: 100%; margin: 0 auto }
+.ui-sub--sm { max-width: 560px } .ui-sub--md { max-width: 720px } .ui-sub--lg { max-width: 880px }
+.ui-sub__volver { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0 0 var(--ds-e-3) calc(var(--ds-e-2) * -1); padding: 0 var(--ds-e-2);
+  border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-marca-500); font: 600 var(--ds-t-sm) var(--ds-fuente); cursor: pointer;
+  transition: background-color var(--ds-dur-1) var(--ds-curva) }
+.ui-sub__volver:hover { background: var(--ds-marca-50) }
+.ui-sub__volver:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+.ui-sub__volver svg { transition: transform 200ms var(--ds-curva) }
+.ui-sub__volver:hover svg { transform: translateX(-3px) }
+.ui-sub__tarjeta { background: var(--ds-superficie); color: var(--ds-texto); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); box-shadow: var(--ds-sombra-1) }
+.ui-sub__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-6) var(--ds-e-6) var(--ds-e-4) }
+.ui-sub .ui-dialogo__titulo { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -.02em }
+.ui-dialogo__titulo:focus { outline: none }
+.ui-sub__cuerpo { padding: 0 var(--ds-e-6) var(--ds-e-6) }
+.ui-sub__cuerpo:has(> form[hidden]:only-child) { display: none }
+/* Botones al pie, siempre a la vista en formularios largos */
+.ui-sub__pie { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: flex-end; gap: var(--ds-e-2); padding: var(--ds-e-4) var(--ds-e-6);
+  border-top: 1px solid var(--ds-linea); background: var(--ds-superficie); border-radius: 0 0 var(--ds-r-lg) var(--ds-r-lg) }
+
+/* Panel de confirmación: compacto, con una franja de acento arriba; la pantalla sigue visible e inactiva */
+.ui-sub--panel { margin-bottom: var(--ds-e-5) }
+.ui-sub--panel .ui-sub__tarjeta { position: relative; overflow: hidden; box-shadow: var(--ds-sombra-2); border-color: var(--ds-linea) }
+.ui-sub--panel .ui-sub__tarjeta::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--ds-marca-500) }
+.ui-sub--panel.ui-sub--peligro .ui-sub__tarjeta::before { background: var(--ds-peligro) }
+.ui-sub--panel .ui-sub__cabecera { padding: var(--ds-e-5) var(--ds-e-5) var(--ds-e-3) }
+.ui-sub--panel .ui-dialogo__titulo { font-size: var(--ds-t-lg) }
+.ui-sub--panel .ui-sub__cuerpo { padding: 0 var(--ds-e-5) var(--ds-e-4) }
+.ui-sub--panel .ui-sub__pie { position: static; padding: var(--ds-e-3) var(--ds-e-5); background: var(--ds-superficie-2) }
+/* Pantalla inactiva detrás de un panel: se nota sin oscurecer */
+.layout__pantalla[inert] { opacity: .55; filter: saturate(.7); transition: opacity 200ms var(--ds-curva) }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-sub { animation: ui-sub-entrar 240ms cubic-bezier(.23, 1, .32, 1) }
+}
+@keyframes ui-sub-entrar { from { opacity: 0; transform: translateY(8px) } }
+
+@media (max-width: 639px) {
+  .ui-sub__cabecera { padding: var(--ds-e-5) var(--ds-e-4) var(--ds-e-3) }
+  .ui-sub__cuerpo { padding: 0 var(--ds-e-4) var(--ds-e-5) }
+  .ui-sub__pie { flex-direction: column-reverse; padding: var(--ds-e-3) var(--ds-e-4) }
+  .ui-sub__pie .ui-boton { width: 100% }
+}

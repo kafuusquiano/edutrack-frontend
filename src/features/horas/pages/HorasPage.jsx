@@ -44,7 +44,7 @@ const HorasPage = () => {
         const estado = estadoRegistro(r)
         return (
           <div className="hp-estado">
-            <Estado tono={TONO_ESTADO_HORAS[estado]}>{ETIQUETA_ESTADO_HORAS[estado]}</Estado>
+            <Estado icono tono={TONO_ESTADO_HORAS[estado]}>{ETIQUETA_ESTADO_HORAS[estado]}</Estado>
             {estado === 'RECHAZADO' && r.comentarioRevision && <span className="hp-estado__nota">Motivo: {r.comentarioRevision}</span>}
             {estado === 'APROBADO' && r.revisadoPor && <span className="hp-estado__nota">por {r.revisadoPor}</span>}
           </div>

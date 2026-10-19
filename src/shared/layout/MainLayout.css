@@ -13,6 +13,10 @@
   overflow-x: clip;  /* una tabla ancha de una pantalla antigua no desplaza toda la página */
 }
 .layout__main:focus { outline: none }
+/* Subpantallas (Dialogo): se dibujan aquí, en el lugar de la pantalla; si hay varias, solo la última */
+.layout__subpantallas:empty { display: none }
+.layout__subpantallas > .ui-sub:not(:last-child) { display: none }
+.layout__pantalla[hidden] { display: none }
 .layout__fondo { position: fixed; inset: 0; z-index: calc(var(--ds-z-dialogo) - 1); background: rgba(1, 25, 97, .45); animation: layout-aparecer var(--ds-dur-2) var(--ds-curva) }
 @keyframes layout-aparecer { from { opacity: 0 } }
 

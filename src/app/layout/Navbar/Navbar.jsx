@@ -3,7 +3,7 @@
 // con la franja del rol (Fotocheck institucional). Bajo 1024 px abre el cajón de navegación.
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, LogOut, User, Settings, Menu, Info, AlertTriangle, CheckCircle2, X } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, User, Settings, Menu, Info, CircleAlert, CheckCircle2, X } from 'lucide-react'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { RUTAS_POR_ROL, rutaDeEnlace, rutaInicio } from '../../../config/rutasPorRol'
 import { ETIQUETA_ROL } from '../../../config/etiquetas'
@@ -17,7 +17,7 @@ import './Navbar.css'
 
 const TIPO = {
   INFO:   { Icon: Info,          tono: 'info' },
-  ALERTA: { Icon: AlertTriangle, tono: 'pendiente' },
+  ALERTA: { Icon: CircleAlert, tono: 'pendiente' },
   EXITO:  { Icon: CheckCircle2,  tono: 'ok' },
 }
 

@@ -1,9 +1,12 @@
 // src/shared/layout/MainLayout.jsx
 // Estructura de las pantallas con sesión: barra superior, riel de navegación y área de trabajo.
 // Las piezas que dependen de features (riel, barra, EduBot) llegan por ShellContext (ver app/layout/shell.jsx).
-import { useCallback, useEffect, useState } from 'react'
+// Los formularios (Dialogo) se abren como subpantalla en el área de trabajo: la pantalla se oculta sin perder su
+// estado (filtros, búsqueda, scroll). Las confirmaciones, como panel arriba con la pantalla inactiva.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useShell } from './ShellContext'
+import { SubpantallaContext } from './SubpantallaContext'
 import useTituloPagina from '../hooks/useTituloPagina'
 import './MainLayout.css'
 
@@ -13,6 +16,23 @@ const MainLayout = ({ children, title }) => {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { pathname } = useLocation()
   const cerrarMenu = useCallback(() => setMenuAbierto(false), [])
+
+  // Subpantallas abiertas: 'sub' oculta la pantalla; 'panel' (confirmación) la deja visible pero inactiva
+  const [zona, setZona] = useState(null)
+  const [abiertas, setAbiertas] = useState({ sub: 0, panel: 0 })
+  const scrollPrevio = useRef(0)
+  const abrir = useCallback((tipo) => {
+    setAbiertas(a => {
+      if (tipo === 'sub' && a.sub === 0) scrollPrevio.current = window.scrollY
+      return { ...a, [tipo]: a[tipo] + 1 }
+    })
+    window.scrollTo({ top: 0 })
+    return () => setAbiertas(a => ({ ...a, [tipo]: Math.max(0, a[tipo] - 1) }))
+  }, [])
+  const conSub = abiertas.sub > 0
+  // Al volver a la pantalla, el scroll queda donde estaba
+  useEffect(() => { if (!conSub) window.scrollTo({ top: scrollPrevio.current }) }, [conSub])
+  const subpantalla = useMemo(() => ({ zona, titulo: title, abrir }), [zona, title, abrir])
 
   // El cajón se cierra al navegar y al pasar a escritorio
   useEffect(() => { setMenuAbierto(false) }, [pathname])
@@ -36,7 +56,12 @@ const MainLayout = ({ children, title }) => {
       {menuAbierto && <div className="layout__fondo" onClick={cerrarMenu} aria-hidden="true" />}
 
       <main id="contenido" className="layout__main" tabIndex={-1}>
-        {children}
+        <SubpantallaContext.Provider value={subpantalla}>
+          <div ref={setZona} className="layout__subpantallas" />
+          <div className="layout__pantalla" hidden={conSub} inert={!conSub && abiertas.panel > 0 ? '' : undefined}>
+            {children}
+          </div>
+        </SubpantallaContext.Provider>
       </main>
 
       {/* Widgets globales (EduBot para estudiantes): ver app/layout/shell.jsx */}

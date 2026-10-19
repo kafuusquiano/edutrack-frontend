@@ -1,7 +1,7 @@
 // Columna derecha de la bandeja: el aviso completo. Texto con enlaces, videos de YouTube, imágenes y videos
 // adjuntos en la página y los demás archivos como fichas. Quien lo recibe marca la tarea; quien lo envió ve
 // lecturas, destinatarios y puede retirarlo.
-import { AlertTriangle, ArrowLeft, CalendarClock, CalendarDays, CheckCircle2, Circle, Trash2, UserRound, Users } from 'lucide-react'
+import { Flag, ArrowLeft, CalendarClock, CalendarDays, CheckCircle2, Circle, Trash2, UserRound, Users } from 'lucide-react'
 import { ListaAdjuntos } from '../../comunicacion'
 import { Boton, Progreso } from '../../../shared/ui'
 import { diasRestantes, formatDate, formatDateTime } from '../../../shared/utils/formatDate'
@@ -30,7 +30,7 @@ const DetalleAviso = ({ aviso, enviado = false, onVolver, onCompletar, completan
 
       <header className="avs-detalle__cabecera">
         <h2 id={`avs-detalle-${aviso.id}`} className="avs-detalle__titulo">{aviso.titulo}</h2>
-        {aviso.importante && <span className="avs-importante"><AlertTriangle size={13} aria-hidden="true" /> Importante</span>}
+        {aviso.importante && <span className="avs-importante"><Flag size={12} aria-hidden="true" /> Importante</span>}
         <div className="avs-detalle__meta">
           {enviado
             ? <span><Users size={15} aria-hidden="true" /> Para: {aviso.alcanceDetalle}</span>

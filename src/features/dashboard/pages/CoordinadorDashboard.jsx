@@ -2,7 +2,7 @@
 // en riesgo con sus motivos, cifras de la institución y las empresas registradas.
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, ArrowRight, ChevronDown } from 'lucide-react'
+import { CircleAlert, ArrowRight, ChevronDown } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import {
   Aviso, Avatar, Boton, EncabezadoPagina, EstadoError, EstadoVacio, Filtros, FranjasPartes, Panel, Progreso, Tabla,
@@ -142,7 +142,7 @@ const CoordinadorDashboard = () => {
                     <div className="cd-riesgo__cabecera">
                       <Avatar nombre={e.nombre} tamano="sm" />
                       <span className="cd-riesgo__nombre">{e.nombre}<span className="cd-riesgo__empresa">{e.empresa}</span></span>
-                      {e.nivel === 'ALTO' && <span className="cd-riesgo__nivel"><AlertTriangle size={14} aria-hidden="true" /> Alto</span>}
+                      {e.nivel === 'ALTO' && <span className="cd-riesgo__nivel"><CircleAlert size={14} aria-hidden="true" /> Alto</span>}
                     </div>
                     <Progreso valor={e.horasAcumuladas} total={e.horasRequeridas} compacto etiqueta={`Horas aprobadas de ${e.nombre}`} />
                     <ul className="cd-riesgo__motivos">{(e.motivos || []).map(m => <li key={m}>{m}</li>)}</ul>

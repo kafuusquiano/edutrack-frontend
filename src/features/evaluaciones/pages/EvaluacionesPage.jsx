@@ -73,8 +73,8 @@ const EvaluacionesPage = () => {
               { clave: 'periodo', etiqueta: 'Periodo', render: s => <span className="evp-tabular">{formatDate(s.fechaInicio)} — {formatDate(s.fechaFin)}</span> },
               {
                 clave: 'estado', etiqueta: 'Evaluación',
-                render: s => !s.evaluada ? <Estado tono="pendiente">Pendiente</Estado>
-                  : s.puntajePromedio != null ? <Puntaje valor={s.puntajePromedio} /> : <Estado tono="ok">Evaluada</Estado>,
+                render: s => !s.evaluada ? <Estado icono tono="pendiente">Pendiente</Estado>
+                  : s.puntajePromedio != null ? <Puntaje valor={s.puntajePromedio} /> : <Estado icono tono="ok">Evaluada</Estado>,
               },
               {
                 clave: 'accion', etiqueta: 'Acción', alinear: 'fin',

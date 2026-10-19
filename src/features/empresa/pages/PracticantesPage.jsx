@@ -61,7 +61,7 @@ const PracticantesPage = () => {
       clave: 'estado', etiqueta: 'Estado',
       render: r => r.horasCompletas
         ? <Estado tono="ok">Horas completas · por finalizar</Estado>
-        : <Estado tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado>,
+        : <Estado icono tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado>,
     },
     { clave: 'actua', etiqueta: 'Te toca', render: r => <FranjasPartes actua={parteQueActuaSolicitud(r)} /> },
     {

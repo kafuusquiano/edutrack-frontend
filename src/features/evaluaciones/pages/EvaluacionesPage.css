@@ -6,9 +6,12 @@
 .evp-persona { display: inline-flex; align-items: center; gap: var(--ds-e-2); min-width: 0; font-weight: 600 }
 .evp-tabular { font-variant-numeric: tabular-nums }
 .evp-hecho { font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
-.evp-puntaje { display: inline-flex; align-items: center; gap: 1px; color: var(--ds-linea-control); font-size: var(--ds-t-sm); font-weight: 600; font-variant-numeric: tabular-nums }
+/* Puntaje: mismo tratamiento que los estados (píldora de 24 px con borde interior) y estrellas ámbar */
+.evp-puntaje { display: inline-flex; align-items: center; gap: 1px; height: 24px; padding: 0 10px 0 8px; border-radius: var(--ds-r-full);
+  background: var(--ds-pendiente-fondo); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ds-pendiente) 26%, transparent);
+  color: color-mix(in srgb, var(--ds-pendiente) 30%, var(--ds-linea-control)); font: 600 12.5px/1 var(--ds-fuente); font-variant-numeric: tabular-nums }
 .evp-puntaje .es-llena { color: var(--ds-pendiente); fill: currentColor }
-.evp-puntaje > span { margin-left: 6px; color: var(--ds-texto) }
+.evp-puntaje > span { margin-left: 6px; color: var(--ds-pendiente) }
 
 @media (max-width: 639px) {
   .evp > .ui-panel { background: transparent; border: 0; overflow: visible }

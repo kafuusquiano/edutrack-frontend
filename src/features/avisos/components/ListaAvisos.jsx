@@ -1,6 +1,6 @@
 // Columna izquierda de la bandeja: un aviso por fila (título, quién lo envió o a quién, fecha y estado).
 // El elegido queda resaltado; el detalle se muestra a la derecha (o en su propia vista en el celular).
-import { AlertTriangle, CalendarDays, Paperclip, UserRound, Users } from 'lucide-react'
+import { Flag, CalendarDays, Paperclip, UserRound, Users } from 'lucide-react'
 import { Estado } from '../../../shared/ui'
 import { formatDateTime } from '../../../shared/utils/formatDate'
 import { etiquetaAutor } from '../utils/etiquetas'
@@ -16,7 +16,7 @@ const ListaAvisos = ({ avisos, seleccionado, onElegir, enviados = false, etiquet
             onClick={() => onElegir(a.id)} aria-current={activo ? 'true' : undefined}>
             <span className="avs-item__titulo">
               {nuevo && <><span className="avs-punto" aria-hidden="true" /><span className="ds-oculto">Sin leer: </span></>}
-              {a.importante && <AlertTriangle size={14} className="avs-item__alerta" aria-label="Importante" />}
+              {a.importante && <Flag size={14} className="avs-item__alerta" aria-label="Importante" />}
               <span className="avs-item__texto">{a.titulo}</span>
             </span>
             <span className="avs-item__meta">

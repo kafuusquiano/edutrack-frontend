@@ -2,7 +2,7 @@
 // Todas las notificaciones de la campana: filtrar, abrir lo que señalan y marcarlas como leídas.
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, ArrowRight, Bell, Check, CheckCheck, CheckCircle2, Info } from 'lucide-react'
+import { CircleAlert, ArrowRight, Bell, Check, CheckCheck, CheckCircle2, Info } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import { getMisNotificaciones, marcarLeida, marcarTodasLeidas } from '../api/notificacionApi'
 import useFetch from '../../../shared/hooks/useFetch'
@@ -15,7 +15,7 @@ import './NotificacionesPage.css'
 
 const TIPO = {
   INFO:   { Icono: Info,          tono: 'info',      etiqueta: 'Información' },
-  ALERTA: { Icono: AlertTriangle, tono: 'pendiente', etiqueta: 'Requiere atención' },
+  ALERTA: { Icono: CircleAlert, tono: 'pendiente', etiqueta: 'Requiere atención' },
   EXITO:  { Icono: CheckCircle2,  tono: 'ok',        etiqueta: 'Completado' },
 }
 

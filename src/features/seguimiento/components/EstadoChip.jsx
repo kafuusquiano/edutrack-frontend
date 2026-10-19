@@ -11,14 +11,14 @@ const ESTADOS = {
   RECHAZADO:  { texto: 'Rechazado',         tono: 'peligro' },
   APROBADA:   { texto: 'Aprobada',          tono: 'ok' },
   EN_CURSO:   { texto: 'En curso',          tono: 'info' },
-  FINALIZADA: { texto: 'Finalizada',        tono: 'neutro' },
+  FINALIZADA: { texto: 'Finalizada',        tono: 'logro' },
   CANCELADA:  { texto: 'Cancelada',         tono: 'neutro' },
   RECHAZADA:  { texto: 'Rechazada',         tono: 'peligro' },
 }
 
 const EstadoChip = ({ estado, texto }) => {
   const cfg = ESTADOS[estado] || { texto: estado, tono: 'neutro' }
-  return <Estado tono={cfg.tono}>{texto || cfg.texto}</Estado>
+  return <Estado icono tono={cfg.tono}>{texto || cfg.texto}</Estado>
 }
 
 export default EstadoChip

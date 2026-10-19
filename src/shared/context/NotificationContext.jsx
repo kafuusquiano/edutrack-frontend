@@ -1,11 +1,11 @@
 // src/shared/context/NotificationContext.jsx
 // Avisos flotantes (toasts) de éxito, error o información. Se anuncian a lectores de pantalla sin mover el foco.
 import { createContext, useContext, useState } from 'react'
-import { CheckCircle2, Info, X, XCircle } from 'lucide-react'
+import { CircleAlert, CircleCheck, Info, X } from 'lucide-react'
 import '../components/Toast/Toast.css'
 
 const NotificationContext = createContext(null)
-const ICONO = { success: CheckCircle2, error: XCircle, info: Info }
+const ICONO = { success: CircleCheck, error: CircleAlert, info: Info }
 
 export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([])

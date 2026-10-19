@@ -29,7 +29,7 @@ const SolicitudesPage = () => {
     { clave: 'empresa', etiqueta: 'Empresa', principal: esEstudiante, render: r => r.empresa?.nombre || '—' },
     { clave: 'fechaInicio', etiqueta: 'Inicio', render: r => formatDate(r.fechaInicio) },
     { clave: 'fechaFin', etiqueta: 'Fin', render: r => formatDate(r.fechaFin) },
-    { clave: 'estado', etiqueta: 'Estado', render: r => <Estado tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado> },
+    { clave: 'estado', etiqueta: 'Estado', render: r => <Estado icono tono={TONO_ESTADO_SOLICITUD[r.estado]}>{ETIQUETA_ESTADO_SOLICITUD[r.estado] || r.estado}</Estado> },
     { clave: 'actua', etiqueta: 'Te toca', render: r => <FranjasPartes actua={parteQueActuaSolicitud(r)} /> },
     {
       clave: 'acciones', etiqueta: 'Detalle', alinear: 'fin',

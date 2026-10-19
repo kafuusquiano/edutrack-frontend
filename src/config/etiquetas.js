@@ -42,13 +42,13 @@ export const ETIQUETA_ESTADO_SOLICITUD = {
   CANCELADA:  'Cancelada',
 }
 
-/** Tono del sistema de diseño para cada estado (shared/ui Estado): ok | pendiente | peligro | info | neutro */
+/** Tono del sistema de diseño para cada estado (shared/ui Estado): ok | pendiente | peligro | info | neutro | logro */
 export const TONO_ESTADO_SOLICITUD = {
   PENDIENTE:  'pendiente',
   APROBADA:   'ok',
   EN_CURSO:   'info',
   RECHAZADA:  'peligro',
-  FINALIZADA: 'neutro',
+  FINALIZADA: 'logro',
   CANCELADA:  'neutro',
 }
 

@@ -27,7 +27,7 @@ const CelebracionPractica = ({ practica, nombre, onCerrar }) => {
   return (
     <>
       <Confeti activo />
-      <Dialogo abierto onCerrar={cerrar} titulo={`¡Felicidades${nombre ? `, ${nombre}` : ''}!`}
+      <Dialogo abierto modo="ventana" onCerrar={cerrar} titulo={`¡Felicidades${nombre ? `, ${nombre}` : ''}!`}
         descripcion={`Completaste tu práctica preprofesional en ${empresa}.`}>
         <div className="cel">
           <span className="cel__medalla" aria-hidden="true"><Award size={44} strokeWidth={1.6} /></span>

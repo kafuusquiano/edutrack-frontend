@@ -7,8 +7,13 @@
 .ci-diapositiva.es-actual { opacity: 1; visibility: visible; transition: opacity 700ms var(--ds-curva), visibility 0s }
 .ci-foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40% }
 /* Velo marino a la izquierda: contraste AA del texto sin tapar a las personas de la foto */
+/* Velo más ligero (la foto se ve en ~64 % del banner, antes ~46 %) y una sombra localizada solo detrás del texto.
+   Calculado con las 13 fotos: el texto blanco queda en ≥ 4,5:1 (AA) en el peor caso. */
 .ci-diapositiva::before { content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(1, 25, 97, .94) 0%, rgba(1, 25, 97, .82) 38%, rgba(1, 25, 97, .2) 72%, rgba(1, 25, 97, 0) 100%) }
+  background:
+    radial-gradient(ellipse 34% 80% at 22% 55%, rgba(1, 25, 97, .5) 0%, rgba(1, 25, 97, .26) 45%, rgba(1, 25, 97, 0) 100%),
+    linear-gradient(90deg, rgba(1, 25, 97, .72) 0%, rgba(1, 25, 97, .6) 30%, rgba(1, 25, 97, .14) 52%, rgba(1, 25, 97, 0) 70%) }
+.ci-titulo, .ci-texto { text-shadow: 0 1px 2px rgba(1, 10, 40, .35), 0 2px 18px rgba(1, 10, 40, .35) }
 
 .ci-contenido { display: grid; justify-items: start; gap: var(--ds-e-3); max-width: min(520px, 62%); padding: var(--ds-e-6) var(--ds-e-6) 64px }
 .ci-titulo { margin: 0; font: 800 clamp(1.375rem, 2.2vw, 1.875rem)/1.12 var(--ds-fuente); letter-spacing: -.02em; text-wrap: balance }
@@ -59,7 +64,7 @@
 @media (max-width: 767px) {
   .ci { min-height: 340px }
   .ci-diapositiva { align-items: flex-end }
-  .ci-diapositiva::before { background: linear-gradient(180deg, rgba(1, 25, 97, .25) 0%, rgba(1, 25, 97, .78) 45%, rgba(1, 25, 97, .96) 100%) }
+  .ci-diapositiva::before { background: linear-gradient(180deg, rgba(1, 25, 97, .08) 0%, rgba(1, 25, 97, .2) 30%, rgba(1, 25, 97, .74) 58%, rgba(1, 25, 97, .92) 100%) }
   .ci-foto { object-position: 60% 30% }
   .ci-contenido { max-width: none; padding: var(--ds-e-5) var(--ds-e-5) 64px }
   .ci-controles { padding: 0 var(--ds-e-3) var(--ds-e-3) var(--ds-e-4) }

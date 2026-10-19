@@ -41,7 +41,7 @@ const Credencial = ({ practica, horas, cargando, error, onReintentar }) => {
     <article className="ed-credencial" aria-label={`Tu práctica en ${practica.empresa?.nombre || 'la empresa'}`}>
       <header className="ed-credencial__franja">
         <span>Estudiante en práctica</span>
-        <Estado tono={TONO_ESTADO_SOLICITUD[practica.estado]}>{ETIQUETA_ESTADO_SOLICITUD[practica.estado]}</Estado>
+        <Estado icono tono={TONO_ESTADO_SOLICITUD[practica.estado]}>{ETIQUETA_ESTADO_SOLICITUD[practica.estado]}</Estado>
       </header>
       <div className="ed-credencial__cuerpo">
         <div className="ed-credencial__titular">
@@ -148,7 +148,7 @@ const EstudianteDashboard = () => {
                         <span className="ed-lista__empresa">{s.empresa?.nombre || 'Empresa'}</span>
                         <span className="ed-lista__fechas">{formatDate(s.fechaInicio)} — {formatDate(s.fechaFin)}</span>
                       </span>
-                      <Estado tono={TONO_ESTADO_SOLICITUD[s.estado]}>{ETIQUETA_ESTADO_SOLICITUD[s.estado]}</Estado>
+                      <Estado icono tono={TONO_ESTADO_SOLICITUD[s.estado]}>{ETIQUETA_ESTADO_SOLICITUD[s.estado]}</Estado>
                     </li>
                   ))}
                 </ul>
