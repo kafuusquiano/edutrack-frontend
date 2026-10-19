@@ -5,6 +5,7 @@ import { Boton } from '../../../shared/ui'
 import { getArchivoCv } from '../api/cvApi'
 import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
 import { useNotification } from '../../../shared/context/NotificationContext'
+import { t } from '../../../shared/i18n'
 
 const BotonVerCv = ({ estudianteId, tamano = 'sm', anchoCompleto = false, nombre }) => {
   const { error } = useNotification()
@@ -21,7 +22,7 @@ const BotonVerCv = ({ estudianteId, tamano = 'sm', anchoCompleto = false, nombre
 
   return (
     <Boton tamano={tamano} variante="secundario" icono={FileText} anchoCompleto={anchoCompleto} cargando={abriendo} onClick={ver}
-      aria-label={nombre ? `Ver CV de ${nombre}` : undefined}>
+      aria-label={nombre ? t('Ver CV de {{nombre}}', { nombre }) : undefined}>
       Ver CV
     </Boton>
   )

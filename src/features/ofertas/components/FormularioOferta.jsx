@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Send } from 'lucide-react'
 import { CARRERAS } from '../../../config/constants'
 import { Boton, Campo } from '../../../shared/ui'
+import { t } from '../../../shared/i18n'
 
 // Fecha local (no UTC): después de las 19:00 en Perú, la UTC ya es mañana y no dejaba elegir hoy
 const hoy = hoyISO
@@ -35,9 +36,9 @@ const FormularioOferta = ({ inicial, onGuardar, onCancelar }) => {
       <div className="ofr-fila">
         <Campo etiqueta="Área" maxLength={100} value={form.area || ''} onChange={set('area')} placeholder="Ej.: Tecnología" />
         <Campo como="select" etiqueta="Modalidad" value={form.modalidad} onChange={set('modalidad')}>
-          <option value="PRESENCIAL">Presencial</option>
-          <option value="HIBRIDA">Híbrida</option>
-          <option value="REMOTA">Remota</option>
+          <option value="PRESENCIAL">{t('Presencial')}</option>
+          <option value="HIBRIDA">{t('Híbrida')}</option>
+          <option value="REMOTA">{t('Remota')}</option>
         </Campo>
         <Campo etiqueta="Vacantes" type="number" inputMode="numeric" min={1} max={100} requerido value={form.vacantes} onChange={set('vacantes')} />
       </div>
@@ -47,8 +48,8 @@ const FormularioOferta = ({ inicial, onGuardar, onCancelar }) => {
         <Campo etiqueta="Fin de la práctica" type="date" requerido min={form.fechaInicio || hoy()} value={form.fechaFin} onChange={set('fechaFin')} />
       </div>
       <fieldset className="ofr-carreras">
-        <legend className="ofr-carreras__titulo">Carreras</legend>
-        <p className="ofr-nota">{form.carreras.length ? `La verán ${form.carreras.length === 1 ? '1 carrera' : `${form.carreras.length} carreras`}.` : 'Sin elegir ninguna, la ven todas las carreras.'}</p>
+        <legend className="ofr-carreras__titulo">{t('Carreras')}</legend>
+        <p className="ofr-nota">{form.carreras.length ? t('La verán {{count}} carreras.', { count: form.carreras.length }) : t('Sin elegir ninguna, la ven todas las carreras.')}</p>
         <div className="ofr-carreras__lista">
           {CARRERAS.map(c => (
             <label key={c} className={`ofr-carrera${form.carreras.includes(c) ? ' es-activa' : ''}`}>

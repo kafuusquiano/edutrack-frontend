@@ -9,21 +9,22 @@ import { formatFechaLarga } from '../../../shared/utils/presentacion'
 import { Avatar, EncabezadoPagina, EstadoError, EstadoVacio, Panel } from '../../../shared/ui'
 import BotonVerCv from '../components/BotonVerCv'
 import './TalentoPage.css'
+import { t } from '../../../shared/i18n'
 
-const TarjetaTalento = ({ t }) => (
+const TarjetaTalento = ({ estudiante: e }) => (
   <li className="tal-ficha">
-    <div className="tal-ficha__franja">Estudiante</div>
+    <div className="tal-ficha__franja">{t('Estudiante')}</div>
     <div className="tal-ficha__cuerpo">
-      <Avatar nombre={t.nombre} foto={t.fotoPerfil} tamano="lg" className="ui-avatar--estudiante" decorativo />
+      <Avatar nombre={e.nombre} foto={e.fotoPerfil} tamano="lg" className="ui-avatar--estudiante" decorativo />
       <div className="tal-ficha__textos">
-        <h2 className="tal-ficha__nombre">{t.nombre}</h2>
+        <h2 className="tal-ficha__nombre">{e.nombre}</h2>
         <p className="tal-ficha__carrera">
-          {t.carrera || 'Carrera no indicada'}{t.ciclo ? ` · ${t.ciclo}.º ciclo` : ''}
+          {e.carrera || t('Carrera no indicada')}{e.ciclo ? ` · ${t('{{ciclo}}.º ciclo', { ciclo: e.ciclo })}` : ''}
         </p>
-        <p className="tal-ficha__fecha">CV actualizado el {formatFechaLarga(t.cvActualizado)}</p>
+        <p className="tal-ficha__fecha">{t('CV actualizado el {{fecha}}', { fecha: formatFechaLarga(e.cvActualizado) })}</p>
       </div>
     </div>
-    <div className="tal-ficha__pie"><BotonVerCv estudianteId={t.estudianteId} nombre={t.nombre} anchoCompleto /></div>
+    <div className="tal-ficha__pie"><BotonVerCv estudianteId={e.estudianteId} nombre={e.nombre} anchoCompleto /></div>
   </li>
 )
 
@@ -33,8 +34,8 @@ const TalentoPage = () => {
 
   const filtrados = useMemo(() => {
     const q = busqueda.trim().toLowerCase()
-    return (talento || []).filter(t =>
-      !q || t.nombre?.toLowerCase().includes(q) || t.carrera?.toLowerCase().includes(q))
+    return (talento || []).filter(e =>
+      !q || e.nombre?.toLowerCase().includes(q) || e.carrera?.toLowerCase().includes(q))
   }, [talento, busqueda])
 
   const total = talento?.length || 0
@@ -49,17 +50,17 @@ const TalentoPage = () => {
           <div className="tal-barra">
             <label className="tal-buscar">
               <Search size={16} aria-hidden="true" />
-              <input type="search" placeholder="Buscar por nombre o carrera" value={busqueda}
-                onChange={e => setBusqueda(e.target.value)} aria-label="Buscar estudiantes" />
+              <input type="search" placeholder={t('Buscar por nombre o carrera')} value={busqueda}
+                onChange={e => setBusqueda(e.target.value)} aria-label={t('Buscar estudiantes')} />
             </label>
             <p className="tal-total" aria-live="polite">
-              {busqueda ? `${filtrados.length} de ${total}` : `${total} estudiante${total === 1 ? '' : 's'}`}
+              {busqueda ? t('{{n}} de {{total}}', { n: filtrados.length, total }) : t('{{count}} estudiantes', { count: total })}
             </p>
           </div>
         )}
 
         {error && !talento ? <Panel><EstadoError onReintentar={refetch}>{error}</EstadoError></Panel>
-          : loading && !talento ? <div className="tal-cargando" role="status" aria-label="Cargando estudiantes" />
+          : loading && !talento ? <div className="tal-cargando" role="status" aria-label={t('Cargando estudiantes')} />
           : filtrados.length === 0 ? (
             <Panel>
               <EstadoVacio icono={Users} titulo={busqueda ? 'Ningún estudiante coincide' : 'Aún no hay estudiantes con el CV visible'}>
@@ -68,7 +69,7 @@ const TalentoPage = () => {
             </Panel>
           ) : (
             <ul className="tal-grilla">
-              {filtrados.map(t => <TarjetaTalento key={t.estudianteId} t={t} />)}
+              {filtrados.map(e => <TarjetaTalento key={e.estudianteId} estudiante={e} />)}
             </ul>
           )}
       </div>

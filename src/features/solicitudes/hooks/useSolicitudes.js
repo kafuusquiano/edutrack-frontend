@@ -55,7 +55,7 @@ const useSolicitudes = () => {
     setCambiando(true)
     try {
       await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim() })
-      success(`Solicitud ${estado.toLowerCase()} correctamente`)
+      success({ APROBADA: 'Solicitud aprobada correctamente', RECHAZADA: 'Solicitud rechazada correctamente', CANCELADA: 'Solicitud cancelada correctamente', EN_CURSO: 'Solicitud en_curso correctamente', FINALIZADA: 'Solicitud finalizada correctamente' }[estado] || `Solicitud ${estado.toLowerCase()} correctamente`)
       setDetalle(null)
       refetch()
     } catch (err) {

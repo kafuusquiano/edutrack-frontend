@@ -11,6 +11,7 @@ import { ROLES } from '../../../config/constants'
 import { ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_SOLICITUD } from '../../../config/etiquetas'
 import useSolicitudes, { parteQueActuaSolicitud } from '../hooks/useSolicitudes'
 import './SolicitudesPage.css'
+import { t } from '../../../shared/i18n'
 
 const SolicitudesPage = () => {
   const { user } = useAuthContext()
@@ -64,7 +65,7 @@ const SolicitudesPage = () => {
               placeholderBusqueda={esEstudiante ? 'Buscar empresa' : 'Buscar empresa o estudiante'} />
             {s.hayFiltros && !s.cargando && (
               <p className="sp-resultado">
-                {s.filtradas.length} resultado{s.filtradas.length !== 1 ? 's' : ''}
+                {t('{{count}} resultados', { count: s.filtradas.length })}
                 <Boton tamano="sm" variante="fantasma" onClick={s.limpiarFiltros}>Limpiar filtros</Boton>
               </p>
             )}

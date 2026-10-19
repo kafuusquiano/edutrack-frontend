@@ -7,6 +7,7 @@ import { usePerfil } from '../context/PerfilContext'
 import { Boton, EstadoVacio, ModalConfirmacion, Panel } from '../../../shared/ui'
 import AlertaPerfil from './ui/AlertaPerfil'
 import { formatFechaLarga } from '../../../shared/utils/presentacion'
+import { t } from '../../../shared/i18n'
 
 const MAX_BYTES = 5 * 1024 * 1024
 
@@ -60,7 +61,7 @@ const SeccionCV = () => {
         {mensaje && <AlertaPerfil type={mensaje.type}>{mensaje.texto}</AlertaPerfil>}
 
         {cargando ? (
-          <div className="pf-cargando" role="status" aria-label="Cargando tu CV" />
+          <div className="pf-cargando" role="status" aria-label={t('Cargando tu CV')} />
         ) : !cv ? (
           <EstadoVacio icono={FileText} titulo="Aún no subiste tu CV"
             accion={<Boton icono={Upload} cargando={ocupado} onClick={() => inputRef.current?.click()}>Subir CV</Boton>}>
@@ -72,7 +73,7 @@ const SeccionCV = () => {
               <FileText size={20} aria-hidden="true" className="pf-cv__icono" />
               <div className="pf-cv__textos">
                 <span className="pf-cv__nombre">{cv.nombreArchivo}</span>
-                <span className="pf-nota">{tamanoLegible(cv.tamanoBytes)} · Actualizado el {formatFechaLarga(cv.subidoEn)}</span>
+                <span className="pf-nota">{tamanoLegible(cv.tamanoBytes)} · {t('Actualizado el {{fecha}}', { fecha: formatFechaLarga(cv.subidoEn) })}</span>
               </div>
             </div>
 
@@ -86,10 +87,9 @@ const SeccionCV = () => {
               <input type="checkbox" checked={!!cv.visibleEmpresas} disabled={ocupado}
                 onChange={(e) => cambiarVisibilidad(e.target.checked)} />
               <span>
-                <strong>Visible para las empresas de mi institución</strong>
+                <strong>{t('Visible para las empresas de mi institución')}</strong>
                 <span className="pf-nota">
-                  Aparecerás en el directorio de Talento y cualquier empresa de tu institución podrá ver tu CV.
-                  Puedes desactivarlo cuando quieras.
+                  {t('Aparecerás en el directorio de Talento y cualquier empresa de tu institución podrá ver tu CV. Puedes desactivarlo cuando quieras.')}
                 </span>
               </span>
             </label>

@@ -15,6 +15,7 @@ import CelebracionPractica, { practicaPorCelebrar } from '../components/Celebrac
 import { useEventosTiempoReal } from '../../../shared/realtime/TiempoRealContext'
 import { diapositivasEstudiante } from '../components/diapositivas'
 import './EstudianteDashboard.css'
+import { t } from '../../../shared/i18n'
 
 /**
  * Qué hacer ahora según la práctica (solo enlaces: las acciones viven en cada pantalla).
@@ -28,8 +29,8 @@ const siguientePaso = (activa, solicitudes, horas) => {
     if (solicitudes.some(s => s.estado === 'PENDIENTE')) return { turno: false, titulo: 'Tu solicitud está en revisión', texto: 'Coordinación la aprobará o te dirá qué falta.', a: '/estudiante/solicitudes', Icono: ClipboardList }
     return { turno: true, titulo: 'Crea una nueva solicitud', texto: 'No tienes una práctica activa. Revisa tus solicitudes o crea otra.', a: '/estudiante/solicitudes', Icono: ClipboardList }
   }
-  if (activa.estado === 'APROBADA') return { turno: true, titulo: 'Prepara tu plan de prácticas', texto: `${activa.empresa?.nombre || 'La empresa'} iniciará tu práctica; el plan lo aprueba coordinación.`, a: '/estudiante/seguimiento', Icono: ListChecks }
-  if (horas?.completada) return { turno: false, titulo: 'Completaste tus horas', texto: `${activa.empresa?.nombre || 'Tu empresa'} ya puede finalizar tu práctica. Después podrás evaluarla.`, a: '/estudiante/horas', Icono: Clock }
+  if (activa.estado === 'APROBADA') return { turno: true, titulo: 'Prepara tu plan de prácticas', texto: t('{{empresa}} iniciará tu práctica; el plan lo aprueba coordinación.', { empresa: activa.empresa?.nombre || t('La empresa') }), a: '/estudiante/seguimiento', Icono: ListChecks }
+  if (horas?.completada) return { turno: false, titulo: 'Completaste tus horas', texto: t('{{empresa}} ya puede finalizar tu práctica. Después podrás evaluarla.', { empresa: activa.empresa?.nombre || t('Tu empresa') }), a: '/estudiante/horas', Icono: Clock }
   return { turno: true, titulo: 'Registra las horas de hoy', texto: 'Tu supervisor las aprueba; solo cuentan las aprobadas.', a: '/estudiante/horas', Icono: Clock }
 }
 
@@ -38,9 +39,9 @@ const Credencial = ({ practica, horas, cargando, error, onReintentar }) => {
   const { user } = useAuthContext()
 
   return (
-    <article className="ed-credencial" aria-label={`Tu práctica en ${practica.empresa?.nombre || 'la empresa'}`}>
+    <article className="ed-credencial" aria-label={t('Tu práctica en {{empresa}}', { empresa: practica.empresa?.nombre || t('la empresa') })}>
       <header className="ed-credencial__franja">
-        <span>Estudiante en práctica</span>
+        <span>{t('Estudiante en práctica')}</span>
         <Estado icono tono={TONO_ESTADO_SOLICITUD[practica.estado]}>{ETIQUETA_ESTADO_SOLICITUD[practica.estado]}</Estado>
       </header>
       <div className="ed-credencial__cuerpo">
@@ -53,26 +54,26 @@ const Credencial = ({ practica, horas, cargando, error, onReintentar }) => {
         </div>
 
         <dl className="ed-partes">
-          <div className="ed-parte ed-parte--institucion"><dt>Institución</dt><dd>{user?.institucionNombre || '—'}</dd></div>
-          <div className="ed-parte ed-parte--empresa"><dt>Empresa</dt><dd>{practica.empresa?.nombre || '—'}</dd></div>
+          <div className="ed-parte ed-parte--institucion"><dt>{t('Institución')}</dt><dd>{user?.institucionNombre || '—'}</dd></div>
+          <div className="ed-parte ed-parte--empresa"><dt>{t('Empresa')}</dt><dd>{practica.empresa?.nombre || '—'}</dd></div>
         </dl>
 
         {error ? (
           <EstadoError titulo="No pudimos cargar tus horas" onReintentar={onReintentar} />
         ) : cargando ? (
-          <div className="ed-cargando" aria-label="Cargando tus horas" />
+          <div className="ed-cargando" aria-label={t('Cargando tus horas')} />
         ) : (
           <>
             <Progreso valor={horas.aprobadas} total={horas.requeridas} etiqueta="Horas aprobadas de tu práctica" />
             <p className="ed-nota">
               {horas.completada
-                ? 'Completaste tus horas. Tu empresa ya puede finalizar la práctica.'
-                : `Te faltan ${horas.restantes} h aprobadas.`}
-              {horas.pendientes > 0 && ` ${horas.pendientes} h esperan la aprobación de tu supervisor.`}
+                ? t('Completaste tus horas. Tu empresa ya puede finalizar la práctica.')
+                : t('Te faltan {{horas}} h aprobadas.', { horas: horas.restantes })}
+              {horas.pendientes > 0 && ` ${t('{{horas}} h esperan la aprobación de tu supervisor.', { horas: horas.pendientes })}`}
             </p>
           </>
         )}
-        <Link to="/estudiante/horas" className="ds-enlace">Ver mis horas <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link to="/estudiante/horas" className="ds-enlace">{t('Ver mis horas')} <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </article>
   )
@@ -102,7 +103,7 @@ const EstudianteDashboard = () => {
 
   let principal
   if ((loading && !rawData) || (activa && total.loading && !total.data)) {
-    principal = <div className="ed-cargando ed-cargando--alto" aria-label="Cargando tu práctica" />
+    principal = <div className="ed-cargando ed-cargando--alto" aria-label={t('Cargando tu práctica')} />
   } else if (error) {
     // Sin datos no se sugiere nada: crear otra solicitud por un error de red duplicaría la práctica
     principal = <Panel><EstadoError onReintentar={refetch}>{error}</EstadoError></Panel>
@@ -115,8 +116,8 @@ const EstudianteDashboard = () => {
         <Link to={paso.a} className="ed-paso">
           <span className="ed-paso__icono"><paso.Icono size={20} aria-hidden="true" /></span>
           <span className="ed-paso__textos">
-            <span className="ed-paso__titulo">{paso.turno ? `Te toca: ${paso.titulo.charAt(0).toLowerCase()}${paso.titulo.slice(1)}` : paso.titulo}</span>
-            <span className="ed-paso__texto">{paso.texto}</span>
+            <span className="ed-paso__titulo">{paso.turno ? t('Te toca: {{accion}}', { accion: `${t(paso.titulo).charAt(0).toLowerCase()}${t(paso.titulo).slice(1)}` }) : t(paso.titulo)}</span>
+            <span className="ed-paso__texto">{t(paso.texto)}</span>
           </span>
           <ArrowRight className="ed-paso__flecha" size={20} aria-hidden="true" />
         </Link>
@@ -125,27 +126,27 @@ const EstudianteDashboard = () => {
           {activa ? <Credencial practica={activa} horas={horas || derivarHoras(null, user)} cargando={total.loading} error={total.error} onReintentar={total.refetch} /> : (
             <Panel>
               <EstadoVacio icono={ClipboardList} titulo={solicitudes.length ? 'No tienes una práctica activa' : 'Aún no tienes solicitudes'}
-                accion={<Link to="/estudiante/solicitudes" className="ds-enlace">{solicitudes.length ? 'Ver mis solicitudes' : 'Crear mi solicitud'} <ArrowRight size={16} aria-hidden="true" /></Link>}>
+                accion={<Link to="/estudiante/solicitudes" className="ds-enlace">{t(solicitudes.length ? 'Ver mis solicitudes' : 'Crear mi solicitud')} <ArrowRight size={16} aria-hidden="true" /></Link>}>
                 {solicitudes.length ? 'Cuando tengas una práctica aprobada o en curso, aparecerá aquí con sus horas.' : 'Postula a una oferta o elige una empresa con convenio.'}
               </EstadoVacio>
             </Panel>
           )}
 
           <div className="ed-lateral">
-            <nav className="ed-accesos" aria-label="Accesos rápidos">
+            <nav className="ed-accesos" aria-label={t('Accesos rápidos')}>
               {ACCESOS.map(({ a, Icono, texto }) => (
-                <Link key={a} to={a} className="ed-acceso"><Icono size={18} aria-hidden="true" />{texto}<ArrowRight className="ed-acceso__flecha" size={16} aria-hidden="true" /></Link>
+                <Link key={a} to={a} className="ed-acceso"><Icono size={18} aria-hidden="true" />{t(texto)}<ArrowRight className="ed-acceso__flecha" size={16} aria-hidden="true" /></Link>
               ))}
             </nav>
 
             {otras.length > 0 && (
               <Panel titulo={activa ? 'Otras solicitudes' : 'Mis solicitudes'}
-                acciones={<Link to="/estudiante/solicitudes" className="ds-enlace">Ver todas <ArrowRight size={16} aria-hidden="true" /></Link>}>
+                acciones={<Link to="/estudiante/solicitudes" className="ds-enlace">{t('Ver todas')} <ArrowRight size={16} aria-hidden="true" /></Link>}>
                 <ul className="ed-lista">
                   {otras.slice(0, 3).map(s => (
                     <li key={s.id}>
                       <span className="ed-lista__textos">
-                        <span className="ed-lista__empresa">{s.empresa?.nombre || 'Empresa'}</span>
+                        <span className="ed-lista__empresa">{s.empresa?.nombre || t('Empresa')}</span>
                         <span className="ed-lista__fechas">{formatDate(s.fechaInicio)} — {formatDate(s.fechaFin)}</span>
                       </span>
                       <Estado icono tono={TONO_ESTADO_SOLICITUD[s.estado]}>{ETIQUETA_ESTADO_SOLICITUD[s.estado]}</Estado>
@@ -163,8 +164,8 @@ const EstudianteDashboard = () => {
   return (
     <MainLayout title="Inicio">
       <div className="ed">
-        <EncabezadoPagina titulo={nombre ? `Hola, ${nombre}` : 'Inicio'}
-          descripcion={user?.institucionNombre ? `Tus prácticas en ${user.institucionNombre}.` : 'Tus prácticas preprofesionales.'} />
+        <EncabezadoPagina titulo={nombre ? t('Hola, {{nombre}}', { nombre }) : 'Inicio'}
+          descripcion={user?.institucionNombre ? t('Tus prácticas en {{institucion}}.', { institucion: user.institucionNombre }) : 'Tus prácticas preprofesionales.'} />
         {principal}
       </div>
       {celebrar && <CelebracionPractica practica={celebrar} nombre={nombre} onCerrar={() => setCelebrar(null)} />}

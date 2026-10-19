@@ -13,6 +13,7 @@ import { ESTADOS_SOLICITUD_EN_ORDEN, ETIQUETA_ESTADO_SOLICITUD, TONO_ESTADO_SOLI
 import usePracticantes from '../hooks/usePracticantes'
 import DetallePracticante from '../components/DetallePracticante'
 import './PracticantesPage.css'
+import { t } from '../../../shared/i18n'
 
 const PracticantesPage = () => {
   const { user } = useAuthContext()
@@ -89,11 +90,11 @@ const PracticantesPage = () => {
             : 'Practicantes que tienes a cargo.'} />
 
         {!p.cargando && !p.errorCarga && p.solicitudes.length > 0 && (
-          <dl className="prc-cifras" aria-label="Resumen">
-            <div><dt>En curso</dt><dd>{enCurso}</dd></div>
-            <div className={porIniciar ? 'es-pendiente' : undefined}><dt>Por iniciar</dt><dd>{porIniciar}</dd></div>
-            <div className={porFinalizar ? 'es-ok' : undefined}><dt>Por finalizar</dt><dd>{porFinalizar}</dd></div>
-            <div><dt>Finalizadas</dt><dd>{finalizadas}</dd></div>
+          <dl className="prc-cifras" aria-label={t('Resumen')}>
+            <div><dt>{t('En curso')}</dt><dd>{enCurso}</dd></div>
+            <div className={porIniciar ? 'es-pendiente' : undefined}><dt>{t('Por iniciar')}</dt><dd>{porIniciar}</dd></div>
+            <div className={porFinalizar ? 'es-ok' : undefined}><dt>{t('Por finalizar')}</dt><dd>{porFinalizar}</dd></div>
+            <div><dt>{t('Finalizadas')}</dt><dd>{finalizadas}</dd></div>
           </dl>
         )}
 
@@ -104,13 +105,13 @@ const PracticantesPage = () => {
             <div className="prc-filtros__fila">
               {p.carreras.length > 1 && (
                 <Campo como="select" etiqueta="Carrera" className="prc-carrera" value={p.filtroCarrera} onChange={e => p.setFiltroCarrera(e.target.value)}>
-                  <option value="">Todas las carreras</option>
+                  <option value="">{t('Todas las carreras')}</option>
                   {p.carreras.map(c => <option key={c} value={c}>{c}</option>)}
                 </Campo>
               )}
               {p.hayFiltros && !p.cargando && (
                 <p className="prc-resultado">
-                  {p.filtradas.length} resultado{p.filtradas.length !== 1 ? 's' : ''}
+                  {t('{{count}} resultados', { count: p.filtradas.length })}
                   <Boton tamano="sm" variante="fantasma" onClick={p.limpiarFiltros}>Limpiar filtros</Boton>
                 </p>
               )}

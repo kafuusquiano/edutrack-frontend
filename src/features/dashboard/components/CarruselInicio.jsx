@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import './CarruselInicio.css'
+import { t, tx } from '../../../shared/i18n'
 
 const INTERVALO = 7000
 
@@ -47,19 +48,19 @@ const CarruselInicio = ({ diapositivas, etiqueta }) => {
   }
 
   return (
-    <section ref={raiz} className={`ci${quieto ? ' es-quieto' : ''}`} aria-roledescription="carrusel" aria-label={etiqueta}
+    <section ref={raiz} className={`ci${quieto ? ' es-quieto' : ''}`} aria-roledescription={t('carrusel')} aria-label={tx(etiqueta)}
       style={{ '--ci-intervalo': `${INTERVALO}ms` }}
       onMouseEnter={() => setSuspendido(true)} onMouseLeave={() => setSuspendido(false)}
       onFocus={() => setSuspendido(true)} onBlur={(e) => { if (!raiz.current?.contains(e.relatedTarget)) setSuspendido(false) }}>
       {diapositivas.map((d, i) => (
         <div key={d.id} id={`ci-${d.id}`} className={`ci-diapositiva${i === indice ? ' es-actual' : ''}`} role="tabpanel"
-          aria-roledescription="diapositiva" aria-label={`${i + 1} de ${total}`} aria-hidden={i !== indice} inert={i !== indice ? '' : undefined}>
+          aria-roledescription={t('diapositiva')} aria-label={t('{{n}} de {{total}}', { n: i + 1, total })} aria-hidden={i !== indice} inert={i !== indice ? '' : undefined}>
           <img src={d.foto} alt="" className="ci-foto" width="2240" height="720" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           <div className="ci-contenido">
-            <p className="ci-titulo">{d.titulo}</p>
-            {d.texto && <p className="ci-texto">{d.texto}</p>}
+            <p className="ci-titulo">{t(d.titulo)}</p>
+            {d.texto && <p className="ci-texto">{t(d.texto)}</p>}
             {d.a && (
-              <Link to={d.a} className="ci-accion">{d.accion || 'Ir ahora'} <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link to={d.a} className="ci-accion">{t(d.accion || 'Ir ahora')} <ArrowRight size={16} aria-hidden="true" /></Link>
             )}
           </div>
         </div>
@@ -67,22 +68,22 @@ const CarruselInicio = ({ diapositivas, etiqueta }) => {
 
       {total > 1 && (
         <div className="ci-controles">
-          <div className="ci-puntos" role="tablist" aria-label="Elegir mensaje" onKeyDown={alTeclear}>
+          <div className="ci-puntos" role="tablist" aria-label={t('Elegir mensaje')} onKeyDown={alTeclear}>
             {diapositivas.map((d, i) => (
               <button key={d.id} type="button" role="tab" aria-selected={i === indice} aria-controls={`ci-${d.id}`}
-                aria-label={d.titulo} tabIndex={i === indice ? 0 : -1}
+                aria-label={t(d.titulo)} tabIndex={i === indice ? 0 : -1}
                 className={`ci-punto${i === indice ? ' es-actual' : ''}`} onClick={() => ir(i)}>
                 <span key={`${indice}-${quieto}`} aria-hidden="true" />
               </button>
             ))}
           </div>
           <div className="ci-botones">
-            <button type="button" className="ci-boton" onClick={() => ir(indice - 1)} aria-label="Mensaje anterior"><ChevronLeft size={18} /></button>
+            <button type="button" className="ci-boton" onClick={() => ir(indice - 1)} aria-label={t('Mensaje anterior')}><ChevronLeft size={18} /></button>
             <button type="button" className="ci-boton" onClick={() => setPausado(p => !p)} aria-pressed={pausado}
-              aria-label={pausado ? 'Reanudar el carrusel' : 'Pausar el carrusel'}>
+              aria-label={t(pausado ? 'Reanudar el carrusel' : 'Pausar el carrusel')}>
               {pausado ? <Play size={16} /> : <Pause size={16} />}
             </button>
-            <button type="button" className="ci-boton" onClick={() => ir(indice + 1)} aria-label="Mensaje siguiente"><ChevronRight size={18} /></button>
+            <button type="button" className="ci-boton" onClick={() => ir(indice + 1)} aria-label={t('Mensaje siguiente')}><ChevronRight size={18} /></button>
           </div>
         </div>
       )}

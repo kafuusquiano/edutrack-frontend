@@ -11,6 +11,7 @@ import { useNotification } from '../../../shared/context/NotificationContext'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { Aviso, Boton, Dialogo, EncabezadoPagina, Estado, ModalConfirmacion, Panel, Tabla } from '../../../shared/ui'
 import './DocumentosPage.css'
+import { t } from '../../../shared/i18n'
 
 /* ── Etiqueta y tono por tipo ── */
 const TIPO = {
@@ -53,7 +54,7 @@ const DocumentosPage = () => {
     <MainLayout title="Mis Documentos">
       <div className="docs">
         <EncabezadoPagina titulo="Documentos"
-          descripcion={activa ? `Documentos de tu práctica en ${activa.empresa?.nombre || 'la empresa'}.` : 'Documentos de tu práctica.'}
+          descripcion={activa ? t('Documentos de tu práctica en {{empresa}}.', { empresa: activa.empresa?.nombre || t('la empresa') }) : 'Documentos de tu práctica.'}
           acciones={activa && <Boton icono={Upload} onClick={() => setSubiendo(true)}>Subir documento</Boton>} />
 
         {!cargandoS && !activa && (
@@ -72,9 +73,9 @@ const DocumentosPage = () => {
             columnas={[
               {
                 clave: 'nombre', etiqueta: 'Documento', principal: true,
-                render: d => <span className="docs-nombre"><FileText size={18} aria-hidden="true" /><span>{d.nombre || 'Documento'}</span></span>,
+                render: d => <span className="docs-nombre"><FileText size={18} aria-hidden="true" /><span>{d.nombre || t('Documento')}</span></span>,
               },
-              { clave: 'tipo', etiqueta: 'Tipo', render: d => { const t = TIPO[d.tipo] || { etiqueta: d.tipo, tono: 'neutro' }; return <Estado tono={t.tono}>{t.etiqueta}</Estado> } },
+              { clave: 'tipo', etiqueta: 'Tipo', render: d => { const tipo = TIPO[d.tipo] || { etiqueta: d.tipo, tono: 'neutro' }; return <Estado tono={tipo.tono}>{tipo.etiqueta}</Estado> } },
               { clave: 'fechaSubida', etiqueta: 'Subido', render: d => <span className="docs-tabular">{formatDate(d.fechaSubida)}</span> },
               {
                 clave: 'acciones', etiqueta: 'Acciones', alinear: 'fin',
@@ -82,7 +83,7 @@ const DocumentosPage = () => {
                   <span className="docs-acciones">
                     <Boton tamano="sm" variante="secundario" icono={Eye} cargando={abriendo === d.id} onClick={() => handleVer(d)}>Ver</Boton>
                     <Boton tamano="sm" variante="fantasma" icono={Trash2} className="docs-eliminar"
-                      aria-label={`Eliminar ${d.nombre || 'documento'}`} onClick={() => setEliminando(d)} />
+                      aria-label={t('Eliminar {{nombre}}', { nombre: d.nombre || t('documento') })} onClick={() => setEliminando(d)} />
                   </span>
                 ),
               },
@@ -97,7 +98,7 @@ const DocumentosPage = () => {
 
       <ModalConfirmacion abierto={Boolean(eliminando)} onCerrar={() => setEliminando(null)} peligro
         titulo="Eliminar documento" textoConfirmar="Eliminar"
-        mensaje={eliminando ? `«${eliminando.nombre || 'Documento'}» se eliminará de tu práctica. No se puede deshacer.` : ''}
+        mensaje={eliminando ? t('«{{nombre}}» se eliminará de tu práctica. No se puede deshacer.', { nombre: eliminando.nombre || t('Documento') }) : ''}
         onConfirmar={async () => {
           try {
             await deleteDocumento(eliminando.id)

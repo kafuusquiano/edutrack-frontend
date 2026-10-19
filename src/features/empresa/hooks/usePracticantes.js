@@ -52,7 +52,7 @@ const usePracticantes = ({ esEmpresa }) => {
     setCambiando(true)
     try {
       await updateEstadoSolicitud(id, { estado, motivo: motivo?.trim(), nota: nota?.trim() || undefined })
-      success(`Práctica ${estado.toLowerCase()} correctamente`)
+      success({ EN_CURSO: 'Práctica iniciada correctamente', FINALIZADA: 'Práctica finalizada correctamente', RECHAZADA: 'Práctica rechazada correctamente' }[estado] || `Práctica ${estado.toLowerCase()} correctamente`)
       setDetalle(null)
       refetch()
     } catch (err) {

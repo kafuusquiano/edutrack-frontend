@@ -2,4 +2,6 @@
 import comun from './comun'
 
 import cuenta from './cuenta'
-export default { ...cuenta, ...comun }
+import estudiante from './estudiante'
+import empresa from './empresa'
+export default { ...empresa, ...estudiante, ...cuenta, ...comun }

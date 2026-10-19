@@ -5,6 +5,7 @@ import { subirDocumento } from '../api/documentoApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { Boton, Campo } from '../../../shared/ui'
 import './SubidaDocumentos.css'
+import { t } from '../../../shared/i18n'
 
 const TIPOS = [
   { value: 'CARTA_PRESENTACION', label: 'Carta de presentación' },
@@ -62,8 +63,8 @@ const SubidaDocumentos = ({ solicitudId, onSuccess }) => {
   return (
     <form onSubmit={onSubmit} className="sdoc">
       <Campo como="select" etiqueta="Tipo de documento" requerido value={tipo} onChange={e => setTipo(e.target.value)}>
-        <option value="">Selecciona un tipo</option>
-        {TIPOS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
+        <option value="">{t('Selecciona un tipo')}</option>
+        {TIPOS.map(o => <option key={o.value} value={o.value}>{t(o.label)}</option>)}
       </Campo>
 
       <input ref={inputRef} type="file" accept=".pdf,.jpg,.jpeg,.png" hidden
@@ -76,8 +77,8 @@ const SubidaDocumentos = ({ solicitudId, onSuccess }) => {
           onDrop={onDrop}>
           <Upload size={24} aria-hidden="true" />
           <span className="sdoc-zona__textos">
-            <strong>Elegir archivo</strong> o arrastrarlo aquí
-            <small>PDF, JPG o PNG · máx. 10 MB</small>
+            <strong>{t('Elegir archivo')}</strong> {t('o arrastrarlo aquí')}
+            <small>{t('PDF, JPG o PNG · máx. 10 MB')}</small>
           </span>
         </button>
       ) : (
@@ -87,7 +88,7 @@ const SubidaDocumentos = ({ solicitudId, onSuccess }) => {
             <span className="sdoc-archivo__nombre">{file.name}</span>
             <span className="sdoc-archivo__peso">{tamano(file.size)}</span>
           </span>
-          <Boton tamano="sm" variante="fantasma" icono={X} onClick={() => setFile(null)} aria-label={`Quitar ${file.name}`} />
+          <Boton tamano="sm" variante="fantasma" icono={X} onClick={() => setFile(null)} aria-label={t('Quitar {{nombre}}', { nombre: file.name })} />
         </div>
       )}
 

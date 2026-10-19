@@ -6,6 +6,7 @@ import { createEvaluacion } from '../api/evaluacionApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { Boton, Campo, Progreso } from '../../../shared/ui'
 import './FormularioEvaluacion.css'
+import { t } from '../../../shared/i18n'
 
 /* ── Criterios — keys en camelCase para coincidir con la entidad del backend ── */
 const CRITERIOS = [
@@ -23,15 +24,15 @@ const Estrellas = ({ nombre, etiqueta, value, onChange }) => {
   const [hover, setHover] = useState(0)
   const display = hover || value
   return (
-    <div className="evf-estrellas" role="radiogroup" aria-label={etiqueta} onMouseLeave={() => setHover(0)}>
+    <div className="evf-estrellas" role="radiogroup" aria-label={t(etiqueta)} onMouseLeave={() => setHover(0)}>
       {[1, 2, 3, 4, 5].map(n => (
         <label key={n} className={`evf-estrella${n <= display ? ' es-llena' : ''}`} onMouseEnter={() => setHover(n)}>
           <input type="radio" name={nombre} value={n} checked={value === n} onChange={() => onChange(n)} className="ds-oculto"
-            aria-label={`${n} de 5, ${SCORE_LABELS[n]}`} />
+            aria-label={t('{{n}} de 5, {{nivel}}', { n, nivel: t(SCORE_LABELS[n]) })} />
           <Star size={24} aria-hidden="true" />
         </label>
       ))}
-      <span className="evf-estrellas__texto" aria-hidden="true">{SCORE_LABELS[display]}</span>
+      <span className="evf-estrellas__texto" aria-hidden="true">{t(SCORE_LABELS[display])}</span>
     </div>
   )
 }
@@ -87,14 +88,14 @@ const FormularioEvaluacion = ({ solicitudId, evaluadoNombre, tipo, onSuccess }) 
 
   return (
     <form onSubmit={onSubmit} className="evf">
-      {evaluadoNombre && <p className="evf-contexto">Evalúas a <strong>{evaluadoNombre}</strong></p>}
+      {evaluadoNombre && <p className="evf-contexto">{t('Evalúas a')} <strong>{evaluadoNombre}</strong></p>}
 
       <ul className="evf-criterios">
         {CRITERIOS.map(c => (
           <li key={c.key} className="evf-criterio">
             <div className="evf-criterio__textos">
-              <p className="evf-criterio__nombre">{c.label}</p>
-              <p className="evf-criterio__desc">{c.desc}</p>
+              <p className="evf-criterio__nombre">{t(c.label)}</p>
+              <p className="evf-criterio__desc">{t(c.desc)}</p>
             </div>
             <Estrellas nombre={`${solicitudId}-${c.key}`} etiqueta={c.label} value={puntajes[c.key]}
               onChange={val => setPuntajes(prev => ({ ...prev, [c.key]: val }))} />
@@ -105,15 +106,15 @@ const FormularioEvaluacion = ({ solicitudId, evaluadoNombre, tipo, onSuccess }) 
       <div className="evf-resumen">
         <Progreso valor={calificados} total={CRITERIOS.length} unidad="" compacto etiqueta="Criterios calificados" />
         <p className="evf-resumen__texto">
-          {calificados} de {CRITERIOS.length} criterios calificados
-          {completo && <> · Promedio <strong>{promedio}</strong> / 5</>}
+          {t('{{n}} de {{total}} criterios calificados', { n: calificados, total: CRITERIOS.length })}
+          {completo && <> · {t('Promedio')} <strong>{promedio}</strong> / 5</>}
         </p>
       </div>
 
       <fieldset className="evf-nps">
-        <legend className="evf-nps__pregunta">{preguntaRecomendacion}</legend>
-        <p className="evf-nota">Opcional · 0 = nada probable, 10 = muy probable</p>
-        <div className="evf-nps__escala" role="radiogroup" aria-label={preguntaRecomendacion}>
+        <legend className="evf-nps__pregunta">{t(preguntaRecomendacion)}</legend>
+        <p className="evf-nota">{t('Opcional · 0 = nada probable, 10 = muy probable')}</p>
+        <div className="evf-nps__escala" role="radiogroup" aria-label={t(preguntaRecomendacion)}>
           {[...Array(11)].map((_, n) => (
             <button key={n} type="button" role="radio" aria-checked={recomendaria === n}
               className={`evf-nps__opcion${recomendaria === n ? ' es-activa' : ''}`}

@@ -11,11 +11,12 @@ import { formatDate } from '../../../shared/utils/formatDate'
 import { ROLES } from '../../../config/constants'
 import { Avatar, Boton, Dialogo, EncabezadoPagina, Estado, Filtros, Panel, Tabla } from '../../../shared/ui'
 import './EvaluacionesPage.css'
+import { t } from '../../../shared/i18n'
 
 const Puntaje = ({ valor }) => {
   const redondo = Math.round(valor)
   return (
-    <span className="evp-puntaje" role="img" aria-label={`Promedio ${Number(valor).toFixed(1)} de 5`}>
+    <span className="evp-puntaje" role="img" aria-label={t('Promedio {{valor}} de 5', { valor: Number(valor).toFixed(1) })}>
       {[1, 2, 3, 4, 5].map(n => <Star key={n} size={14} aria-hidden="true" className={n <= redondo ? 'es-llena' : undefined} />)}
       <span aria-hidden="true">{Number(valor).toFixed(1)}</span>
     </span>
@@ -79,8 +80,8 @@ const EvaluacionesPage = () => {
               {
                 clave: 'accion', etiqueta: 'Acción', alinear: 'fin',
                 render: s => !s.evaluada
-                  ? <Boton tamano="sm" icono={Star} onClick={() => setModalEval(s)} aria-label={`Evaluar a ${evaluado(s)}`}>Evaluar</Boton>
-                  : <span className="evp-hecho">Enviada</span>,
+                  ? <Boton tamano="sm" icono={Star} onClick={() => setModalEval(s)} aria-label={t('Evaluar a {{nombre}}', { nombre: evaluado(s) })}>Evaluar</Boton>
+                  : <span className="evp-hecho">{t('Enviada')}</span>,
               },
             ]} />
         </Panel>

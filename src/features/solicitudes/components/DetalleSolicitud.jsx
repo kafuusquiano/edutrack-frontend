@@ -11,6 +11,7 @@ import { formatDate } from '../../../shared/utils/formatDate'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { RUTAS_POR_ROL } from '../../../config/rutasPorRol'
 import './DetalleSolicitud.css'
+import { t } from '../../../shared/i18n'
 
 /** Cambios que cierran la práctica (todos piden motivo) */
 const CIERRES = {
@@ -37,7 +38,7 @@ const DetalleSolicitud = ({ solicitud: d, esEstudiante, esCoordinacion, cambiarE
   const confirmarCierre = async (e) => {
     e.preventDefault()
     const texto = motivo.trim()
-    if (texto.length < MINIMO_MOTIVO) { setError(`Escribe el motivo (al menos ${MINIMO_MOTIVO} caracteres). La otra parte lo verá.`); return }
+    if (texto.length < MINIMO_MOTIVO) { setError(t('Escribe el motivo (al menos {{minimo}} caracteres). La otra parte lo verá.', { minimo: MINIMO_MOTIVO })); return }
     setFallo('')
     try {
       await cambiarEstado(d.id, CIERRES[cierre].estado, texto, { lanzar: true })
@@ -60,10 +61,10 @@ const DetalleSolicitud = ({ solicitud: d, esEstudiante, esCoordinacion, cambiarE
   const c = cierre && CIERRES[cierre]
 
   return (
-    <div ref={contenedor} className="dsol" tabIndex={-1} aria-label={`Detalle de la solicitud en ${d.empresa?.nombre || 'la empresa'}`}>
+    <div ref={contenedor} className="dsol" tabIndex={-1} aria-label={t('Detalle de la solicitud en {{empresa}}', { empresa: d.empresa?.nombre || t('la empresa') })}>
       {/* Credencial de la práctica: quién es, con qué empresa y en qué periodo */}
-      <section className="dsol__credencial" aria-label="Credencial de la práctica">
-        <div className="dsol__franja">Práctica preprofesional</div>
+      <section className="dsol__credencial" aria-label={t('Credencial de la práctica')}>
+        <div className="dsol__franja">{t('Práctica preprofesional')}</div>
         <div className="dsol__titular">
           <Avatar nombre={d.estudiante?.nombre || d.empresa?.nombre} tamano="lg" className={d.estudiante ? 'ui-avatar--estudiante' : undefined} />
           <div className="dsol__titular-textos">
@@ -73,26 +74,26 @@ const DetalleSolicitud = ({ solicitud: d, esEstudiante, esCoordinacion, cambiarE
           {!esEstudiante && d.estudiante?.tieneCv && <BotonVerCv estudianteId={d.estudiante.id} />}
         </div>
         <dl className="dsol__partes">
-          <div className="dsol__parte dsol__parte--institucion"><dt>Institución</dt><dd>{user?.institucionNombre || '—'}</dd></div>
-          <div className="dsol__parte dsol__parte--empresa"><dt>Empresa</dt><dd>{d.empresa?.nombre || '—'}</dd></div>
+          <div className="dsol__parte dsol__parte--institucion"><dt>{t('Institución')}</dt><dd>{user?.institucionNombre || '—'}</dd></div>
+          <div className="dsol__parte dsol__parte--empresa"><dt>{t('Empresa')}</dt><dd>{d.empresa?.nombre || '—'}</dd></div>
         </dl>
       </section>
 
       <EstadoSolicitud estadoActual={d.estado} />
 
       {d.estado === 'FINALIZADA' && RUTAS_POR_ROL[user?.rol]?.seguimiento && (
-        <Aviso tono="ok" titulo={d.finalizadaPor ? `Finalizada por ${d.finalizadaPor}` : 'Práctica finalizada'}
+        <Aviso tono="ok" titulo={d.finalizadaPor ? t('Finalizada por {{quien}}', { quien: d.finalizadaPor }) : 'Práctica finalizada'}
           accion={<Link className="ds-enlace" to={`${RUTAS_POR_ROL[user.rol].seguimiento}?solicitud=${d.id}&pestana=constancia`}>
-            <Award size={16} aria-hidden="true" /> Ver constancia</Link>}>
+            <Award size={16} aria-hidden="true" /> {t('Ver constancia')}</Link>}>
           La constancia verificable ya está emitida.
         </Aviso>
       )}
 
       <dl className="dsol__datos">
-        <div className="dsol__ancho"><dt>Descripción</dt><dd>{d.descripcion || 'Sin descripción registrada.'}</dd></div>
+        <div className="dsol__ancho"><dt>{t('Descripción')}</dt><dd>{d.descripcion || t('Sin descripción registrada.')}</dd></div>
         {d.motivoEstado && PIDEN_MOTIVO.includes(d.estado) && (
           <div className="dsol__ancho">
-            <dt>Motivo {d.estado === 'RECHAZADA' ? 'del rechazo' : 'de la cancelación'}</dt>
+            <dt>{t(d.estado === 'RECHAZADA' ? 'Motivo del rechazo' : 'Motivo de la cancelación')}</dt>
             <dd>{d.motivoEstado}</dd>
           </div>
         )}

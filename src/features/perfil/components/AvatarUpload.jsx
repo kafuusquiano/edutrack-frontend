@@ -4,6 +4,7 @@ import { Camera, Loader2, Trash2, Upload } from 'lucide-react'
 import { eliminarFotoPerfil, uploadFotoPerfil } from '../api/usuarioApi'
 import { getInitials } from '../../../shared/utils/presentacion'
 import { Aviso, Boton } from '../../../shared/ui'
+import { t } from '../../../shared/i18n'
 
 const AvatarUpload = ({ user, parte, onFotoUpdated }) => {
   const fileRef = useRef(null)
@@ -47,7 +48,7 @@ const AvatarUpload = ({ user, parte, onFotoUpdated }) => {
   return (
     <div className="pf-foto">
       <button type="button" className={`pf-foto__marco pf-foto__marco--${parte}`} onClick={() => fileRef.current?.click()}
-        disabled={loading} aria-label={user?.fotoPerfil ? 'Cambiar foto de perfil' : 'Subir foto de perfil'}>
+        disabled={loading} aria-label={t(user?.fotoPerfil ? 'Cambiar foto de perfil' : 'Subir foto de perfil')}>
         {loading
           ? <Loader2 size={24} className="pf-foto__giro" aria-hidden="true" />
           : fotoSrc
@@ -65,7 +66,7 @@ const AvatarUpload = ({ user, parte, onFotoUpdated }) => {
             aria-label="Eliminar foto de perfil" />
         )}
       </div>
-      <p className="pf-nota">JPG, PNG o WEBP · máx. 2 MB</p>
+      <p className="pf-nota">{t('JPG, PNG o WEBP · máx. 2 MB')}</p>
 
       {error && <Aviso tono="peligro">{error}</Aviso>}
       <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={handleFileChange} />

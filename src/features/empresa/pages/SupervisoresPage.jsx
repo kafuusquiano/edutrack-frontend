@@ -8,6 +8,7 @@ import { getSupervisores, invitarSupervisor, toggleSupervisor } from '../api/emp
 import useFetch from '../../../shared/hooks/useFetch'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import './SupervisoresPage.css'
+import { t } from '../../../shared/i18n'
 
 const estadoSupervisor = (s) => {
   if (s.pendiente) return { tono: 'pendiente', etiqueta: 'Invitación pendiente' }
@@ -45,7 +46,7 @@ const SupervisoresPage = () => {
     setEnviando(true)
     try {
       await invitarSupervisor({ nombre: form.nombre.trim(), email: form.email.trim() })
-      success(`Invitación enviada a ${form.email.trim()}`)
+      success(t('Invitación enviada a {{correo}}', { correo: form.email.trim() }))
       cerrarInvitacion()
       refetch()
     } catch (err) {
@@ -58,7 +59,7 @@ const SupervisoresPage = () => {
     try {
       setReactivando(s.activo ? null : s.id)
       await toggleSupervisor(s.id)
-      success(`Supervisor ${s.activo ? 'desactivado' : 'reactivado'}`)
+      success(s.activo ? 'Supervisor desactivado' : 'Supervisor reactivado')
       refetch()
     } catch (err) {
       if (s.activo) throw err   // el diálogo de confirmación muestra el error
@@ -78,7 +79,7 @@ const SupervisoresPage = () => {
     {
       clave: 'acciones', etiqueta: 'Acción', alinear: 'fin',
       render: s => s.pendiente
-        ? <span className="spv-espera">Esperando activación</span>
+        ? <span className="spv-espera">{t('Esperando activación')}</span>
         : s.activo
           ? <Boton tamano="sm" variante="fantasma" className="spv-desactivar" onClick={() => setDesactivando(s)}>Desactivar</Boton>
           : <Boton tamano="sm" variante="secundario" cargando={reactivando === s.id} onClick={() => alternar(s)}>Reactivar</Boton>,
@@ -115,7 +116,7 @@ const SupervisoresPage = () => {
 
       <ModalConfirmacion abierto={Boolean(desactivando)} onCerrar={() => setDesactivando(null)} peligro
         titulo="Desactivar supervisor" textoConfirmar="Desactivar"
-        mensaje={desactivando ? `${desactivando.nombre} perderá el acceso de inmediato. Puedes reactivarlo después.` : ''}
+        mensaje={desactivando ? t('{{nombre}} perderá el acceso de inmediato. Puedes reactivarlo después.', { nombre: desactivando.nombre }) : ''}
         onConfirmar={async () => { await alternar(desactivando); setDesactivando(null) }} />
     </MainLayout>
   )

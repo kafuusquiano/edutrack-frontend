@@ -13,26 +13,25 @@ import fotoPresentacion from '../../../assets/images/banners/empresa-banner3.web
 import fotoLaptop from '../../../assets/images/banners/empresa-banner4.webp'
 import fotoEquipo from '../../../assets/images/banners/empresa-banner5.webp'
 import fotoSaludo from '../../../assets/images/banners/empresa-banner6.webp'
-
-const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`
+import { t } from '../../../shared/i18n'
 
 /** Estudiante: según su práctica activa, sus horas y sus solicitudes */
 export const diapositivasEstudiante = ({ activa, solicitudes, horas }) => {
   const d = []
-  const empresa = activa?.empresa?.nombre || 'Tu empresa'
+  const empresa = activa?.empresa?.nombre || t('Tu empresa')
   const finalizada = !activa && solicitudes.find(s => s.estado === 'FINALIZADA')
 
   if (activa?.estado === 'EN_CURSO' && horas) {
     d.push(horas.completada
       ? {
         id: 'horas', foto: fotoHoras, titulo: 'Completaste tus horas',
-        texto: `${empresa} ya puede finalizar tu práctica. Después podrás evaluarla y descargar tu constancia.`,
+        texto: t('{{empresa}} ya puede finalizar tu práctica. Después podrás evaluarla y descargar tu constancia.', { empresa }),
         a: '/estudiante/horas', accion: 'Ver mis horas',
       }
       : {
-        id: 'horas', foto: fotoHoras, titulo: `Llevas ${horas.aprobadas} de ${horas.requeridas} horas aprobadas`,
+        id: 'horas', foto: fotoHoras, titulo: t('Llevas {{aprobadas}} de {{requeridas}} horas aprobadas', { aprobadas: horas.aprobadas, requeridas: horas.requeridas }),
         texto: horas.pendientes > 0
-          ? `${horas.pendientes} h esperan la aprobación de tu supervisor. Registra las de hoy para no perder el ritmo.`
+          ? t('{{horas}} h esperan la aprobación de tu supervisor. Registra las de hoy para no perder el ritmo.', { horas: horas.pendientes })
           : 'Registra las horas de hoy: solo cuentan las que aprueba tu supervisor.',
         a: '/estudiante/horas', accion: 'Registrar horas',
       })
@@ -45,7 +44,7 @@ export const diapositivasEstudiante = ({ activa, solicitudes, horas }) => {
   if (activa?.estado === 'APROBADA') {
     d.push({
       id: 'plan', foto: fotoPapeles, titulo: 'Prepara tu plan de prácticas',
-      texto: `Tu práctica en ${empresa} fue aprobada. Presenta tu plan para que coordinación lo revise.`,
+      texto: t('Tu práctica en {{empresa}} fue aprobada. Presenta tu plan para que coordinación lo revise.', { empresa }),
       a: '/estudiante/seguimiento', accion: 'Ir a mi plan',
     })
   }
@@ -57,7 +56,7 @@ export const diapositivasEstudiante = ({ activa, solicitudes, horas }) => {
     })
     d.push({
       id: 'evaluar', foto: fotoOficina, titulo: '¿Cómo te fue en tu práctica?',
-      texto: `Evalúa a ${finalizada.empresa?.nombre || 'la empresa'}: tu opinión ayuda a los estudiantes que vienen.`,
+      texto: t('Evalúa a {{empresa}}: tu opinión ayuda a los estudiantes que vienen.', { empresa: finalizada.empresa?.nombre || t('la empresa') }),
       a: '/estudiante/evaluaciones', accion: 'Evaluar a la empresa',
     })
   }
@@ -97,21 +96,21 @@ export const diapositivasEmpresa = (solicitudes) => {
 
   if (porFinalizar) {
     d.push({
-      id: 'finalizar', foto: fotoSaludo, titulo: `${plural(porFinalizar, 'práctica', 'prácticas')} por finalizar`,
+      id: 'finalizar', foto: fotoSaludo, titulo: t('{{count}} prácticas por finalizar', { count: porFinalizar }),
       texto: 'Completaron sus horas aprobadas. Al finalizar se avisa al estudiante y se emite su constancia.',
       a: '/empresa/practicantes', accion: 'Ver practicantes',
     })
   }
   if (porIniciar) {
     d.push({
-      id: 'iniciar', foto: fotoBienvenida, titulo: `${plural(porIniciar, 'práctica', 'prácticas')} por iniciar`,
+      id: 'iniciar', foto: fotoBienvenida, titulo: t('{{count}} prácticas por iniciar', { count: porIniciar }),
       texto: 'La institución ya las aprobó. Inicia cada una para que empiecen a registrar horas.',
       a: '/empresa/practicantes', accion: 'Iniciar prácticas',
     })
   }
   if (sinSupervisor) {
     d.push({
-      id: 'supervisor', foto: fotoPresentacion, titulo: `${plural(sinSupervisor, 'practicante', 'practicantes')} sin supervisor`,
+      id: 'supervisor', foto: fotoPresentacion, titulo: t('{{count}} practicantes sin supervisor', { count: sinSupervisor }),
       texto: 'Asigna a quien validará sus horas e informes semanales.',
       a: '/empresa/practicantes', accion: 'Asignar supervisor',
     })
@@ -132,7 +131,7 @@ export const diapositivasEmpresa = (solicitudes) => {
   }
   d.push({
     id: 'equipo', foto: fotoEquipo,
-    titulo: enCurso ? `${plural(enCurso, 'practicante', 'practicantes')} en curso` : 'Forma a los profesionales que vienen',
+    titulo: enCurso ? t('{{count}} practicantes en curso', { count: enCurso }) : 'Forma a los profesionales que vienen',
     texto: 'Invita supervisores de tu equipo para acompañar a cada practicante.',
     a: '/empresa/supervisores', accion: 'Ver supervisores',
   })

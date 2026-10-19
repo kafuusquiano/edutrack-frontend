@@ -17,14 +17,15 @@ import {
 } from '../../../shared/ui'
 import FormularioOferta from '../components/FormularioOferta'
 import './ofertas.css'
+import { t } from '../../../shared/i18n'
 
 const MODALIDAD = { PRESENCIAL: 'Presencial', HIBRIDA: 'Híbrida', REMOTA: 'Remota' }
 
 const Postulantes = ({ oferta }) => {
   const { data, loading, error, refetch } = useFetch(() => getPostulantes(oferta.id), [oferta.id], { silencioso: true })
   if (error && !data) return <EstadoError onReintentar={refetch}>{error}</EstadoError>
-  if (loading && !data) return <div className="ofr-cargando ofr-cargando--bajo" role="status" aria-label="Cargando postulantes" />
-  if (!data?.length) return <p className="ofr-nota">Todavía no hay postulantes.</p>
+  if (loading && !data) return <div className="ofr-cargando ofr-cargando--bajo" role="status" aria-label={t('Cargando postulantes')} />
+  if (!data?.length) return <p className="ofr-nota">{t('Todavía no hay postulantes.')}</p>
   return (
     <ul className="ofr-postulantes">
       {data.map(s => (
@@ -62,10 +63,10 @@ const TarjetaOferta = ({ oferta, rol, onAbrir }) => (
       {oferta.area && <p className="ofr-nota">{oferta.area}</p>}
       <p className="ofr-tarjeta__desc">{oferta.descripcion}</p>
       <ul className="ofr-tarjeta__datos">
-        <li><MapPin size={14} aria-hidden="true" /> {MODALIDAD[oferta.modalidad]}</li>
-        <li><CalendarDays size={14} aria-hidden="true" /> Hasta el {formatDate(oferta.cierrePostulacion)}</li>
-        <li><Briefcase size={14} aria-hidden="true" /> {oferta.vacantes} vacante{oferta.vacantes === 1 ? '' : 's'}</li>
-        {rol !== ROLES.ESTUDIANTE && <li><Users size={14} aria-hidden="true" /> {oferta.postulantes ?? 0} postulante{oferta.postulantes === 1 ? '' : 's'}</li>}
+        <li><MapPin size={14} aria-hidden="true" /> {t(MODALIDAD[oferta.modalidad])}</li>
+        <li><CalendarDays size={14} aria-hidden="true" /> {t('Hasta el {{fecha}}', { fecha: formatDate(oferta.cierrePostulacion) })}</li>
+        <li><Briefcase size={14} aria-hidden="true" /> {t('{{count}} vacantes', { count: oferta.vacantes })}</li>
+        {rol !== ROLES.ESTUDIANTE && <li><Users size={14} aria-hidden="true" /> {t('{{count}} postulantes', { count: oferta.postulantes ?? 0 })}</li>}
       </ul>
     </div>
   </li>
@@ -129,15 +130,15 @@ const OfertasPage = () => {
           <div className="ofr-filtros">
             <label className="ofr-buscar">
               <Search size={16} aria-hidden="true" />
-              <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar puesto, empresa o área" aria-label="Buscar oferta" />
+              <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={t('Buscar puesto, empresa o área')} aria-label={t('Buscar oferta')} />
             </label>
             <Campo como="select" etiqueta="Modalidad" className="ofr-modalidad" value={modalidad} onChange={e => setModalidad(e.target.value)}>
-              <option value="">Todas las modalidades</option>
-              {Object.entries(MODALIDAD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <option value="">{t('Todas las modalidades')}</option>
+              {Object.entries(MODALIDAD).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
             </Campo>
             {hayFiltros && (
               <p className="ofr-total" aria-live="polite">
-                {ofertas.length} de {total}
+                {t('{{n}} de {{total}}', { n: ofertas.length, total })}
                 <Boton tamano="sm" variante="fantasma" onClick={() => { setBusqueda(''); setModalidad('') }}>Limpiar filtros</Boton>
               </p>
             )}
@@ -145,7 +146,7 @@ const OfertasPage = () => {
         )}
 
         {errorCarga && !data ? <Panel><EstadoError onReintentar={refetch}>{errorCarga}</EstadoError></Panel>
-          : loading && !data ? <div className="ofr-cargando" role="status" aria-label="Cargando ofertas" />
+          : loading && !data ? <div className="ofr-cargando" role="status" aria-label={t('Cargando ofertas')} />
           : ofertas.length === 0 ? (
             <Panel>
               <EstadoVacio icono={Briefcase}
@@ -162,17 +163,17 @@ const OfertasPage = () => {
           )}
 
         <Dialogo abierto={Boolean(abierta)} onCerrar={() => setParams({})} titulo={abierta?.titulo || ''} tamano="lg"
-          descripcion={abierta && [abierta.empresaNombre, abierta.empresaSector, MODALIDAD[abierta.modalidad],
-            `${abierta.vacantes} vacante${abierta.vacantes === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}>
+          descripcion={abierta && [abierta.empresaNombre, abierta.empresaSector, t(MODALIDAD[abierta.modalidad]),
+            t('{{count}} vacantes', { count: abierta.vacantes })].filter(Boolean).join(' · ')}>
           {abierta && (
             <div className="ofr-detalle">
               <EstadoOferta oferta={abierta} />
-              <section><h3 className="ofr-subtitulo">Descripción</h3><p className="ofr-texto">{abierta.descripcion}</p></section>
-              {abierta.requisitos && <section><h3 className="ofr-subtitulo">Requisitos</h3><p className="ofr-texto">{abierta.requisitos}</p></section>}
+              <section><h3 className="ofr-subtitulo">{t('Descripción')}</h3><p className="ofr-texto">{abierta.descripcion}</p></section>
+              {abierta.requisitos && <section><h3 className="ofr-subtitulo">{t('Requisitos')}</h3><p className="ofr-texto">{abierta.requisitos}</p></section>}
               <dl className="ofr-datos">
-                <div><dt>Práctica</dt><dd>{formatDate(abierta.fechaInicio)} — {formatDate(abierta.fechaFin)}</dd></div>
-                <div><dt>Postulaciones hasta</dt><dd>{formatDate(abierta.cierrePostulacion)}</dd></div>
-                <div><dt>Carreras</dt><dd>{abierta.carreras?.length ? abierta.carreras.join(', ') : 'Todas'}</dd></div>
+                <div><dt>{t('Práctica')}</dt><dd>{formatDate(abierta.fechaInicio)} — {formatDate(abierta.fechaFin)}</dd></div>
+                <div><dt>{t('Postulaciones hasta')}</dt><dd>{formatDate(abierta.cierrePostulacion)}</dd></div>
+                <div><dt>{t('Carreras')}</dt><dd>{abierta.carreras?.length ? abierta.carreras.join(', ') : t('Todas')}</dd></div>
               </dl>
 
               {esEstudiante && (abierta.yaPostule ? (
@@ -194,7 +195,7 @@ const OfertasPage = () => {
               {(esEmpresa || esCoordinacion) && (
                 <>
                   <section>
-                    <h3 className="ofr-subtitulo">Postulantes</h3>
+                    <h3 className="ofr-subtitulo">{t('Postulantes')}</h3>
                     <Postulantes oferta={abierta} />
                   </section>
                   {abierta.estado === 'ABIERTA' && (

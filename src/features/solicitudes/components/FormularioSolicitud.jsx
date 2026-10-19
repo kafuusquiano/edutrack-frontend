@@ -5,6 +5,7 @@ import { createSolicitud } from '../api/solicitudApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { Aviso, Boton, Campo } from '../../../shared/ui'
 import './FormularioSolicitud.css'
+import { t } from '../../../shared/i18n'
 
 const FormularioSolicitud = ({ convenios = [], onSuccess }) => {
   const { success, error } = useNotification()
@@ -39,7 +40,7 @@ const FormularioSolicitud = ({ convenios = [], onSuccess }) => {
         </Aviso>
       )}
       <Campo como="select" etiqueta="Empresa (convenio)" name="convenioId" value={form.convenioId} onChange={onChange} requerido>
-        <option value="">Selecciona un convenio</option>
+        <option value="">{t('Selecciona un convenio')}</option>
         {convenios.map(c => <option key={c.id} value={c.id}>{c.empresa?.nombre} — {c.descripcion}</option>)}
       </Campo>
       <div className="fs__fechas">

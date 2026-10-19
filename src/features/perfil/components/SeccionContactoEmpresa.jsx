@@ -7,6 +7,7 @@ import { useNotification } from '../../../shared/context/NotificationContext'
 import InfoRow from './ui/InfoRow'
 import EditField from './ui/EditField'
 import EncabezadoSeccion from './ui/EncabezadoSeccion'
+import { t } from '../../../shared/i18n'
 
 const VACIO = { direccion: '', telefono: '', contactoNombre: '', contactoEmail: '' }
 
@@ -64,7 +65,7 @@ const SeccionContactoEmpresa = () => {
             <EditField label="Teléfono"        name="telefono"       value={form.telefono}       onChange={onChange} type="tel" />
             <EditField label="Nombre contacto" name="contactoNombre" value={form.contactoNombre} onChange={onChange} />
             <EditField label="Email contacto"  name="contactoEmail"  value={form.contactoEmail}  onChange={onChange} type="email" />
-            <button type="submit" hidden>Guardar</button>
+            <button type="submit" hidden>{t('Guardar')}</button>
           </form>
         )}
       </div>

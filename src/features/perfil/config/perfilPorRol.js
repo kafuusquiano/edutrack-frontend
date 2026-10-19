@@ -2,6 +2,7 @@
 import {
   BookOpen, Briefcase, Building2, GraduationCap, Hash, Mail, ShieldCheck, User as UserIcon,
 } from 'lucide-react'
+import { t } from '../../../shared/i18n'
 
 const NOMBRE = { icon: UserIcon, label: 'Nombre completo', name: 'nombre', disabled: false }
 const CORREO = { icon: Mail,     label: 'Correo',          name: 'email',  disabled: true  }
@@ -13,7 +14,7 @@ export const PERFIL_ESTUDIANTE = {
   ver: (u) => [
     { icon: Mail,          label: 'Correo',  value: u?.email   },
     { icon: BookOpen,      label: 'Carrera', value: u?.carrera },
-    { icon: Hash,          label: 'Ciclo',   value: u?.ciclo ? `${u.ciclo}.º ciclo` : null },
+    { icon: Hash,          label: 'Ciclo',   value: u?.ciclo ? t('{{ciclo}}.º ciclo', { ciclo: u.ciclo }) : null },
     { icon: GraduationCap, label: 'Rol',     value: 'Estudiante' },
   ],
   editar: [

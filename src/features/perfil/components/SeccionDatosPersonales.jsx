@@ -7,6 +7,7 @@ import InfoRow from './ui/InfoRow'
 import EditField from './ui/EditField'
 import AlertaPerfil from './ui/AlertaPerfil'
 import EncabezadoSeccion from './ui/EncabezadoSeccion'
+import { t } from '../../../shared/i18n'
 
 const SeccionDatosPersonales = ({ ver, editar }) => {
   const { usuario, actualizarUsuario } = usePerfil()
@@ -59,7 +60,7 @@ const SeccionDatosPersonales = ({ ver, editar }) => {
               <EditField key={name} label={label} name={name} value={form[name]} onChange={onChange}
                 disabled={disabled} type={type} placeholder={placeholder} />
             ))}
-            <button type="submit" hidden>Guardar</button>
+            <button type="submit" hidden>{t('Guardar')}</button>
           </form>
         )}
       </div>

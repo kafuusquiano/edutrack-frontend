@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { Aviso } from '../../../shared/ui'
 import { ETIQUETA_ESTADO_SOLICITUD } from '../../../config/etiquetas'
 import './EstadoSolicitud.css'
+import { t } from '../../../shared/i18n'
 
 const RECORRIDO = ['PENDIENTE', 'APROBADA', 'EN_CURSO', 'FINALIZADA']
 
@@ -18,7 +19,7 @@ const EstadoSolicitud = ({ estadoActual }) => {
 
   const actual = RECORRIDO.indexOf(estadoActual)
   return (
-    <ol className="es-recorrido" aria-label="Estado de la solicitud">
+    <ol className="es-recorrido" aria-label={t('Estado de la solicitud')}>
       {RECORRIDO.map((estado, i) => {
         const paso = i < actual ? 'hecho' : i === actual ? 'actual' : 'pendiente'
         return (

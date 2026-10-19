@@ -8,6 +8,7 @@ import { EstadoSolicitud } from '../../solicitudes'
 import { BotonVerCv } from '../../curriculum'
 import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
 import './DetallePracticante.css'
+import { t } from '../../../shared/i18n'
 
 const MINIMO_MOTIVO = 5
 
@@ -29,7 +30,7 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
   const confirmarRechazo = async (e) => {
     e.preventDefault()
     const texto = motivo.trim()
-    if (texto.length < MINIMO_MOTIVO) { setError(`Escribe el motivo (al menos ${MINIMO_MOTIVO} caracteres). El estudiante lo verá.`); return }
+    if (texto.length < MINIMO_MOTIVO) { setError(t('Escribe el motivo (al menos {{minimo}} caracteres). El estudiante lo verá.', { minimo: MINIMO_MOTIVO })); return }
     setFallo('')
     try {
       await cambiarEstado(d.id, 'RECHAZADA', texto, { lanzar: true })
@@ -66,21 +67,21 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
   }
 
   return (
-    <div ref={contenedor} className="dprac" tabIndex={-1} aria-label={`Detalle de ${d.estudiante?.nombre || 'el practicante'}`}>
-      <section className="dprac__credencial" aria-label="Credencial del practicante">
-        <div className="dprac__franja">Practicante</div>
+    <div ref={contenedor} className="dprac" tabIndex={-1} aria-label={t('Detalle de {{nombre}}', { nombre: d.estudiante?.nombre || t('el practicante') })}>
+      <section className="dprac__credencial" aria-label={t('Credencial del practicante')}>
+        <div className="dprac__franja">{t('Practicante')}</div>
         <div className="dprac__titular">
           <Avatar nombre={d.estudiante?.nombre} tamano="lg" className="ui-avatar--estudiante" decorativo />
           <div className="dprac__textos">
             <p className="dprac__nombre">{d.estudiante?.nombre || '—'}</p>
-            <p className="dprac__sub">{d.estudiante?.carrera || 'Carrera no registrada'}</p>
+            <p className="dprac__sub">{d.estudiante?.carrera || t('Carrera no registrada')}</p>
           </div>
           {d.estudiante?.tieneCv && <BotonVerCv estudianteId={d.estudiante.id} />}
         </div>
         <dl className="dprac__datos">
-          <div><dt>Correo</dt><dd>{d.estudiante?.email || '—'}</dd></div>
-          <div><dt>Periodo</dt><dd className="dprac__tabular">{formatDate(d.fechaInicio)} — {formatDate(d.fechaFin)}</dd></div>
-          {!esEmpresa && <div><dt>Supervisor</dt><dd>{d.supervisor?.nombre || '—'}</dd></div>}
+          <div><dt>{t('Correo')}</dt><dd>{d.estudiante?.email || '—'}</dd></div>
+          <div><dt>{t('Periodo')}</dt><dd className="dprac__tabular">{formatDate(d.fechaInicio)} — {formatDate(d.fechaFin)}</dd></div>
+          {!esEmpresa && <div><dt>{t('Supervisor')}</dt><dd>{d.supervisor?.nombre || '—'}</dd></div>}
         </dl>
       </section>
 
@@ -90,9 +91,9 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
         <Aviso tono="ok" titulo="Completó sus horas">Ya puedes finalizar la práctica: se emitirá su constancia y se habilitarán las evaluaciones.</Aviso>
       )}
       {d.estado === 'FINALIZADA' && (
-        <Aviso tono="info" titulo={d.finalizadaPor ? `Finalizada por ${d.finalizadaPor}` : 'Práctica finalizada'}
-          accion={<Link className="ds-enlace" to={`/${esEmpresa ? 'empresa' : 'supervisor'}/seguimiento?solicitud=${d.id}&pestana=constancia`}><Award size={16} aria-hidden="true" /> Ver constancia</Link>}>
-          {d.finalizadaEn ? `El ${formatDateTime(d.finalizadaEn)}. ` : ''}La constancia ya está emitida.
+        <Aviso tono="info" titulo={d.finalizadaPor ? t('Finalizada por {{quien}}', { quien: d.finalizadaPor }) : 'Práctica finalizada'}
+          accion={<Link className="ds-enlace" to={`/${esEmpresa ? 'empresa' : 'supervisor'}/seguimiento?solicitud=${d.id}&pestana=constancia`}><Award size={16} aria-hidden="true" /> {t('Ver constancia')}</Link>}>
+          {d.finalizadaEn ? `${t('El {{fecha}}.', { fecha: formatDateTime(d.finalizadaEn) })} ` : ''}{t('La constancia ya está emitida.')}
         </Aviso>
       )}
 
@@ -100,7 +101,7 @@ const DetallePracticante = ({ practica: d, esEmpresa, supervisores, cambiarEstad
         <Campo como="select" etiqueta="Supervisor asignado" className="dprac__supervisor"
           value={d.supervisor ? String(d.supervisor.id) : ''} onChange={elegirSupervisor} disabled={asignando}
           ayuda={supervisores.length ? 'El supervisor valida sus horas y su bitácora.' : 'Aún no tienes supervisores activos: invítalos en Supervisores.'}>
-          <option value="">Sin supervisor asignado</option>
+          <option value="">{t('Sin supervisor asignado')}</option>
           {supervisores.map(s => <option key={s.id} value={String(s.id)}>{s.nombre}</option>)}
         </Campo>
       )}
