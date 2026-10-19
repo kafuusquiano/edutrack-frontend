@@ -1,4 +1,5 @@
 // Utilidades de formato de fechas
+import { localeActual } from '../i18n'
 
 /**
  * Convierte lo que envía la API en Date. Una fecha sin hora ('2027-04-12') se toma como día LOCAL: new Date() la
@@ -21,7 +22,7 @@ export const hoyISO = () => {
 
 export const formatDate = (dateString) => {
   if (!dateString) return '—'
-  return aFecha(dateString).toLocaleDateString('es-PE', {
+  return aFecha(dateString).toLocaleDateString(localeActual(), {
     day:   '2-digit',
     month: '2-digit',
     year:  'numeric',
@@ -30,7 +31,7 @@ export const formatDate = (dateString) => {
 
 export const formatDateTime = (dateString) => {
   if (!dateString) return '—'
-  return new Date(dateString).toLocaleString('es-PE', {
+  return new Date(dateString).toLocaleString(localeActual(), {
     day:    '2-digit',
     month:  '2-digit',
     year:   'numeric',

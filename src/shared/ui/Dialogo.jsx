@@ -12,6 +12,7 @@ import Boton from './Boton'
 import Campo from './Campo'
 import { Aviso } from './Avisos'
 import { useSubpantalla } from '../layout/SubpantallaContext'
+import { t, tx } from '../i18n'
 import './Dialogo.css'
 
 const ENFOCABLES = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -88,8 +89,8 @@ export const Dialogo = ({ abierto, onCerrar, titulo, descripcion, children, pie,
 
   const encabezado = (
     <div className="ui-dialogo__textos">
-      <h2 id={idTitulo} className="ui-dialogo__titulo" tabIndex={-1}>{titulo}</h2>
-      {descripcion && <p id={idDesc} className="ui-dialogo__desc">{descripcion}</p>}
+      <h2 id={idTitulo} className="ui-dialogo__titulo" tabIndex={-1}>{tx(titulo)}</h2>
+      {descripcion && <p id={idDesc} className="ui-dialogo__desc">{tx(descripcion)}</p>}
     </div>
   )
 
@@ -101,7 +102,7 @@ export const Dialogo = ({ abierto, onCerrar, titulo, descripcion, children, pie,
         role={panel ? 'alertdialog' : 'region'} aria-labelledby={idTitulo} aria-describedby={descripcion ? idDesc : undefined}>
         {!panel && cerrable && (
           <button type="button" className="ui-sub__volver" onClick={onCerrar}>
-            <ArrowLeft size={16} aria-hidden="true" /> {sub.titulo ? `Volver a ${sub.titulo}` : 'Volver'}
+            <ArrowLeft size={16} aria-hidden="true" /> {sub.titulo ? t('Volver a {{pantalla}}', { pantalla: tx(sub.titulo) }) : t('Volver')}
           </button>
         )}
         <div className="ui-sub__tarjeta">
@@ -157,7 +158,7 @@ export const ModalConfirmacion = ({
     if (enviando) return
     const texto = motivo.trim()
     if (pedirMotivo && texto.length < minimoMotivo) {
-      setError(`Escribe el motivo (al menos ${minimoMotivo} caracteres). La otra parte lo verá.`)
+      setError(t('Escribe el motivo (al menos {{minimo}} caracteres). La otra parte lo verá.', { minimo: minimoMotivo }))
       return
     }
     setFallo('')
@@ -165,7 +166,7 @@ export const ModalConfirmacion = ({
     try {
       await onConfirmar?.(pedirMotivo ? texto : undefined)
     } catch (err) {
-      setFallo(err?.response?.data?.message || err?.message || 'No se pudo completar la acción. Inténtalo de nuevo.')
+      setFallo(err?.response?.data?.message || err?.message || t('No se pudo completar la acción. Inténtalo de nuevo.'))
     } finally {
       setEnviando(false)
     }

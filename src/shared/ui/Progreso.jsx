@@ -1,4 +1,5 @@
 // Avance medible (horas aprobadas de una práctica, cupos…) con su cifra en columnas tabulares.
+import { t, tx } from '../i18n'
 import './Progreso.css'
 
 const Progreso = ({ valor = 0, total = 0, unidad = 'h', etiqueta, compacto = false, className = '' }) => {
@@ -11,7 +12,7 @@ const Progreso = ({ valor = 0, total = 0, unidad = 'h', etiqueta, compacto = fal
         {!compacto && <span className="ui-progreso__pct">{pct} %</span>}
       </div>
       <div className="ui-progreso__pista" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={ahora}
-        aria-label={etiqueta || `${valor} de ${total} ${unidad}`}>
+        aria-label={tx(etiqueta) || t('{{valor}} de {{total}} {{unidad}}', { valor, total, unidad })}>
         <span style={{ width: `${pct}%` }} />
       </div>
     </div>

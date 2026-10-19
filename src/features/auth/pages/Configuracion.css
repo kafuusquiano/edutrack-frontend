@@ -38,3 +38,11 @@
 }
 
 /* Apariencia */
+
+/* Apariencia e idioma: cada preferencia en una fila (nombre a la izquierda, control a la derecha) */
+.cfg-preferencias { display: grid }
+.cfg-preferencias > * + * { border-top: 1px solid var(--ds-linea) }
+.cfg-preferencia { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-4); flex-wrap: wrap; padding: var(--ds-e-3) 0 }
+.cfg-preferencia:first-child { padding-top: 0 }
+.cfg-preferencia:last-child { padding-bottom: 0 }
+.cfg-preferencia__nombre { font-size: var(--ds-t-sm); font-weight: 500; color: var(--ds-texto) }

@@ -3,6 +3,7 @@
 // con signo, sin conexión una nube tachada. Van dentro de una ficha o un halo del mismo tono.
 import { CircleAlert, CircleCheck, Clock3, CloudOff, Inbox, Info, RefreshCw } from 'lucide-react'
 import Boton from './Boton'
+import { t, tx } from '../i18n'
 import './Avisos.css'
 
 const ICONO = { info: Info, ok: CircleCheck, pendiente: Clock3, peligro: CircleAlert }
@@ -14,8 +15,8 @@ export const Aviso = ({ tono = 'info', titulo, children, accion, className = '' 
     <div className={`ui-aviso ui-aviso--${tono} ${className}`} role={tono === 'peligro' ? 'alert' : 'status'}>
       <span className="ui-aviso__ficha" aria-hidden="true"><Icono className="ui-aviso__icono" size={16} strokeWidth={2.2} /></span>
       <div className="ui-aviso__texto">
-        {titulo && <strong>{titulo}</strong>}
-        {children && <div>{children}</div>}
+        {titulo && <strong>{tx(titulo)}</strong>}
+        {children && <div>{tx(children)}</div>}
       </div>
       {accion && <div className="ui-aviso__accion">{accion}</div>}
     </div>
@@ -26,8 +27,8 @@ export const Aviso = ({ tono = 'info', titulo, children, accion, className = '' 
 export const EstadoVacio = ({ icono: Icono = Inbox, titulo, children, accion, className = '' }) => (
   <div className={`ui-vacio ${className}`}>
     <span className="ui-vacio__halo" aria-hidden="true"><Icono className="ui-vacio__icono" size={26} strokeWidth={1.8} /></span>
-    <p className="ui-vacio__titulo">{titulo}</p>
-    {children && <p className="ui-vacio__texto">{children}</p>}
+    <p className="ui-vacio__titulo">{tx(titulo)}</p>
+    {children && <p className="ui-vacio__texto">{tx(children)}</p>}
     {accion && <div className="ui-vacio__accion">{accion}</div>}
   </div>
 )
@@ -40,9 +41,9 @@ export const EstadoError = ({ titulo, children, onReintentar, className = '' }) 
   return (
     <div className={`ui-vacio ui-vacio--error ${className}`} role="alert">
       <span className="ui-vacio__halo" aria-hidden="true"><Icono className="ui-vacio__icono" size={26} strokeWidth={1.8} /></span>
-      <p className="ui-vacio__titulo">{titulo || (sinConexion ? 'Sin conexión a internet' : 'No pudimos cargar esta información')}</p>
+      <p className="ui-vacio__titulo">{tx(titulo) || t(sinConexion ? 'Sin conexión a internet' : 'No pudimos cargar esta información')}</p>
       <p className="ui-vacio__texto">
-        {sinConexion ? 'Cuando vuelva la conexión, pulsa Reintentar.' : (children || 'Inténtalo de nuevo en unos segundos. Si sigue fallando, avisa a soporte.')}
+        {sinConexion ? t('Cuando vuelva la conexión, pulsa Reintentar.') : (tx(children) || t('Inténtalo de nuevo en unos segundos. Si sigue fallando, avisa a soporte.'))}
       </p>
       {onReintentar && <div className="ui-vacio__accion"><Boton variante="secundario" icono={RefreshCw} onClick={onReintentar}>Reintentar</Boton></div>}
     </div>

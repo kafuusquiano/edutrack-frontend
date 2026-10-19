@@ -3,6 +3,7 @@
 import { forwardRef } from 'react'
 import { Loader2 } from 'lucide-react'
 import './Boton.css'
+import { tx } from '../i18n'
 
 const Boton = forwardRef(({
   children,
@@ -15,6 +16,8 @@ const Boton = forwardRef(({
   disabled,
   onClick,
   className = '',
+  'aria-label': ariaLabel,
+  title,
   ...resto
 }, ref) => (
   <button
@@ -27,12 +30,14 @@ const Boton = forwardRef(({
     onClick={cargando ? (e) => e.preventDefault() : onClick}
     className={['ui-boton', `ui-boton--${variante}`, `ui-boton--${tamano}`,
       anchoCompleto && 'ui-boton--completo', !children && 'ui-boton--solo-icono', className].filter(Boolean).join(' ')}
+    aria-label={tx(ariaLabel)}
+    title={tx(title)}
     {...resto}
   >
     {cargando
       ? <Loader2 className="ui-boton__giro" size={16} aria-hidden="true" />
       : Icono && <Icono size={16} aria-hidden="true" />}
-    {children && <span>{children}</span>}
+    {children && <span>{tx(children)}</span>}
   </button>
 ))
 Boton.displayName = 'Boton'

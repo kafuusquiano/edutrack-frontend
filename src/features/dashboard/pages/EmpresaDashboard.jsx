@@ -13,9 +13,10 @@ import { Avatar, EncabezadoPagina, Estado, EstadoError, Filtros, FranjasPartes, 
 import CarruselInicio from '../components/CarruselInicio'
 import { diapositivasEmpresa } from '../components/diapositivas'
 import './EmpresaDashboard.css'
+import { localeActual } from '../../../shared/i18n'
 
 const fechaDeHoy = () => {
-  const f = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  const f = new Date().toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   return f.charAt(0).toUpperCase() + f.slice(1)
 }
 

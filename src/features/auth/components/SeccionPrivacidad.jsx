@@ -4,6 +4,7 @@ import { Download, Trash2 } from 'lucide-react'
 import { descargarMisDatos, eliminarMiCuenta, pedirCodigoEliminacion } from '../api/privacidadApi'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { Aviso, Boton, Campo, Dialogo } from '../../../shared/ui'
+import { t } from '../../../shared/i18n'
 
 const SeccionPrivacidad = ({ onCuentaEliminada }) => {
   const { success, error } = useNotification()
@@ -62,16 +63,16 @@ const SeccionPrivacidad = ({ onCuentaEliminada }) => {
       <div className="cfg-fila">
         <span className="cfg-fila__icono"><Download size={20} aria-hidden="true" /></span>
         <div className="cfg-fila__textos">
-          <p className="cfg-fila__titulo">Descargar mis datos</p>
-          <p className="cfg-nota">Una copia de tu información personal en EduTrack (archivo JSON).</p>
+          <p className="cfg-fila__titulo">{t('Descargar mis datos')}</p>
+          <p className="cfg-nota">{t('Una copia de tu información personal en EduTrack (archivo JSON).')}</p>
         </div>
         <Boton tamano="sm" variante="secundario" cargando={descargando} onClick={descargar}>Descargar</Boton>
       </div>
       <div className="cfg-fila">
         <span className="cfg-fila__icono cfg-fila__icono--peligro"><Trash2 size={20} aria-hidden="true" /></span>
         <div className="cfg-fila__textos">
-          <p className="cfg-fila__titulo">Eliminar mi cuenta</p>
-          <p className="cfg-nota">Borra tus datos personales de forma definitiva.</p>
+          <p className="cfg-fila__titulo">{t('Eliminar mi cuenta')}</p>
+          <p className="cfg-nota">{t('Borra tus datos personales de forma definitiva.')}</p>
         </div>
         <Boton tamano="sm" variante="peligro" onClick={() => setPaso('confirmar')}>Eliminar cuenta</Boton>
       </div>
@@ -86,11 +87,11 @@ const SeccionPrivacidad = ({ onCuentaEliminada }) => {
         </>}>
         {paso === 'confirmar' && (
           <div className="cfg-eliminar">
-            <p>Al eliminar tu cuenta:</p>
+            <p>{t('Al eliminar tu cuenta:')}</p>
             <ul>
-              <li>Se borran tu nombre, correo, foto y CV, y se cierran todas tus sesiones.</li>
-              <li>Los registros de tus prácticas (horas, documentos, evaluaciones) los conserva tu institución de forma anónima, según su política de conservación.</li>
-              <li>No se puede deshacer. Si quieres, descarga antes una copia de tus datos.</li>
+              <li>{t('Se borran tu nombre, correo, foto y CV, y se cierran todas tus sesiones.')}</li>
+              <li>{t('Los registros de tus prácticas (horas, documentos, evaluaciones) los conserva tu institución de forma anónima, según su política de conservación.')}</li>
+              <li>{t('No se puede deshacer. Si quieres, descarga antes una copia de tus datos.')}</li>
             </ul>
           </div>
         )}

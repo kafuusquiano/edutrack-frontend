@@ -5,6 +5,8 @@ import { Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import PrivateRoute from './PrivateRoute'
 import TemaSegunSesion from './TemaSegunSesion'
+import IdiomaSegunSesion from './IdiomaSegunSesion'
+import { useIdiomaActivo } from '../../shared/hooks/useIdioma'
 import PrecargaPantallas from './PrecargaPantallas'
 import { RUTAS_PUBLICAS, RUTAS_PRIVADAS } from './rutas'
 import LimiteDeError from '../../shared/components/LimiteDeError/LimiteDeError'
@@ -24,13 +26,17 @@ const SiModuloActivo = ({ modulo, children }) => {
   return activo(modulo) ? children : <Navigate to={rutaInicio(user?.rol)} replace />
 }
 
-const AppRouter = () => (
+// Al cambiar el idioma activo, las pantallas se vuelven a montar con los textos nuevos (key de Routes)
+const AppRouter = () => {
+  const idioma = useIdiomaActivo()
+  return (
   <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
     <TemaSegunSesion />
+    <IdiomaSegunSesion />
     <PrecargaPantallas />
     {/* Mientras se descarga el código de una feature (primera visita) */}
     <Suspense fallback={<Loader fullScreen />}>
-    <Routes>
+    <Routes key={idioma}>
       {RUTAS_PUBLICAS.map(({ path, Pagina, feature }) => (
         <Route key={path} path={path} element={<ConLimite feature={feature}><Pagina /></ConLimite>} />
       ))}
@@ -50,6 +56,7 @@ const AppRouter = () => (
     </Routes>
     </Suspense>
   </BrowserRouter>
-)
+  )
+}
 
 export default AppRouter

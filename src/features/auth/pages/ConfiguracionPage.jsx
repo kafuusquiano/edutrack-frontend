@@ -11,8 +11,9 @@ import { SeccionAsistenteConfig } from '../../asistente'
 import SeccionPrivacidad from '../components/SeccionPrivacidad'
 import { passwordSegura } from '../../../shared/utils/politicaPassword'
 import RequisitosPassword from '../../../shared/components/RequisitosPassword/RequisitosPassword'
-import { Aviso, Boton, Campo, EncabezadoPagina, Estado, Panel, SelectorTema } from '../../../shared/ui'
+import { Aviso, Boton, Campo, EncabezadoPagina, Estado, Panel, SelectorIdioma, SelectorTema } from '../../../shared/ui'
 import './Configuracion.css'
+import { t } from '../../../shared/i18n'
 
 /* ── Verificación en 2 pasos ── */
 const Toggle2FASection = ({ user, onToggle }) => {
@@ -37,8 +38,8 @@ const Toggle2FASection = ({ user, onToggle }) => {
       <div className="cfg-fila">
         <span className={`cfg-fila__icono${activo ? ' es-ok' : ''}`}><Icono size={20} aria-hidden="true" /></span>
         <div className="cfg-fila__textos">
-          <p className="cfg-fila__titulo">Verificación en 2 pasos <Estado tono={activo ? 'ok' : 'neutro'}>{activo ? 'Activa' : 'Inactiva'}</Estado></p>
-          <p className="cfg-nota">{activo ? 'Recibirás un código por correo al iniciar sesión.' : 'Solo necesitas tu contraseña para entrar.'}</p>
+          <p className="cfg-fila__titulo">{t('Verificación en 2 pasos')} <Estado tono={activo ? 'ok' : 'neutro'}>{activo ? 'Activa' : 'Inactiva'}</Estado></p>
+          <p className="cfg-nota">{t(activo ? 'Recibirás un código por correo al iniciar sesión.' : 'Solo necesitas tu contraseña para entrar.')}</p>
         </div>
         <Boton tamano="sm" variante={activo ? 'secundario' : 'primario'} cargando={loading} onClick={handleToggle}>
           {activo ? 'Desactivar' : 'Activar'}
@@ -90,8 +91,8 @@ const CambiarPasswordSection = () => {
     <div className="cfg-fila">
       <span className="cfg-fila__icono"><KeyRound size={20} aria-hidden="true" /></span>
       <div className="cfg-fila__textos">
-        <p className="cfg-fila__titulo">Contraseña</p>
-        <p className="cfg-nota">Te enviamos un código de 6 dígitos a tu correo para confirmar el cambio.</p>
+        <p className="cfg-fila__titulo">{t('Contraseña')}</p>
+        <p className="cfg-nota">{t('Te enviamos un código de 6 dígitos a tu correo para confirmar el cambio.')}</p>
       </div>
       {step === 'idle' && <Boton tamano="sm" variante="secundario" onClick={() => setStep('confirm-send')}>Cambiar</Boton>}
       {step !== 'idle' && step !== 'done' && <Boton tamano="sm" variante="fantasma" onClick={handleReset}>Cancelar</Boton>}
@@ -112,7 +113,7 @@ const CambiarPasswordSection = () => {
       {cabecera}
       {step === 'confirm-send' && (
         <div className="cfg-paso">
-          <p className="cfg-nota">El código vale 10 minutos.</p>
+          <p className="cfg-nota">{t('El código vale 10 minutos.')}</p>
           {error && <Aviso tono="peligro">{error}</Aviso>}
           <div><Boton icono={Send} cargando={loading} onClick={handleSolicitarCodigo}>Enviar código</Boton></div>
         </div>
@@ -163,8 +164,17 @@ const ConfiguracionPage = () => {
             </div>
           </Panel>
 
-          <Panel titulo="Apariencia" descripcion="Se guarda en este navegador. «Sistema» sigue la configuración de tu dispositivo.">
-            <SelectorTema />
+          <Panel titulo={t('Apariencia e idioma')} descripcion={t('Se guarda en este navegador. «Sistema» sigue la configuración de tu dispositivo.')}>
+            <div className="cfg-preferencias">
+              <div className="cfg-preferencia">
+                <span className="cfg-preferencia__nombre">{t('Tema')}</span>
+                <SelectorTema />
+              </div>
+              <div className="cfg-preferencia">
+                <span className="cfg-preferencia__nombre">{t('Idioma')}</span>
+                <SelectorIdioma />
+              </div>
+            </div>
           </Panel>
 
           {/* Privacidad (derechos ARCO) — visible para todos los roles */}

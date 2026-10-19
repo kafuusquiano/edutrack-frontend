@@ -9,9 +9,10 @@ import {
 } from '../../../shared/ui'
 import useColaCoordinacion from '../hooks/useColaCoordinacion'
 import './CoordinadorDashboard.css'
+import { localeActual } from '../../../shared/i18n'
 
 const fechaDeHoy = () => {
-  const f = new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  const f = new Date().toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   return f.charAt(0).toUpperCase() + f.slice(1)
 }
 

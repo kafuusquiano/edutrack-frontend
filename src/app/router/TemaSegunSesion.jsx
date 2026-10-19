@@ -6,7 +6,7 @@ import { useLocation } from 'react-router-dom'
 import { useAuthContext } from '../../shared/sesion/AuthContext'
 import { aplicarTema, quitarTema, seguirSistema } from '../../shared/utils/tema'
 
-const SECCIONES_PRIVADAS = ['estudiante', 'empresa', 'supervisor', 'coordinador', 'admin', 'plataforma']
+export const SECCIONES_PRIVADAS = ['estudiante', 'empresa', 'supervisor', 'coordinador', 'admin', 'plataforma']
 
 const TemaSegunSesion = () => {
   const { user } = useAuthContext()

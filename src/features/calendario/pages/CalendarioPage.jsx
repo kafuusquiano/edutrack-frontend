@@ -10,6 +10,7 @@ import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { rutaDeEnlace } from '../../../config/rutasPorRol'
 import { Boton, EncabezadoPagina, EstadoError, Panel } from '../../../shared/ui'
 import './calendario.css'
+import { localeActual } from '../../../shared/i18n'
 
 const TIPOS = {
   AVISO:           { etiqueta: 'Fecha límite', clase: 'aviso' },
@@ -21,7 +22,7 @@ const TIPOS = {
 }
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-const fechaLarga = (d) => d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' })
+const fechaLarga = (d) => d.toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long' })
 
 const CalendarioPage = () => {
   const { user } = useAuthContext()
@@ -46,7 +47,7 @@ const CalendarioPage = () => {
   const cambiarMes = (delta) => setMes(m => new Date(m.getFullYear(), m.getMonth() + delta, 1))
   const irAHoy = () => { const d = new Date(); setMes(new Date(d.getFullYear(), d.getMonth(), 1)) }
   const esEsteMes = mes.getMonth() === new Date().getMonth() && mes.getFullYear() === new Date().getFullYear()
-  const nombreMes = mes.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' })
+  const nombreMes = mes.toLocaleDateString(localeActual(), { month: 'long', year: 'numeric' })
 
   return (
     <MainLayout title="Calendario">
@@ -99,7 +100,7 @@ const CalendarioPage = () => {
                         <span className={`cal-marca cal-tipo--${TIPOS[e.tipo]?.clase}`} aria-hidden="true" />
                         <span className="cal-proximo__texto">
                           <strong>{e.titulo}</strong>
-                          <span>{new Date(`${e.fecha}T00:00`).toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short' })}
+                          <span>{new Date(`${e.fecha}T00:00`).toLocaleDateString(localeActual(), { weekday: 'short', day: 'numeric', month: 'short' })}
                             {' · '}{TIPOS[e.tipo]?.etiqueta}{e.detalle ? ` · ${e.detalle}` : ''}</span>
                         </span>
                       </button>

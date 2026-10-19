@@ -3,6 +3,7 @@
 import { createContext, useContext, useState } from 'react'
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react'
 import '../components/Toast/Toast.css'
+import { t, tx } from '../i18n'
 
 const NotificationContext = createContext(null)
 const ICONO = { success: CircleCheck, error: CircleAlert, info: Info }
@@ -35,8 +36,8 @@ export const NotificationProvider = ({ children }) => {
           return (
             <div key={n.id} className={`toast toast--${n.type}`} role={n.type === 'error' ? 'alert' : 'status'}>
               <Icono className="toast__icono" size={18} aria-hidden="true" />
-              <span className="toast__msg">{n.message}</span>
-              <button type="button" className="toast__close" onClick={() => removeNotification(n.id)} aria-label="Cerrar aviso">
+              <span className="toast__msg">{tx(n.message)}</span>
+              <button type="button" className="toast__close" onClick={() => removeNotification(n.id)} aria-label={t('Cerrar aviso')}>
                 <X size={16} aria-hidden="true" />
               </button>
             </div>

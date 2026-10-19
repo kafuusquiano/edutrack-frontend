@@ -11,6 +11,7 @@ import { SubpantallaContext } from './SubpantallaContext'
 import useTituloPagina from '../hooks/useTituloPagina'
 import SelectorTema from '../ui/SelectorTema'
 import './MainLayout.css'
+import { t } from '../i18n'
 
 const MainLayout = ({ children, title }) => {
   const { Sidebar, Navbar, Extras } = useShell()
@@ -52,7 +53,7 @@ const MainLayout = ({ children, title }) => {
 
   return (
     <div className="ds layout">
-      <a className="layout__saltar" href="#contenido">Saltar al contenido</a>
+      <a className="layout__saltar" href="#contenido">{t('Saltar al contenido')}</a>
       <Navbar title={title} onMenuClick={() => setMenuAbierto(true)} />
       <Sidebar isOpen={menuAbierto} onClose={cerrarMenu} onNavClick={cerrarMenu} />
       {menuAbierto && <div className="layout__fondo" onClick={cerrarMenu} aria-hidden="true" />}
@@ -68,7 +69,7 @@ const MainLayout = ({ children, title }) => {
         {/* Pie del área de trabajo, como el de vercel.com: enlaces legales y selector de tema compacto */}
         <footer className="layout__pie">
           <p className="layout__pie-legal">
-            © {new Date().getFullYear()} EduTrack<span aria-hidden="true">·</span><Link to="/terminos">Términos</Link><span aria-hidden="true">·</span><Link to="/privacidad">Privacidad</Link>
+            © {new Date().getFullYear()} EduTrack<span aria-hidden="true">·</span><Link to="/terminos">{t('Términos')}</Link><span aria-hidden="true">·</span><Link to="/privacidad">{t('Privacidad')}</Link>
           </p>
           <SelectorTema compacto />
         </footer>

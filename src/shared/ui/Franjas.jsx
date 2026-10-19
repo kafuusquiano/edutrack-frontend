@@ -2,6 +2,7 @@
 // <FranjasPartes actua="empresa" /> enciende la parte que debe actuar; las otras quedan apagadas.
 // <BandaRol rol="COORDINADOR" /> es la franja del rol de quien usa la app (barra superior, perfil).
 import { ROLES } from '../../config/constants'
+import { t } from '../i18n'
 import './Franjas.css'
 
 export const PARTES = {
@@ -23,7 +24,7 @@ export const PARTE_DE_ROL = {
 export const FranjasPartes = ({ actua: valor = null, className = '' }) => {
   // Acepta la parte ('empresa') o un rol del backend ('SUPERVISOR_EMPRESA'); un valor desconocido no enciende nada
   const actua = PARTES[valor] ? valor : PARTE_DE_ROL[valor] || null
-  const etiqueta = actua ? `Debe actuar: ${PARTES[actua].nombre}` : 'Nadie tiene acciones pendientes'
+  const etiqueta = actua ? t('Debe actuar: {{parte}}', { parte: t(PARTES[actua].nombre) }) : t('Nadie tiene acciones pendientes')
   return (
     <span className={`ui-franjas ${className}`} role="img" aria-label={etiqueta} title={etiqueta}>
       {Object.entries(PARTES).map(([clave, p]) => (

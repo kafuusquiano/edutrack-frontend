@@ -1,7 +1,8 @@
 // Fechas del chat: "14:32", "Ayer", "12/10/2026"
+import { localeActual } from '../../../shared/i18n'
 const mismoDia = (a, b) => a.toDateString() === b.toDateString()
 
-export const hora = (iso) => new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })
+export const hora = (iso) => new Date(iso).toLocaleTimeString(localeActual(), { hour: '2-digit', minute: '2-digit' })
 
 export const dia = (iso) => {
   const fecha = new Date(iso)
@@ -10,7 +11,7 @@ export const dia = (iso) => {
   ayer.setDate(hoy.getDate() - 1)
   if (mismoDia(fecha, hoy)) return 'Hoy'
   if (mismoDia(fecha, ayer)) return 'Ayer'
-  return fecha.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' })
+  return fecha.toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
 /** Para la lista de chats: hora si es de hoy, "Ayer" o la fecha corta. */
@@ -20,7 +21,7 @@ export const momentoCorto = (iso) => {
   const d = dia(iso)
   if (d === 'Hoy') return hora(iso)
   if (d === 'Ayer') return 'Ayer'
-  return fecha.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' })
+  return fecha.toLocaleDateString(localeActual(), { day: '2-digit', month: '2-digit' })
 }
 
 export const mismoDiaIso = (a, b) => mismoDia(new Date(a), new Date(b))

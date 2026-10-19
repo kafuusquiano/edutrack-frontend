@@ -1,6 +1,7 @@
 // Piezas pequeñas de estado: Estado (píldora con indicador y texto), Contador (número en el menú) y Avatar.
 // El texto del estado lo pone quien la usa, desde config/etiquetas.js; aquí solo se decide el tono.
 import { Award, Check, Clock3, X } from 'lucide-react'
+import { tx } from '../i18n'
 import './Etiquetas.css'
 
 // Con icono: solo para estados de un proceso (solicitud, horas, plan, evaluación). Los tonos también se usan
@@ -18,7 +19,7 @@ export const Estado = ({ tono = 'neutro', icono = false, children, className = '
       {Icono
         ? <Icono className="ui-estado__icono" size={13} strokeWidth={2.6} aria-hidden="true" />
         : <span className="ui-estado__punto" aria-hidden="true" />}
-      {children}
+      {tx(children)}
     </span>
   )
 }
@@ -27,7 +28,7 @@ export const Estado = ({ tono = 'neutro', icono = false, children, className = '
 export const Contador = ({ valor, max = 99, etiqueta, className = '' }) => {
   if (!valor) return null
   return (
-    <span className={`ui-contador ${className}`} aria-label={etiqueta ? `${valor} ${etiqueta}` : undefined}>
+    <span className={`ui-contador ${className}`} aria-label={etiqueta ? `${valor} ${tx(etiqueta)}` : undefined}>
       {valor > max ? `${max}+` : valor}
     </span>
   )

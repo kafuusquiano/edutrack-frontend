@@ -14,6 +14,7 @@ import { ETIQUETA_ROL } from '../../../config/etiquetas'
 import { useModuloActivo } from '../../modulos/ModulosContext'
 import { Avatar, BandaRol, Contador } from '../../../shared/ui'
 import './Sidebar.css'
+import { t } from '../../../shared/i18n'
 
 // grupo: sección del riel (en este orden). El formato de MENU lo lee también verificacion/navegador/recorrido.py
 const MENU = {
@@ -128,7 +129,7 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
   }, [isOpen, onClose])
 
   return (
-    <aside ref={riel} className={`riel${isOpen ? ' riel--abierto' : ''}`} aria-label="Navegación principal">
+    <aside ref={riel} className={`riel${isOpen ? ' riel--abierto' : ''}`} aria-label={t('Navegación principal')}>
       {/* Cabecera del cajón (solo bajo 1024 px): quién soy y cerrar */}
       <div className="riel__cajon-cabecera">
         <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} />
@@ -136,7 +137,7 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
           <span className="riel__nombre">{user?.nombre}</span>
           <BandaRol rol={user?.rol}>{ETIQUETA_ROL[user?.rol]}</BandaRol>
         </div>
-        <button ref={cerrar} type="button" className="riel__cerrar" onClick={onClose} aria-label="Cerrar menú">
+        <button ref={cerrar} type="button" className="riel__cerrar" onClick={onClose} aria-label={t('Cerrar menú')}>
           <X size={20} aria-hidden="true" />
         </button>
       </div>
@@ -145,13 +146,13 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
         {secciones.map(({ grupo, items }, i) => (
           <div key={grupo || 'inicio'} className="riel__seccion" role={grupo ? 'group' : undefined}
             aria-labelledby={grupo ? `riel-g${i}` : undefined}>
-            {grupo && <span id={`riel-g${i}`} className="riel__grupo">{grupo}</span>}
+            {grupo && <span id={`riel-g${i}`} className="riel__grupo">{t(grupo)}</span>}
             {items.map(({ to, label, Icon, contador }) => (
               <NavLink key={to} to={to} onClick={onNavClick}
                 className={({ isActive }) => `riel__enlace${isActive ? ' es-activo' : ''}`}>
                 <Icon size={18} aria-hidden="true" />
-                <span className="riel__texto">{label}</span>
-                {contador && <Contador valor={contadores[contador]} etiqueta="sin leer" />}
+                <span className="riel__texto">{t(label)}</span>
+                {contador && <Contador valor={contadores[contador]} etiqueta={t('sin leer')} />}
               </NavLink>
             ))}
           </div>

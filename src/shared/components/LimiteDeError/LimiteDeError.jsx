@@ -3,6 +3,7 @@
 // Sin dependencias del sistema de diseño (shared/ui): si lo que falló es un componente compartido, esto debe seguir funcionando.
 import { Component } from 'react'
 import './LimiteDeError.css'
+import { t } from '../../i18n'
 
 export default class LimiteDeError extends Component {
   state = { error: null }
@@ -22,18 +23,18 @@ export default class LimiteDeError extends Component {
     return (
       <div className="limite-error" role="alert" data-limite-error={this.props.feature}>
         <div className="limite-error__caja">
-          <div className="limite-error__franja">Algo falló</div>
+          <div className="limite-error__franja">{t('Algo falló')}</div>
           <div className="limite-error__cuerpo">
-            <h1 className="limite-error__titulo">Esta sección tuvo un problema</h1>
+            <h1 className="limite-error__titulo">{t('Esta sección tuvo un problema')}</h1>
             <p className="limite-error__texto">
-              No se pudo mostrar esta pantalla. Puedes reintentar o volver al inicio; tus datos no se han perdido.
+              {t('No se pudo mostrar esta pantalla. Puedes reintentar o volver al inicio; tus datos no se han perdido.')}
             </p>
             <div className="limite-error__acciones">
               <button type="button" className="limite-error__btn limite-error__btn--pri" onClick={this.reintentar}>
-                Reintentar
+                {t('Reintentar')}
               </button>
               {/* Recarga completa: tras un error conviene empezar con el estado limpio */}
-              <a className="limite-error__btn" href={this.props.inicio || '/'}>Ir al inicio</a>
+              <a className="limite-error__btn" href={this.props.inicio || '/'}>{t('Ir al inicio')}</a>
             </div>
           </div>
         </div>

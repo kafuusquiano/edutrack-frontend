@@ -5,6 +5,7 @@
 import { Fragment } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { EstadoVacio, EstadoError } from './Avisos'
+import { t, tx } from '../i18n'
 import './Tabla.css'
 
 const Tabla = ({
@@ -27,20 +28,20 @@ const Tabla = ({
       {/* Bajo 640 px la cabecera se oculta: el orden se elige aquí */}
       {ordenables.length > 0 && (
         <label className="ui-tabla__orden-movil">
-          <span>Ordenar por</span>
+          <span>{t('Ordenar por')}</span>
           <select value={orden ? `${orden.clave}:${orden.dir}` : ''} onChange={(e) => {
             const [clave, dir] = e.target.value.split(':')
             if (clave) onOrdenar({ clave, dir })
           }}>
             {!orden && <option value="">—</option>}
             {ordenables.flatMap(c => [
-              <option key={`${c.clave}:asc`} value={`${c.clave}:asc`}>{c.etiqueta} (ascendente)</option>,
-              <option key={`${c.clave}:desc`} value={`${c.clave}:desc`}>{c.etiqueta} (descendente)</option>,
+              <option key={`${c.clave}:asc`} value={`${c.clave}:asc`}>{t('{{columna}} (ascendente)', { columna: tx(c.etiqueta) })}</option>,
+              <option key={`${c.clave}:desc`} value={`${c.clave}:desc`}>{t('{{columna}} (descendente)', { columna: tx(c.etiqueta) })}</option>,
             ])}
           </select>
         </label>
       )}
-      <table aria-label={etiqueta}>
+      <table aria-label={tx(etiqueta)}>
         <thead>
           <tr>
             {columnas.map(c => {
@@ -51,9 +52,9 @@ const Tabla = ({
                   aria-sort={activo ? (orden.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
                   {c.ordenable && onOrdenar
                     ? <button type="button" className="ui-tabla__orden" onClick={() => alternar(c.clave)}>
-                        {c.etiqueta}<Icono size={14} aria-hidden="true" />
+                        {tx(c.etiqueta)}<Icono size={14} aria-hidden="true" />
                       </button>
-                    : c.etiqueta}
+                    : tx(c.etiqueta)}
                 </th>
               )
             })}
@@ -77,7 +78,7 @@ const Tabla = ({
                     tabIndex={onFila ? 0 : undefined}
                     onKeyDown={onFila ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onFila(f) } : undefined}>
                     {columnas.map(c => (
-                      <td key={c.clave} data-etiqueta={c.etiqueta}
+                      <td key={c.clave} data-etiqueta={tx(c.etiqueta)}
                         className={[c.alinear === 'fin' && 'es-fin', c.principal && 'es-principal'].filter(Boolean).join(' ') || undefined}>
                         {c.render ? c.render(f) : (f[c.clave] ?? '—')}
                       </td>

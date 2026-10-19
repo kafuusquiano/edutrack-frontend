@@ -1,5 +1,5 @@
 // src/app/layout/Navbar/Navbar.jsx
-// Barra superior marina: marca e institución, campana con las últimas notificaciones y menú de la cuenta
+// Barra superior: marca e institución, campana con las últimas notificaciones y menú de la cuenta
 // con la franja del rol (Fotocheck institucional). Bajo 1024 px abre el cajón de navegación.
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -14,6 +14,7 @@ import useFetch from '../../../shared/hooks/useFetch'
 import { Avatar, BandaRol, Contador } from '../../../shared/ui'
 import logo from '../../../assets/images/logo-edutrack.png'
 import './Navbar.css'
+import { t } from '../../../shared/i18n'
 
 const TIPO = {
   INFO:   { Icon: Info,          tono: 'info' },
@@ -66,16 +67,16 @@ const PanelNotificaciones = ({ notifRoute, onClose, refetchCount, rol }) => {
   }
 
   return (
-    <div className="barra__panel barra__panel--notif" role="region" aria-label="Notificaciones sin leer">
+    <div className="barra__panel barra__panel--notif" role="region" aria-label={t('Notificaciones sin leer')}>
       <div className="barra__panel-cabecera">
-        <span className="barra__panel-titulo">Notificaciones</span>
-        <Link to={notifRoute} className="barra__panel-enlace" onClick={onClose}>Ver todas</Link>
+        <span className="barra__panel-titulo">{t('Notificaciones')}</span>
+        <Link to={notifRoute} className="barra__panel-enlace" onClick={onClose}>{t('Ver todas')}</Link>
       </div>
 
       {preview.length === 0 ? (
         <div className="barra__notif-vacio">
           <Bell size={22} aria-hidden="true" />
-          <span>No tienes notificaciones nuevas</span>
+          <span>{t('No tienes notificaciones nuevas')}</span>
         </div>
       ) : (
         <ul className="barra__notif-lista">
@@ -91,7 +92,7 @@ const PanelNotificaciones = ({ notifRoute, onClose, refetchCount, rol }) => {
                   </span>
                 </Link>
                 <button type="button" className="barra__notif-leer" onClick={(e) => handleLeer(e, n.id)}
-                  aria-label={`Marcar como leída: ${n.titulo}`} title="Marcar como leída">
+                  aria-label={t('Marcar como leída: {{titulo}}', { titulo: n.titulo })} title={t('Marcar como leída')}>
                   <X size={14} aria-hidden="true" />
                 </button>
               </li>
@@ -121,11 +122,11 @@ const Navbar = ({ onMenuClick }) => {
 
   return (
     <header className="barra">
-      <button type="button" className="barra__icono barra__menu" onClick={onMenuClick} aria-label="Abrir menú">
+      <button type="button" className="barra__icono barra__menu" onClick={onMenuClick} aria-label={t('Abrir menú')}>
         <Menu size={22} aria-hidden="true" />
       </button>
 
-      <Link to={rutaInicio(user?.rol)} className="barra__marca" aria-label="EduTrack, ir al inicio">
+      <Link to={rutaInicio(user?.rol)} className="barra__marca" aria-label={t('EduTrack, ir al inicio')}>
         <img src={logo} alt="" className="barra__marca-logo" width="512" height="468" />
         <span className="barra__marca-nombre">EduTrack</span>
       </Link>
@@ -135,7 +136,7 @@ const Navbar = ({ onMenuClick }) => {
         <div className="barra__desplegable" ref={notif.caja}>
           <button ref={notif.boton} type="button" className={`barra__icono${notif.abierto ? ' es-abierto' : ''}`}
             onClick={() => notif.setAbierto(o => !o)} aria-expanded={notif.abierto}
-            aria-label={count > 0 ? `Notificaciones: ${count} sin leer` : 'Notificaciones'}>
+            aria-label={count > 0 ? t('Notificaciones: {{n}} sin leer', { n: count }) : t('Notificaciones')}>
             <Bell size={20} aria-hidden="true" />
             <Contador valor={count} max={9} className="barra__contador" />
           </button>
@@ -148,7 +149,7 @@ const Navbar = ({ onMenuClick }) => {
         <div className="barra__desplegable" ref={cuenta.caja}>
           <button ref={cuenta.boton} type="button" className={`barra__cuenta${cuenta.abierto ? ' es-abierto' : ''}`}
             onClick={() => cuenta.setAbierto(o => !o)} aria-expanded={cuenta.abierto}
-            aria-label={`Cuenta de ${user?.nombre || ''}`}>
+            aria-label={t('Cuenta de {{nombre}}', { nombre: user?.nombre || '' })}>
             <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} tamano="sm" />
             <span className="barra__cuenta-textos">
               <span className="barra__cuenta-nombre">{user?.nombre}</span>
@@ -169,13 +170,13 @@ const Navbar = ({ onMenuClick }) => {
                 </div>
               </div>
               <Link to={perfilRoute} className="barra__opcion" onClick={() => cuenta.setAbierto(false)}>
-                <User size={16} aria-hidden="true" /> Mi perfil
+                <User size={16} aria-hidden="true" /> {t('Mi perfil')}
               </Link>
               <Link to={configRoute} className="barra__opcion" onClick={() => cuenta.setAbierto(false)}>
-                <Settings size={16} aria-hidden="true" /> Configuración
+                <Settings size={16} aria-hidden="true" /> {t('Configuración')}
               </Link>
               <button type="button" className="barra__opcion barra__opcion--salir" onClick={handleLogout}>
-                <LogOut size={16} aria-hidden="true" /> Cerrar sesión
+                <LogOut size={16} aria-hidden="true" /> {t('Cerrar sesión')}
               </button>
             </div>
           )}
