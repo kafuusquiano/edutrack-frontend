@@ -44,7 +44,7 @@ const LoginForm = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Iniciar sesión">
 
           <p className="auth__instruction">
             Ingresa tus datos para <strong>iniciar sesión.</strong>

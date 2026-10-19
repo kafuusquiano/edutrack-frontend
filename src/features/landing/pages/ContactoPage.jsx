@@ -67,7 +67,7 @@ const ContactoPage = () => {
 
   const enviando = status === 'submitting'
   return (
-    <PaginaPublica>
+    <PaginaPublica titulo="Contacto">
       <header className="pub-cabecera">
         <div className="pub-contenedor">
           <p className="pub-cabecera__rotulo">Contacto</p>

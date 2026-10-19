@@ -3,7 +3,7 @@ import PaginaPublica from './PaginaPublica'
 import './documentoLegal.css'
 
 const DocumentoLegal = ({ titulo, fecha, intro, secciones }) => (
-  <PaginaPublica>
+  <PaginaPublica titulo={titulo}>
     <header className="pub-cabecera">
       <div className="pub-contenedor">
         <p className="pub-cabecera__rotulo">Legal</p>

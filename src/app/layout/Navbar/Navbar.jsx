@@ -12,7 +12,7 @@ import { useAuth } from '../../../features/auth'
 import { getMisNotificaciones, marcarLeida } from '../../../features/notificaciones'
 import useFetch from '../../../shared/hooks/useFetch'
 import { Avatar, BandaRol, Contador } from '../../../shared/ui'
-import simbolo from '../../../assets/images/marca/edutrack-simbolo-blanco.svg'
+import logo from '../../../assets/images/logo-edutrack.png'
 import './Navbar.css'
 
 const TIPO = {
@@ -126,7 +126,7 @@ const Navbar = ({ onMenuClick }) => {
       </button>
 
       <Link to={rutaInicio(user?.rol)} className="barra__marca" aria-label="EduTrack, ir al inicio">
-        <img src={simbolo} alt="" width="26" height="26" />
+        <img src={logo} alt="" className="barra__marca-logo" width="512" height="468" />
         <span className="barra__marca-nombre">EduTrack</span>
       </Link>
       {user?.institucionNombre && <span className="barra__institucion">{user.institucionNombre}</span>}

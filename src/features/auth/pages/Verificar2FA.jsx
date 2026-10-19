@@ -45,7 +45,7 @@ const Verificar2FA = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Verificación en dos pasos">
 
           <div className="auth__titulo">
             <ShieldCheck size={22} aria-hidden="true" />

@@ -7,6 +7,7 @@
   background: var(--ds-marca-900); color: var(--ds-sobre-oscuro);
 }
 .barra__marca { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; border-radius: var(--ds-r-sm) }
+.barra__marca-logo { display: block; width: auto; height: 34px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)) }
 .barra__marca-nombre { font: 800 17px/1 var(--ds-fuente); letter-spacing: -.02em }
 .barra__marca:focus-visible, .barra__icono:focus-visible, .barra__cuenta:focus-visible { outline: 2px solid var(--ds-marca-cian); outline-offset: 2px }
 .barra__institucion {

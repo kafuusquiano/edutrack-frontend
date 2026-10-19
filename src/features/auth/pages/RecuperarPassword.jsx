@@ -85,7 +85,7 @@ const RecuperarPassword = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Recuperar contraseña">
 
           {/* ── Paso 1: email ── */}
           {step === 1 && (<>

@@ -55,7 +55,7 @@ const RegisterForm = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Crear cuenta">
 
           <p className="auth__instruction">
             Completa los campos para <strong>crear tu cuenta.</strong>

@@ -62,7 +62,7 @@ const CompletarPerfilGoogle = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Completa tu perfil">
 
           <div className="auth__titulo">
             <ShieldCheck size={22} aria-hidden="true" />

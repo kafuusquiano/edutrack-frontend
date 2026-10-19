@@ -42,7 +42,7 @@ const ActivarCuenta = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Activar cuenta">
 
           <Link to="/login" className="auth__back">
             <ArrowLeft size={14} /> Volver al inicio de sesión

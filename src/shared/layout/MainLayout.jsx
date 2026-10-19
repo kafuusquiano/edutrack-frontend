@@ -4,10 +4,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useShell } from './ShellContext'
+import useTituloPagina from '../hooks/useTituloPagina'
 import './MainLayout.css'
 
 const MainLayout = ({ children, title }) => {
   const { Sidebar, Navbar, Extras } = useShell()
+  useTituloPagina(title)
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { pathname } = useLocation()
   const cerrarMenu = useCallback(() => setMenuAbierto(false), [])

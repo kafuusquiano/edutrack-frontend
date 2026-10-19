@@ -36,7 +36,7 @@ const VerificarConstanciaPage = () => {
 
   const d = estado.datos
   return (
-    <PaginaPublica>
+    <PaginaPublica titulo="Verificar constancia">
       <header className="pub-cabecera">
         <div className="pub-contenedor">
           <p className="pub-cabecera__rotulo">Constancia de prácticas</p>

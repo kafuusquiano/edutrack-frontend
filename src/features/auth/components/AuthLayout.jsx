@@ -2,11 +2,14 @@
 // a la izquierda el panel con el mensaje y la ilustración (el texto va en su propio bloque: nunca tapa la imagen);
 // a la derecha el logo original y el formulario (children).
 import { Link } from 'react-router-dom'
+import useTituloPagina from '../../../shared/hooks/useTituloPagina'
 import logo from '../../../assets/images/logo-edutrack.png'
 import ilustracion from '../../../assets/images/auth-panel.webp'
 import '../pages/auth.css'
 
-const AuthLayout = ({ children }) => (
+const AuthLayout = ({ children, titulo }) => {
+  useTituloPagina(titulo)
+  return (
   <div className="auth ds">
     <aside className="auth__panel">
       <div className="auth__panel-texto">
@@ -25,6 +28,7 @@ const AuthLayout = ({ children }) => (
       </div>
     </main>
   </div>
-)
+  )
+}
 
 export default AuthLayout

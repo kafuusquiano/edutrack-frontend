@@ -64,7 +64,7 @@ const VerificarEmail = () => {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout titulo="Verificar correo">
 
           <h1 className="auth__heading">Verifica tu correo</h1>
           <p className="auth__sub">
