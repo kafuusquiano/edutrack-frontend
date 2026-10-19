@@ -30,8 +30,6 @@ const NavPublica = () => {
   // ni vuelve arriba al cambiar de página: se hace aquí, presente en todas las páginas públicas
   useEffect(() => {
     if (!location.hash) { window.scrollTo(0, 0); return undefined }
-    // En la portada lo hace ella (useAnimacionesPortada): mide las escenas fijas y la barra antes de bajar
-    if (location.pathname === '/') return undefined
     const id = requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }))
     return () => cancelAnimationFrame(id)
   }, [location.pathname, location.hash])

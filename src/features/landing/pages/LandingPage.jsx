@@ -1,74 +1,61 @@
 // src/features/landing/pages/LandingPage.jsx
-// Portada pública con lenguaje editorial y movimiento ligado al scroll (GSAP + Lenis, ver useAnimacionesPortada):
-// portada que se abre y se vuelve «EDUTRACK», manifiesto, fotos en perspectiva, las tres partes en marino,
-// pasos en horizontal, funcionalidades con foto flotante, constancia verificable y cierre.
-// Sin animación (reducir movimiento o sin JS) todo se ve completo y estático. Siempre en tema claro; fotos reales.
+// Portada pública: el producto como protagonista. Portada con capturas reales, cifras del proceso, antes y después,
+// funcionalidades en cuadrícula, las tres partes con su pantalla, cinco pasos, verificación de constancias,
+// preguntas frecuentes y cierre. Movimiento sobrio (aparición al entrar en pantalla); siempre en tema claro.
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, SearchCheck } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, ChevronDown, SearchCheck, X } from 'lucide-react'
 import PaginaPublica from '../components/publico/PaginaPublica'
-import useAnimacionesPortada from '../components/inicio/useAnimacionesPortada'
-import VistaFlotante from '../components/inicio/VistaFlotante'
-import fotoCampus from '../../../assets/images/banners/banner7.webp'
-import fotoEstudiante from '../../../assets/images/banners/banner1.webp'
-import fotoPapeles from '../../../assets/images/banners/banner2.webp'
-import fotoCiudad from '../../../assets/images/banners/banner3.webp'
-import fotoFirma from '../../../assets/images/banners/banner4.webp'
-import fotoConstancia from '../../../assets/images/banners/banner5.webp'
-import fotoOficina from '../../../assets/images/banners/banner6.webp'
-import fotoBienvenida from '../../../assets/images/banners/empresa-banner1.webp'
-import fotoPresentacion from '../../../assets/images/banners/empresa-banner3.webp'
-import fotoLaptop from '../../../assets/images/banners/empresa-banner4.webp'
-import fotoEquipo from '../../../assets/images/banners/empresa-banner5.webp'
-import fotoSaludo from '../../../assets/images/banners/empresa-banner6.webp'
+import useAparecer from '../components/inicio/useAparecer'
+import Ventana from '../components/inicio/Ventana'
+import Bento from '../components/inicio/Bento'
+import PartesTabs from '../components/inicio/PartesTabs'
+import capturaEstudiante from '../../../assets/images/producto/estudiante.webp'
+import capturaEstudianteRecorte from '../../../assets/images/producto/estudiante-recorte.webp'
+import capturaSolicitudes from '../../../assets/images/producto/solicitudes.webp'
 import './LandingPage.css'
 
-const MANIFIESTO = 'Hoy una práctica preprofesional vive en correos, hojas de cálculo y firmas que se pierden. '
-  + 'EduTrack la reúne en un solo lugar: el estudiante registra, la empresa valida y la institución certifica, '
-  + 'con evidencia de cada paso.'
-
 const PARTES = [
-  {
-    clave: 'estudiante', inicial: 'A', nombre: 'Estudiante', foto: fotoEstudiante,
-    texto: 'Postula, registra tus horas, presenta tu plan y tu bitácora, conversa con tu empresa y descarga tu constancia.',
-  },
-  {
-    clave: 'empresa', inicial: 'E', nombre: 'Empresa', foto: fotoEquipo,
-    texto: 'Publica ofertas, asigna supervisores, aprueba horas e informes y evalúa a cada practicante al terminar.',
-  },
-  {
-    clave: 'institucion', inicial: 'I', nombre: 'Institución', foto: fotoConstancia,
-    texto: 'Aprueba solicitudes con convenio vigente, sigue cada práctica, detecta riesgos y emite constancias verificables.',
-  },
+  { clave: 'institucion', inicial: 'I', nombre: 'Institución' },
+  { clave: 'empresa', inicial: 'E', nombre: 'Empresa' },
+  { clave: 'estudiante', inicial: 'A', nombre: 'Estudiante' },
 ]
 
-// actua: la parte que mueve el proceso en ese paso (la franja encendida)
+const CIFRAS = [
+  { valor: '5', texto: 'pasos de la solicitud a la constancia' },
+  { valor: '3', texto: 'partes conectadas en un mismo registro' },
+  { valor: '100 %', texto: 'de las horas que cuentan, validadas por la empresa' },
+  { valor: 'QR', texto: 'en cada constancia, verificable por cualquiera' },
+]
+
+const ANTES = ['Horas en hojas de cálculo que nadie valida', 'Informes y firmas perdidos en correos',
+  'La coordinación se entera tarde de quién va atrasado', 'Constancias en PDF que nadie puede comprobar']
+const DESPUES = ['Cada hora aprobada por el supervisor, con motivo si se rechaza', 'Plan, bitácora y documentos en la práctica',
+  'Alertas de riesgo con el motivo, por carrera y por empresa', 'Constancia con código y QR, verificable en línea']
+
+// actua: la parte que mueve el proceso en ese paso
 const PASOS = [
-  { actua: 'estudiante',  titulo: 'Crea tu cuenta', texto: 'Con el código de tu institución. Coordinación y supervisores entran por invitación.' },
-  { actua: 'institucion', titulo: 'Postula y aprueba', texto: 'El estudiante postula; la coordinación aprueba con el convenio vigente.' },
-  { actua: 'estudiante',  titulo: 'Plan y horas', texto: 'El estudiante presenta su plan y registra sus horas cada semana.' },
-  { actua: 'empresa',     titulo: 'Seguimiento', texto: 'El supervisor valida horas e informes; todo queda en la práctica.' },
+  { actua: 'estudiante', titulo: 'Crea tu cuenta', texto: 'Con el código de tu institución. Coordinación y supervisores entran por invitación.' },
+  { actua: 'institucion', titulo: 'Postula y se aprueba', texto: 'El estudiante postula; la coordinación aprueba con el convenio vigente.' },
+  { actua: 'estudiante', titulo: 'Plan y horas', texto: 'El estudiante presenta su plan y registra sus horas cada semana.' },
+  { actua: 'empresa', titulo: 'Seguimiento', texto: 'El supervisor valida horas e informes; todo queda en la práctica.' },
   { actua: 'institucion', titulo: 'Constancia', texto: 'Al completar las horas se finaliza, se evalúa y se emite la constancia.' },
 ]
-const INICIALES = { institucion: 'I', empresa: 'E', estudiante: 'A' }
-const NOMBRES = { institucion: 'Institución', empresa: 'Empresa', estudiante: 'Estudiante' }
+const INICIAL = { institucion: 'I', empresa: 'E', estudiante: 'A' }
+const NOMBRE = { institucion: 'Institución', empresa: 'Empresa', estudiante: 'Estudiante' }
 
-const FUNCIONES = [
-  { titulo: 'Horas que valen', foto: fotoLaptop, texto: 'El supervisor aprueba o rechaza con motivo. El avance solo cuenta lo aprobado y, al completarlo, avisa a quien debe finalizar.' },
-  { titulo: 'Plan y bitácora semanal', foto: fotoPapeles, texto: 'Plan aprobado al inicio e informes de cada semana revisados por la empresa.' },
-  { titulo: 'Chat y avisos por práctica', foto: fotoPresentacion, texto: 'Estudiante, empresa y coordinación conversan con adjuntos; los avisos llevan archivos y videos.' },
-  { titulo: 'Convenios vigentes', foto: fotoFirma, texto: 'Sin convenio vigente no hay prácticas, y las alertas llegan antes de que venzan.' },
-  { titulo: 'Riesgo y reportes', foto: fotoOficina, texto: 'Quién va atrasado y por qué, por carrera y por empresa.' },
-  { titulo: 'Calendario y EduBot', foto: fotoBienvenida, texto: 'Fechas límite en un calendario y un asistente con IA que responde y registra horas conversando.' },
+const PREGUNTAS = [
+  ['¿Cómo empieza mi institución a usar EduTrack?',
+    'EduTrack da de alta a tu institución y su administrador invita a la coordinación. Estudiantes y empresas se registran con el código de la institución; los supervisores entran por invitación de su empresa.'],
+  ['¿Qué horas cuentan para la constancia?',
+    'Solo las que aprueba la empresa o el supervisor. Si una se rechaza, el estudiante ve el motivo y puede corregirla.'],
+  ['¿Cómo se comprueba que una constancia es real?',
+    'Cada constancia lleva un código y un QR. Cualquiera puede verificarla en esta página, sin cuenta y sin llamar a la institución.'],
+  ['¿Qué pasa si vence el convenio con una empresa?',
+    'Sin convenio vigente no se aprueban nuevas prácticas ni ofertas. La coordinación recibe una alerta antes del vencimiento y puede renovarlo en un clic.'],
+  ['¿Quién ve los datos de cada estudiante?',
+    'Cada institución ve solo lo suyo y cada empresa solo a sus practicantes. Desde Configuración, cada persona puede descargar o eliminar sus datos.'],
 ]
-
-const Franjas = ({ actua }) => (
-  <span className="lx-franjas" role="img" aria-label={`Actúa: ${NOMBRES[actua]}`}>
-    {['institucion', 'empresa', 'estudiante'].map(p => (
-      <span key={p} className={`lx-franjas__parte lx-franjas__parte--${p}${p === actua ? ' es-activa' : ''}`}>{INICIALES[p]}</span>
-    ))}
-  </span>
-)
 
 const VerificarCodigo = () => {
   const navigate = useNavigate()
@@ -79,141 +66,160 @@ const VerificarCodigo = () => {
     if (limpio) navigate(`/verificar/${encodeURIComponent(limpio)}`)
   }
   return (
-    <form className="lx-verificar" onSubmit={enviar} role="search">
-      <label htmlFor="lx-codigo" className="lx-verificar__etiqueta">Código de la constancia</label>
-      <div className="lx-verificar__fila">
-        <input id="lx-codigo" value={codigo} onChange={e => setCodigo(e.target.value)} placeholder="XXXX-XXXX-XXXX"
-          maxLength={20} autoComplete="off" spellCheck="false" />
-        <button type="submit" className="pub-boton pub-boton--primario"><SearchCheck size={18} aria-hidden="true" /> Verificar</button>
-      </div>
+    <form className="lnd-verificar" onSubmit={enviar} role="search">
+      <label htmlFor="lnd-codigo" className="ds-oculto">Código de la constancia</label>
+      <input id="lnd-codigo" value={codigo} onChange={e => setCodigo(e.target.value)} placeholder="XXXX-XXXX-XXXX"
+        maxLength={20} autoComplete="off" spellCheck="false" />
+      <button type="submit" className="lnd-boton lnd-boton--primario"><SearchCheck size={18} aria-hidden="true" /> Verificar</button>
     </form>
   )
 }
 
 const LandingPage = () => {
   const raiz = useRef(null)
-  useAnimacionesPortada(raiz)
+  useAparecer(raiz)
 
   return (
-    <PaginaPublica className="lx">
+    <PaginaPublica className="lnd">
       <div ref={raiz}>
-        {/* ── 1. Portada ── */}
-        <section className="lx-portada" aria-labelledby="lx-titulo">
-          <div className="lx-portada__escena">
-            <div className="lx-contenedor lx-portada__texto">
-              <h1 id="lx-titulo" className="lx-portada__titulo">Tu práctica, de la solicitud <span>a la constancia.</span></h1>
-              <p className="lx-portada__sub">Estudiantes, empresas e instituciones en un mismo registro: horas validadas, seguimiento semanal y una constancia que cualquiera puede verificar.</p>
+        {/* ── Portada ── */}
+        <section className="lnd-hero" aria-labelledby="lnd-titulo">
+          <div className="lnd-c lnd-hero__rejilla">
+            <div className="lnd-hero__texto">
+              <h1 id="lnd-titulo" className="lnd-hero__titulo">Prácticas preprofesionales, <span>de la solicitud a la constancia.</span></h1>
+              <p className="lnd-hero__sub">
+                EduTrack conecta a la institución, la empresa y el estudiante en un solo registro: horas validadas,
+                seguimiento semanal y una constancia que cualquiera puede verificar.
+              </p>
+              <div className="lnd-hero__acciones">
+                <Link to="/register" className="lnd-boton lnd-boton--primario lnd-boton--grande">Crear cuenta <ArrowRight size={18} aria-hidden="true" /></Link>
+                <a href="#como-funciona" className="lnd-boton lnd-boton--secundario lnd-boton--grande">Ver cómo funciona <ArrowDown size={18} aria-hidden="true" /></a>
+              </div>
+              <ul className="lnd-hero__partes" aria-label="Para las tres partes de la práctica">
+                {PARTES.map(p => <li key={p.clave} className={`lnd-parte-chip lnd-parte-chip--${p.clave}`}><span aria-hidden="true">{p.inicial}</span>{p.nombre}</li>)}
+              </ul>
             </div>
-            <div className="lx-portada__marco">
-              <img src={fotoCampus} alt="" className="lx-portada__foto" width="1983" height="793" fetchpriority="high" />
-            </div>
-            <div className="lx-portada__marca" aria-hidden="true">
-              <span className="lx-marca" style={{ backgroundImage: `url(${fotoCampus})` }}>EDUTRACK</span>
-              <p className="lx-portada__marca-pie">Prácticas preprofesionales, de principio a fin.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 2. Manifiesto ── */}
-        <section className="lx-manifiesto" aria-label="Por qué EduTrack">
-          <div className="lx-contenedor">
-            <p className="lx-manifiesto__texto">
-              {MANIFIESTO.split(' ').map((p, i) => <span key={i} className="lx-manifiesto__palabra">{p} </span>)}
-            </p>
-          </div>
-        </section>
-
-        {/* ── 3. Fotos en perspectiva ── */}
-        <section className="lx-perspectiva" aria-labelledby="lx-perspectiva-titulo">
-          <div className="lx-contenedor">
-            <h2 id="lx-perspectiva-titulo" className="lx-titulo lx-titulo--centro" data-revelar>
-              Esto no es solo un registro <span>de horas.</span>
-            </h2>
-            <p className="lx-texto lx-texto--centro" data-revelar>
-              Es el acuerdo entre una universidad, una empresa y un estudiante, con cada paso por escrito y a la vista de los tres.
-            </p>
-            <div className="lx-perspectiva__fotos">
-              {[fotoSaludo, fotoPapeles, fotoOficina].map((f, i) => (
-                <div key={i} className="lx-perspectiva__foto"><img src={f} alt="" loading="lazy" /></div>
-              ))}
+            <div className="lnd-hero__visual">
+              <Ventana src={capturaSolicitudes} alt="Lista de solicitudes de práctica en EduTrack, con su estado y la parte que debe actuar"
+                className="lnd-hero__ventana lnd-hero__ventana--atras" />
+              <Ventana src={capturaEstudiante} alt="Inicio del estudiante en EduTrack: su práctica, el siguiente paso y accesos rápidos"
+                className="lnd-hero__ventana lnd-hero__ventana--frente" prioridad />
+              <Ventana src={capturaEstudianteRecorte} ancho={1000} alto={620} alt="Inicio del estudiante en EduTrack"
+                className="lnd-hero__ventana lnd-hero__ventana--movil" prioridad />
             </div>
           </div>
         </section>
 
-        {/* ── 4. Las tres partes (marino) ── */}
-        <section className="lx-partes" id="partes" aria-labelledby="lx-partes-titulo">
-          <div className="lx-contenedor">
-            <div className="lx-partes__cabecera" data-revelar>
-              <h2 id="lx-partes-titulo" className="lx-partes__titulo">Una práctica, tres partes.</h2>
-              <p className="lx-partes__texto">Cada una ve lo suyo y actúa cuando le toca.</p>
-            </div>
-          </div>
-          <ul className="lx-partes__lista">
-            {PARTES.map((p, i) => (
-              <li key={p.clave} className={`lx-parte lx-parte--${p.clave}`}>
-                <div className="lx-parte__banda" aria-hidden="true"><img src={p.foto} alt="" loading="lazy" /></div>
-                <div className="lx-contenedor lx-parte__fila">
-                  <span className="lx-parte__indice" aria-hidden="true">{String(i + 1).padStart(2, '0')} · {p.inicial}</span>
-                  <h3 className="lx-parte__palabra" data-texto={p.nombre}>{p.nombre}</h3>
-                  <p className="lx-parte__texto">{p.texto}</p>
-                  <Link to="/register" className="lx-parte__ir" aria-label={`Crear cuenta como ${p.nombre.toLowerCase()}`}>
-                    <ArrowUpRight size={36} strokeWidth={1.5} aria-hidden="true" />
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
+        {/* ── Cifras del proceso ── */}
+        <section className="lnd-cifras" aria-label="EduTrack en cifras" data-aparecer>
+          <dl className="lnd-c lnd-cifras__lista">
+            {CIFRAS.map(c => <div key={c.texto} data-aparecer-hijo><dt>{c.valor}</dt><dd>{c.texto}</dd></div>)}
+          </dl>
         </section>
 
-        {/* ── 5. Cómo funciona: pasos en horizontal ── */}
-        <section className="lx-pasos" id="como-funciona" aria-labelledby="lx-pasos-titulo">
-          <div className="lx-pasos__marco">
-            <div className="lx-contenedor lx-pasos__cabecera">
-              <h2 id="lx-pasos-titulo" className="lx-titulo">De la solicitud a la constancia, <span>en cinco pasos.</span></h2>
-              <p className="lx-texto">La franja encendida es la parte que mueve el proceso en cada paso.</p>
-              <div className="lx-pasos__avance" aria-hidden="true"><span /></div>
+        {/* ── Antes y después ── */}
+        <section className="lnd-seccion" aria-labelledby="lnd-antes-titulo">
+          <div className="lnd-c">
+            <div className="lnd-cabecera" data-aparecer>
+              <h2 id="lnd-antes-titulo" className="lnd-titulo">Una práctica deja de vivir en correos y hojas sueltas.</h2>
             </div>
-            <ol className="lx-pasos__pista">
+            <div className="lnd-comparar" data-aparecer>
+              <div className="lnd-comparar__col" data-aparecer-hijo>
+                <p className="lnd-comparar__rotulo">Hoy</p>
+                <ul>{ANTES.map(t => <li key={t}><span className="lnd-ico lnd-ico--no"><X size={14} strokeWidth={3} aria-hidden="true" /></span>{t}</li>)}</ul>
+              </div>
+              <div className="lnd-comparar__col lnd-comparar__col--con" data-aparecer-hijo>
+                <p className="lnd-comparar__rotulo">Con EduTrack</p>
+                <ul>{DESPUES.map(t => <li key={t}><span className="lnd-ico lnd-ico--si"><Check size={14} strokeWidth={3} aria-hidden="true" /></span>{t}</li>)}</ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Funcionalidades ── */}
+        <section className="lnd-seccion lnd-seccion--tenue" id="funcionalidades" aria-labelledby="lnd-funciones-titulo">
+          <div className="lnd-c">
+            <div className="lnd-cabecera" data-aparecer>
+              <h2 id="lnd-funciones-titulo" className="lnd-titulo">Todo el ciclo de la práctica, en un solo sistema.</h2>
+              <p className="lnd-texto">Desde la postulación hasta la constancia, cada paso deja evidencia y avisa a quien le toca actuar.</p>
+            </div>
+            <div data-aparecer><Bento /></div>
+          </div>
+        </section>
+
+        {/* ── Para cada parte ── */}
+        <section className="lnd-seccion" id="partes" aria-labelledby="lnd-partes-titulo">
+          <div className="lnd-c">
+            <div className="lnd-cabecera" data-aparecer>
+              <h2 id="lnd-partes-titulo" className="lnd-titulo">Una práctica, tres partes. Cada una ve lo suyo.</h2>
+            </div>
+            <div data-aparecer><PartesTabs /></div>
+          </div>
+        </section>
+
+        {/* ── Cómo funciona ── */}
+        <section className="lnd-seccion lnd-seccion--tenue" id="como-funciona" aria-labelledby="lnd-pasos-titulo">
+          <div className="lnd-c">
+            <div className="lnd-cabecera" data-aparecer>
+              <h2 id="lnd-pasos-titulo" className="lnd-titulo">De la solicitud a la constancia, en cinco pasos.</h2>
+              <p className="lnd-texto">La letra encendida es la parte que mueve el proceso en cada paso.</p>
+            </div>
+            <ol className="lnd-pasos" data-aparecer>
               {PASOS.map((p, i) => (
-                <li key={p.titulo} className="lx-paso">
-                  <span className="lx-paso__numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <Franjas actua={p.actua} />
-                  <h3 className="lx-paso__titulo">{p.titulo}</h3>
-                  <p className="lx-paso__texto">{p.texto}</p>
+                <li key={p.titulo} className="lnd-paso" data-aparecer-hijo>
+                  <span className="lnd-paso__numero" aria-hidden="true">{i + 1}</span>
+                  <span className="lnd-franjas" role="img" aria-label={`Actúa: ${NOMBRE[p.actua]}`}>
+                    {['institucion', 'empresa', 'estudiante'].map(x => (
+                      <span key={x} className={`lnd-franjas__parte lnd-franjas__parte--${x}${x === p.actua ? ' es-activa' : ''}`}>{INICIAL[x]}</span>
+                    ))}
+                  </span>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* ── 6. Funcionalidades ── */}
-        <section className="lx-funciones" id="funcionalidades" aria-labelledby="lx-funciones-titulo">
-          <div className="lx-contenedor">
-            <h2 id="lx-funciones-titulo" className="lx-titulo" data-revelar>Todo el ciclo, <span>en un solo sistema.</span></h2>
-            <VistaFlotante filas={FUNCIONES} />
-          </div>
-        </section>
-
-        {/* ── 7. Constancia verificable ── */}
-        <section className="lx-constancia" aria-labelledby="lx-constancia-titulo">
-          <div className="lx-contenedor lx-constancia__rejilla">
-            <div className="lx-constancia__recortes" aria-hidden="true">
-              <div className="lx-constancia__recorte"><img src={fotoConstancia} alt="" loading="lazy" /></div>
-              <div className="lx-constancia__recorte"><img src={fotoCiudad} alt="" loading="lazy" /></div>
-            </div>
-            <div className="lx-constancia__texto" data-revelar>
-              <h2 id="lx-constancia-titulo" className="lx-titulo">Una constancia que cualquiera <span>puede comprobar.</span></h2>
-              <p className="lx-texto">Cada constancia lleva un código y un QR. Un empleador u otra universidad la verifican aquí, sin llamar a nadie.</p>
+        {/* ── Verificar constancia ── */}
+        <section className="lnd-seccion" aria-labelledby="lnd-verificar-titulo">
+          <div className="lnd-c">
+            <div className="lnd-verificacion" data-aparecer>
+              <div>
+                <h2 id="lnd-verificar-titulo" className="lnd-titulo lnd-titulo--claro">¿Te entregaron una constancia de EduTrack?</h2>
+                <p className="lnd-texto lnd-texto--claro">Escribe su código para comprobar que es auténtica y está vigente.</p>
+              </div>
               <VerificarCodigo />
             </div>
           </div>
         </section>
 
-        {/* ── 8. Cierre ── */}
-        <section className="lx-cierre" aria-labelledby="lx-cierre-titulo">
-          <div className="lx-contenedor lx-cierre__contenido" data-revelar>
-            <h2 id="lx-cierre-titulo" className="lx-cierre__titulo">Empieza con el código <span>de tu institución.</span></h2>
-            <Link to="/register" className="pub-boton pub-boton--primario lx-cierre__boton">Crear cuenta <ArrowRight size={18} aria-hidden="true" /></Link>
+        {/* ── Preguntas frecuentes ── */}
+        <section className="lnd-seccion lnd-seccion--tenue" id="preguntas" aria-labelledby="lnd-preguntas-titulo">
+          <div className="lnd-c lnd-preguntas">
+            <div className="lnd-cabecera" data-aparecer>
+              <h2 id="lnd-preguntas-titulo" className="lnd-titulo">Preguntas frecuentes</h2>
+              <p className="lnd-texto">¿Algo más? <Link to="/contacto" className="lnd-enlace">Escríbenos</Link>.</p>
+            </div>
+            <div className="lnd-acordeon" data-aparecer>
+              {PREGUNTAS.map(([p, r]) => (
+                <details key={p} className="lnd-pregunta" data-aparecer-hijo>
+                  <summary>{p}<ChevronDown size={18} aria-hidden="true" /></summary>
+                  <p>{r}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Cierre ── */}
+        <section className="lnd-cierre" aria-labelledby="lnd-cierre-titulo">
+          <div className="lnd-c lnd-cierre__contenido" data-aparecer>
+            <h2 id="lnd-cierre-titulo" className="lnd-cierre__titulo">Empieza con el código de tu institución.</h2>
+            <div className="lnd-cierre__acciones">
+              <Link to="/register" className="lnd-boton lnd-boton--claro lnd-boton--grande">Crear cuenta <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/login" className="lnd-boton lnd-boton--borde-claro lnd-boton--grande">Iniciar sesión</Link>
+            </div>
           </div>
         </section>
       </div>

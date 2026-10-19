@@ -8,7 +8,7 @@ import { ActivarCuenta, CompletarPerfilGoogle, ConfiguracionPage, LoginForm, Rec
 import { ContactoPage, LandingPage, PrivacidadPage, TerminosPage } from '../../features/landing'
 
 // Carga diferida: el código de cada feature se descarga la primera vez que se visita una de sus pantallas
-// (el acceso y las páginas legales van en la carga inicial; la portada se descarga aparte por su animación)
+// (la portada, el acceso y las páginas legales van en la carga inicial para que abran sin espera)
 const diferida = (cargar, nombre) => {
   const Pagina = lazy(() => cargar().then(m => ({ default: m[nombre] })))
   // Para precargar el código de la pantalla antes de que se visite (ver PrecargaPantallas)
