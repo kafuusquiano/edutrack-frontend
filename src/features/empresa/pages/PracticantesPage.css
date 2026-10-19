@@ -5,7 +5,7 @@
 .prc-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-e-3); margin: 0 }
 .prc-cifras > div { padding: var(--ds-e-3) var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
 .prc-cifras dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
-.prc-cifras dd { margin: 4px 0 0; font: 600 var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
+.prc-cifras dd { margin: 4px 0 0; font: var(--ds-peso-titulo) var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
 .prc-cifras .es-pendiente dd { color: var(--ds-pendiente) }
 .prc-cifras .es-ok dd { color: var(--ds-ok) }
 

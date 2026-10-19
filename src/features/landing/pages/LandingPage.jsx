@@ -1,14 +1,15 @@
 // src/features/landing/pages/LandingPage.jsx
 // Portada pública con la estructura de vercel.com: titular grande de peso medio, la captura real del sistema en un marco
-// con borde, y secciones dentro de un marco de líneas finas (una por cada parte, funcionalidades en celdas, cinco pasos,
-// verificación, preguntas y cierre). Sin tarjetas flotantes ni efectos al pasar el ratón; el azul solo en las acciones.
+// que se desvanece en el fondo, y secciones dentro de un marco de líneas finas (una por cada parte, funcionalidades en
+// celdas, cinco pasos, verificación y preguntas); el cierre va libre sobre el fondo. Sin tarjetas flotantes ni efectos al
+// pasar el ratón; el azul solo en las acciones.
 // Movimiento: aparición por opacidad al entrar en pantalla (useAparecer). Siempre en tema claro.
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, BarChart3, ChevronDown, ClipboardCheck, Clock3, FileCheck2, Handshake, MessagesSquare, SearchCheck } from 'lucide-react'
 import PaginaPublica from '../components/publico/PaginaPublica'
 import useAparecer from '../components/inicio/useAparecer'
-import Ventana from '../components/inicio/Ventana'
+import Captura from '../components/inicio/Captura'
 import capturaEstudiante from '../../../assets/images/producto/estudiante.webp'
 import capturaEmpresa from '../../../assets/images/producto/empresa.webp'
 import capturaCoordinacion from '../../../assets/images/producto/coordinacion.webp'
@@ -128,8 +129,8 @@ const LandingPage = () => {
           </div>
           <div className="lnd-c">
             <div className="lnd-hero__visual">
-              <Ventana src={capturaSolicitudes} alt="Lista de solicitudes de práctica en EduTrack, con su estado y la parte que debe actuar"
-                className="lnd-hero__ventana" prioridad />
+              <Captura src={capturaSolicitudes} alt="Lista de solicitudes de práctica en EduTrack, con su estado y la parte que debe actuar"
+                className="lnd-hero__captura" prioridad />
             </div>
           </div>
         </section>
@@ -150,7 +151,7 @@ const LandingPage = () => {
                     <Link to="/register" className="lnd-enlace">Crear cuenta <ArrowRight size={14} aria-hidden="true" /></Link>
                   </div>
                   <div className="lnd-parte__visual">
-                    <Ventana src={p.captura} alt={p.alt} className="lnd-parte__ventana" />
+                    <Captura src={p.captura} alt={p.alt} className="lnd-parte__captura" />
                   </div>
                 </section>
               ))}
@@ -216,16 +217,17 @@ const LandingPage = () => {
               </div>
             </section>
 
-            {/* Cierre */}
-            <section className="lnd-cierre" aria-labelledby="lnd-cierre-titulo" data-aparecer>
-              <h2 id="lnd-cierre-titulo" className="lnd-cierre__titulo">Empieza con el código de tu institución.</h2>
-              <div className="lnd-cierre__acciones">
-                <Link to="/register" className="lnd-boton lnd-boton--primario lnd-boton--grande">Crear cuenta</Link>
-                <Link to="/login" className="lnd-boton lnd-boton--secundario lnd-boton--grande">Iniciar sesión</Link>
-              </div>
-            </section>
           </div>
         </div>
+
+        {/* ── Cierre: libre sobre el fondo, sin contenedor ── */}
+        <section className="lnd-cierre" aria-labelledby="lnd-cierre-titulo" data-aparecer>
+          <h2 id="lnd-cierre-titulo" className="lnd-cierre__titulo">Empieza con el código de tu institución.</h2>
+          <div className="lnd-cierre__acciones">
+            <Link to="/register" className="lnd-boton lnd-boton--primario lnd-boton--grande">Crear cuenta</Link>
+            <Link to="/login" className="lnd-boton lnd-boton--secundario lnd-boton--grande">Iniciar sesión</Link>
+          </div>
+        </section>
       </div>
     </PaginaPublica>
   )

@@ -15,14 +15,14 @@
 .pf-credencial__franja { padding: 8px var(--ds-e-4); background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea);
   font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .pf-credencial__cuerpo { display: grid; justify-items: center; gap: var(--ds-e-2); padding: var(--ds-e-5) var(--ds-e-4); text-align: center }
-.pf-credencial__nombre { margin: var(--ds-e-1) 0 0; font: 600 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto); overflow-wrap: anywhere }
+.pf-credencial__nombre { margin: var(--ds-e-1) 0 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto); overflow-wrap: anywhere }
 /* La banda de institución es blanca sobre marino en la barra: aquí va sobre blanco */
 .pf-credencial__rol.ui-banda--institucion { background: var(--ds-parte-institucion-fondo); color: var(--ds-parte-institucion-texto) }
 .pf-credencial__desde { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
 
 .pf-foto { display: grid; justify-items: center; gap: var(--ds-e-2); width: 100% }
 .pf-foto__marco { position: relative; display: grid; place-items: center; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%;
-  font: 600 var(--ds-t-xl)/1 var(--ds-fuente); cursor: pointer; overflow: hidden }
+  font: var(--ds-peso-titulo) var(--ds-t-xl)/1 var(--ds-fuente); cursor: pointer; overflow: hidden }
 .pf-foto__marco--institucion { background: var(--ds-parte-institucion-fondo); color: var(--ds-parte-institucion-texto) }
 .pf-foto__marco--empresa { background: var(--ds-parte-empresa-fondo); color: var(--ds-parte-empresa-texto) }
 .pf-foto__marco--estudiante { background: var(--ds-parte-estudiante-fondo); color: var(--ds-parte-estudiante-texto) }

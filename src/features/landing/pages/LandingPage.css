@@ -22,7 +22,7 @@
 .lnd-enlace:hover { text-decoration: underline; text-underline-offset: 3px }
 
 /* ── Tipografía ── */
-.lnd-titulo { margin: 0; font: 500 clamp(2rem, 3.6vw, 3rem)/1.08 var(--ds-fuente); letter-spacing: -.05em; color: var(--ds-texto); text-wrap: balance }
+.lnd-titulo { margin: 0; font: var(--ds-peso-titulo) clamp(2rem, 3.6vw, 3rem)/1.08 var(--ds-fuente); letter-spacing: -.06em; color: var(--ds-texto); text-wrap: balance }
 .lnd-titulo--chico { font-size: clamp(1.75rem, 2.6vw, 2.25rem); letter-spacing: -.045em }
 .lnd-texto { margin: var(--ds-e-4) 0 0; max-width: 52ch; font-size: var(--ds-t-base); line-height: 1.6; color: var(--ds-texto-3); text-wrap: pretty }
 .lnd-rotulo { display: flex; align-items: center; gap: var(--ds-e-2); margin: 0 0 var(--ds-e-4); font: 500 var(--ds-t-sm)/1 var(--ds-fuente); color: var(--ds-texto-3) }
@@ -36,7 +36,7 @@
 /* ── Portada ── */
 .lnd-hero { padding-top: clamp(64px, 10vw, 128px) }
 .lnd-hero__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--ds-e-7) }
-.lnd-hero__titulo { margin: 0; max-width: 15ch; font: 500 clamp(2.5rem, 5.4vw, 4rem)/1 var(--ds-fuente); letter-spacing: -.06em; color: var(--ds-texto); text-wrap: balance }
+.lnd-hero__titulo { margin: 0; max-width: 15ch; font: var(--ds-peso-display) clamp(2.5rem, 5.4vw, 4rem)/1 var(--ds-fuente); letter-spacing: -.06em; color: var(--ds-texto); text-wrap: balance }
 .lnd-hero__sub { margin: var(--ds-e-5) 0 0; max-width: 54ch; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.6; color: var(--ds-texto-3); text-wrap: pretty }
 .lnd-hero__acciones { display: flex; flex-wrap: wrap; gap: var(--ds-e-3); margin-top: var(--ds-e-6) }
 .lnd-hero__partes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-e-1); min-width: 200px }
@@ -48,22 +48,15 @@
 .lnd-hero__partes li:nth-child(2) a span { background: var(--ds-parte-empresa-fondo); color: var(--ds-parte-empresa-texto) }
 .lnd-hero__partes li:nth-child(3) a span { background: var(--ds-parte-institucion-fondo); color: var(--ds-parte-institucion-texto) }
 
-/* Captura principal sobre una cuadrícula tenue, dentro de un marco de borde fino */
-.lnd-hero__visual { position: relative; margin-top: clamp(48px, 7vw, 88px); padding: clamp(16px, 3vw, 40px); border: 1px solid var(--ds-linea); border-bottom: 0;
-  border-radius: var(--ds-r-lg) var(--ds-r-lg) 0 0; background-color: var(--ds-superficie);
-  background-image: linear-gradient(var(--ds-linea) 1px, transparent 1px), linear-gradient(90deg, var(--ds-linea) 1px, transparent 1px);
-  background-size: 48px 48px; background-position: -1px -1px }
-.lnd-hero__ventana { position: relative }
-
-/* Ventana (captura real con barra de navegador) */
-.lnd-ventana { margin: 0; overflow: hidden; border-radius: var(--ds-r-md); background: var(--ds-superficie); box-shadow: 0 0 0 1px var(--ds-linea) }
-.lnd-ventana__barra { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--ds-e-3); border-bottom: 1px solid var(--ds-linea); background: var(--ds-superficie-2) }
-.lnd-ventana__barra > span { width: 9px; height: 9px; border-radius: 50%; background: var(--ds-linea-fuerte) }
-.lnd-ventana__url { margin: 0 auto; padding: 0 var(--ds-e-3); font: 400 11px/20px var(--ds-fuente-mono); color: var(--ds-texto-3) }
-.lnd-ventana img { display: block; width: 100%; height: auto }
+/* Capturas integradas (vercel.com): sin marco; se desvanecen abajo y un poco a los lados */
+.lnd-captura { display: block; width: 100%; height: auto; border-radius: var(--ds-r-lg) var(--ds-r-lg) 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect }
+.lnd-hero__visual { margin-top: clamp(48px, 7vw, 88px) }
 
 /* ── Marco de líneas: bordes laterales continuos y una línea entre secciones ── */
-.lnd-marco { border: 1px solid var(--ds-linea); border-radius: 0 0 var(--ds-r-lg) var(--ds-r-lg); background: var(--ds-superficie); margin-bottom: clamp(64px, 8vw, 96px) }
+.lnd-marco { border: 1px solid var(--ds-linea); border-radius: var(--ds-r-lg); background: var(--ds-superficie); overflow: hidden }
 .lnd-marco > * + *, #partes > * + * { border-top: 1px solid var(--ds-linea) }
 
 /* Una sección por parte: texto a la izquierda, captura a la derecha */
@@ -75,8 +68,9 @@
 .lnd-funciones li { padding-left: 14px; position: relative }
 .lnd-funciones li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 1px; background: var(--ds-texto-3) }
 .lnd-parte .lnd-enlace { margin-top: auto }
-.lnd-parte__visual { display: flex; align-items: center; padding: clamp(24px, 3vw, 40px); border-left: 1px solid var(--ds-linea); background: var(--ds-superficie-2); overflow: hidden }
-.lnd-parte__ventana { width: 100% }
+.lnd-parte__visual { display: flex; align-items: flex-end; padding: clamp(24px, 3vw, 40px) 0 0 clamp(24px, 3vw, 40px); border-left: 1px solid var(--ds-linea); background: var(--ds-superficie-2); overflow: hidden }
+.lnd-parte__captura { border-radius: var(--ds-r-lg) 0 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent) }
 
 /* Bloques genéricos */
 .lnd-bloque { padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 56px) }
@@ -87,7 +81,7 @@
   border-top: 1px solid var(--ds-linea); border-left: 1px solid var(--ds-linea) }
 .lnd-celda { padding: var(--ds-e-5); border-right: 1px solid var(--ds-linea); border-bottom: 1px solid var(--ds-linea) }
 .lnd-celda svg { color: var(--ds-texto-2) }
-.lnd-celda h3 { margin: var(--ds-e-4) 0 var(--ds-e-2); font: 600 var(--ds-t-base)/1.3 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
+.lnd-celda h3 { margin: var(--ds-e-4) 0 var(--ds-e-2); font: var(--ds-peso-subtitulo) var(--ds-t-base)/1.3 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
 .lnd-celda p { margin: 0; font-size: var(--ds-t-sm); line-height: 1.6; color: var(--ds-texto-3) }
 
 /* Cinco pasos */
@@ -96,7 +90,7 @@
 .lnd-paso { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-e-3); padding: var(--ds-e-5) var(--ds-e-4);
   border-right: 1px solid var(--ds-linea); border-bottom: 1px solid var(--ds-linea) }
 .lnd-paso__numero { font: 400 var(--ds-t-xs)/1 var(--ds-fuente-mono); color: var(--ds-texto-3) }
-.lnd-paso h3 { margin: var(--ds-e-2) 0 0; font: 600 var(--ds-t-base)/1.3 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
+.lnd-paso h3 { margin: var(--ds-e-2) 0 0; font: var(--ds-peso-subtitulo) var(--ds-t-base)/1.3 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
 .lnd-paso p { margin: 0; font-size: var(--ds-t-sm); line-height: 1.6; color: var(--ds-texto-3) }
 .lnd-franjas { display: inline-flex; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--ds-linea) }
 .lnd-franjas__parte { display: grid; place-items: center; width: 22px; height: 22px; font: 600 11px/1 var(--ds-fuente); color: var(--ds-texto-3); background: var(--ds-superficie-2) }
@@ -127,12 +121,9 @@
 .lnd-pregunta summary:focus-visible { outline: none; box-shadow: var(--ds-foco); border-radius: 4px }
 .lnd-pregunta p { margin: 0 0 var(--ds-e-4); max-width: 62ch; font-size: var(--ds-t-sm); line-height: 1.65; color: var(--ds-texto-3) }
 
-/* Cierre */
-.lnd-cierre { display: grid; justify-items: center; gap: var(--ds-e-6); padding: clamp(56px, 8vw, 112px) var(--ds-e-5); text-align: center;
-  background-image: linear-gradient(var(--ds-linea) 1px, transparent 1px), linear-gradient(90deg, var(--ds-linea) 1px, transparent 1px);
-  background-size: 48px 48px; background-position: center -1px; border-radius: 0 0 var(--ds-r-lg) var(--ds-r-lg) }
-.lnd-cierre__titulo { margin: 0; max-width: 18ch; padding: var(--ds-e-2) var(--ds-e-4); background: var(--ds-superficie);
-  font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--ds-fuente); letter-spacing: -.05em; color: var(--ds-texto); text-wrap: balance }
+/* Cierre: titular y botones libres sobre el fondo, sin contenedor */
+.lnd-cierre { display: grid; justify-items: center; gap: var(--ds-e-6); padding: clamp(96px, 12vw, 160px) var(--ds-e-5); text-align: center }
+.lnd-cierre__titulo { margin: 0; max-width: 18ch; font: var(--ds-peso-titulo) clamp(2rem, 4vw, 3rem)/1.08 var(--ds-fuente); letter-spacing: -.06em; color: var(--ds-texto); text-wrap: balance }
 .lnd-cierre__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-e-3) }
 
 /* ── Aparición al entrar en pantalla: solo opacidad (sin desplazamientos) ── */
@@ -147,7 +138,8 @@
   .lnd-hero__partes { display: flex; flex-wrap: wrap; gap: var(--ds-e-2) var(--ds-e-5) }
   .lnd-hero__partes a { border-bottom: 0; padding: 0 }
   .lnd-parte { grid-template-columns: minmax(0, 1fr) }
-  .lnd-parte__visual { border-left: 0; border-top: 1px solid var(--ds-linea) }
+  .lnd-parte__visual { border-left: 0; border-top: 1px solid var(--ds-linea); padding-right: clamp(24px, 3vw, 40px) }
+  .lnd-parte__captura { border-radius: var(--ds-r-lg) var(--ds-r-lg) 0 0 }
   .lnd-parte .lnd-enlace { margin-top: 0 }
   .lnd-celdas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .lnd-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -159,9 +151,6 @@
   .lnd-c { padding-inline: var(--ds-e-4) }
   .lnd-hero__titulo { font-size: 2.5rem; letter-spacing: -.055em }
   .lnd-hero__acciones .lnd-boton { flex: 1 1 100% }
-  .lnd-hero__visual { padding: 12px; background-size: 32px 32px }
-  .lnd-ventana__barra { height: 24px }
-  .lnd-ventana__url { display: none }
   .lnd-celdas, .lnd-pasos { grid-template-columns: minmax(0, 1fr) }
   .lnd-verificar { flex-direction: column }
   .lnd-cierre__acciones { width: 100% }

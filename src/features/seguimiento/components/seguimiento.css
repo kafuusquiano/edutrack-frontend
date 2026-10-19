@@ -41,7 +41,7 @@
 .seg-credencial__franja .ui-estado { text-transform: none; letter-spacing: 0 }
 .seg-credencial__cuerpo { display: flex; align-items: center; gap: var(--ds-e-4); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3) }
 .seg-credencial__textos { flex: 1; min-width: 0; display: grid; gap: 6px; max-width: 420px }
-.seg-credencial__nombre { margin: 0; font: 600 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
+.seg-credencial__nombre { margin: 0; font: var(--ds-peso-titulo) var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
 .seg-partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ds-e-2); margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4) }
 .seg-parte { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
 .seg-parte dt { display: grid; place-items: center; padding: 0 10px; font: 700 11px/1 var(--ds-fuente-rotulo); letter-spacing: .1em; text-transform: uppercase }

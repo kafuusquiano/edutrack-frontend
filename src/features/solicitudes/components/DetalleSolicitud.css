@@ -14,7 +14,7 @@
   font: 500 13px/1 var(--ds-fuente); }
 .dsol__titular { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3); flex-wrap: wrap }
 .dsol__titular-textos { flex: 1; min-width: 0 }
-.dsol__nombre { margin: 0; font: 600 var(--ds-t-lg)/1.2 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
+.dsol__nombre { margin: 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.2 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
 .dsol__periodo { margin: 2px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); font-variant-numeric: tabular-nums }
 .dsol__partes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-e-2); margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4) }
 .dsol__parte { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }

@@ -27,7 +27,7 @@
 .adm-codigo__franja { padding: 8px var(--ds-e-4); background: var(--ds-superficie-2); color: var(--ds-texto-2); border-bottom: 1px solid var(--ds-linea);
   font: 500 13px/1 var(--ds-fuente); }
 .adm-codigo__cuerpo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-2) }
-.adm-codigo__valor { font: 600 var(--ds-t-2xl)/1 var(--ds-fuente-mono); letter-spacing: .12em; color: var(--ds-marca-tinta); overflow-wrap: anywhere }
+.adm-codigo__valor { font: 500 var(--ds-t-2xl)/1 var(--ds-fuente-mono); letter-spacing: .12em; color: var(--ds-marca-tinta); overflow-wrap: anywhere }
 .adm-codigo__nota { margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4); font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 
 @media (max-width: 639px) {

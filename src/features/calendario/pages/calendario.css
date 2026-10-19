@@ -12,7 +12,7 @@
 .cal-tipo--oferta   { --cal-fondo: var(--ds-parte-empresa-fondo); --cal-tinta: var(--ds-parte-empresa-texto); --cal-marca: var(--ds-parte-empresa) }
 
 .cal-mes__cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-2); margin-bottom: var(--ds-e-3) }
-.cal-mes__titulo { margin: 0; font: 600 var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
+.cal-mes__titulo { margin: 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
 .cal-mes__titulo::first-letter { text-transform: uppercase }
 .cal-mes__nav { display: flex; align-items: center; gap: var(--ds-e-1) }
 

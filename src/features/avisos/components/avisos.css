@@ -63,7 +63,7 @@
   border: 0; border-radius: var(--ds-r-sm); background: none; color: var(--ds-marca-500); font: 600 var(--ds-t-sm) var(--ds-fuente); cursor: pointer }
 .avs-volver:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .avs-detalle__cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-2) var(--ds-e-3); padding-bottom: var(--ds-e-4); border-bottom: 1px solid var(--ds-linea) }
-.avs-detalle__titulo { flex: 1 1 320px; margin: 0; font: 600 clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto); text-wrap: balance }
+.avs-detalle__titulo { flex: 1 1 320px; margin: 0; font: var(--ds-peso-titulo) clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto); text-wrap: balance }
 .avs-detalle__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-e-2) var(--ds-e-4); width: 100%; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 .avs-detalle__meta span { display: inline-flex; align-items: center; gap: 6px }
 .avs-detalle__meta svg { flex: none; color: var(--ds-marca-500) }

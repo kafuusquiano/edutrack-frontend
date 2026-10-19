@@ -8,7 +8,7 @@
 .ui-dialogo__caja:focus { outline: none }
 .ui-dialogo__caja--sm { max-width: 420px } .ui-dialogo__caja--md { max-width: 560px } .ui-dialogo__caja--lg { max-width: 760px }
 .ui-dialogo__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3); padding: var(--ds-e-5) var(--ds-e-5) var(--ds-e-3) }
-.ui-dialogo__titulo { margin: 0; font: 600 var(--ds-t-lg)/1.3 var(--ds-fuente); letter-spacing: -.02em; text-wrap: balance }
+.ui-dialogo__titulo { margin: 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.3 var(--ds-fuente); letter-spacing: -.02em; text-wrap: balance }
 .ui-dialogo__desc { margin: var(--ds-e-1) 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-3); line-height: var(--ds-interlineado) }
 .ui-dialogo__cuerpo { padding: 0 var(--ds-e-5) var(--ds-e-4); overflow-y: auto }
 .ui-dialogo__cuerpo:empty { display: none }

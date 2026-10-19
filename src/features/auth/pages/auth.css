@@ -31,7 +31,7 @@
 .auth__pie a:hover { color: var(--ds-texto) }
 
 /* ── Títulos ── */
-.auth__heading { margin: 0 -24px var(--ds-e-2); font: 600 1.75rem/1.25 var(--ds-fuente); letter-spacing: -.035em; color: var(--ds-texto); text-align: center; text-wrap: balance }
+.auth__heading { margin: 0 -24px var(--ds-e-2); font: var(--ds-peso-subtitulo) 1.75rem/1.25 var(--ds-fuente); letter-spacing: -.04em; color: var(--ds-texto); text-align: center; text-wrap: balance }
 .auth__columna--tarjeta .auth__heading { font-size: 1.5rem }
 .auth__instruction, .auth__sub { margin: 0 0 var(--ds-e-6); font-size: var(--ds-t-sm); line-height: var(--ds-interlineado); color: var(--ds-texto-3); text-align: center; text-wrap: pretty }
 .auth__instruction strong, .auth__sub strong { font-weight: 500; color: var(--ds-texto) }

@@ -22,18 +22,20 @@
   transition: border-color var(--ds-dur-2) ease, background-color var(--ds-dur-2) ease }
 .pub-nav.es-flotante { border-bottom-color: var(--ds-linea); background: color-mix(in srgb, var(--ds-superficie) 85%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(8px); backdrop-filter: saturate(180%) blur(8px) }
-.pub-nav__fila { display: flex; align-items: center; gap: var(--ds-e-5); height: 64px }
+/* Distribución medida en vercel.com: ancho completo con 24 px de margen, enlaces a 12 px del logo, botones a 12 px entre sí */
+.pub-nav .pub-contenedor { max-width: none; padding: 0 var(--ds-e-5) }
+.pub-nav__fila { display: flex; align-items: center; gap: var(--ds-e-3); height: 64px }
 .pub-nav__marca { display: inline-flex; align-items: center; gap: var(--ds-e-2); border-radius: var(--ds-r-sm); text-decoration: none }
-.pub-nav__marca img { height: 28px; width: auto }
-.pub-nav__marca span { font: 600 17px/1 var(--ds-fuente); letter-spacing: -.03em; color: var(--ds-marca-tinta) }
+.pub-nav__marca img { height: 24px; width: auto }
+.pub-nav__marca span { font: 600 16px/1 var(--ds-fuente); letter-spacing: -.03em; color: var(--ds-marca-tinta) }
 .pub-nav__marca:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .pub-nav__enlaces { flex: 1 }
-.pub-nav__enlaces ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px }
-.pub-nav__enlace { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--ds-e-3); border-radius: var(--ds-r-full); font-size: var(--ds-t-sm); font-weight: 400; color: var(--ds-texto-2); text-decoration: none;
-  transition: color var(--ds-dur-1) ease, background-color var(--ds-dur-1) ease }
-.pub-nav__enlace:hover { color: var(--ds-texto); background: var(--ds-hundido) }
+.pub-nav__enlaces ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0 }
+.pub-nav__enlace { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--ds-e-3); border-radius: var(--ds-r-sm); font-size: var(--ds-t-sm); font-weight: 400; color: var(--ds-texto-2); text-decoration: none;
+  transition: color var(--ds-dur-1) ease }
+.pub-nav__enlace:hover { color: var(--ds-texto) }
 .pub-nav__enlace:focus-visible { outline: none; box-shadow: var(--ds-foco) }
-.pub-nav__acciones { display: flex; align-items: center; gap: var(--ds-e-2); margin-left: auto }
+.pub-nav__acciones { display: flex; align-items: center; gap: var(--ds-e-3); margin-left: auto }
 .pub-nav__menu { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--ds-r-md); background: none; color: var(--ds-texto); cursor: pointer }
 .pub-nav__menu:hover { background: var(--ds-hundido) }
 .pub-nav__menu:focus-visible { outline: none; box-shadow: var(--ds-foco) }
@@ -71,7 +73,7 @@
 .pub-cabecera { border-bottom: 1px solid var(--ds-linea); background: var(--ds-fondo); color: var(--ds-texto) }
 .pub-cabecera .pub-contenedor { padding-top: clamp(48px, 7vw, 96px); padding-bottom: var(--ds-e-7) }
 .pub-cabecera__rotulo { margin: 0 0 var(--ds-e-3); font: 500 var(--ds-t-sm)/1.2 var(--ds-fuente); color: var(--ds-texto-3) }
-.pub-cabecera__titulo { margin: 0; font: 500 clamp(2.25rem, 4.5vw, 3.5rem)/1.05 var(--ds-fuente); letter-spacing: -.055em; text-wrap: balance }
+.pub-cabecera__titulo { margin: 0; font: var(--ds-peso-titulo) clamp(2.25rem, 4.5vw, 3.5rem)/1.05 var(--ds-fuente); letter-spacing: -.06em; text-wrap: balance }
 .pub-cabecera__texto { margin: var(--ds-e-4) 0 0; max-width: 60ch; font-size: var(--ds-t-base); line-height: 1.6; color: var(--ds-texto-3) }
 .pub-cuerpo { padding-top: var(--ds-e-7); padding-bottom: var(--ds-e-8) }
 
@@ -84,7 +86,7 @@
   .pub-pie__marca { grid-column: 1 / -1 }
 }
 @media (max-width: 639px) {
-  .pub-contenedor { padding: 0 var(--ds-e-4) }
+  .pub-contenedor, .pub-nav .pub-contenedor { padding: 0 var(--ds-e-4) }
   .pub-nav__fila { gap: var(--ds-e-2) }
   .pub-nav__solo-escritorio { display: none }
   .pub-pie__rejilla { grid-template-columns: 1fr; gap: var(--ds-e-5) }

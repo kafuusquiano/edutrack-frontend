@@ -17,7 +17,7 @@
 /* ── Lista ── */
 .msj-lista { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--ds-linea) }
 .msj-lista__cabecera { display: grid; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3); border-bottom: 1px solid var(--ds-linea) }
-.msj-lista__titulo { margin: 0; font: 600 var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
+.msj-lista__titulo { margin: 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.2 var(--ds-fuente); color: var(--ds-texto) }
 .msj-buscar {
   display: flex; align-items: center; gap: var(--ds-e-2); min-height: 40px; padding: 0 var(--ds-e-3);
   border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm); color: var(--ds-texto-3);

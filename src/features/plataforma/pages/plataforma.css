@@ -7,7 +7,7 @@
 .pl-resumen { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ds-e-3); margin: 0 }
 .pl-resumen > div { padding: var(--ds-e-3) var(--ds-e-4); background: var(--ds-superficie); border: 1px solid var(--ds-linea); border-radius: var(--ds-r-md) }
 .pl-resumen dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
-.pl-resumen dd { margin: 4px 0 0; font: 600 var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
+.pl-resumen dd { margin: 4px 0 0; font: var(--ds-peso-titulo) var(--ds-t-2xl)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
 
 .pl-buscar { max-width: 420px; display: flex; align-items: center; gap: var(--ds-e-2); min-height: 40px; padding: 0 var(--ds-e-3);
   background: var(--ds-superficie); border: 1px solid var(--ds-linea-control); border-radius: var(--ds-r-sm); color: var(--ds-texto-3) }
@@ -25,10 +25,10 @@
 .pl-inst__cuerpo { display: grid; gap: var(--ds-e-4); padding: var(--ds-e-4) }
 .pl-inst__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-e-3) }
 .pl-inst__titulos { min-width: 0 }
-.pl-inst__nombre { margin: 0 0 2px; font: 600 var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto); overflow-wrap: anywhere }
+.pl-inst__nombre { margin: 0 0 2px; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.25 var(--ds-fuente); color: var(--ds-texto); overflow-wrap: anywhere }
 .pl-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--ds-e-2); margin: 0; padding: var(--ds-e-3); background: var(--ds-superficie-2); border-radius: var(--ds-r-sm) }
 .pl-cifras dt { font-size: var(--ds-t-xs); color: var(--ds-texto-3) }
-.pl-cifras dd { margin: 2px 0 0; font: 600 var(--ds-t-lg)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
+.pl-cifras dd { margin: 2px 0 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1 var(--ds-fuente); font-variant-numeric: tabular-nums; color: var(--ds-texto) }
 .pl-admins__titulo { margin: 0 0 var(--ds-e-1); font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }
 .pl-admins__lista { list-style: none; margin: 0; padding: 0; display: grid }
 .pl-admin-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-1) 0 }

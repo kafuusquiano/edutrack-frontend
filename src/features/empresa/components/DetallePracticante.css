@@ -12,7 +12,7 @@
   font: 500 13px/1 var(--ds-fuente); }
 .dprac__titular { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-4) var(--ds-e-4) var(--ds-e-3); flex-wrap: wrap }
 .dprac__textos { flex: 1; min-width: 0 }
-.dprac__nombre { margin: 0; font: 600 var(--ds-t-lg)/1.2 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
+.dprac__nombre { margin: 0; font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.2 var(--ds-fuente); letter-spacing: -.01em; color: var(--ds-texto) }
 .dprac__sub { margin: 2px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 .dprac__datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-e-3) var(--ds-e-4); margin: 0; padding: 0 var(--ds-e-4) var(--ds-e-4) }
 .dprac__datos dt { font: 700 var(--ds-t-xs)/1.2 var(--ds-fuente-rotulo); letter-spacing: var(--ds-rotulo-espaciado); text-transform: uppercase; color: var(--ds-texto-3) }

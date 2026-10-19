@@ -70,6 +70,9 @@
   --ds-t-lg:   1.25rem;    /* 20 · títulos de sección */
   --ds-t-xl:   1.5rem;     /* 24 · título de página (móvil) */
   --ds-t-2xl:  2rem;       /* 32 · título de página, cifras */
+  --ds-peso-display: 400;   /* titular de portada (vercel.com: h1 64 px, 400) */
+  --ds-peso-titulo: 450;    /* titulares de sección y de pantalla (vercel.com: h2 56 px, 450) */
+  --ds-peso-subtitulo: 500; /* títulos de panel, diálogo y tarjeta */
   --ds-interlineado: 1.5;
   --ds-rotulo-espaciado: 0;
 

@@ -15,7 +15,7 @@
 .ed-paso__icono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ds-r-md);
   background: var(--ds-marca-50); color: var(--ds-marca-500) }
 .ed-paso__textos { flex: 1; min-width: 0; display: grid; gap: 2px }
-.ed-paso__titulo { font: 600 var(--ds-t-lg)/1.25 var(--ds-fuente); letter-spacing: -.01em }
+.ed-paso__titulo { font: var(--ds-peso-subtitulo) var(--ds-t-lg)/1.25 var(--ds-fuente); letter-spacing: -.01em }
 .ed-paso__texto { font-size: var(--ds-t-sm); color: var(--ds-texto-3) }
 .ed-paso__flecha { color: var(--ds-texto-3) }
 .ed-paso__flecha { flex: none; transition: transform var(--ds-dur-2) var(--ds-curva) }
@@ -35,7 +35,7 @@
 .ed-credencial__cuerpo { display: grid; gap: var(--ds-e-4); padding: var(--ds-e-5) }
 .ed-credencial__titular { display: flex; align-items: center; gap: var(--ds-e-4); min-width: 0 }
 .ed-credencial__titular > div { min-width: 0 }
-.ed-credencial__nombre { margin: 0; font: 600 var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
+.ed-credencial__nombre { margin: 0; font: var(--ds-peso-titulo) var(--ds-t-xl)/1.15 var(--ds-fuente); letter-spacing: -.015em; color: var(--ds-texto) }
 .ed-credencial__periodo { margin: 4px 0 0; font-size: var(--ds-t-sm); color: var(--ds-texto-2); font-variant-numeric: tabular-nums }
 .ed-partes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-e-2); margin: 0 }
 .ed-parte { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; border: 1px solid var(--ds-linea); border-radius: var(--ds-r-sm); overflow: hidden }
