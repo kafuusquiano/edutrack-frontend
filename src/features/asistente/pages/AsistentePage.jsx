@@ -6,6 +6,7 @@ import { Boton, EncabezadoPagina } from '../../../shared/ui'
 import useEdubot from '../hooks/useEdubot'
 import ConversacionEdubot from '../components/ConversacionEdubot'
 import './AsistentePage.css'
+import { t } from '../../../shared/i18n'
 
 const SUGERENCIAS = [
   '¿Cuál es el estado de mis solicitudes?',
@@ -28,13 +29,13 @@ const AsistentePage = () => {
           acciones={<>
             {voz.soportado && (
               <Boton variante="secundario" icono={voz.modoVoz ? Volume2 : VolumeX} onClick={voz.toggleModoVoz} aria-pressed={voz.modoVoz}>
-                {voz.modoVoz ? 'Voz activada' : 'Voz desactivada'}
+                {t(voz.modoVoz ? 'Voz activada' : 'Voz desactivada')}
               </Boton>
             )}
             <Boton variante="secundario" icono={RotateCcw} onClick={() => bot.limpiar('Chat reiniciado. ¿En qué te puedo ayudar?')}>Reiniciar</Boton>
           </>} />
 
-        <section className="asp-chat" aria-label="Conversación con EduBot">
+        <section className="asp-chat" aria-label={t('Conversación con EduBot')}>
           <ConversacionEdubot bot={bot} sugerencias={SUGERENCIAS} filas={2} placeholder="Escribe tu mensaje (Enter para enviar)" />
         </section>
       </div>

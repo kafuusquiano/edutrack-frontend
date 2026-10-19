@@ -12,6 +12,7 @@ import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { ROLES } from '../../../config/constants'
 import { detallePersona } from '../utils/etiquetas'
 import './avisos.css'
+import { t } from '../../../shared/i18n'
 
 const ETIQUETA_ALCANCE = {
   SELECCION:    'Personas específicas',
@@ -30,7 +31,6 @@ const GRUPOS = [
   { rol: 'SUPERVISOR_EMPRESA', etiqueta: 'Supervisores' },
 ]
 
-const plural = (n) => `${n} ${n === 1 ? 'persona' : 'personas'}`
 
 const MAX_CUERPO = 5000
 // Fecha local (no UTC): después de las 19:00 en Perú, la UTC ya es mañana y no dejaba elegir hoy
@@ -91,7 +91,7 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
         requiereAccion: form.requiereAccion,
         fechaLimite: form.requiereAccion && form.fechaLimite ? form.fechaLimite : null,
       }, archivos)
-      success(`Aviso enviado a ${plural(cantidad)}`)
+      success(t('Aviso enviado a {{count}} personas', { count: cantidad }))
       onEnviado()
     } catch (err) {
       error(err.response?.data?.message || 'No se pudo enviar el aviso')
@@ -101,7 +101,7 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
   }
 
   if (errorCarga) return <EstadoError onReintentar={refetch}>{errorCarga}</EstadoError>
-  if (loading) return <div className="avs-cargando" role="status" aria-label="Cargando destinatarios" />
+  if (loading) return <div className="avs-cargando" role="status" aria-label={t('Cargando destinatarios')} />
   if (!personas.length) {
     return (
       <EstadoVacio titulo="Todavía no tienes a quién escribir">
@@ -118,15 +118,15 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
         onChange={e => set('cuerpo', e.target.value)} placeholder="Escribe el aviso…" ayuda={`${form.cuerpo.length} / ${MAX_CUERPO}`} />
 
       <fieldset className="avs-fieldset">
-        <legend className="avs-fieldset__titulo">Destinatarios</legend>
+        <legend className="avs-fieldset__titulo">{t('Destinatarios')}</legend>
         <p className={`avs-alcance__total${cantidad > 0 ? '' : ' es-cero'}`}>
-          {cantidad > 0 ? `Llegará a ${plural(cantidad)}` : 'Elige a quién enviarlo'}
+          {cantidad > 0 ? t('Llegará a {{count}} personas', { count: cantidad }) : t('Elige a quién enviarlo')}
         </p>
-        <div className="avs-alcances" role="radiogroup" aria-label="A quién se envía">
+        <div className="avs-alcances" role="radiogroup" aria-label={t('A quién se envía')}>
           {opciones.alcances.map(a => (
             <label key={a} className={`avs-alcance${alcance === a ? ' es-activo' : ''}`}>
               <input type="radio" name="alcance" value={a} checked={alcance === a} onChange={() => set('alcance', a)} />
-              {etiquetaAlcance(a)}
+              {t(etiquetaAlcance(a))}
             </label>
           ))}
         </div>
@@ -135,13 +135,13 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
           <div className="avs-seleccion">
             <label className="avs-buscar">
               <Search size={16} aria-hidden="true" />
-              <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre, carrera o empresa" aria-label="Buscar personas" />
+              <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={t('Buscar por nombre, carrera o empresa')} aria-label={t('Buscar personas')} />
             </label>
             {grupos.length > 2 && (
-              <div className="avs-grupos" role="group" aria-label="Mostrar">
+              <div className="avs-grupos" role="group" aria-label={t('Mostrar')}>
                 {grupos.map(g => (
                   <button key={g.rol || 'todos'} type="button" className={`avs-filtro${grupo === g.rol ? ' es-activo' : ''}`}
-                    aria-pressed={grupo === g.rol} onClick={() => setGrupo(g.rol)}>{g.etiqueta}</button>
+                    aria-pressed={grupo === g.rol} onClick={() => setGrupo(g.rol)}>{t(g.etiqueta)}</button>
                 ))}
               </div>
             )}
@@ -155,14 +155,14 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
                   </label>
                 </li>
               ))}
-              {filtrados.length === 0 && <li className="avs-estudiantes__vacio">Sin resultados</li>}
+              {filtrados.length === 0 && <li className="avs-estudiantes__vacio">{t('Sin resultados')}</li>}
             </ul>
           </div>
         )}
 
         {alcance === 'CARRERA' && (
           <Campo como="select" etiqueta="Carrera" value={form.carrera} onChange={e => set('carrera', e.target.value)} requerido>
-            <option value="">Elige la carrera</option>
+            <option value="">{t('Elige la carrera')}</option>
             {opciones.carreras.map(c => <option key={c} value={c}>{c}</option>)}
           </Campo>
         )}
@@ -172,11 +172,11 @@ const RedactarAviso = ({ onEnviado, onCancelar }) => {
       <div className="avs-opciones">
         <label className="avs-opcion">
           <input type="checkbox" checked={form.importante} onChange={e => set('importante', e.target.checked)} />
-          <span><strong>Importante</strong> · también se envía por correo</span>
+          <span><strong>{t('Importante')}</strong> · {t('también se envía por correo')}</span>
         </label>
         <label className="avs-opcion">
           <input type="checkbox" checked={form.requiereAccion} onChange={e => set('requiereAccion', e.target.checked)} />
-          <span><strong>Pide una acción</strong> · quien lo recibe la marca como hecha</span>
+          <span><strong>{t('Pide una acción')}</strong> · {t('quien lo recibe la marca como hecha')}</span>
         </label>
         {form.requiereAccion && (
           <Campo type="date" etiqueta="Fecha límite (opcional)" min={hoy()} value={form.fechaLimite}

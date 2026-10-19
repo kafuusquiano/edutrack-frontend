@@ -4,6 +4,7 @@ import { Paperclip, SendHorizontal, X } from 'lucide-react'
 import { ACCEPT, agregarArchivos, tamanoLegible } from '../../comunicacion'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import './mensajes.css'
+import { t } from '../../../shared/i18n'
 
 const MAX_TEXTO = 4000
 
@@ -55,7 +56,7 @@ const Compositor = ({ onEnviar, onEscribiendo }) => {
             <li key={`${a.name}-${i}`} className="msj-compositor__adjunto">
               <span className="sel-archivos__nombre">{a.name}</span>
               <span className="sel-archivos__peso">{tamanoLegible(a.size)}</span>
-              <button type="button" aria-label={`Quitar ${a.name}`} onClick={() => setArchivos(archivos.filter((_, j) => j !== i))}>
+              <button type="button" aria-label={t('Quitar {{nombre}}', { nombre: a.name })} onClick={() => setArchivos(archivos.filter((_, j) => j !== i))}>
                 <X size={13} />
               </button>
             </li>
@@ -64,7 +65,7 @@ const Compositor = ({ onEnviar, onEscribiendo }) => {
       )}
       <div className="msj-compositor__fila">
         <button type="button" className="msj-compositor__icono" onClick={() => input.current?.click()}
-          aria-label="Adjuntar archivos" title="Adjuntar (PDF, imágenes, Word, Excel)" disabled={enviando}>
+          aria-label={t('Adjuntar archivos')} title={t('Adjuntar (PDF, imágenes, Word, Excel)')} disabled={enviando}>
           <Paperclip size={18} />
         </button>
         <input ref={input} type="file" multiple accept={ACCEPT} hidden
@@ -74,19 +75,19 @@ const Compositor = ({ onEnviar, onEscribiendo }) => {
           className="msj-compositor__texto"
           rows={1}
           maxLength={MAX_TEXTO}
-          placeholder="Escribe un mensaje"
-          aria-label="Escribe un mensaje"
+          placeholder={t('Escribe un mensaje')}
+          aria-label={t('Escribe un mensaje')}
           value={texto}
           onChange={e => { setTexto(e.target.value); ajustarAltura(); onEscribiendo() }}
           onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar() } }}
         />
         <button type="button" className="msj-compositor__enviar" onClick={enviar}
-          disabled={enviando || (!texto.trim() && !archivos.length)} aria-label="Enviar">
+          disabled={enviando || (!texto.trim() && !archivos.length)} aria-label={t('Enviar')}>
           <SendHorizontal size={18} />
         </button>
       </div>
       {texto.length > MAX_TEXTO - 200 && (
-        <p className="msj-compositor__limite">{MAX_TEXTO - texto.length} caracteres restantes</p>
+        <p className="msj-compositor__limite">{t('{{count}} caracteres restantes', { count: MAX_TEXTO - texto.length })}</p>
       )}
     </div>
   )

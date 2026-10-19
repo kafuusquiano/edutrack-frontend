@@ -4,6 +4,7 @@ import { Flag, CalendarDays, Paperclip, UserRound, Users } from 'lucide-react'
 import { Estado } from '../../../shared/ui'
 import { formatDateTime } from '../../../shared/utils/formatDate'
 import { etiquetaAutor } from '../utils/etiquetas'
+import { t } from '../../../shared/i18n'
 
 const ListaAvisos = ({ avisos, seleccionado, onElegir, enviados = false, etiqueta }) => (
   <ul className="avs-items" aria-label={etiqueta}>
@@ -15,20 +16,20 @@ const ListaAvisos = ({ avisos, seleccionado, onElegir, enviados = false, etiquet
           <button type="button" className={`avs-item${activo ? ' es-activo' : ''}${nuevo ? ' es-nuevo' : ''}${a.importante ? ' es-importante' : ''}`}
             onClick={() => onElegir(a.id)} aria-current={activo ? 'true' : undefined}>
             <span className="avs-item__titulo">
-              {nuevo && <><span className="avs-punto" aria-hidden="true" /><span className="ds-oculto">Sin leer: </span></>}
-              {a.importante && <Flag size={14} className="avs-item__alerta" aria-label="Importante" />}
+              {nuevo && <><span className="avs-punto" aria-hidden="true" /><span className="ds-oculto">{t('Sin leer:')} </span></>}
+              {a.importante && <Flag size={14} className="avs-item__alerta" aria-label={t('Importante')} />}
               <span className="avs-item__texto">{a.titulo}</span>
             </span>
             <span className="avs-item__meta">
               {enviados
-                ? <><Users size={13} aria-hidden="true" /> Para: {a.alcanceDetalle}</>
-                : <><UserRound size={13} aria-hidden="true" /> Por: {etiquetaAutor(a)}</>}
+                ? <><Users size={13} aria-hidden="true" /> {t('Para:')} {t(a.alcanceDetalle)}</>
+                : <><UserRound size={13} aria-hidden="true" /> {t('Por:')} {etiquetaAutor(a)}</>}
             </span>
             <span className="avs-item__pie">
               <span className="avs-item__fecha"><CalendarDays size={13} aria-hidden="true" /> {formatDateTime(a.creadoEn)}</span>
               {a.adjuntos?.length > 0 && <span className="avs-item__adjuntos"><Paperclip size={13} aria-hidden="true" />{a.adjuntos.length}</span>}
               {enviados
-                ? <span className="avs-item__lecturas">{a.leidos}/{a.totalDestinatarios} leído</span>
+                ? <span className="avs-item__lecturas">{a.leidos}/{a.totalDestinatarios} {t('leído')}</span>
                 : a.requiereAccion && <Estado tono={a.completadoEn ? 'ok' : 'pendiente'}>{a.completadoEn ? 'Hecho' : 'Pendiente'}</Estado>}
             </span>
           </button>

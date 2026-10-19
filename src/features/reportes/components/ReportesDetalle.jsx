@@ -9,6 +9,7 @@ import { RUTAS_POR_ROL } from '../../../config/rutasPorRol'
 import { formatDate } from '../../../shared/utils/formatDate'
 import { Avatar, Estado, EstadoError, EstadoVacio, Panel, Pestanas, Progreso, Tabla } from '../../../shared/ui'
 import './ReportesDetalle.css'
+import { t } from '../../../shared/i18n'
 
 const PESTANAS = [
   { valor: 'riesgo',  etiqueta: 'En riesgo' },
@@ -26,7 +27,7 @@ const Riesgo = () => {
   const { user } = useAuthContext()
   const { data, loading, error, refetch } = useFetch(getEstudiantesRiesgo, [], { silencioso: true })
   if (error && !data) return <EstadoError onReintentar={refetch}>{error}</EstadoError>
-  if (loading && !data) return <div className="rd-cargando" role="status" aria-label="Cargando estudiantes en riesgo" />
+  if (loading && !data) return <div className="rd-cargando" role="status" aria-label={t('Cargando estudiantes en riesgo')} />
   if (!data?.length) return <EstadoVacio icono={ShieldCheck} titulo="Nadie en riesgo">Ninguna práctica activa muestra señales de riesgo.</EstadoVacio>
   const ruta = RUTAS_POR_ROL[user?.rol]?.seguimiento
   return (
@@ -39,13 +40,13 @@ const Riesgo = () => {
               <Avatar nombre={e.nombre} tamano="sm" className="ui-avatar--estudiante" decorativo />
               <div className="rd-riesgo__textos">
                 <p className="rd-riesgo__nombre">{e.nombre}</p>
-                <p className="rd-meta">{e.carrera || 'Sin carrera'} · {e.empresa} · termina el {formatDate(e.fechaFin)}</p>
+                <p className="rd-meta">{e.carrera || t('Sin carrera')} · {e.empresa} · {t('termina el {{fecha}}', { fecha: formatDate(e.fechaFin) })}</p>
               </div>
-              <Estado tono={alto ? 'peligro' : 'pendiente'}>Riesgo {alto ? 'alto' : 'medio'}</Estado>
+              <Estado tono={alto ? 'peligro' : 'pendiente'}>{t(alto ? 'Riesgo alto' : 'Riesgo medio')}</Estado>
             </div>
             <Progreso valor={e.horasAcumuladas} total={e.horasRequeridas} compacto etiqueta="Horas aprobadas" />
             {(e.motivos || []).length > 0 && <ul className="rd-motivos">{e.motivos.map(m => <li key={m}>{m}</li>)}</ul>}
-            {ruta && <Link className="ds-enlace" to={`${ruta}?solicitud=${e.solicitudId}`}>Ver seguimiento <ArrowRight size={16} aria-hidden="true" /></Link>}
+            {ruta && <Link className="ds-enlace" to={`${ruta}?solicitud=${e.solicitudId}`}>{t('Ver seguimiento')} <ArrowRight size={16} aria-hidden="true" /></Link>}
           </li>
         )
       })}
@@ -86,13 +87,12 @@ const PorEmpresa = () => {
           {
             clave: 'nps', etiqueta: 'NPS', alinear: 'fin',
             render: f => f.nps === null || f.nps === undefined ? '—' : (
-              <Estado tono={tonoNps(f.nps)}>{f.nps}<span className="ds-oculto"> ({f.respuestasEncuesta} respuestas)</span></Estado>
+              <Estado tono={tonoNps(f.nps)}>{f.nps}<span className="ds-oculto"> ({t('{{n}} respuestas', { n: f.respuestasEncuesta })})</span></Estado>
             ),
           },
         ]} />
       <p className="rd-nota">
-        NPS (de -100 a 100): porcentaje de estudiantes que recomendarían la empresa (9-10) menos los que no (0-6).
-        Ayuda a decidir qué convenios renovar.
+        {t('NPS (de -100 a 100): porcentaje de estudiantes que recomendarían la empresa (9-10) menos los que no (0-6). Ayuda a decidir qué convenios renovar.')}
       </p>
     </>
   )

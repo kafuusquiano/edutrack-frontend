@@ -8,6 +8,7 @@ import { abrirArchivo } from '../../../shared/utils/abrirArchivo'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { tamanoLegible } from '../utils/archivos'
 import './comunicacion.css'
+import { t } from '../../../shared/i18n'
 
 const ICONO = { pdf: FileText, docx: FileText, xlsx: FileSpreadsheet, mp4: Film, mov: Film, webm: Film }
 
@@ -47,8 +48,8 @@ const Miniatura = ({ adjunto, onAbrir }) => {
 const ImagenAmpliada = ({ adjunto, onAbrir }) => {
   const { url } = useUrlLocal(adjunto.id)
   return (
-    <button type="button" className="adj-imagen" onClick={onAbrir} title={`Abrir ${adjunto.nombre}`}>
-      {url ? <img src={url} alt={adjunto.nombre} /> : <span className="adj-imagen__carga" aria-label="Cargando imagen" />}
+    <button type="button" className="adj-imagen" onClick={onAbrir} title={t('Abrir {{nombre}}', { nombre: adjunto.nombre })}>
+      {url ? <img src={url} alt={adjunto.nombre} /> : <span className="adj-imagen__carga" aria-label={t('Cargando imagen')} />}
     </button>
   )
 }
@@ -65,7 +66,7 @@ const Video = ({ adjunto, onDescargar }) => {
     return (
       <figure className="adj-video">
         <video ref={video} src={url} controls playsInline preload="metadata" className="adj-video__reproductor">
-          Tu navegador no puede reproducir este video. <a href={url} download={adjunto.nombre}>Descárgalo</a>.
+          {t('Tu navegador no puede reproducir este video.')} <a href={url} download={adjunto.nombre}>{t('Descárgalo')}</a>.
         </video>
         <figcaption className="adj-video__pie">
           <span className="adj-video__nombre">{adjunto.nombre}</span>
@@ -76,12 +77,12 @@ const Video = ({ adjunto, onDescargar }) => {
   }
   return (
     <button type="button" className={`adj-video adj-video--portada${pedido && !error ? ' es-cargando' : ''}`}
-      onClick={() => setPedido(true)} disabled={pedido && !error} aria-label={`Reproducir ${adjunto.nombre}`}>
+      onClick={() => setPedido(true)} disabled={pedido && !error} aria-label={t('Reproducir {{nombre}}', { nombre: adjunto.nombre })}>
       <span className="adj-video__play" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
       <span className="adj-video__datos">
         <span className="adj-video__nombre">{adjunto.nombre}</span>
         <span className="adj-video__peso">
-          {error ? 'No se pudo cargar. Pulsa para reintentar.' : pedido ? 'Cargando video…' : `Video · ${tamanoLegible(adjunto.tamanoBytes)}`}
+          {error ? t('No se pudo cargar. Pulsa para reintentar.') : pedido ? t('Cargando video…') : `${t('Video')} · ${tamanoLegible(adjunto.tamanoBytes)}`}
         </span>
       </span>
     </button>
@@ -114,7 +115,7 @@ const ListaAdjuntos = ({ adjuntos = [], compacta = false, ampliada = false }) =>
           {archivos.map(a => {
             const Icono = ICONO[a.formato] || FileIcon
             return (
-              <button key={a.id} type="button" className={`adj-chip adj-chip--${a.formato}`} onClick={() => abrir(a)} title="Abrir">
+              <button key={a.id} type="button" className={`adj-chip adj-chip--${a.formato}`} onClick={() => abrir(a)} title={t('Abrir')}>
                 <Icono size={15} aria-hidden="true" />
                 <span className="adj-chip__nombre">{a.nombre}</span>
                 <span className="adj-chip__peso">{tamanoLegible(a.tamanoBytes)}</span>

@@ -11,6 +11,7 @@ import { ROLES } from '../../../config/constants'
 import { ETIQUETA_ROL } from '../../../config/etiquetas'
 import { Avatar, BandaRol, Boton, Campo, Dialogo, EncabezadoPagina, Estado, Filtros, ModalConfirmacion, Panel, PARTE_DE_ROL, Tabla } from '../../../shared/ui'
 import './AdminPages.css'
+import { t } from '../../../shared/i18n'
 
 const ROL_LABEL = ETIQUETA_ROL
 
@@ -62,7 +63,7 @@ const AdminUsuariosPage = () => {
     setEnviando(true)
     try {
       await invitarUsuario({ nombre: form.nombre.trim(), email: form.email.trim(), rol: form.rol })
-      success(`Invitación enviada a ${form.email.trim()}`)
+      success(t('Invitación enviada a {{correo}}', { correo: form.email.trim() }))
       cerrarInvitacion()
       refetch()
     } catch (err) {
@@ -75,7 +76,7 @@ const AdminUsuariosPage = () => {
     try {
       setReactivando(u.activo ? null : u.id)
       await toggleUsuarioActivo(u.id)
-      success(`Cuenta ${u.activo ? 'desactivada' : 'reactivada'}`)
+      success(u.activo ? 'Cuenta desactivada' : 'Cuenta reactivada')
       refetch()
     } catch (err) {
       if (u.activo) throw err   // el diálogo de confirmación muestra el error
@@ -102,7 +103,7 @@ const AdminUsuariosPage = () => {
       clave: 'rol', etiqueta: 'Rol',
       render: u => (
         <span className="adm-rol">
-          <BandaRol rol={u.rol} className="adm-banda">{ROL_LABEL[u.rol] || 'Sin rol'}</BandaRol>
+          <BandaRol rol={u.rol} className="adm-banda">{ROL_LABEL[u.rol] || t('Sin rol')}</BandaRol>
           {u.empresaNombre && <span className="adm-sub">{u.empresaNombre}</span>}
         </span>
       ),
@@ -111,8 +112,8 @@ const AdminUsuariosPage = () => {
     {
       clave: 'acciones', etiqueta: 'Acción', alinear: 'fin',
       render: u => {
-        if (u.id === user?.id) return <span className="adm-sub">Tu cuenta</span>
-        if (u.pendiente)       return <span className="adm-sub">Esperando activación</span>
+        if (u.id === user?.id) return <span className="adm-sub">{t('Tu cuenta')}</span>
+        if (u.pendiente)       return <span className="adm-sub">{t('Esperando activación')}</span>
         return u.activo
           ? <Boton tamano="sm" variante="fantasma" className="adm-desactivar" onClick={() => setDesactivando(u)}>Desactivar</Boton>
           : <Boton tamano="sm" variante="secundario" cargando={reactivando === u.id} onClick={() => cambiarEstado(u)}>Reactivar</Boton>
@@ -153,15 +154,15 @@ const AdminUsuariosPage = () => {
           <Campo etiqueta="Nombre completo" name="nombre" value={form.nombre} onChange={onChange} requerido autoComplete="name" error={errores.nombre} />
           <Campo etiqueta="Correo" name="email" type="email" value={form.email} onChange={onChange} requerido autoComplete="email" error={errores.email} />
           <Campo como="select" etiqueta="Rol" name="rol" value={form.rol} onChange={onChange}>
-            <option value={ROLES.COORDINADOR}>Coordinador</option>
-            <option value={ROLES.ADMIN_INSTITUCION}>Administrador</option>
+            <option value={ROLES.COORDINADOR}>{t('Coordinador')}</option>
+            <option value={ROLES.ADMIN_INSTITUCION}>{t('Administrador')}</option>
           </Campo>
         </form>
       </Dialogo>
 
       <ModalConfirmacion abierto={Boolean(desactivando)} onCerrar={() => setDesactivando(null)} peligro
         titulo="Desactivar cuenta" textoConfirmar="Desactivar"
-        mensaje={desactivando ? `${desactivando.nombre} perderá el acceso de inmediato. Puedes reactivarla después.` : ''}
+        mensaje={desactivando ? t('{{nombre}} perderá el acceso de inmediato. Puedes reactivarla después.', { nombre: desactivando.nombre }) : ''}
         onConfirmar={async () => { await cambiarEstado(desactivando); setDesactivando(null) }} />
     </MainLayout>
   )

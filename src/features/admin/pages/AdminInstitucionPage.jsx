@@ -8,6 +8,7 @@ import { useNotification } from '../../../shared/context/NotificationContext'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { Boton, Campo, EncabezadoPagina, EstadoError, Panel } from '../../../shared/ui'
 import './AdminPages.css'
+import { t } from '../../../shared/i18n'
 
 const AdminInstitucionPage = () => {
   const { success, error } = useNotification()
@@ -64,15 +65,15 @@ const AdminInstitucionPage = () => {
         <EncabezadoPagina titulo="Institución" descripcion="Datos generales y reglas de las prácticas de tu institución." />
 
         {errorCarga && !institucion ? <Panel><EstadoError onReintentar={cargar}>{errorCarga}</EstadoError></Panel>
-          : !institucion ? <div className="adm-cargando" role="status" aria-label="Cargando institución" /> : (
+          : !institucion ? <div className="adm-cargando" role="status" aria-label={t('Cargando institución')} /> : (
           <>
-            <section className="adm-codigo" aria-label="Código de registro">
-              <div className="adm-codigo__franja">Código de registro</div>
+            <section className="adm-codigo" aria-label={t('Código de registro')}>
+              <div className="adm-codigo__franja">{t('Código de registro')}</div>
               <div className="adm-codigo__cuerpo">
                 <span className="adm-codigo__valor">{institucion.codigo}</span>
                 <Boton tamano="sm" variante="secundario" icono={Copy} onClick={copiarCodigo}>Copiar</Boton>
               </div>
-              <p className="adm-codigo__nota">Compártelo con tus estudiantes y empresas: lo ingresan al crear su cuenta. No se puede cambiar.</p>
+              <p className="adm-codigo__nota">{t('Compártelo con tus estudiantes y empresas: lo ingresan al crear su cuenta. No se puede cambiar.')}</p>
             </section>
 
             <Panel titulo="Datos de la institución">

@@ -10,12 +10,13 @@ import { formatDate, diasRestantes } from '../../../shared/utils/formatDate'
 import axiosInstance from '../../../shared/api/axiosInstance'
 import { Aviso, Avatar, Boton, Campo, Dialogo, EncabezadoPagina, Estado, Filtros, ModalConfirmacion, Panel, Tabla } from '../../../shared/ui'
 import './ConveniosPage.css'
+import { t } from '../../../shared/i18n'
 
 /* ── Vigencia por fecha de fin ── */
 const vigencia = (fechaFin) => {
   const dias = diasRestantes(fechaFin)
   if (dias <= 0)  return { tono: 'peligro',   texto: 'Vencido' }
-  if (dias <= 30) return { tono: 'pendiente', texto: `Vence en ${dias} día${dias === 1 ? '' : 's'}` }
+  if (dias <= 30) return { tono: 'pendiente', texto: t('Vence en {{count}} días', { count: dias }) }
   return              { tono: 'ok',        texto: 'Vigente' }
 }
 
@@ -89,7 +90,7 @@ const ConveniosPage = () => {
     setGuardandoRenovacion(true)
     try {
       await renovarConvenio(renovando.id, nuevaFin)
-      success(`Convenio con ${renovando.empresa?.nombre || 'la empresa'} renovado hasta el ${formatDate(nuevaFin)}`)
+      success(t('Convenio con {{empresa}} renovado hasta el {{fecha}}', { empresa: renovando.empresa?.nombre || t('la empresa'), fecha: formatDate(nuevaFin) }))
       setRenovando(null); setNuevaFin(''); refetch()
     } catch (err) {
       error(err.response?.data?.message || 'No se pudo renovar el convenio')
@@ -102,7 +103,7 @@ const ConveniosPage = () => {
   const ejecutarToggle = async () => {
     const { id, activo } = confirm.convenio
     try { await toggleConvenio(id) } catch { throw new Error('Error al cambiar estado del convenio') }
-    success(`Convenio ${activo ? 'desactivado' : 'activado'} correctamente`)
+    success(activo ? 'Convenio desactivado correctamente' : 'Convenio activado correctamente')
     setConfirm(null)
     refetch()
   }
@@ -135,14 +136,14 @@ const ConveniosPage = () => {
       render: r => (
         <span className="cnv-acciones">
           <Boton tamano="sm" variante={diasRestantes(r.fechaFin) <= 30 ? 'primario' : 'secundario'} icono={RefreshCw} onClick={() => abrirRenovar(r)}
-            aria-label={`Renovar convenio con ${r.empresa?.nombre || 'la empresa'}`}>
+            aria-label={t('Renovar convenio con {{empresa}}', { empresa: r.empresa?.nombre || t('la empresa') })}>
             Renovar
           </Boton>
           <Boton tamano="sm" variante="secundario" icono={Power} onClick={() => setConfirm({ type: 'toggle', convenio: r })}>
             {r.activo ? 'Desactivar' : 'Activar'}
           </Boton>
           <Boton tamano="sm" variante="fantasma" icono={Trash2} className="cnv-eliminar"
-            aria-label={`Eliminar convenio con ${r.empresa?.nombre || 'la empresa'}`} onClick={() => setConfirm({ type: 'delete', convenio: r })} />
+            aria-label={t('Eliminar convenio con {{empresa}}', { empresa: r.empresa?.nombre || t('la empresa') })} onClick={() => setConfirm({ type: 'delete', convenio: r })} />
         </span>
       ),
     },
@@ -154,10 +155,10 @@ const ConveniosPage = () => {
         <EncabezadoPagina titulo="Convenios" descripcion="Acuerdos de la institución con las empresas. Sin convenio vigente no hay solicitudes ni ofertas."
           acciones={<Boton icono={Plus} onClick={() => setModalOpen(true)}>Nuevo convenio</Boton>} />
 
-        <dl className="cnv-cifras" aria-label="Resumen de convenios">
-          <div><dt>Total</dt><dd>{cargando ? '—' : lista.length}</dd></div>
-          <div><dt>Activos</dt><dd>{cargando ? '—' : activos}</dd></div>
-          <div className={porVencer ? 'es-pendiente' : undefined}><dt>Vencen en 30 días</dt><dd>{cargando ? '—' : porVencer}</dd></div>
+        <dl className="cnv-cifras" aria-label={t('Resumen de convenios')}>
+          <div><dt>{t('Total')}</dt><dd>{cargando ? '—' : lista.length}</dd></div>
+          <div><dt>{t('Activos')}</dt><dd>{cargando ? '—' : activos}</dd></div>
+          <div className={porVencer ? 'es-pendiente' : undefined}><dt>{t('Vencen en 30 días')}</dt><dd>{cargando ? '—' : porVencer}</dd></div>
         </dl>
 
         <Panel relleno={false}>
@@ -188,7 +189,7 @@ const ConveniosPage = () => {
         </>}>
         <form id={idForm} onSubmit={onSubmit} className="cnv-form">
           <Campo como="select" etiqueta="Empresa" name="empresaId" value={form.empresaId} onChange={onChange} requerido>
-            <option value="">Selecciona una empresa</option>
+            <option value="">{t('Selecciona una empresa')}</option>
             {empresas.map(e => <option key={e.id} value={e.id}>{e.nombre}</option>)}
           </Campo>
           {empresas.length === 0 && <Aviso tono="info">No hay empresas disponibles. Aparecen cuando una empresa se registra con el código de tu institución.</Aviso>}
@@ -202,21 +203,21 @@ const ConveniosPage = () => {
       </Dialogo>
 
       <Dialogo abierto={Boolean(renovando)} onCerrar={cerrarRenovar} cerrable={!guardandoRenovacion}
-        titulo={`Renovar convenio${renovando?.empresa?.nombre ? ` con ${renovando.empresa.nombre}` : ''}`}
-        descripcion={renovando ? `${diasRestantes(renovando.fechaFin) <= 0 ? 'Venció' : 'Vence'} el ${formatDate(renovando.fechaFin)}. Elige hasta cuándo se amplía; vuelve a quedar vigente y activo.` : undefined}
+        titulo={renovando?.empresa?.nombre ? t('Renovar convenio con {{empresa}}', { empresa: renovando.empresa.nombre }) : 'Renovar convenio'}
+        descripcion={renovando ? t(diasRestantes(renovando.fechaFin) <= 0 ? 'Venció el {{fecha}}. Elige hasta cuándo se amplía; vuelve a quedar vigente y activo.' : 'Vence el {{fecha}}. Elige hasta cuándo se amplía; vuelve a quedar vigente y activo.', { fecha: formatDate(renovando.fechaFin) }) : undefined}
         pie={<>
           <Boton variante="secundario" onClick={cerrarRenovar} disabled={guardandoRenovacion}>Cancelar</Boton>
           <Boton type="submit" form={idRenovar} icono={RefreshCw} cargando={guardandoRenovacion} disabled={!nuevaFin}>Renovar convenio</Boton>
         </>}>
         {renovando && (
           <form id={idRenovar} onSubmit={onRenovar} className="cnv-form">
-            <div className="cnv-plazos" role="group" aria-label="Ampliar por">
+            <div className="cnv-plazos" role="group" aria-label={t('Ampliar por')}>
               {PLAZOS.map(p => {
                 const fecha = sumarMeses(baseRenovacion(renovando), p.meses)
                 return (
                   <button key={p.meses} type="button" className={`cnv-plazo${nuevaFin === fecha ? ' es-activo' : ''}`}
                     aria-pressed={nuevaFin === fecha} onClick={() => setNuevaFin(fecha)}>
-                    <strong>+ {p.texto}</strong><span>hasta el {formatDate(fecha)}</span>
+                    <strong>+ {t(p.texto)}</strong><span>{t('hasta el {{fecha}}', { fecha: formatDate(fecha) })}</span>
                   </button>
                 )
               })}

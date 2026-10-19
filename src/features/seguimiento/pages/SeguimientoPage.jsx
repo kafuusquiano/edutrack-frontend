@@ -17,6 +17,7 @@ import PestanaBitacora from '../components/PestanaBitacora'
 import PestanaHoras from '../components/PestanaHoras'
 import PestanaConstancia from '../components/PestanaConstancia'
 import '../components/seguimiento.css'
+import { t } from '../../../shared/i18n'
 
 // Las prácticas que tienen seguimiento (no las pendientes ni las rechazadas)
 const CON_SEGUIMIENTO = ['APROBADA', 'EN_CURSO', 'FINALIZADA', 'CANCELADA']
@@ -72,7 +73,7 @@ const SeguimientoPage = () => {
 
   let contenido
   if (error) contenido = <Panel><EstadoError onReintentar={refetch}>{error}</EstadoError></Panel>
-  else if (loading) contenido = <div className="seg-cargando seg-cargando--alto" aria-label="Cargando prácticas" />
+  else if (loading) contenido = <div className="seg-cargando seg-cargando--alto" aria-label={t('Cargando prácticas')} />
   else if (!practicas.length) {
     contenido = (
       <Panel>
@@ -85,11 +86,11 @@ const SeguimientoPage = () => {
     contenido = (
       <div className={`seg-layout${unaSola ? ' seg-layout--una' : ''}`}>
         {!unaSola && (
-          <aside className="seg-lista" aria-label="Prácticas">
+          <aside className="seg-lista" aria-label={t('Prácticas')}>
             {practicas.length > 5 && (
               <label className="seg-lista__buscar">
                 <Search size={16} aria-hidden="true" />
-                <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar" aria-label="Buscar práctica" />
+                <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={t('Buscar')} aria-label={t('Buscar práctica')} />
               </label>
             )}
             <ul>
@@ -114,11 +115,11 @@ const SeguimientoPage = () => {
         )}
 
         {practica && (
-          <section className="seg-detalle" aria-label="Detalle de la práctica">
+          <section className="seg-detalle" aria-label={t('Detalle de la práctica')}>
             {/* Credencial de la práctica: la persona y las tres partes */}
             <header className="seg-credencial">
               <div className="seg-credencial__franja">
-                <span>{user?.institucionNombre || 'Práctica preprofesional'}</span>
+                <span>{user?.institucionNombre || t('Práctica preprofesional')}</span>
                 <span className="seg-credencial__estado">
                   <EstadoChip estado={practica.estado} />
                   <FranjasPartes actua={parteQueActuaSolicitud(practica)} />
@@ -133,8 +134,8 @@ const SeguimientoPage = () => {
                 </div>
               </div>
               <dl className="seg-partes">
-                <div className="seg-parte seg-parte--empresa"><dt>Empresa</dt><dd>{practica.empresa?.nombre || '—'}</dd></div>
-                {practica.supervisor && <div className="seg-parte seg-parte--empresa"><dt>Supervisor</dt><dd>{practica.supervisor.nombre}</dd></div>}
+                <div className="seg-parte seg-parte--empresa"><dt>{t('Empresa')}</dt><dd>{practica.empresa?.nombre || '—'}</dd></div>
+                {practica.supervisor && <div className="seg-parte seg-parte--empresa"><dt>{t('Supervisor')}</dt><dd>{practica.supervisor.nombre}</dd></div>}
               </dl>
             </header>
 

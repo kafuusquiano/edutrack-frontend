@@ -15,9 +15,10 @@ import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
 import { Avatar, Boton, Campo, EncabezadoPagina, EstadoError, EstadoVacio, FranjasPartes, Panel, Pestanas } from '../../../shared/ui'
 import ListaHorasRevision from '../components/ListaHorasRevision'
 import '../components/seguimiento.css'
+import { t } from '../../../shared/i18n'
 
 const AlDia = ({ texto }) => <Panel><EstadoVacio titulo="Todo al día">{texto}</EstadoVacio></Panel>
-const Cargando = () => <div className="seg-cargando seg-cargando--alto" aria-label="Cargando" />
+const Cargando = () => <div className="seg-cargando seg-cargando--alto" aria-label={t('Cargando')} />
 
 const HorasPendientes = ({ fuente: { data, loading, error, refetch } }) => {
   // Agrupadas por práctica: se aprueban de a un estudiante
@@ -35,7 +36,7 @@ const HorasPendientes = ({ fuente: { data, loading, error, refetch } }) => {
   return grupos.map(([solicitudId, g]) => (
     <Panel key={solicitudId} className="seg-grupo"
       titulo={<span className="seg-grupo__titulo"><Avatar nombre={g.estudiante} tamano="sm" />{g.estudiante}</span>}
-      descripcion={`${g.registros.reduce((s, r) => s + r.horas, 0)} h pendientes de validar`}
+      descripcion={t('{{horas}} h pendientes de validar', { horas: g.registros.reduce((s, r) => s + r.horas, 0) })}
       acciones={<FranjasPartes actua="empresa" />}>
       <ListaHorasRevision registros={g.registros} puedeRevisar onCambio={refetch} />
     </Panel>
@@ -64,12 +65,12 @@ const InformesPendientes = ({ rutaSeguimiento, fuente: { data, loading, error: e
   return data.map(i => (
     <Panel key={i.id} className="seg-grupo"
       titulo={<span className="seg-grupo__titulo"><Avatar nombre={i.estudianteNombre} tamano="sm" />{i.estudianteNombre}</span>}
-      descripcion={`Semana del ${formatDate(i.semanaInicio)}`}
-      acciones={<Link className="ds-enlace" to={`${rutaSeguimiento}?solicitud=${i.solicitudId}&pestana=bitacora`}>Ver práctica <ArrowRight size={16} aria-hidden="true" /></Link>}>
+      descripcion={t('Semana del {{fecha}}', { fecha: formatDate(i.semanaInicio) })}
+      acciones={<Link className="ds-enlace" to={`${rutaSeguimiento}?solicitud=${i.solicitudId}&pestana=bitacora`}>{t('Ver práctica')} <ArrowRight size={16} aria-hidden="true" /></Link>}>
       <dl className="seg-datos">
-        <div><dt>Actividades</dt><dd>{i.actividades}</dd></div>
-        {i.aprendizajes && <div><dt>Aprendizajes</dt><dd>{i.aprendizajes}</dd></div>}
-        {i.dificultades && <div><dt>Dificultades</dt><dd>{i.dificultades}</dd></div>}
+        <div><dt>{t('Actividades')}</dt><dd>{i.actividades}</dd></div>
+        {i.aprendizajes && <div><dt>{t('Aprendizajes')}</dt><dd>{i.aprendizajes}</dd></div>}
+        {i.dificultades && <div><dt>{t('Dificultades')}</dt><dd>{i.dificultades}</dd></div>}
       </dl>
       <div className="seg-revision seg-revision--compacta">
         <Campo className="seg-revision__campo" maxLength={1000} value={comentarios[i.id] || ''} aria-label="Comentario para el estudiante"
@@ -87,10 +88,10 @@ const PlanesPendientes = ({ rutaSeguimiento, fuente: { data, loading, error, ref
   return data.map(p => (
     <Panel key={p.id} className="seg-grupo"
       titulo={<span className="seg-grupo__titulo"><Avatar nombre={p.estudianteNombre} tamano="sm" />{p.estudianteNombre} · {p.empresaNombre}</span>}
-      descripcion={[p.actualizadoPor && `Enviado por ${p.actualizadoPor}`, p.actualizadoEn && formatDateTime(p.actualizadoEn)].filter(Boolean).join(' · ') || 'Enviado para revisión'}
+      descripcion={[p.actualizadoPor && t('Enviado por {{quien}}', { quien: p.actualizadoPor }), p.actualizadoEn && formatDateTime(p.actualizadoEn)].filter(Boolean).join(' · ') || 'Enviado para revisión'}
       acciones={<>
         <FranjasPartes actua="institucion" />
-        <Link className="ui-boton ui-boton--primario ui-boton--sm" to={`${rutaSeguimiento}?solicitud=${p.solicitudId}&pestana=plan`}><span>Revisar plan</span></Link>
+        <Link className="ui-boton ui-boton--primario ui-boton--sm" to={`${rutaSeguimiento}?solicitud=${p.solicitudId}&pestana=plan`}><span>{t('Revisar plan')}</span></Link>
       </>} />
   ))
 }

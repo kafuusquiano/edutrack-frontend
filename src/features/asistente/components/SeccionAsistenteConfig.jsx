@@ -6,12 +6,13 @@ import { getAsistenteConfig, updateAsistenteConfig } from '../api/asistenteConfi
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { Aviso, Boton } from '../../../shared/ui'
 import './SeccionAsistenteConfig.css'
+import { t } from '../../../shared/i18n'
 
 const Interruptor = ({ label, descripcion, value, onChange, disabled }) => (
   <label className="asc-interruptor">
     <span className="asc-interruptor__textos">
-      <span className="asc-interruptor__titulo">{label}</span>
-      <span className="asc-interruptor__desc">{descripcion}</span>
+      <span className="asc-interruptor__titulo">{t(label)}</span>
+      <span className="asc-interruptor__desc">{t(descripcion)}</span>
     </span>
     <input type="checkbox" role="switch" checked={value} disabled={disabled}
       onChange={(e) => onChange(e.target.checked)} className="asc-interruptor__control" />
@@ -66,11 +67,11 @@ const SeccionAsistenteConfig = ({ embedded = false }) => {
     } finally { setSaving(false) }
   }
 
-  if (loading) return <div className="asc-cargando" role="status" aria-label="Cargando configuración" />
+  if (loading) return <div className="asc-cargando" role="status" aria-label={t('Cargando configuración')} />
 
   const grupo = (titulo, lista) => lista.length > 0 && (
     <fieldset className="asc-grupo">
-      <legend className="asc-grupo__titulo">{titulo}</legend>
+      <legend className="asc-grupo__titulo">{t(titulo)}</legend>
       {lista.map(({ key, label, descripcion }) => (
         <Interruptor key={key} label={label} descripcion={descripcion}
           value={config?.[key] ?? false} onChange={setField(key)} disabled={saving} />

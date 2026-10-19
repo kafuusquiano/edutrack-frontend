@@ -7,6 +7,7 @@ import { formatDate } from '../../../shared/utils/formatDate'
 import { Boton, Campo, EstadoVacio } from '../../../shared/ui'
 import EstadoChip from './EstadoChip'
 import './seguimiento.css'
+import { t } from '../../../shared/i18n'
 
 const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false, onCambio }) => {
   const { success, error } = useNotification()
@@ -29,7 +30,7 @@ const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false
     setEnviando(estado)
     try {
       await revisarHoras(elegidos, estado, estado === 'RECHAZADO' ? motivo.trim() : null)
-      success(estado === 'APROBADO' ? `${horasElegidas} horas aprobadas` : 'Horas rechazadas: se avisó al estudiante')
+      success(estado === 'APROBADO' ? t('{{horas}} horas aprobadas', { horas: horasElegidas }) : 'Horas rechazadas: se avisó al estudiante')
       setElegidos([])
       setMotivo('')
       onCambio?.()
@@ -48,7 +49,7 @@ const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false
         <div className="seg-horas__barra">
           <label className="seg-check">
             <input type="checkbox" checked={todos} onChange={() => elegir(todos ? [] : pendientes.map(r => r.id))} />
-            <span>Seleccionar las {pendientes.length} pendientes</span>
+            <span>{pendientes.length === 1 ? t('Seleccionar la pendiente') : t('Seleccionar las {{n}} pendientes', { n: pendientes.length })}</span>
           </label>
           {elegidos.length > 0 && (
             <div className="seg-horas__acciones">
@@ -56,7 +57,7 @@ const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false
                 aria-label="Motivo del rechazo" error={errorMotivo}
                 onChange={e => { setMotivo(e.target.value); if (errorMotivo) setErrorMotivo('') }} />
               <Boton variante="secundario" icono={XCircle} cargando={enviando === 'RECHAZADO'} disabled={enviando === 'APROBADO'} onClick={() => revisar('RECHAZADO')}>Rechazar</Boton>
-              <Boton icono={CheckCircle2} cargando={enviando === 'APROBADO'} disabled={enviando === 'RECHAZADO'} onClick={() => revisar('APROBADO')}>Aprobar {horasElegidas} h</Boton>
+              <Boton icono={CheckCircle2} cargando={enviando === 'APROBADO'} disabled={enviando === 'RECHAZADO'} onClick={() => revisar('APROBADO')}>{t('Aprobar {{horas}} h', { horas: horasElegidas })}</Boton>
             </div>
           )}
         </div>
@@ -67,7 +68,7 @@ const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false
             {/* Casilla solo en lo que se puede revisar; el espacio se reserva para que las filas alineen */}
             {puedeRevisar && pendientes.length > 0 && (r.estado === 'PENDIENTE'
               ? <input type="checkbox" className="seg-hora__check" checked={elegidos.includes(r.id)}
-                  onChange={() => alternar(r.id)} aria-label={`Seleccionar registro del ${formatDate(r.fecha)}`} />
+                  onChange={() => alternar(r.id)} aria-label={t('Seleccionar registro del {{fecha}}', { fecha: formatDate(r.fecha) })} />
               : <span className="seg-hora__check seg-hora__check--hueco" aria-hidden="true" />)}
             <div className="seg-hora__cuerpo">
               <div className="seg-hora__fila">
@@ -77,7 +78,7 @@ const ListaHorasRevision = ({ registros, puedeRevisar, mostrarEstudiante = false
                 <span className="seg-hora__horas">{r.horas} h</span>
               </div>
               {r.descripcion && <p className="seg-hora__desc">{r.descripcion}</p>}
-              {r.estado === 'RECHAZADO' && r.comentarioRevision && <p className="seg-hora__motivo">Motivo: {r.comentarioRevision}</p>}
+              {r.estado === 'RECHAZADO' && r.comentarioRevision && <p className="seg-hora__motivo">{t('Motivo: {{motivo}}', { motivo: r.comentarioRevision })}</p>}
             </div>
           </li>
         ))}

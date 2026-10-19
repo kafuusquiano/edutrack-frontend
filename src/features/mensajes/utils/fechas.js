@@ -1,16 +1,14 @@
 // Fechas del chat: "14:32", "Ayer", "12/10/2026"
-import { localeActual } from '../../../shared/i18n'
+import { localeActual, t } from '../../../shared/i18n'
 const mismoDia = (a, b) => a.toDateString() === b.toDateString()
+const esAyer = (fecha) => { const ayer = new Date(); ayer.setDate(ayer.getDate() - 1); return mismoDia(fecha, ayer) }
 
 export const hora = (iso) => new Date(iso).toLocaleTimeString(localeActual(), { hour: '2-digit', minute: '2-digit' })
 
 export const dia = (iso) => {
   const fecha = new Date(iso)
-  const hoy = new Date()
-  const ayer = new Date()
-  ayer.setDate(hoy.getDate() - 1)
-  if (mismoDia(fecha, hoy)) return 'Hoy'
-  if (mismoDia(fecha, ayer)) return 'Ayer'
+  if (mismoDia(fecha, new Date())) return t('Hoy')
+  if (esAyer(fecha)) return t('Ayer')
   return fecha.toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
@@ -18,9 +16,8 @@ export const dia = (iso) => {
 export const momentoCorto = (iso) => {
   if (!iso) return ''
   const fecha = new Date(iso)
-  const d = dia(iso)
-  if (d === 'Hoy') return hora(iso)
-  if (d === 'Ayer') return 'Ayer'
+  if (mismoDia(fecha, new Date())) return hora(iso)
+  if (esAyer(fecha)) return t('Ayer')
   return fecha.toLocaleDateString(localeActual(), { day: '2-digit', month: '2-digit' })
 }
 

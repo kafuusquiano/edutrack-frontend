@@ -8,6 +8,7 @@ import { useNotification } from '../../../shared/context/NotificationContext'
 import { Boton, Campo, Dialogo } from '../../../shared/ui'
 import { formatDate } from '../../../shared/utils/formatDate'
 import './mensajes.css'
+import { t } from '../../../shared/i18n'
 
 const TIPOS = [
   { valor: 'CARTA_PRESENTACION', etiqueta: 'Carta de presentación' },
@@ -44,9 +45,9 @@ const PanelDocumentos = ({ solicitudId, puedeSolicitar, onSolicitar, onCerrar })
   }
 
   return (
-    <aside className="msj-panel" aria-label="Documentos de la práctica">
+    <aside className="msj-panel" aria-label={t('Documentos de la práctica')}>
       <div className="msj-panel__cabecera">
-        <h2>Documentos de la práctica</h2>
+        <h2>{t('Documentos de la práctica')}</h2>
         <Boton tamano="sm" variante="fantasma" icono={X} onClick={onCerrar} aria-label="Cerrar panel" />
       </div>
 
@@ -54,19 +55,19 @@ const PanelDocumentos = ({ solicitudId, puedeSolicitar, onSolicitar, onCerrar })
         {(data?.requeridos || []).map(r => (
           <li key={r.tipo} className={r.entregado ? 'msj-checklist__ok' : ''}>
             {r.entregado ? <CheckCircle2 size={16} aria-hidden="true" /> : <Circle size={16} aria-hidden="true" />}
-            <span>{r.etiqueta}</span>
-            <span className="msj-checklist__estado">{r.entregado ? 'Entregado' : 'Falta'}</span>
+            <span>{t(r.etiqueta)}</span>
+            <span className="msj-checklist__estado">{t(r.entregado ? 'Entregado' : 'Falta')}</span>
           </li>
         ))}
       </ul>
 
       {data?.pendientes?.length > 0 && (
         <div className="msj-panel__seccion">
-          <h3>Pedidos sin entregar</h3>
+          <h3>{t('Pedidos sin entregar')}</h3>
           <ul className="msj-pendientes">
             {data.pendientes.map(p => (
               <li key={p.mensajeId}>
-                <strong>{p.etiqueta}</strong>
+                <strong>{t(p.etiqueta)}</strong>
                 <span>{p.solicitadoPor} · {formatDate(p.solicitadoEn)}</span>
               </li>
             ))}
@@ -86,7 +87,7 @@ const PanelDocumentos = ({ solicitudId, puedeSolicitar, onSolicitar, onCerrar })
         </>}>
         <div className="msj-form">
           <Campo como="select" etiqueta="Documento" value={tipo} onChange={e => setTipo(e.target.value)}>
-            {TIPOS.map(t => <option key={t.valor} value={t.valor}>{t.etiqueta}</option>)}
+            {TIPOS.map(o => <option key={o.valor} value={o.valor}>{t(o.etiqueta)}</option>)}
           </Campo>
           <Campo como="textarea" etiqueta="Indicaciones (opcional)" rows={3} maxLength={1000} value={nota}
             onChange={e => setNota(e.target.value)} placeholder="Ej.: con la firma del jefe de área" />

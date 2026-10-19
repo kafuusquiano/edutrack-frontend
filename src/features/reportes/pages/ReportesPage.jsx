@@ -12,6 +12,7 @@ import { useNotification } from '../../../shared/context/NotificationContext'
 import { Boton, EncabezadoPagina, EstadoError, Panel } from '../../../shared/ui'
 import { COLORES_GRAFICO } from '../../../shared/styles/paletaGraficos'
 import './ReportesPage.css'
+import { t } from '../../../shared/i18n'
 
 /* ── Cifras principales ── */
 const CIFRAS = [
@@ -35,7 +36,7 @@ const Globo = ({ active, payload, label }) => {
   return (
     <div className="rp-globo">
       <p className="rp-globo__titulo">{label}</p>
-      <p className="rp-globo__valor">{v} solicitud{v === 1 ? '' : 'es'}</p>
+      <p className="rp-globo__valor">{t('{{count}} solicitudes', { count: v })}</p>
     </div>
   )
 }
@@ -45,7 +46,7 @@ const ReportesPage = () => {
   const { success, error } = useNotification()
   const [exportando, setExportando] = useState(false)
 
-  const datos = ESTADOS.map(e => ({ ...e, valor: kpis?.[e.clave] || 0 }))
+  const datos = ESTADOS.map(e => ({ ...e, nombre: t(e.nombre), valor: kpis?.[e.clave] || 0 }))
   const totalEstados = datos.reduce((a, d) => a + d.valor, 0)
   const cargando = loading && !kpis
 
@@ -65,7 +66,7 @@ const ReportesPage = () => {
   }
 
   const resumen = [
-    { texto: 'Tasa de aprobación', valor: kpis?.total ? `${Math.round((kpis.aprobadas / kpis.total) * 100)} %` : '—', sub: `${kpis?.aprobadas || 0} de ${kpis?.total || 0} solicitudes` },
+    { texto: 'Tasa de aprobación', valor: kpis?.total ? `${Math.round((kpis.aprobadas / kpis.total) * 100)} %` : '—', sub: t('{{n}} de {{total}} solicitudes', { n: kpis?.aprobadas || 0, total: kpis?.total || 0 }) },
     { texto: 'Prácticas activas', valor: kpis?.enCurso || 0, sub: 'En ejecución ahora' },
     { texto: 'Convenios vigentes', valor: kpis?.convenios || 0, sub: 'Empresas con acuerdo' },
     { texto: 'Solicitudes pendientes', valor: kpis?.pendientes || 0, sub: 'Esperan a coordinación', aviso: (kpis?.pendientes || 0) > 0 },
@@ -79,15 +80,15 @@ const ReportesPage = () => {
 
         {errorCarga && !kpis ? <Panel><EstadoError onReintentar={refetch}>{errorCarga}</EstadoError></Panel> : (
           <>
-            <dl className="rp-cifras" aria-label="Indicadores principales">
+            <dl className="rp-cifras" aria-label={t('Indicadores principales')}>
               {CIFRAS.map(c => (
-                <div key={c.clave}><dt>{c.texto}</dt><dd>{cargando ? '—' : c.formato(kpis?.[c.clave] || 0)}</dd></div>
+                <div key={c.clave}><dt>{t(c.texto)}</dt><dd>{cargando ? '—' : c.formato(kpis?.[c.clave] || 0)}</dd></div>
               ))}
             </dl>
 
             <div className="rp-rejilla">
-              <Panel titulo="Solicitudes por estado" descripcion={cargando ? undefined : `${totalEstados} en total`}>
-                {cargando ? <div className="rp-cargando" role="status" aria-label="Cargando gráfico" /> : (
+              <Panel titulo="Solicitudes por estado" descripcion={cargando ? undefined : t('{{n}} en total', { n: totalEstados })}>
+                {cargando ? <div className="rp-cargando" role="status" aria-label={t('Cargando gráfico')} /> : (
                   <>
                     <div className="rp-grafico" aria-hidden="true">
                       <ResponsiveContainer width="100%" height={240}>
@@ -122,7 +123,7 @@ const ReportesPage = () => {
                 <dl className="rp-resumen">
                   {resumen.map(r => (
                     <div key={r.texto} className={r.aviso ? 'es-pendiente' : undefined}>
-                      <dt>{r.texto}<span>{r.sub}</span></dt>
+                      <dt>{t(r.texto)}<span>{t(r.sub)}</span></dt>
                       <dd>{cargando ? '—' : r.valor}</dd>
                     </div>
                   ))}

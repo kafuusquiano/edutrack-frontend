@@ -12,6 +12,7 @@ import { useEventosTiempoReal, useTiempoReal } from '../../../shared/realtime/Ti
 import { rutaDeEnlace } from '../../../config/rutasPorRol'
 import { Boton, EncabezadoPagina, EstadoError, EstadoVacio, Panel, Pestanas } from '../../../shared/ui'
 import './NotificacionesPage.css'
+import { t } from '../../../shared/i18n'
 
 const TIPO = {
   INFO:   { Icono: Info,          tono: 'info',      etiqueta: 'Información' },
@@ -29,18 +30,18 @@ const Notificacion = ({ n, onLeer, ruta }) => {
   const { Icono, tono, etiqueta } = TIPO[n.tipo] || TIPO.INFO
   return (
     <li className={`np-item${n.leida ? '' : ' es-nueva'}`}>
-      <span className={`np-item__icono np-item__icono--${tono}`} title={etiqueta} aria-hidden="true"><Icono size={18} /></span>
+      <span className={`np-item__icono np-item__icono--${tono}`} title={t(etiqueta)} aria-hidden="true"><Icono size={18} /></span>
       <div className="np-item__cuerpo">
         <h2 className="np-item__titulo">
-          {!n.leida && <><span className="np-item__punto" aria-hidden="true" /><span className="ds-oculto">Sin leer: </span></>}
-          <span className="ds-oculto">{etiqueta}: </span>{n.titulo}
+          {!n.leida && <><span className="np-item__punto" aria-hidden="true" /><span className="ds-oculto">{t('Sin leer:')} </span></>}
+          <span className="ds-oculto">{t(etiqueta)}: </span>{n.titulo}
         </h2>
         <p className="np-item__mensaje">{n.mensaje}</p>
         <p className="np-item__fecha">{formatDateTime(n.creadoEn)}</p>
       </div>
       <div className="np-item__acciones">
         {ruta && (
-          <Link className="ds-enlace" to={ruta} onClick={() => !n.leida && onLeer(n.id)}>Abrir <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link className="ds-enlace" to={ruta} onClick={() => !n.leida && onLeer(n.id)}>{t('Abrir')} <ArrowRight size={16} aria-hidden="true" /></Link>
         )}
         {!n.leida && <Boton tamano="sm" variante="fantasma" icono={Check} onClick={() => onLeer(n.id)}>Marcar leída</Boton>}
       </div>
@@ -90,14 +91,14 @@ const NotificacionesPage = () => {
     <MainLayout title="Notificaciones">
       <div className="np">
         <EncabezadoPagina titulo="Notificaciones"
-          descripcion={primeraCarga ? 'Lo que pasó en tus prácticas.' : noLeidas > 0 ? `${noLeidas} sin leer` : 'Estás al día.'}
+          descripcion={primeraCarga ? 'Lo que pasó en tus prácticas.' : noLeidas > 0 ? t('{{count}} sin leer', { count: noLeidas }) : 'Estás al día.'}
           acciones={noLeidas > 0 && <Boton variante="secundario" icono={CheckCheck} cargando={marcandoTodas} onClick={handleLeerTodas}>Marcar todas como leídas</Boton>} />
 
         <Pestanas etiqueta="Filtrar notificaciones" valor={filtro} onCambiar={setFiltro}
           opciones={FILTROS.map(f => ({ ...f, conteo: f.valor === 'nuevas' && !primeraCarga ? noLeidas : undefined }))} />
 
         {error && !notificaciones ? <Panel><EstadoError onReintentar={refetch}>{error}</EstadoError></Panel>
-          : primeraCarga ? <div className="np-cargando" role="status" aria-label="Cargando notificaciones" />
+          : primeraCarga ? <div className="np-cargando" role="status" aria-label={t('Cargando notificaciones')} />
           : lista.length === 0 ? (
             <Panel>
               <EstadoVacio icono={Bell} titulo={filtro === 'nuevas' ? 'No tienes notificaciones sin leer' : 'Sin notificaciones'}>

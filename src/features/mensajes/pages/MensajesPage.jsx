@@ -10,6 +10,7 @@ import useConversaciones from '../hooks/useConversaciones'
 import ListaConversaciones from '../components/ListaConversaciones'
 import ChatConversacion from '../components/ChatConversacion'
 import '../components/mensajes.css'
+import { t } from '../../../shared/i18n'
 
 const MensajesPage = () => {
   const { user } = useAuthContext()
@@ -23,7 +24,7 @@ const MensajesPage = () => {
     if (!solicitudId || !canal) return null
     return conversaciones.find(c => c.solicitudId === solicitudId && c.canal === canal)
       // Abierta desde un enlace antes de que cargue la lista
-      || { solicitudId, canal, titulo: 'Conversación', subtitulo: '' }
+      || { solicitudId, canal, titulo: t('Conversación'), subtitulo: '' }
   }, [conversaciones, solicitudId, canal])
 
   useEffect(() => {
@@ -54,11 +55,11 @@ const MensajesPage = () => {
         ) : (
           <div className="msj-sin-chat">
             <MessagesSquare size={40} strokeWidth={1.3} aria-hidden="true" />
-            <p className="msj-sin-chat__titulo">Elige una conversación</p>
+            <p className="msj-sin-chat__titulo">{t('Elige una conversación')}</p>
             <p className="msj-sin-chat__sub">
-              {user?.rol === ROLES.ESTUDIANTE
+              {t(user?.rol === ROLES.ESTUDIANTE
                 ? 'Habla con tu coordinación o con tu empresa sobre tu práctica y entrega los documentos que te pidan.'
-                : 'Cada práctica tiene su conversación. Desde ella también puedes pedir documentos al estudiante.'}
+                : 'Cada práctica tiene su conversación. Desde ella también puedes pedir documentos al estudiante.')}
             </p>
           </div>
         )}

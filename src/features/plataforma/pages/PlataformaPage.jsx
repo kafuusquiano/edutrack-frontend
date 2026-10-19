@@ -13,6 +13,7 @@ import { formatDate, formatDateTime } from '../../../shared/utils/formatDate'
 import { ETIQUETA_ROL_PLURAL } from '../../../config/etiquetas'
 import { Boton, Campo, Dialogo, EncabezadoPagina, Estado, EstadoError, EstadoVacio, ModalConfirmacion, Panel } from '../../../shared/ui'
 import './plataforma.css'
+import { t } from '../../../shared/i18n'
 
 const ROLES_LEGIBLES = ETIQUETA_ROL_PLURAL
 const VACIO = { nombre: '', codigo: '', horasRequeridas: 480, contactoEmail: '', adminNombre: '', adminEmail: '' }
@@ -42,8 +43,8 @@ const Formulario = ({ inicial, editando, onGuardar, onCancelar }) => {
       </div>
       {!editando && (
         <fieldset className="pl-admin">
-          <legend className="pl-admin__titulo">Primer administrador</legend>
-          <p className="pl-nota">Recibe una invitación por correo para activar su cuenta.</p>
+          <legend className="pl-admin__titulo">{t('Primer administrador')}</legend>
+          <p className="pl-nota">{t('Recibe una invitación por correo para activar su cuenta.')}</p>
           <div className="pl-fila">
             <Campo etiqueta="Nombre" requerido maxLength={150} value={form.adminNombre} onChange={set('adminNombre')} autoComplete="off" />
             <Campo etiqueta="Correo" type="email" requerido maxLength={255} value={form.adminEmail} onChange={set('adminEmail')}
@@ -64,26 +65,26 @@ const TarjetaInstitucion = ({ inst, onEditar, onEstado, onInvitar, onReenviar })
   return (
     <li className={`pl-inst${inst.activa ? '' : ' es-suspendida'}`}>
       <div className="pl-inst__franja">
-        <span>Institución</span>
+        <span>{t('Institución')}</span>
         <code className="pl-inst__codigo">{inst.codigo}</code>
       </div>
       <div className="pl-inst__cuerpo">
         <div className="pl-inst__cabecera">
           <div className="pl-inst__titulos">
             <h2 className="pl-inst__nombre">{inst.nombre}</h2>
-            <p className="pl-nota">Alta {formatDate(inst.creadoEn)} · {inst.horasRequeridas} h requeridas</p>
+            <p className="pl-nota">{t('Alta {{fecha}} · {{horas}} h requeridas', { fecha: formatDate(inst.creadoEn), horas: inst.horasRequeridas })}</p>
           </div>
           <Estado tono={inst.activa ? 'ok' : 'peligro'}>{inst.activa ? 'Activa' : 'Suspendida'}</Estado>
         </div>
         <dl className="pl-cifras">
           {Object.entries(ROLES_LEGIBLES).map(([rol, etiqueta]) => (
-            <div key={rol}><dt>{etiqueta}</dt><dd>{inst.usuariosPorRol?.[rol] || 0}</dd></div>
+            <div key={rol}><dt>{t(etiqueta)}</dt><dd>{inst.usuariosPorRol?.[rol] || 0}</dd></div>
           ))}
-          <div><dt>Prácticas</dt><dd>{practicas}</dd></div>
-          <div><dt>En curso</dt><dd>{inst.practicasPorEstado?.EN_CURSO || 0}</dd></div>
+          <div><dt>{t('Prácticas')}</dt><dd>{practicas}</dd></div>
+          <div><dt>{t('En curso')}</dt><dd>{inst.practicasPorEstado?.EN_CURSO || 0}</dd></div>
         </dl>
         <div className="pl-admins">
-          <p className="pl-admins__titulo">Administradores</p>
+          <p className="pl-admins__titulo">{t('Administradores')}</p>
           {inst.administradores?.length ? (
             <ul className="pl-admins__lista">
               {inst.administradores.map(a => (
@@ -92,17 +93,17 @@ const TarjetaInstitucion = ({ inst, onEditar, onEstado, onInvitar, onReenviar })
                   {a.pendiente && (
                     <>
                       <Estado tono="pendiente">Invitación pendiente</Estado>
-                      <Boton tamano="sm" variante="fantasma" icono={Send} onClick={() => onReenviar(a)} aria-label={`Reenviar invitación a ${a.email}`}>Reenviar</Boton>
+                      <Boton tamano="sm" variante="fantasma" icono={Send} onClick={() => onReenviar(a)} aria-label={t('Reenviar invitación a {{correo}}', { correo: a.email })}>Reenviar</Boton>
                     </>
                   )}
                 </li>
               ))}
             </ul>
-          ) : <p className="pl-nota">Ninguno todavía.</p>}
+          ) : <p className="pl-nota">{t('Ninguno todavía.')}</p>}
         </div>
       </div>
       <div className="pl-inst__pie">
-        <span className="pl-nota">{inst.ultimaActividad ? `Última actividad: ${formatDateTime(inst.ultimaActividad)}` : 'Sin actividad registrada'}</span>
+        <span className="pl-nota">{inst.ultimaActividad ? t('Última actividad: {{fecha}}', { fecha: formatDateTime(inst.ultimaActividad) }) : t('Sin actividad registrada')}</span>
         <div className="pl-inst__botones">
           <Boton tamano="sm" variante="secundario" icono={UserPlus} onClick={onInvitar}>Administrador</Boton>
           <Boton tamano="sm" variante="secundario" icono={Pencil} onClick={onEditar}>Editar</Boton>
@@ -158,20 +159,20 @@ const PlataformaPage = () => {
           acciones={<Boton icono={Plus} onClick={() => setModal({ tipo: 'crear' })}>Nueva institución</Boton>} />
 
         {cifras && (
-          <dl className="pl-resumen" aria-label="Resumen de la plataforma">
-            {cifras.map(c => <div key={c.texto}><dt>{c.texto}</dt><dd>{c.valor}</dd></div>)}
+          <dl className="pl-resumen" aria-label={t('Resumen de la plataforma')}>
+            {cifras.map(c => <div key={c.texto}><dt>{t(c.texto)}</dt><dd>{c.valor}</dd></div>)}
           </dl>
         )}
 
         {(data?.length || 0) > 4 && (
           <label className="pl-buscar">
             <Search size={16} aria-hidden="true" />
-            <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre o código" aria-label="Buscar institución" />
+            <input type="search" value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={t('Buscar por nombre o código')} aria-label={t('Buscar institución')} />
           </label>
         )}
 
         {errorCarga && !data ? <Panel><EstadoError onReintentar={refetch}>{errorCarga}</EstadoError></Panel>
-          : loading && !data ? <div className="pl-cargando" role="status" aria-label="Cargando instituciones" />
+          : loading && !data ? <div className="pl-cargando" role="status" aria-label={t('Cargando instituciones')} />
           : lista.length === 0 ? (
             <Panel>
               <EstadoVacio icono={Building2} titulo={busqueda ? 'Ninguna institución coincide' : 'Sin instituciones'}
@@ -186,7 +187,7 @@ const PlataformaPage = () => {
                   onEditar={() => setModal({ tipo: 'editar', inst })}
                   onEstado={() => setModal({ tipo: 'estado', inst })}
                   onInvitar={() => { setAdmin({ nombre: '', email: '' }); setModal({ tipo: 'admin', inst }) }}
-                  onReenviar={(a) => ejecutar(() => reenviarInvitacionAdmin(a.id), `Invitación reenviada a ${a.email}`)} />
+                  onReenviar={(a) => ejecutar(() => reenviarInvitacionAdmin(a.id), t('Invitación reenviada a {{correo}}', { correo: a.email }))} />
               ))}
             </ul>
           )}
@@ -201,16 +202,16 @@ const PlataformaPage = () => {
             onCancelar={() => setModal(null)}
             onGuardar={(datos) => (modal.tipo === 'editar'
               ? ejecutar(() => editarInstitucion(modal.inst.id, datos), 'Institución actualizada')
-              : ejecutar(() => crearInstitucion(datos), `Institución creada: se invitó a ${datos.adminEmail}`))} />
+              : ejecutar(() => crearInstitucion(datos), t('Institución creada: se invitó a {{correo}}', { correo: datos.adminEmail })))} />
         )}
       </Dialogo>
 
       <Dialogo abierto={modal?.tipo === 'admin'} onCerrar={() => setModal(null)} cerrable={!invitando} titulo="Invitar administrador" tamano="sm"
-        descripcion={modal?.inst ? `Tendrá acceso a la administración de ${modal.inst.nombre}.` : undefined}>
+        descripcion={modal?.inst ? t('Tendrá acceso a la administración de {{institucion}}.', { institucion: modal.inst.nombre }) : undefined}>
         <form className="pl-form" onSubmit={async (e) => {
           e.preventDefault()
           setInvitando(true)
-          try { await ejecutar(() => invitarAdministrador(modal.inst.id, admin.nombre, admin.email), `Invitación enviada a ${admin.email}`) }
+          try { await ejecutar(() => invitarAdministrador(modal.inst.id, admin.nombre, admin.email), t('Invitación enviada a {{correo}}', { correo: admin.email })) }
           finally { setInvitando(false) }
         }}>
           <Campo etiqueta="Nombre" requerido maxLength={150} autoComplete="off"
@@ -228,8 +229,8 @@ const PlataformaPage = () => {
         titulo={modal?.inst?.activa ? 'Suspender institución' : 'Reactivar institución'}
         textoConfirmar={modal?.inst?.activa ? 'Suspender' : 'Reactivar'}
         mensaje={modal?.tipo !== 'estado' ? '' : modal.inst.activa
-          ? `Todas las cuentas de ${modal.inst.nombre} perderán el acceso de inmediato, incluidas las sesiones abiertas. Sus datos se conservan.`
-          : `Las cuentas de ${modal.inst.nombre} podrán volver a entrar.`}
+          ? t('Todas las cuentas de {{institucion}} perderán el acceso de inmediato, incluidas las sesiones abiertas. Sus datos se conservan.', { institucion: modal.inst.nombre })
+          : t('Las cuentas de {{institucion}} podrán volver a entrar.', { institucion: modal.inst.nombre })}
         onConfirmar={async () => {
           const { inst } = modal
           await cambiarEstadoInstitucion(inst.id, !inst.activa)

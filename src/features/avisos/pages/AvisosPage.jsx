@@ -18,6 +18,7 @@ import ListaAvisos from '../components/ListaAvisos'
 import DetalleAviso from '../components/DetalleAviso'
 import RedactarAviso from '../components/RedactarAviso'
 import '../components/avisos.css'
+import { t } from '../../../shared/i18n'
 
 const FILTROS_RECIBIDOS = [
   { clave: 'todos',      etiqueta: 'Todos',      cumple: () => true },
@@ -27,7 +28,7 @@ const FILTROS_RECIBIDOS = [
 
 const Cargando = () => (
   <div className="avs-bandeja" aria-busy="true">
-    <div className="avs-columna"><div className="avs-cargando" role="status" aria-label="Cargando avisos" /></div>
+    <div className="avs-columna"><div className="avs-cargando" role="status" aria-label={t('Cargando avisos')} /></div>
     <div className="avs-cargando avs-cargando--detalle" />
   </div>
 )
@@ -54,22 +55,22 @@ const Bandeja = ({ avisos, enviados, filtros, filtro, onFiltro, conteo, vacio, o
     <div className={`avs-bandeja${abierto ? ' con-detalle' : ''}`}>
       <div className="avs-columna">
         <div className="avs-columna__cabecera">
-          <h2 className="avs-columna__titulo">{enviados ? 'Mis avisos enviados' : 'Mis avisos'}</h2>
+          <h2 className="avs-columna__titulo">{t(enviados ? 'Mis avisos enviados' : 'Mis avisos')}</h2>
           {filtros && (
-            <div className="avs-filtros" role="group" aria-label="Filtrar avisos">
+            <div className="avs-filtros" role="group" aria-label={t('Filtrar avisos')}>
               {filtros.map(f => (
                 <button key={f.clave} type="button" className={`avs-filtro${filtro === f.clave ? ' es-activo' : ''}`}
                   aria-pressed={filtro === f.clave} onClick={() => onFiltro(f.clave)}>
-                  {f.etiqueta}{f.clave !== 'todos' && conteo[f.clave] > 0 && <span className="avs-filtro__conteo">{conteo[f.clave]}</span>}
+                  {t(f.etiqueta)}{f.clave !== 'todos' && conteo[f.clave] > 0 && <span className="avs-filtro__conteo">{conteo[f.clave]}</span>}
                 </button>
               ))}
             </div>
           )}
         </div>
         {lista.length === 0
-          ? <p className="avs-columna__vacio">{filtro && filtro !== 'todos' ? 'Nada por aquí con este filtro.' : vacio}</p>
+          ? <p className="avs-columna__vacio">{t(filtro && filtro !== 'todos' ? 'Nada por aquí con este filtro.' : vacio)}</p>
           : <ListaAvisos avisos={lista} seleccionado={abierto?.id} onElegir={id => elegir(id)} enviados={enviados}
-              etiqueta={enviados ? 'Avisos enviados' : 'Avisos recibidos'} />}
+              etiqueta={t(enviados ? 'Avisos enviados' : 'Avisos recibidos')} />}
       </div>
 
       {abierto && (

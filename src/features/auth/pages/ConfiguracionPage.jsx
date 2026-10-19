@@ -38,11 +38,11 @@ const Toggle2FASection = ({ user, onToggle }) => {
       <div className="cfg-fila">
         <span className={`cfg-fila__icono${activo ? ' es-ok' : ''}`}><Icono size={20} aria-hidden="true" /></span>
         <div className="cfg-fila__textos">
-          <p className="cfg-fila__titulo">{t('Verificación en 2 pasos')} <Estado tono={activo ? 'ok' : 'neutro'}>{activo ? 'Activa' : 'Inactiva'}</Estado></p>
+          <p className="cfg-fila__titulo">{t('Verificación en 2 pasos')} <Estado tono={activo ? 'ok' : 'neutro'}>{t(activo ? 'Activa' : 'Inactiva', { context: 'interruptor' })}</Estado></p>
           <p className="cfg-nota">{t(activo ? 'Recibirás un código por correo al iniciar sesión.' : 'Solo necesitas tu contraseña para entrar.')}</p>
         </div>
         <Boton tamano="sm" variante={activo ? 'secundario' : 'primario'} cargando={loading} onClick={handleToggle}>
-          {activo ? 'Desactivar' : 'Activar'}
+          {t(activo ? 'Desactivar' : 'Activar', { context: 'interruptor' })}
         </Boton>
       </div>
       {error && <Aviso tono="peligro">{error}</Aviso>}

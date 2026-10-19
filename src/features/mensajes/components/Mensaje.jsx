@@ -8,6 +8,7 @@ import { esEditable, hora } from '../utils/fechas'
 import { Avatar, Boton } from '../../../shared/ui'
 import './mensajes.css'
 import { ETIQUETA_ROL_AUTOR } from '../../../config/etiquetas'
+import { t } from '../../../shared/i18n'
 
 const ROL = ETIQUETA_ROL_AUTOR
 
@@ -29,8 +30,8 @@ const SolicitudDocumento = ({ mensaje, esEstudiante, soloLectura, onEntregar }) 
       <div className="msj-doc__cabecera">
         {entregado ? <FileCheck2 size={18} aria-hidden="true" /> : <FileClock size={18} aria-hidden="true" />}
         <div>
-          <p className="msj-doc__titulo">{mensaje.tipoDocumentoEtiqueta}</p>
-          <p className="msj-doc__estado">{entregado ? 'Entregado' : 'Pendiente de entrega'}</p>
+          <p className="msj-doc__titulo">{t(mensaje.tipoDocumentoEtiqueta)}</p>
+          <p className="msj-doc__estado">{t(entregado ? 'Entregado' : 'Pendiente de entrega')}</p>
         </div>
       </div>
       {mensaje.texto && <p className="msj-doc__nota">{mensaje.texto}</p>}
@@ -43,7 +44,7 @@ const SolicitudDocumento = ({ mensaje, esEstudiante, soloLectura, onEntregar }) 
         <>
           <Boton tamano="sm" icono={Upload} cargando={subiendo} onClick={() => input.current?.click()}>Subir documento</Boton>
           <input ref={input} type="file" accept=".pdf,.jpg,.jpeg,.png" hidden onChange={elegir} />
-          <p className="msj-doc__ayuda">PDF, JPG o PNG · hasta 10 MB · quedará en los documentos de tu práctica</p>
+          <p className="msj-doc__ayuda">{t('PDF, JPG o PNG · hasta 10 MB · quedará en los documentos de tu práctica')}</p>
         </>
       )}
     </div>
@@ -75,7 +76,7 @@ const Mensaje = ({ mensaje, propio, mostrarAutor, visto, esEstudiante, soloLectu
         )}
         <div className={`msj-burbuja${propio ? ' msj-burbuja--propia' : ''}${mensaje.eliminado ? ' msj-burbuja--eliminada' : ''}`}>
           {mensaje.eliminado ? (
-            <p className="msj-texto">Mensaje eliminado</p>
+            <p className="msj-texto">{t('Mensaje eliminado')}</p>
           ) : mensaje.tipo === 'SOLICITUD_DOCUMENTO' ? (
             <SolicitudDocumento mensaje={mensaje} esEstudiante={esEstudiante} soloLectura={soloLectura} onEntregar={onEntregar} />
           ) : editando ? (
@@ -85,7 +86,7 @@ const Mensaje = ({ mensaje, propio, mostrarAutor, visto, esEstudiante, soloLectu
                 onKeyDown={e => {
                   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); guardar() }
                   if (e.key === 'Escape') setEditando(false)
-                }} aria-label="Editar mensaje" />
+                }} aria-label={t('Editar mensaje')} />
               <div className="msj-edicion__botones">
                 <Boton tamano="sm" variante="secundario" onClick={() => setEditando(false)}>Cancelar</Boton>
                 <Boton tamano="sm" onClick={guardar}>Guardar</Boton>
@@ -98,21 +99,21 @@ const Mensaje = ({ mensaje, propio, mostrarAutor, visto, esEstudiante, soloLectu
             </>
           )}
           <span className="msj-meta">
-            {mensaje.editadoEn && !mensaje.eliminado && 'editado · '}
+            {mensaje.editadoEn && !mensaje.eliminado && `${t('editado')} · `}
             {hora(mensaje.creadoEn)}
             {propio && !mensaje.eliminado && (visto
-              ? <CheckCheck size={13} className="msj-visto" aria-label="Visto" />
-              : <Check size={13} aria-label="Enviado" />)}
+              ? <CheckCheck size={13} className="msj-visto" aria-label={t('Visto')} />
+              : <Check size={13} aria-label={t('Enviado')} />)}
           </span>
         </div>
         {editable && !editando && (
           <div className="msj-acciones">
             {mensaje.tipo === 'TEXTO' && (
-              <button type="button" onClick={() => { setTexto(mensaje.texto || ''); setEditando(true) }} aria-label="Editar">
+              <button type="button" onClick={() => { setTexto(mensaje.texto || ''); setEditando(true) }} aria-label={t('Editar')}>
                 <Pencil size={13} />
               </button>
             )}
-            <button type="button" onClick={() => onEliminar(mensaje.id)} aria-label="Eliminar"><Trash2 size={13} /></button>
+            <button type="button" onClick={() => onEliminar(mensaje.id)} aria-label={t('Eliminar')}><Trash2 size={13} /></button>
           </div>
         )}
       </div>

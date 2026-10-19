@@ -4,6 +4,7 @@ import { Lock, MessagesSquare, Search } from 'lucide-react'
 import { momentoCorto } from '../utils/fechas'
 import './mensajes.css'
 import { Avatar, Contador } from '../../../shared/ui'
+import { t } from '../../../shared/i18n'
 
 const CANAL = { COORDINACION: 'Coordinación', EMPRESA: 'Empresa' }
 
@@ -16,21 +17,21 @@ const ListaConversaciones = ({ conversaciones, cargando, seleccion, onSelecciona
   }, [conversaciones, busqueda])
 
   return (
-    <aside className="msj-lista" aria-label="Conversaciones">
+    <aside className="msj-lista" aria-label={t('Conversaciones')}>
       <div className="msj-lista__cabecera">
-        <h1 className="msj-lista__titulo">Mensajes</h1>
+        <h1 className="msj-lista__titulo">{t('Mensajes')}</h1>
         <div className="msj-buscar">
           <Search size={14} aria-hidden="true" />
-          <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar" aria-label="Buscar conversación" />
+          <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={t('Buscar')} aria-label={t('Buscar conversación')} />
         </div>
       </div>
 
       {cargando ? (
-        <div className="msj-lista__estado">Cargando…</div>
+        <div className="msj-lista__estado">{t('Cargando…')}</div>
       ) : filtradas.length === 0 ? (
         <div className="msj-lista__estado">
           <MessagesSquare size={28} strokeWidth={1.5} aria-hidden="true" />
-          <p>{busqueda ? 'Sin resultados' : 'Aún no tienes conversaciones. Aparecerán cuando tengas una práctica.'}</p>
+          <p>{t(busqueda ? 'Sin resultados' : 'Aún no tienes conversaciones. Aparecerán cuando tengas una práctica.')}</p>
         </div>
       ) : (
         <ul className="msj-lista__items">
@@ -43,18 +44,18 @@ const ListaConversaciones = ({ conversaciones, cargando, seleccion, onSelecciona
                   <Avatar nombre={c.titulo} foto={c.fotoPerfil} tamano="md" decorativo />
                   <span className="msj-item__cuerpo">
                     <span className="msj-item__fila">
-                      <span className="msj-item__titulo">{c.titulo}</span>
+                      <span className="msj-item__titulo">{t(c.titulo)}</span>
                       <span className="msj-item__hora">{momentoCorto(c.ultimoMensajeEn)}</span>
                     </span>
                     <span className="msj-item__fila">
                       <span className="msj-item__preview">
-                        {c.ultimoMensaje || c.subtitulo}
+                        {c.ultimoMensaje || t(c.subtitulo)}
                       </span>
                       <Contador valor={c.noLeidos} etiqueta="sin leer" />
                     </span>
                     <span className="msj-item__etiquetas">
-                      {mostrarCanal && <span className={`msj-canal msj-canal--${c.canal}`}>{CANAL[c.canal]}</span>}
-                      {c.soloLectura && <span className="msj-etiqueta msj-etiqueta--cerrada"><Lock size={10} aria-hidden="true" /> Cerrada</span>}
+                      {mostrarCanal && <span className={`msj-canal msj-canal--${c.canal}`}>{t(CANAL[c.canal])}</span>}
+                      {c.soloLectura && <span className="msj-etiqueta msj-etiqueta--cerrada"><Lock size={10} aria-hidden="true" /> {t('Cerrada')}</span>}
                     </span>
                   </span>
                 </button>

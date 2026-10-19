@@ -4,6 +4,7 @@ import { Bot, MessageCircle, Volume2, VolumeX, X } from 'lucide-react'
 import useEdubot from '../hooks/useEdubot'
 import ConversacionEdubot from './ConversacionEdubot'
 import './ChatWidget.css'
+import { t } from '../../../shared/i18n'
 
 const ChatWidget = () => {
   const [abierto, setAbierto] = useState(false)
@@ -26,7 +27,7 @@ const ChatWidget = () => {
     <>
       <button ref={boton} type="button" className={`chatwidget__fab${abierto ? ' es-abierto' : ''}`}
         onClick={() => setAbierto(o => !o)} aria-expanded={abierto} aria-controls="edubot-panel"
-        aria-label={abierto ? 'Cerrar EduBot' : 'Abrir EduBot, tu asistente'}>
+        aria-label={t(abierto ? 'Cerrar EduBot' : 'Abrir EduBot, tu asistente')}>
         {abierto ? <X size={22} aria-hidden="true" /> : <MessageCircle size={22} aria-hidden="true" />}
       </button>
 
@@ -36,15 +37,15 @@ const ChatWidget = () => {
             <span className="chatwidget__avatar" aria-hidden="true"><Bot size={18} /></span>
             <div className="chatwidget__titulos">
               <p className="chatwidget__nombre">EduBot</p>
-              <p className="chatwidget__sub">{voz.modoVoz ? 'Modo voz activo' : 'Asistente de EduTrack'}</p>
+              <p className="chatwidget__sub">{t(voz.modoVoz ? 'Modo voz activo' : 'Asistente de EduTrack')}</p>
             </div>
             {voz.soportado && (
               <button type="button" className={`chatwidget__boton${voz.modoVoz ? ' es-activo' : ''}`} onClick={voz.toggleModoVoz}
-                aria-pressed={voz.modoVoz} aria-label="Leer las respuestas en voz alta">
+                aria-pressed={voz.modoVoz} aria-label={t('Leer las respuestas en voz alta')}>
                 {voz.modoVoz ? <Volume2 size={16} /> : <VolumeX size={16} />}
               </button>
             )}
-            <button type="button" className="chatwidget__boton" onClick={() => { setAbierto(false); boton.current?.focus() }} aria-label="Cerrar EduBot">
+            <button type="button" className="chatwidget__boton" onClick={() => { setAbierto(false); boton.current?.focus() }} aria-label={t('Cerrar EduBot')}>
               <X size={16} />
             </button>
           </header>

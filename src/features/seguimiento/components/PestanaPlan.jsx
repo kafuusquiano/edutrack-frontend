@@ -8,6 +8,7 @@ import { Aviso, Boton, Campo, EstadoError, EstadoVacio } from '../../../shared/u
 import { formatDateTime } from '../../../shared/utils/formatDate'
 import EstadoChip from './EstadoChip'
 import './seguimiento.css'
+import { t } from '../../../shared/i18n'
 
 const VACIO = { objetivos: '', actividades: '', horario: '' }
 
@@ -39,7 +40,7 @@ const PestanaPlan = ({ practica, puedeRedactar }) => {
   }
 
   if (errorCarga) return <EstadoError onReintentar={refetch}>{errorCarga}</EstadoError>
-  if (loading) return <div className="seg-cargando" aria-label="Cargando el plan" />
+  if (loading) return <div className="seg-cargando" aria-label={t('Cargando el plan')} />
 
   const editable = plan ? plan.puedeEditar : puedeRedactar
   const mostrarFormulario = editable && (editando || !plan)
@@ -80,15 +81,15 @@ const PestanaPlan = ({ practica, puedeRedactar }) => {
     <div className="seg-plan">
       <div className="seg-plan__cabecera">
         <EstadoChip estado={plan.estado} />
-        <span className="seg-meta">{plan.actualizadoPor && `Editado por ${plan.actualizadoPor} · `}{formatDateTime(plan.actualizadoEn)}</span>
+        <span className="seg-meta">{plan.actualizadoPor && `${t('Editado por {{quien}}', { quien: plan.actualizadoPor })} · `}{formatDateTime(plan.actualizadoEn)}</span>
       </div>
       {plan.observacion && (
         <Aviso tono={plan.estado === 'APROBADO' ? 'ok' : 'pendiente'} titulo={plan.revisadoPor}>{plan.observacion}</Aviso>
       )}
       <dl className="seg-datos">
-        <div><dt>Objetivos</dt><dd>{plan.objetivos}</dd></div>
-        <div><dt>Actividades</dt><dd>{plan.actividades}</dd></div>
-        {plan.horario && <div><dt>Horario</dt><dd>{plan.horario}</dd></div>}
+        <div><dt>{t('Objetivos')}</dt><dd>{plan.objetivos}</dd></div>
+        <div><dt>{t('Actividades')}</dt><dd>{plan.actividades}</dd></div>
+        {plan.horario && <div><dt>{t('Horario')}</dt><dd>{plan.horario}</dd></div>}
       </dl>
 
       {plan.puedeEditar && (

@@ -10,11 +10,10 @@ import { getConveniosPorVencer } from '../../convenios'
 import { getEmpresas } from '../../empresa'
 import { getEstudiantesRiesgo, getKPIs } from '../../reportes'
 import { diasRestantes } from '../../../shared/utils/formatDate'
+import { t } from '../../../shared/i18n'
 
 // La pantalla muestra sus propios errores por fuente: sin avisos globales repetidos
 const SILENCIOSO = { silencioso: true }
-
-const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`
 
 const useColaCoordinacion = () => {
   const fuentes = {
@@ -44,7 +43,7 @@ const useColaCoordinacion = () => {
     const planes = fuentes.planes.data || []
     planes.forEach(p => items.push({
       id: `plan-${p.id}`, tipo: 'Plan de prácticas por aprobar', persona: p.estudianteNombre, empresa: p.empresaNombre,
-      detalle: p.actualizadoPor ? `Enviado por ${p.actualizadoPor}.` : 'Enviado para revisión.', actua: 'institucion',
+      detalle: p.actualizadoPor ? t('Enviado por {{quien}}.', { quien: p.actualizadoPor }) : 'Enviado para revisión.', actua: 'institucion',
       a: `/coordinador/seguimiento?solicitud=${p.solicitudId}&pestana=plan`, donde: 'Seguimiento', accion: 'Abrir plan',
     }))
     const convenios = fuentes.convenios.data || []
@@ -52,7 +51,7 @@ const useColaCoordinacion = () => {
       const dias = diasRestantes(c.fechaFin)
       items.push({
         id: `conv-${c.id}`, tipo: 'Convenio por vencer', persona: null, empresa: c.empresa?.nombre,
-        detalle: `${c.descripcion ? `${c.descripcion}. ` : ''}${dias > 0 ? `Vence en ${plural(dias, 'día', 'días')}.` : dias === 0 ? 'Vence hoy.' : 'Venció.'}`,
+        detalle: `${c.descripcion ? `${c.descripcion}. ` : ''}${dias > 0 ? t('Vence en {{count}} días.', { count: dias }) : t(dias === 0 ? 'Vence hoy.' : 'Venció.')}`,
         actua: 'institucion', a: '/coordinador/convenios', donde: 'Convenios', accion: 'Abrir convenios', urgente: dias <= 10,
       })
     })
@@ -66,7 +65,7 @@ const useColaCoordinacion = () => {
     })
     porPractica.forEach((g, solicitudId) => items.push({
       id: `horas-${solicitudId}`, tipo: 'Horas sin validar', persona: g.persona, empresa: null,
-      detalle: `${g.horas} h en ${plural(g.registros, 'registro', 'registros')}. Las valida la empresa o el supervisor.`, actua: 'empresa',
+      detalle: t('{{horas}} h en {{count}} registros. Las valida la empresa o el supervisor.', { horas: g.horas, count: g.registros }), actua: 'empresa',
       a: '/coordinador/revision?pestana=horas', donde: 'Por revisar', accion: 'Ver horas',
     }))
     const informes = fuentes.informes.data || []

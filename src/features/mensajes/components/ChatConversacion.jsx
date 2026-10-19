@@ -9,6 +9,7 @@ import PanelDocumentos from './PanelDocumentos'
 import { useNotification } from '../../../shared/context/NotificationContext'
 import { dia, mismoDiaIso } from '../utils/fechas'
 import './mensajes.css'
+import { t } from '../../../shared/i18n'
 
 const ChatConversacion = ({ conversacion, usuario, onVolver }) => {
   const { solicitudId, canal } = conversacion
@@ -63,17 +64,17 @@ const ChatConversacion = ({ conversacion, usuario, onVolver }) => {
 
   return (
     <div className="msj-chat-envoltura">
-      <section className="msj-chat" aria-label={`Conversación con ${info.titulo}`}>
+      <section className="msj-chat" aria-label={t('Conversación con {{nombre}}', { nombre: info.titulo })}>
         <header className="msj-chat__cabecera">
           <Boton tamano="sm" variante="fantasma" icono={ArrowLeft} className="msj-chat__volver" onClick={onVolver} aria-label="Volver a la lista" />
           <Avatar nombre={info.titulo} foto={info.fotoPerfil} tamano="md" decorativo />
           <div className="msj-chat__titulos">
             {esEstudiante && (
-              <span className="msj-chat__canal"><span className={`msj-canal msj-canal--${canal}`}>{canal === 'EMPRESA' ? 'Empresa' : 'Coordinación'}</span></span>
+              <span className="msj-chat__canal"><span className={`msj-canal msj-canal--${canal}`}>{t(canal === 'EMPRESA' ? 'Empresa' : 'Coordinación')}</span></span>
             )}
-            <h2>{info.titulo}</h2>
+            <h2>{t(info.titulo)}</h2>
             <p title={participantes.map(p => p.nombre).join(', ')}>
-              {info.subtitulo}
+              {t(info.subtitulo)}
               {participantes.length > 0 && <span> · <Users size={12} aria-hidden="true" /> {participantes.length}</span>}
             </p>
           </div>
@@ -85,19 +86,19 @@ const ChatConversacion = ({ conversacion, usuario, onVolver }) => {
 
         <div className="msj-chat__mensajes" ref={zona} onScroll={alDesplazar} aria-live="polite">
           {chat.cargando ? (
-            <p className="msj-chat__estado">Cargando mensajes…</p>
+            <p className="msj-chat__estado">{t('Cargando mensajes…')}</p>
           ) : chat.error ? (
-            <p className="msj-chat__estado msj-chat__estado--error">{chat.error}</p>
+            <p className="msj-chat__estado msj-chat__estado--error">{t(chat.error)}</p>
           ) : chat.mensajes.length === 0 ? (
             <div className="msj-chat__vacio">
-              <p><strong>Empieza la conversación</strong></p>
-              <p>{esEstudiante
+              <p><strong>{t('Empieza la conversación')}</strong></p>
+              <p>{t(esEstudiante
                 ? 'Consulta dudas sobre tu práctica o qué documentos te faltan.'
-                : 'Escribe al estudiante o pídele un documento desde el panel de documentos.'}</p>
+                : 'Escribe al estudiante o pídele un documento desde el panel de documentos.')}</p>
             </div>
           ) : (
             <>
-              {chat.cargandoMas && <p className="msj-chat__estado">Cargando anteriores…</p>}
+              {chat.cargandoMas && <p className="msj-chat__estado">{t('Cargando anteriores…')}</p>}
               {chat.mensajes.map((m, i) => {
                 const anterior = chat.mensajes[i - 1]
                 const nuevoDia = !anterior || !mismoDiaIso(anterior.creadoEn, m.creadoEn)
@@ -125,13 +126,13 @@ const ChatConversacion = ({ conversacion, usuario, onVolver }) => {
           {chat.escribiendo.length > 0 && (
             <div className="msj-escribiendo" aria-live="polite">
               <span className="msj-escribiendo__puntos" aria-hidden="true"><i /><i /><i /></span>
-              {chat.escribiendo.join(', ')} {chat.escribiendo.length === 1 ? 'está' : 'están'} escribiendo…
+              {t(chat.escribiendo.length === 1 ? '{{quien}} está escribiendo…' : '{{quien}} están escribiendo…', { quien: chat.escribiendo.join(', ') })}
             </div>
           )}
         </div>
 
         {soloLectura ? (
-          <div className="msj-cerrado"><Lock size={14} aria-hidden="true" /> La práctica terminó: esta conversación es solo de lectura.</div>
+          <div className="msj-cerrado"><Lock size={14} aria-hidden="true" /> {t('La práctica terminó: esta conversación es solo de lectura.')}</div>
         ) : (
           <Compositor onEnviar={chat.enviar} onEscribiendo={chat.avisarEscribiendo} />
         )}

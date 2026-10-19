@@ -9,6 +9,7 @@ import { Aviso, Boton, Campo, Dialogo, EstadoError, EstadoVacio, ModalConfirmaci
 import { formatDate } from '../../../shared/utils/formatDate'
 import EstadoChip from './EstadoChip'
 import './seguimiento.css'
+import { t } from '../../../shared/i18n'
 
 const VACIO = { semana: '', actividades: '', aprendizajes: '', dificultades: '' }
 
@@ -18,13 +19,13 @@ const Informe = ({ informe, esEstudiante, puedeRevisar, activa, onEditar, onElim
   return (
     <article className="seg-informe">
       <div className="seg-informe__cabecera">
-        <h4>Semana del {formatDate(informe.semanaInicio)} al {formatDate(informe.semanaFin)}</h4>
+        <h4>{t('Semana del {{desde}} al {{hasta}}', { desde: formatDate(informe.semanaInicio), hasta: formatDate(informe.semanaFin) })}</h4>
         <EstadoChip estado={informe.estado} texto={informe.estado === 'ENVIADO' ? 'Sin revisar' : undefined} />
       </div>
       <dl className="seg-datos">
-        <div><dt>Actividades</dt><dd>{informe.actividades}</dd></div>
-        {informe.aprendizajes && <div><dt>Aprendizajes</dt><dd>{informe.aprendizajes}</dd></div>}
-        {informe.dificultades && <div><dt>Dificultades</dt><dd>{informe.dificultades}</dd></div>}
+        <div><dt>{t('Actividades')}</dt><dd>{informe.actividades}</dd></div>
+        {informe.aprendizajes && <div><dt>{t('Aprendizajes')}</dt><dd>{informe.aprendizajes}</dd></div>}
+        {informe.dificultades && <div><dt>{t('Dificultades')}</dt><dd>{informe.dificultades}</dd></div>}
       </dl>
       {informe.estado === 'REVISADO' && (
         <Aviso tono="ok" titulo={informe.revisadoPor}>{informe.comentario || 'Lo revisó.'}</Aviso>
@@ -78,7 +79,7 @@ const PestanaBitacora = ({ practica, esEstudiante, puedeRevisar }) => {
   }
 
   if (errorCarga) return <EstadoError onReintentar={refetch}>{errorCarga}</EstadoError>
-  if (loading) return <div className="seg-cargando" aria-label="Cargando la bitácora" />
+  if (loading) return <div className="seg-cargando" aria-label={t('Cargando la bitácora')} />
   const informes = data || []
 
   return (
@@ -121,7 +122,7 @@ const PestanaBitacora = ({ practica, esEstudiante, puedeRevisar }) => {
 
       <ModalConfirmacion abierto={!!porEliminar} onCerrar={() => setPorEliminar(null)} peligro
         titulo="Eliminar informe semanal" textoConfirmar="Eliminar"
-        mensaje={porEliminar ? `Se eliminará el informe de la semana del ${formatDate(porEliminar.semanaInicio)}.` : ''}
+        mensaje={porEliminar ? t('Se eliminará el informe de la semana del {{fecha}}.', { fecha: formatDate(porEliminar.semanaInicio) }) : ''}
         onConfirmar={async () => { await eliminarInforme(porEliminar.id); success('Informe eliminado'); setPorEliminar(null); refetch() }} />
     </div>
   )

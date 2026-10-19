@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { Bot, CheckCircle2, Mic, MicOff, Send, VolumeX } from 'lucide-react'
 import './ConversacionEdubot.css'
+import { t } from '../../../shared/i18n'
 
 const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu mensaje', filas = 1, compacta = false }) => {
   const { mensajes, input, setInput, cargando, enviar, sinHistorial, voz } = bot
@@ -35,10 +36,10 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
             {m.rol === 'model' && <span className="ebc-msj__avatar" aria-hidden="true"><Bot size={16} /></span>}
             <div className="ebc-msj__burbuja">
               <p className="ebc-msj__texto">
-                <span className="ds-oculto">{m.rol === 'user' ? 'Tú: ' : 'EduBot: '}</span>{m.texto}
+                <span className="ds-oculto">{m.rol === 'user' ? `${t('Tú')}: ` : 'EduBot: '}</span>{m.rol === 'user' ? m.texto : t(m.texto)}
               </p>
               {m.accion && (
-                <span className="ebc-msj__accion"><CheckCircle2 size={14} aria-hidden="true" /> Acción ejecutada: {m.accion.replace(/_/g, ' ')}</span>
+                <span className="ebc-msj__accion"><CheckCircle2 size={14} aria-hidden="true" /> {t('Acción ejecutada:')} {m.accion.replace(/_/g, ' ')}</span>
               )}
             </div>
           </div>
@@ -48,7 +49,7 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
           <div className="ebc-msj">
             <span className="ebc-msj__avatar" aria-hidden="true"><Bot size={16} /></span>
             <div className="ebc-msj__burbuja ebc-msj__burbuja--escribiendo" role="status">
-              <span className="ebc-puntos" aria-hidden="true"><i /><i /><i /></span> EduBot está escribiendo…
+              <span className="ebc-puntos" aria-hidden="true"><i /><i /><i /></span> {t('EduBot está escribiendo…')}
             </div>
           </div>
         )}
@@ -56,35 +57,35 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
       </div>
 
       {sinHistorial && sugerencias.length > 0 && (
-        <div className="ebc-sugerencias" aria-label="Sugerencias">
+        <div className="ebc-sugerencias" aria-label={t('Sugerencias')}>
           {sugerencias.map(s => (
-            <button key={s} type="button" className="ebc-sugerencia" onClick={() => enviar(s)} disabled={cargando}>{s}</button>
+            <button key={s} type="button" className="ebc-sugerencia" onClick={() => enviar(t(s))} disabled={cargando}>{t(s)}</button>
           ))}
         </div>
       )}
 
       {voz.errorVoz && (
         <p className="ebc-error-voz" role="alert">
-          {voz.errorVoz}
-          <button type="button" onClick={voz.limpiarErrorVoz} aria-label="Cerrar aviso">×</button>
+          {t(voz.errorVoz)}
+          <button type="button" onClick={voz.limpiarErrorVoz} aria-label={t('Cerrar aviso')}>×</button>
         </p>
       )}
       <div className="ebc-compositor">
         {voz.soportado && (
           <button type="button" className={`ebc-icono${voz.escuchando ? ' es-activo' : ''}`} onClick={voz.toggleEscucha}
-            disabled={cargando} aria-pressed={voz.escuchando} aria-label={voz.escuchando ? 'Detener dictado' : 'Dictar por voz'}>
+            disabled={cargando} aria-pressed={voz.escuchando} aria-label={t(voz.escuchando ? 'Detener dictado' : 'Dictar por voz')}>
             {voz.escuchando ? <MicOff size={18} /> : <Mic size={18} />}
           </button>
         )}
         <textarea ref={area} className="ebc-texto" value={input} rows={filas} disabled={cargando}
           onChange={e => setInput(e.target.value)} onKeyDown={onKeyDown}
-          placeholder={voz.escuchando ? 'Escuchando… habla ahora' : placeholder} aria-label="Mensaje para EduBot" />
+          placeholder={t(voz.escuchando ? 'Escuchando… habla ahora' : placeholder)} aria-label={t('Mensaje para EduBot')} />
         {voz.hablando && (
-          <button type="button" className="ebc-icono" onClick={voz.detenerVoz} aria-label="Detener la lectura en voz alta">
+          <button type="button" className="ebc-icono" onClick={voz.detenerVoz} aria-label={t('Detener la lectura en voz alta')}>
             <VolumeX size={18} />
           </button>
         )}
-        <button type="button" className="ebc-enviar" onClick={() => enviar()} disabled={!input.trim() || cargando} aria-label="Enviar">
+        <button type="button" className="ebc-enviar" onClick={() => enviar()} disabled={!input.trim() || cargando} aria-label={t('Enviar')}>
           <Send size={18} />
         </button>
       </div>

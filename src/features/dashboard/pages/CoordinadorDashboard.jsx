@@ -9,7 +9,7 @@ import {
 } from '../../../shared/ui'
 import useColaCoordinacion from '../hooks/useColaCoordinacion'
 import './CoordinadorDashboard.css'
-import { localeActual } from '../../../shared/i18n'
+import { localeActual, t } from '../../../shared/i18n'
 
 const fechaDeHoy = () => {
   const f = new Date().toLocaleDateString(localeActual(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
@@ -24,7 +24,7 @@ const Empresas = ({ empresas, cargando, error, onReintentar }) => {
   }, [empresas, busqueda])
   return (
     <Panel relleno={false} className="cd-empresas" titulo="Empresas registradas"
-      descripcion={cargando ? undefined : `${empresas.length} empresa${empresas.length === 1 ? '' : 's'} en la institución`}>
+      descripcion={cargando ? undefined : t('{{count}} empresas en la institución', { count: empresas.length })}>
       {empresas.length > 5 && (
         <div className="cd-empresas__buscar">
           <Filtros opciones={[]} valor="" onCambiar={() => {}} busqueda={busqueda} onBuscar={setBusqueda} placeholderBusqueda="Buscar empresa, sector o RUC" />
@@ -64,8 +64,8 @@ const CoordinadorDashboard = () => {
       clave: 'tipo', etiqueta: 'Qué falta', principal: true,
       render: i => (
         <span className="cd-que">
-          <span className="cd-que__tipo">{i.tipo}{i.urgente && <span className="cd-que__urgente"> · urgente</span>}</span>
-          <span className="cd-que__detalle">{i.detalle}</span>
+          <span className="cd-que__tipo">{t(i.tipo)}{i.urgente && <span className="cd-que__urgente"> · {t('urgente')}</span>}</span>
+          <span className="cd-que__detalle">{t(i.detalle)}</span>
         </span>
       ),
     },
@@ -93,22 +93,22 @@ const CoordinadorDashboard = () => {
   return (
     <MainLayout title="Inicio">
       <div className="cd">
-        <EncabezadoPagina titulo="Te toca" descripcion={`${fechaDeHoy()}. Lo que espera una acción y qué parte debe moverse en cada caso.`} />
+        <EncabezadoPagina titulo="Te toca" descripcion={t('{{fecha}}. Lo que espera una acción y qué parte debe moverse en cada caso.', { fecha: fechaDeHoy() })} />
 
-        <nav className="cd-resumen" aria-label="Resumen de pendientes">
+        <nav className="cd-resumen" aria-label={t('Resumen de pendientes')}>
           {resumen.map(r => (
             <Link key={r.a + r.texto} to={r.a} className={`cd-resumen__item${r.valor || c.fallo[r.clave] ? '' : ' es-cero'}`}>
-              <b>{c.cargando || c.fallo[r.clave] ? '—' : r.valor}</b>{r.texto}
+              <b>{c.cargando || c.fallo[r.clave] ? '—' : r.valor}</b>{t(r.texto)}
             </Link>
           ))}
         </nav>
 
         <div className="cd-rejilla">
           <Panel relleno={false} className="cd-cola" titulo="Cola de trabajo"
-            descripcion={c.cargando || c.fallidas.length ? undefined : `${deCoordinacion} esperan a coordinación · ${c.cola.length - deCoordinacion} a la empresa`}>
+            descripcion={c.cargando || c.fallidas.length ? undefined : t('{{coordinacion}} esperan a coordinación · {{empresa}} a la empresa', { coordinacion: deCoordinacion, empresa: c.cola.length - deCoordinacion })}>
             {c.fallidas.length > 0 && (
               <div className="cd-cola__aviso">
-                <Aviso tono="peligro" titulo={`No pudimos cargar: ${c.fallidas.join(', ')}`}
+                <Aviso tono="peligro" titulo={t('No pudimos cargar: {{fuentes}}', { fuentes: c.fallidas.map(f => t(f)).join(', ') })}
                   accion={<Boton tamano="sm" variante="secundario" onClick={c.recargarFallidas}>Reintentar</Boton>}>
                   El resto de la cola sí está al día.
                 </Aviso>
@@ -118,9 +118,9 @@ const CoordinadorDashboard = () => {
               onFila={(i) => setAbierta(abierta === i.id ? null : i.id)} expandida={abierta}
               renderExpansion={(i) => (
                 <div className="cd-detalle">
-                  <p className="cd-detalle__quien">Se resuelve en {i.donde}{i.actua === 'empresa' ? ', como respaldo de la empresa' : ''}.</p>
+                  <p className="cd-detalle__quien">{t(i.actua === 'empresa' ? 'Se resuelve en {{donde}}, como respaldo de la empresa.' : 'Se resuelve en {{donde}}.', { donde: t(i.donde) })}</p>
                   <Link to={i.a} className="ui-boton ui-boton--primario ui-boton--md cd-detalle__accion">
-                    <span>{i.accion}</span><ArrowRight size={16} aria-hidden="true" />
+                    <span>{t(i.accion)}</span><ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               )}
@@ -131,9 +131,9 @@ const CoordinadorDashboard = () => {
 
           <Panel className="cd-riesgo" titulo="Estudiantes en riesgo"
             descripcion="Según horas aprobadas, plan e informes."
-            acciones={<Link to="/coordinador/reportes" className="ds-enlace">Ver reportes <ArrowRight size={16} aria-hidden="true" /></Link>}>
+            acciones={<Link to="/coordinador/reportes" className="ds-enlace">{t('Ver reportes')} <ArrowRight size={16} aria-hidden="true" /></Link>}>
             {c.errorRiesgo ? <EstadoError onReintentar={c.recargarRiesgo} /> : c.cargandoRiesgo ? (
-              <div className="cd-cargando" aria-label="Cargando estudiantes en riesgo" />
+              <div className="cd-cargando" aria-label={t('Cargando estudiantes en riesgo')} />
             ) : c.riesgo.length === 0 ? (
               <EstadoVacio titulo="Nadie en riesgo">Las prácticas en curso van al ritmo esperado.</EstadoVacio>
             ) : (
@@ -143,9 +143,9 @@ const CoordinadorDashboard = () => {
                     <div className="cd-riesgo__cabecera">
                       <Avatar nombre={e.nombre} tamano="sm" />
                       <span className="cd-riesgo__nombre">{e.nombre}<span className="cd-riesgo__empresa">{e.empresa}</span></span>
-                      {e.nivel === 'ALTO' && <span className="cd-riesgo__nivel"><CircleAlert size={14} aria-hidden="true" /> Alto</span>}
+                      {e.nivel === 'ALTO' && <span className="cd-riesgo__nivel"><CircleAlert size={14} aria-hidden="true" /> {t('Alto')}</span>}
                     </div>
-                    <Progreso valor={e.horasAcumuladas} total={e.horasRequeridas} compacto etiqueta={`Horas aprobadas de ${e.nombre}`} />
+                    <Progreso valor={e.horasAcumuladas} total={e.horasRequeridas} compacto etiqueta={t('Horas aprobadas de {{nombre}}', { nombre: e.nombre })} />
                     <ul className="cd-riesgo__motivos">{(e.motivos || []).map(m => <li key={m}>{m}</li>)}</ul>
                   </li>
                 ))}
@@ -155,12 +155,12 @@ const CoordinadorDashboard = () => {
         </div>
 
         {c.kpis && (
-          <dl className="cd-cifras" aria-label="Cifras de la institución">
-            <div><dt>Prácticas en curso</dt><dd>{c.kpis.enCurso ?? 0}</dd></div>
-            <div><dt>Finalizadas</dt><dd>{c.kpis.finalizadas ?? 0}</dd></div>
-            <div><dt>Solicitudes en total</dt><dd>{c.kpis.total ?? 0}</dd></div>
-            <div><dt>Convenios</dt><dd>{c.kpis.convenios ?? 0}</dd></div>
-            <div><dt>Empresas</dt><dd>{c.cargandoEmpresas ? '—' : c.empresas.length}</dd></div>
+          <dl className="cd-cifras" aria-label={t('Cifras de la institución')}>
+            <div><dt>{t('Prácticas en curso')}</dt><dd>{c.kpis.enCurso ?? 0}</dd></div>
+            <div><dt>{t('Finalizadas')}</dt><dd>{c.kpis.finalizadas ?? 0}</dd></div>
+            <div><dt>{t('Solicitudes en total')}</dt><dd>{c.kpis.total ?? 0}</dd></div>
+            <div><dt>{t('Convenios')}</dt><dd>{c.kpis.convenios ?? 0}</dd></div>
+            <div><dt>{t('Empresas')}</dt><dd>{c.cargandoEmpresas ? '—' : c.empresas.length}</dd></div>
           </dl>
         )}
 

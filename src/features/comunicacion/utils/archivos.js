@@ -1,5 +1,6 @@
 // Reglas de adjuntos: las mismas que valida el backend (AdjuntoService), para avisar antes de subir.
 // Los avisos aceptan además video (MP4, MOV, WebM) de hasta 50 MB; el chat no.
+import { t } from '../../../shared/i18n'
 export const MAX_ADJUNTOS = 5
 export const MAX_BYTES = 10 * 1024 * 1024
 export const MAX_BYTES_VIDEO = 50 * 1024 * 1024
@@ -32,14 +33,14 @@ export const agregarArchivos = (actuales, nuevos, { conVideo = false } = {}) => 
     const video = EXTENSIONES_VIDEO.includes(extensionDe(archivo.name))
     const limite = video ? MAX_BYTES_VIDEO : MAX_BYTES
     if (!permitidas.includes(extensionDe(archivo.name))) {
-      errores.push(`${archivo.name}: formato no permitido`)
+      errores.push(t('{{archivo}}: formato no permitido', { archivo: archivo.name }))
     } else if (archivo.size > limite) {
-      errores.push(`${archivo.name}: supera los ${limite / (1024 * 1024)} MB`)
+      errores.push(t('{{archivo}}: supera los {{mb}} MB', { archivo: archivo.name, mb: limite / (1024 * 1024) }))
     } else if (lista.length >= MAX_ADJUNTOS) {
-      errores.push(`Máximo ${MAX_ADJUNTOS} archivos`)
+      errores.push(t('Máximo {{n}} archivos', { n: MAX_ADJUNTOS }))
       break
     } else if (total + archivo.size > MAX_BYTES_TOTAL) {
-      errores.push(`${archivo.name}: entre todos los adjuntos no pueden pasar de 100 MB`)
+      errores.push(t('{{archivo}}: entre todos los adjuntos no pueden pasar de 100 MB', { archivo: archivo.name }))
     } else {
       lista.push(archivo)
       total += archivo.size

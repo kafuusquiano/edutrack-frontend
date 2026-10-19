@@ -1,5 +1,6 @@
 // Etiqueta de estado compartida por plan, informes, horas y prácticas (con el tono del sistema de diseño)
 import { Estado } from '../../../shared/ui'
+import { t, tx } from '../../../shared/i18n'
 
 const ESTADOS = {
   BORRADOR:   { texto: 'Borrador',          tono: 'neutro' },
@@ -18,7 +19,7 @@ const ESTADOS = {
 
 const EstadoChip = ({ estado, texto }) => {
   const cfg = ESTADOS[estado] || { texto: estado, tono: 'neutro' }
-  return <Estado icono tono={cfg.tono}>{texto || cfg.texto}</Estado>
+  return <Estado icono tono={cfg.tono}>{tx(texto) || t(cfg.texto)}</Estado>
 }
 
 export default EstadoChip

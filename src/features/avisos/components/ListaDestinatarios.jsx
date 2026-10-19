@@ -6,6 +6,7 @@ import { Avatar, Estado, EstadoError, EstadoVacio, Pestanas } from '../../../sha
 import { formatDateTime } from '../../../shared/utils/formatDate'
 import { detallePersona } from '../utils/etiquetas'
 import './avisos.css'
+import { t } from '../../../shared/i18n'
 
 const FILTROS = [
   { clave: 'todos',     etiqueta: 'Todos',     cumple: () => true },
@@ -17,7 +18,7 @@ const ListaDestinatarios = ({ aviso }) => {
   const { data, loading, error, refetch } = useFetch(() => getDestinatarios(aviso.id), [aviso.id], { silencioso: true })
   const [filtro, setFiltro] = useState('todos')
   if (error) return <EstadoError onReintentar={refetch}>{error}</EstadoError>
-  if (loading) return <div className="avs-cargando" role="status" aria-label="Cargando destinatarios" />
+  if (loading) return <div className="avs-cargando" role="status" aria-label={t('Cargando destinatarios')} />
 
   const todos = data || []
   const filtros = FILTROS.filter(f => !f.soloTarea || aviso.requiereAccion)
@@ -36,7 +37,7 @@ const ListaDestinatarios = ({ aviso }) => {
                 <span className="avs-destinatario__carrera">{detallePersona(d)}</span>
               </span>
               <span className="avs-destinatario__estado">
-                <Estado tono={d.leidoEn ? 'ok' : 'neutro'}>{d.leidoEn ? `Leído ${formatDateTime(d.leidoEn)}` : 'Sin leer'}</Estado>
+                <Estado tono={d.leidoEn ? 'ok' : 'neutro'}>{d.leidoEn ? t('Leído {{fecha}}', { fecha: formatDateTime(d.leidoEn) }) : 'Sin leer'}</Estado>
                 {aviso.requiereAccion && <Estado tono={d.completadoEn ? 'ok' : 'pendiente'}>{d.completadoEn ? 'Hecho' : 'Sin hacer'}</Estado>}
               </span>
             </li>

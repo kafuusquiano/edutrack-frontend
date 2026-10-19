@@ -1,5 +1,6 @@
 // Cuerpo de un aviso: respeta los saltos de línea, convierte los enlaces http(s) en enlaces y, si hay enlaces de
 // YouTube, muestra su reproductor debajo del texto. Solo se enlaza http(s): nunca se interpreta HTML del autor.
+import { t } from '../../../shared/i18n'
 const ENLACE = /(https?:\/\/[^\s<>"']+)/g
 const FINAL_SOBRANTE = /[.,;:!?)\]]+$/
 
@@ -37,7 +38,7 @@ const TextoAviso = ({ texto = '' }) => {
       </p>
       {videos.map(id => (
         <div key={id} className="avs-youtube">
-          <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title="Video de YouTube del aviso" loading="lazy"
+          <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={t('Video de YouTube del aviso')} loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin" />
         </div>
