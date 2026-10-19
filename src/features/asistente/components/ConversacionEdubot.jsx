@@ -63,6 +63,12 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
         </div>
       )}
 
+      {voz.errorVoz && (
+        <p className="ebc-error-voz" role="alert">
+          {voz.errorVoz}
+          <button type="button" onClick={voz.limpiarErrorVoz} aria-label="Cerrar aviso">×</button>
+        </p>
+      )}
       <div className="ebc-compositor">
         {voz.soportado && (
           <button type="button" className={`ebc-icono${voz.escuchando ? ' es-activo' : ''}`} onClick={voz.toggleEscucha}

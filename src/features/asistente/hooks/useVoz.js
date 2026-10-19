@@ -10,6 +10,7 @@ const useVoz = ({ onTranscripcion } = {}) => {
   const [hablando,    setHablando]    = useState(false)
   const [soportado,   setSoportado]   = useState(false)
   const [modoVoz,     setModoVoz]     = useState(false)
+  const [errorVoz,    setErrorVoz]    = useState('')
 
   const reconocimientoRef = useRef(null)
   const sintesisRef       = useRef(null)
@@ -24,6 +25,7 @@ const useVoz = ({ onTranscripcion } = {}) => {
     if (!usarReconocimiento) return
 
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition
+    setErrorVoz('')
     const rec = new SR()
     rec.lang           = 'es-PE'
     rec.continuous     = false
@@ -32,7 +34,16 @@ const useVoz = ({ onTranscripcion } = {}) => {
 
     rec.onstart  = () => setEscuchando(true)
     rec.onend    = () => setEscuchando(false)
-    rec.onerror  = () => setEscuchando(false)
+    rec.onerror  = (e) => {
+      setEscuchando(false)
+      setErrorVoz({
+        'not-allowed':   'Permite el uso del micrófono en tu navegador para dictar.',
+        'service-not-allowed': 'Permite el uso del micrófono en tu navegador para dictar.',
+        'audio-capture': 'No encontramos un micrófono conectado.',
+        'no-speech':     'No te escuchamos. Pulsa el micrófono y vuelve a intentarlo.',
+        'network':       'El dictado necesita conexión a internet.',
+      }[e.error] || (e.error === 'aborted' ? '' : 'No se pudo usar el dictado por voz.'))
+    }
 
     rec.onresult = (e) => {
       const texto = e.results[0][0].transcript
@@ -40,7 +51,7 @@ const useVoz = ({ onTranscripcion } = {}) => {
     }
 
     reconocimientoRef.current = rec
-    rec.start()
+    try { rec.start() } catch { setErrorVoz('No se pudo usar el dictado por voz.') }
   }, [onTranscripcion])
 
   // ── Detener escucha ────────────────────────────────────────────
@@ -107,6 +118,8 @@ const useVoz = ({ onTranscripcion } = {}) => {
   }, [])
 
   return {
+    errorVoz,
+    limpiarErrorVoz: () => setErrorVoz(''),
     escuchando,
     hablando,
     soportado,

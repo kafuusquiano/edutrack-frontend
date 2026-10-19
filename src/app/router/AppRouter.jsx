@@ -25,7 +25,7 @@ const SiModuloActivo = ({ modulo, children }) => {
 }
 
 const AppRouter = () => (
-  <BrowserRouter>
+  <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
     <TemaSegunSesion />
     <PrecargaPantallas />
     {/* Mientras se descarga el código de una feature (primera visita) */}

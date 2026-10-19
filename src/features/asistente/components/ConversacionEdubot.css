@@ -45,3 +45,9 @@
   .ebc-puntos i { animation: none }
   .ebc-icono, .ebc-enviar { transition: none }
 }
+
+/* Aviso cuando el dictado por voz no puede usarse (permiso, sin micrófono, sin conexión) */
+.ebc-error-voz { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-2); margin: 0 0 var(--ds-e-2); padding: var(--ds-e-2) var(--ds-e-3);
+  border-radius: var(--ds-r-sm); background: var(--ds-pendiente-fondo); color: var(--ds-pendiente); font-size: var(--ds-t-sm) }
+.ebc-error-voz button { flex: none; width: 28px; height: 28px; border: 0; border-radius: var(--ds-r-sm); background: none; color: inherit; font-size: 18px; line-height: 1; cursor: pointer }
+.ebc-error-voz button:focus-visible { outline: none; box-shadow: var(--ds-foco) }

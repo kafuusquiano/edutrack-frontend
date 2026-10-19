@@ -28,6 +28,7 @@ export const RUTAS_POR_ROL = {
     ofertas:        '/empresa/ofertas',
     practicas:      '/empresa/seguimiento',
     practicantes:   '/empresa/practicantes',
+    convenios:      '/empresa/dashboard',      // sus convenios están en el Inicio
     evaluaciones:   '/empresa/evaluaciones',
     horas:          '/empresa/revision',
     revision:       '/empresa/revision',
@@ -60,6 +61,7 @@ export const RUTAS_POR_ROL = {
     practicas:      '/coordinador/seguimiento',
     horas:          '/coordinador/revision',
     revision:       '/coordinador/revision',
+    convenios:      '/coordinador/convenios',
   },
   // El administrador usa las pantallas de coordinación + Usuarios e Institución
   [ROLES.ADMIN_INSTITUCION]: {
@@ -75,6 +77,7 @@ export const RUTAS_POR_ROL = {
     practicas:      '/coordinador/seguimiento',
     horas:          '/coordinador/revision',
     revision:       '/coordinador/revision',
+    convenios:      '/coordinador/convenios',
   },
   // Dueño del servicio: solo el panel de instituciones y su cuenta
   [ROLES.PLATAFORMA]: {

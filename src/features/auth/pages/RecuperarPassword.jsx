@@ -89,9 +89,6 @@ const RecuperarPassword = () => {
 
           {/* ── Paso 1: email ── */}
           {step === 1 && (<>
-            <Link to="/login" className="auth__back">
-              <ArrowLeft size={14} /> Volver al inicio de sesión
-            </Link>
             <Steps current={1} />
             <h1 className="auth__heading">Recuperar contraseña</h1>
             <p className="auth__sub">
@@ -119,6 +116,9 @@ const RecuperarPassword = () => {
                 {loading ? 'Enviando...' : 'Enviar código'}
               </button>
             </form>
+            <Link to="/login" className="auth__back">
+              <ArrowLeft size={14} /> Volver al inicio de sesión
+            </Link>
           </>)}
 
           {/* ── Paso 2: código + nueva contraseña ── */}
@@ -207,6 +207,9 @@ const RecuperarPassword = () => {
                 <Clock size={13} /> Reenviar código
               </button>
             </p>
+            <Link to="/login" className="auth__back">
+              <ArrowLeft size={14} /> Volver al inicio de sesión
+            </Link>
           </>)}
 
           {/* ── Paso 3: éxito ── */}

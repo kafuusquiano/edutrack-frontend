@@ -13,7 +13,7 @@
 /* ── Columna del formulario ── */
 .auth__form-wrap { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: var(--ds-e-7) clamp(var(--ds-e-5), 4vw, var(--ds-e-7)) }
 .auth__form-inner { width: 100%; max-width: 400px }
-.auth__brand { display: inline-flex; align-items: center; gap: var(--ds-e-2); margin-bottom: var(--ds-e-6); border-radius: var(--ds-r-sm); text-decoration: none }
+.auth__brand { display: flex; width: fit-content; align-items: center; gap: var(--ds-e-2); margin-bottom: var(--ds-e-6); border-radius: var(--ds-r-sm); text-decoration: none }
 .auth__brand-nombre { font: 800 var(--ds-t-xl)/1 var(--ds-fuente); letter-spacing: -.02em; color: var(--ds-marca-tinta) }
 .auth__brand:focus-visible { outline: none; box-shadow: var(--ds-foco) }
 .auth__brand-logo { height: 44px; width: auto }
@@ -72,7 +72,8 @@ select.auth__input { appearance: none; cursor: pointer }
 
 .auth__footer { margin: var(--ds-e-5) 0 0; text-align: center; font-size: var(--ds-t-sm); color: var(--ds-texto-2) }
 .auth__footer + .auth__footer { margin-top: var(--ds-e-2) }
-.auth__back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--ds-e-4); padding: 0; border: 0; background: none;
+/* «Volver al inicio de sesión»: debajo de la acción principal, centrado y en su propia línea */
+.auth__back { display: flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; margin: var(--ds-e-5) auto 0; padding: 6px 8px; border: 0; border-radius: var(--ds-r-sm); background: none;
   font: 500 var(--ds-t-sm) var(--ds-fuente); color: var(--ds-texto-2); cursor: pointer }
 .auth__back:hover { color: var(--ds-marca-500) }
 .auth__link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none;

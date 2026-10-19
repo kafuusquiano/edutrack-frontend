@@ -60,3 +60,7 @@
   .cal-grilla { transition: none }
   .cal-cargando { animation: none }
 }
+
+/* Evento sin destino: informativo, no clicable */
+.cal-evento--fijo { cursor: default }
+.cal-evento--fijo:hover { filter: none; transform: none }

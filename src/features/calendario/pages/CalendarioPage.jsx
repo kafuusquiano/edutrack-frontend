@@ -74,12 +74,13 @@ const CalendarioPage = () => {
                     <div key={clave} className={`cal-celda${fuera ? ' es-fuera' : ''}${clave === hoy ? ' es-hoy' : ''}`}>
                       <span className="cal-celda__numero" aria-hidden="true">{d.getDate()}</span>
                       {eventos.length > 0 && <span className="ds-oculto">{fechaLarga(d)}{clave === hoy ? ' (hoy)' : ''}:</span>}
-                      {eventos.slice(0, 3).map((e, i) => (
-                        <button key={i} type="button" className={`cal-evento cal-tipo--${TIPOS[e.tipo]?.clase}`}
-                          onClick={() => abrir(e)} title={`${TIPOS[e.tipo]?.etiqueta} · ${e.titulo}${e.detalle ? ` · ${e.detalle}` : ''}`}>
-                          <span className="ds-oculto">{TIPOS[e.tipo]?.etiqueta}: </span>{e.titulo}
-                        </button>
-                      ))}
+                      {eventos.slice(0, 3).map((e, i) => {
+                        const titulo = `${TIPOS[e.tipo]?.etiqueta} · ${e.titulo}${e.detalle ? ` · ${e.detalle}` : ''}`
+                        const contenido = <><span className="ds-oculto">{TIPOS[e.tipo]?.etiqueta}: </span>{e.titulo}</>
+                        return rutaDeEnlace(user?.rol, e.enlace)
+                          ? <button key={i} type="button" className={`cal-evento cal-tipo--${TIPOS[e.tipo]?.clase}`} onClick={() => abrir(e)} title={titulo}>{contenido}</button>
+                          : <span key={i} className={`cal-evento cal-evento--fijo cal-tipo--${TIPOS[e.tipo]?.clase}`} title={titulo}>{contenido}</span>
+                      })}
                       {eventos.length > 3 && <span className="cal-celda__mas">+{eventos.length - 3}<span className="ds-oculto"> más</span></span>}
                     </div>
                   )
@@ -94,7 +95,7 @@ const CalendarioPage = () => {
                 <ul className="cal-proximos__lista">
                   {proximos.map((e, i) => (
                     <li key={i}>
-                      <button type="button" className="cal-proximo" onClick={() => abrir(e)} disabled={!e.enlace}>
+                      <button type="button" className="cal-proximo" onClick={() => abrir(e)} disabled={!rutaDeEnlace(user?.rol, e.enlace)}>
                         <span className={`cal-marca cal-tipo--${TIPOS[e.tipo]?.clase}`} aria-hidden="true" />
                         <span className="cal-proximo__texto">
                           <strong>{e.titulo}</strong>

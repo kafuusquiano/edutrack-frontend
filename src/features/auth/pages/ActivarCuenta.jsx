@@ -44,9 +44,6 @@ const ActivarCuenta = () => {
   return (
     <AuthLayout titulo="Activar cuenta">
 
-          <Link to="/login" className="auth__back">
-            <ArrowLeft size={14} /> Volver al inicio de sesión
-          </Link>
           <h1 className="auth__heading">Activa tu cuenta</h1>
           <p className="auth__sub">
             Ingresa el código que recibiste en la invitación y elige tu contraseña.
@@ -112,6 +109,9 @@ const ActivarCuenta = () => {
               {loading ? 'Activando...' : 'Activar cuenta'}
             </button>
           </form>
+          <Link to="/login" className="auth__back">
+            <ArrowLeft size={14} /> Volver al inicio de sesión
+          </Link>
     </AuthLayout>
   )
 }
