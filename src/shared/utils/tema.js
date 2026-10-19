@@ -23,9 +23,14 @@ export const aplicarTema = (tema = leerTema()) => {
   document.documentElement.dataset.tema = resolver(tema)
 }
 
+// Quien muestra el tema elegido (Configuración, pie del sistema) se entera al cambiarlo desde otro sitio
+const oyentes = new Set()
+export const suscribirTema = (fn) => { oyentes.add(fn); return () => oyentes.delete(fn) }
+
 export const guardarTema = (tema) => {
   try { localStorage.setItem(CLAVE, tema) } catch { /* se aplica igual en esta visita */ }
   aplicarTema(tema)
+  oyentes.forEach(fn => fn())
 }
 
 export const quitarTema = () => { delete document.documentElement.dataset.tema }

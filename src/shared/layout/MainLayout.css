@@ -28,6 +28,16 @@
 }
 .layout__saltar:focus { clip-path: none }
 
+/* Pie del área de trabajo */
+.layout__pie { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-e-4); flex-wrap: wrap;
+  margin-top: var(--ds-e-8); padding-top: var(--ds-e-4); border-top: 1px solid var(--ds-linea) }
+/* Con EduBot (botón flotante abajo a la derecha) el selector se aparta para no quedar debajo */
+.layout:has(.chatwidget__fab) .layout__pie { padding-right: 72px }
+.layout__pie-legal { display: flex; align-items: center; gap: var(--ds-e-2); margin: 0; font-size: 13px; color: var(--ds-texto-3) }
+.layout__pie-legal a { color: var(--ds-texto-3); text-decoration: none; transition: color var(--ds-dur-1) ease }
+.layout__pie-legal a:hover { color: var(--ds-texto) }
+.layout__pie-legal a:focus-visible { outline: none; box-shadow: var(--ds-foco); border-radius: 2px }
+
 @media (max-width: 1023px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "barra" "main" }
   .layout__main { padding: var(--ds-e-5) }

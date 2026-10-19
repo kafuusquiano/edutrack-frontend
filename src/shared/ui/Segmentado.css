@@ -1,0 +1,17 @@
+/* Control segmentado (ver Segmentado.jsx): pista gris con anillo de 1 px; la opción activa en blanco con anillo */
+.ui-segmentado { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 2px; min-width: 0; border: 0;
+  border-radius: var(--ds-r-md); background: var(--ds-hundido); box-shadow: var(--ds-anillo) }
+.ui-segmentado__opcion { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 var(--ds-e-3);
+  border-radius: var(--ds-r-sm); font: 500 13px/1 var(--ds-fuente); color: var(--ds-texto-3); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--ds-dur-1) ease, color var(--ds-dur-1) ease, box-shadow var(--ds-dur-1) ease }
+.ui-segmentado__opcion:hover { color: var(--ds-texto) }
+.ui-segmentado__opcion.es-activa { background: var(--ds-superficie); color: var(--ds-texto); box-shadow: var(--ds-anillo) }
+.ui-segmentado__opcion:has(input:focus-visible) { box-shadow: var(--ds-foco) }
+
+/* Compacto: píldora de 24 px con iconos (pie del sistema) */
+.ui-segmentado--compacto { gap: 0; padding: 0; border-radius: var(--ds-r-full); background: transparent }
+.ui-segmentado--compacto .ui-segmentado__opcion { width: 24px; height: 24px; padding: 0; border-radius: var(--ds-r-full) }
+.ui-segmentado--compacto .ui-segmentado__opcion.es-activa { background: var(--ds-hundido); box-shadow: none }
+@media (pointer: coarse) {
+  .ui-segmentado--compacto .ui-segmentado__opcion { width: 32px; height: 32px }
+}

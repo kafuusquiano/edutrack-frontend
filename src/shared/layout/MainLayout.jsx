@@ -3,11 +3,13 @@
 // Las piezas que dependen de features (riel, barra, EduBot) llegan por ShellContext (ver app/layout/shell.jsx).
 // Los formularios (Dialogo) se abren como subpantalla en el área de trabajo: la pantalla se oculta sin perder su
 // estado (filtros, búsqueda, scroll). Las confirmaciones, como panel arriba con la pantalla inactiva.
+// Al final del área de trabajo, un pie con los enlaces legales y el selector de tema.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useShell } from './ShellContext'
 import { SubpantallaContext } from './SubpantallaContext'
 import useTituloPagina from '../hooks/useTituloPagina'
+import SelectorTema from '../ui/SelectorTema'
 import './MainLayout.css'
 
 const MainLayout = ({ children, title }) => {
@@ -62,6 +64,14 @@ const MainLayout = ({ children, title }) => {
             {children}
           </div>
         </SubpantallaContext.Provider>
+
+        {/* Pie del área de trabajo, como el de vercel.com: enlaces legales y selector de tema compacto */}
+        <footer className="layout__pie">
+          <p className="layout__pie-legal">
+            © {new Date().getFullYear()} EduTrack<span aria-hidden="true">·</span><Link to="/terminos">Términos</Link><span aria-hidden="true">·</span><Link to="/privacidad">Privacidad</Link>
+          </p>
+          <SelectorTema compacto />
+        </footer>
       </main>
 
       {/* Widgets globales (EduBot para estudiantes): ver app/layout/shell.jsx */}
