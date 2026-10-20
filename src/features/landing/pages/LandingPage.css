@@ -34,13 +34,15 @@
 .lnd-inicial--estudiante { background: var(--ds-parte-estudiante-fondo); color: var(--ds-parte-estudiante-texto) }
 
 /* ── Portada ── */
-.lnd-hero { padding-top: clamp(64px, 10vw, 128px) }
+/* En pantallas bajas (laptops) el margen superior se reduce para que el titular y los botones entren sin desplazar */
+.lnd-hero { padding-top: clamp(40px, min(10vw, 12svh), 128px) }
 .lnd-hero__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ds-e-7) }
 .lnd-hero__titulo { margin: 0; max-width: 15ch; font: var(--ds-peso-display) clamp(2.5rem, 5.4vw, 4rem)/1 var(--ds-fuente); letter-spacing: -.06em; color: var(--ds-texto); text-wrap: balance }
 .lnd-hero__sub { margin: var(--ds-e-5) 0 0; max-width: 54ch; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.6; color: var(--ds-texto-3); text-wrap: pretty }
 .lnd-hero__acciones { display: flex; flex-wrap: wrap; gap: var(--ds-e-3); margin-top: var(--ds-e-6) }
 /* Columna derecha: fotos que se alternan (HeroCarrusel) y la lista de partes como leyenda. Encuadre fijo 4:5 */
-.lnd-hero__lado { display: grid; gap: var(--ds-e-4); width: clamp(240px, 26vw, 330px) }
+/* Alto de la foto según el alto de la ventana: la columna nunca es más alta que el texto y no lo empuja hacia abajo */
+.lnd-hero__lado { --alto-foto: clamp(220px, calc(100svh - 400px), 412px); display: grid; gap: var(--ds-e-3); width: min(26vw, calc(var(--alto-foto) * .8)) }
 .lnd-hero__fotos { position: relative; aspect-ratio: 4 / 5; border-radius: var(--ds-r-lg); overflow: hidden;
   /* Translucidez de abajo hacia arriba: sólida abajo, transparente arriba (se funde con el fondo blanco) */
   -webkit-mask-image: linear-gradient(to top, #000 38%, transparent 100%); mask-image: linear-gradient(to top, #000 38%, transparent 100%) }
@@ -150,7 +152,7 @@
 /* ── Tableta ── */
 @media (max-width: 1023px) {
   .lnd-hero__rejilla { grid-template-columns: minmax(0, 1fr) }
-  .lnd-hero__lado { width: 100%; max-width: 560px }
+  .lnd-hero__lado { width: 100%; max-width: 560px; --alto-foto: auto }
   .lnd-hero__fotos { aspect-ratio: 16 / 10 }
   .lnd-hero__foto--estudiante { object-position: 50% 25% }
   .lnd-hero__partes { display: flex; flex-wrap: wrap; gap: var(--ds-e-2) var(--ds-e-5) }
