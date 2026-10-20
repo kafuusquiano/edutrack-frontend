@@ -44,11 +44,13 @@
 /* Alto de la foto según el alto de la ventana: la columna nunca es más alta que el texto y no lo empuja hacia abajo */
 .lnd-hero__lado { --alto-foto: clamp(240px, calc(100svh - 300px), 500px); display: grid; gap: var(--ds-e-3); width: min(30vw, calc(var(--alto-foto) * .8)) }
 .lnd-hero__fotos { position: relative; aspect-ratio: 4 / 5; border-radius: var(--ds-r-lg); overflow: hidden;
-  /* Translucidez de abajo hacia arriba: sólida abajo, transparente arriba (se funde con el fondo blanco) */
-  -webkit-mask-image: linear-gradient(to top, #000 38%, transparent 100%); mask-image: linear-gradient(to top, #000 38%, transparent 100%) }
-/* Degradado diagonal a 40° sobre las tres fotos (marino de la marca muy suave, solo en la esquina inferior) */
+  /* Translucidez que nace en la esquina inferior izquierda y se esparce hacia el resto: sólida en esa esquina,
+     transparente hacia arriba y a la derecha (se funde con el fondo blanco) */
+  -webkit-mask-image: radial-gradient(ellipse 150% 125% at 0% 100%, #000 45%, rgb(0 0 0 / .55) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 150% 125% at 0% 100%, #000 45%, rgb(0 0 0 / .55) 72%, transparent 100%) }
+/* Tinte marino de la marca, muy suave, desde la misma esquina inferior izquierda */
 .lnd-hero__fotos::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(40deg, rgb(1 25 97 / .28) 0%, rgb(1 25 97 / .08) 40%, transparent 70%) }
+  background: radial-gradient(ellipse 120% 100% at 0% 100%, rgb(1 25 97 / .28) 0%, rgb(1 25 97 / .08) 45%, transparent 75%) }
 .lnd-hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1000ms ease-in-out }
 .lnd-hero__foto.es-activa { opacity: 1 }
 /* Estudiante: protagonista y nítido. Empresa e institución: referenciales, algo más apagadas */
