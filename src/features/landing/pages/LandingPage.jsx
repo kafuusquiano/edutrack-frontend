@@ -10,6 +10,7 @@ import { ArrowRight, BarChart3, ChevronDown, ClipboardCheck, Clock3, FileCheck2,
 import PaginaPublica from '../components/publico/PaginaPublica'
 import useAparecer from '../components/inicio/useAparecer'
 import Captura from '../components/inicio/Captura'
+import HeroCarrusel from '../components/inicio/HeroCarrusel'
 import capturaEstudiante from '../../../assets/images/producto/estudiante.webp'
 import capturaEmpresa from '../../../assets/images/producto/empresa.webp'
 import capturaCoordinacion from '../../../assets/images/producto/coordinacion.webp'
@@ -121,11 +122,7 @@ const LandingPage = () => {
                 <a href="#como-funciona" className="lnd-boton lnd-boton--secundario lnd-boton--grande">Ver cómo funciona</a>
               </div>
             </div>
-            <ul className="lnd-hero__partes" aria-label="Para las tres partes de la práctica">
-              {PARTES.map(p => (
-                <li key={p.clave}><a href={`#parte-${p.clave}`}><span aria-hidden="true">{INICIAL[p.clave]}</span>{p.rotulo}</a></li>
-              ))}
-            </ul>
+            <HeroCarrusel partes={PARTES} iniciales={INICIAL} />
           </div>
           <div className="lnd-c">
             <div className="lnd-hero__visual">

@@ -35,13 +35,28 @@
 
 /* ── Portada ── */
 .lnd-hero { padding-top: clamp(64px, 10vw, 128px) }
-.lnd-hero__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--ds-e-7) }
+.lnd-hero__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ds-e-7) }
 .lnd-hero__titulo { margin: 0; max-width: 15ch; font: var(--ds-peso-display) clamp(2.5rem, 5.4vw, 4rem)/1 var(--ds-fuente); letter-spacing: -.06em; color: var(--ds-texto); text-wrap: balance }
 .lnd-hero__sub { margin: var(--ds-e-5) 0 0; max-width: 54ch; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.6; color: var(--ds-texto-3); text-wrap: pretty }
 .lnd-hero__acciones { display: flex; flex-wrap: wrap; gap: var(--ds-e-3); margin-top: var(--ds-e-6) }
+/* Columna derecha: fotos que se alternan (HeroCarrusel) y la lista de partes como leyenda. Encuadre fijo 4:5 */
+.lnd-hero__lado { display: grid; gap: var(--ds-e-4); width: clamp(240px, 26vw, 330px) }
+.lnd-hero__fotos { position: relative; aspect-ratio: 4 / 5; border-radius: var(--ds-r-lg); overflow: hidden;
+  /* Translucidez de abajo hacia arriba: sólida abajo, transparente arriba (se funde con el fondo blanco) */
+  -webkit-mask-image: linear-gradient(to top, #000 38%, transparent 100%); mask-image: linear-gradient(to top, #000 38%, transparent 100%) }
+/* Degradado diagonal a 40° sobre las tres fotos (marino de la marca muy suave, solo en la esquina inferior) */
+.lnd-hero__fotos::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(40deg, rgb(1 25 97 / .28) 0%, rgb(1 25 97 / .08) 40%, transparent 70%) }
+.lnd-hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1000ms ease-in-out }
+.lnd-hero__foto.es-activa { opacity: 1 }
+/* Estudiante: protagonista y nítido. Empresa e institución: referenciales, algo más apagadas */
+.lnd-hero__foto--empresa, .lnd-hero__foto--institucion { filter: saturate(.8) }
+.lnd-hero__foto--estudiante { object-position: 50% 30% }
+
 .lnd-hero__partes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-e-1); min-width: 200px }
+.lnd-hero__partes li.es-activa a { color: var(--ds-texto); border-bottom-color: var(--ds-texto) }
 .lnd-hero__partes a { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-2) 0; border-bottom: 1px solid var(--ds-linea);
-  font-size: var(--ds-t-sm); color: var(--ds-texto-2); text-decoration: none; transition: color var(--ds-dur-1) ease }
+  font-size: var(--ds-t-sm); color: var(--ds-texto-2); text-decoration: none; transition: color 300ms ease, border-color 300ms ease }
 .lnd-hero__partes a:hover { color: var(--ds-texto) }
 .lnd-hero__partes a span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font: 600 11px/1 var(--ds-fuente) }
 .lnd-hero__partes li:nth-child(1) a span { background: var(--ds-parte-estudiante-fondo); color: var(--ds-parte-estudiante-texto) }
@@ -135,6 +150,9 @@
 /* ── Tableta ── */
 @media (max-width: 1023px) {
   .lnd-hero__rejilla { grid-template-columns: minmax(0, 1fr) }
+  .lnd-hero__lado { width: 100%; max-width: 560px }
+  .lnd-hero__fotos { aspect-ratio: 16 / 10 }
+  .lnd-hero__foto--estudiante { object-position: 50% 25% }
   .lnd-hero__partes { display: flex; flex-wrap: wrap; gap: var(--ds-e-2) var(--ds-e-5) }
   .lnd-hero__partes a { border-bottom: 0; padding: 0 }
   .lnd-parte { grid-template-columns: minmax(0, 1fr) }
@@ -158,5 +176,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lnd-boton, .lnd-pregunta summary svg { transition: none }
+  .lnd-boton, .lnd-pregunta summary svg, .lnd-hero__foto { transition: none }
 }
