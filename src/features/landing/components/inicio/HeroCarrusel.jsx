@@ -1,7 +1,7 @@
 // Columna derecha de la portada: una foto por cada parte de la práctica (estudiante, empresa, institución) que se
 // alterna sola con un fundido (4 s visible + 1 s de transición, en bucle), sin botones. Cada foto lleva un degradado
 // diagonal a 40° y se desvanece de abajo hacia arriba hasta fundirse con el fondo blanco (ver LandingPage.css).
-// La lista de partes queda debajo como leyenda: marca la foto actual y sigue enlazando a cada sección.
+// Debajo, solo el rótulo de la parte que se muestra (Estudiantes, Empresas o Instituciones), enlazado a su sección.
 // Se detiene con el ratón o el foco encima, con la pestaña oculta y con «reducir movimiento» (queda la primera foto).
 // Fotos: estudiante (banco propio del proyecto); empresa: Torre Interbank, sede de Intercorp (Wikimedia Commons,
 // autor «Pussy Cat», licencia de atribución); institución: sede UTP Lima Centro (utp.edu.pe). Las de marcas de terceros

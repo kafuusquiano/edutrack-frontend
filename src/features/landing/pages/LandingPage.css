@@ -42,7 +42,7 @@
 .lnd-hero__acciones { display: flex; flex-wrap: wrap; gap: var(--ds-e-3); margin-top: var(--ds-e-6) }
 /* Columna derecha: fotos que se alternan (HeroCarrusel) y la lista de partes como leyenda. Encuadre fijo 4:5 */
 /* Alto de la foto según el alto de la ventana: la columna nunca es más alta que el texto y no lo empuja hacia abajo */
-.lnd-hero__lado { --alto-foto: clamp(220px, calc(100svh - 400px), 412px); display: grid; gap: var(--ds-e-3); width: min(26vw, calc(var(--alto-foto) * .8)) }
+.lnd-hero__lado { --alto-foto: clamp(240px, calc(100svh - 300px), 500px); display: grid; gap: var(--ds-e-3); width: min(30vw, calc(var(--alto-foto) * .8)) }
 .lnd-hero__fotos { position: relative; aspect-ratio: 4 / 5; border-radius: var(--ds-r-lg); overflow: hidden;
   /* Translucidez de abajo hacia arriba: sólida abajo, transparente arriba (se funde con el fondo blanco) */
   -webkit-mask-image: linear-gradient(to top, #000 38%, transparent 100%); mask-image: linear-gradient(to top, #000 38%, transparent 100%) }
@@ -55,7 +55,11 @@
 .lnd-hero__foto--empresa, .lnd-hero__foto--institucion { filter: saturate(.8) }
 .lnd-hero__foto--estudiante { object-position: 50% 30% }
 
-.lnd-hero__partes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-e-1); min-width: 200px }
+/* Rótulo de la foto actual: los tres ocupan la misma celda y solo se ve el activo, con el mismo fundido que la foto
+   (visibility saca del orden de tabulación a los ocultos) */
+.lnd-hero__partes { list-style: none; margin: 0; padding: 0; display: grid }
+.lnd-hero__partes li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 1000ms ease-in-out, visibility 1000ms }
+.lnd-hero__partes li.es-activa { opacity: 1; visibility: visible }
 .lnd-hero__partes li.es-activa a { color: var(--ds-texto); border-bottom-color: var(--ds-texto) }
 .lnd-hero__partes a { display: flex; align-items: center; gap: var(--ds-e-3); padding: var(--ds-e-2) 0; border-bottom: 1px solid var(--ds-linea);
   font-size: var(--ds-t-sm); color: var(--ds-texto-2); text-decoration: none; transition: color 300ms ease, border-color 300ms ease }
@@ -155,8 +159,7 @@
   .lnd-hero__lado { width: 100%; max-width: 560px; --alto-foto: auto }
   .lnd-hero__fotos { aspect-ratio: 16 / 10 }
   .lnd-hero__foto--estudiante { object-position: 50% 25% }
-  .lnd-hero__partes { display: flex; flex-wrap: wrap; gap: var(--ds-e-2) var(--ds-e-5) }
-  .lnd-hero__partes a { border-bottom: 0; padding: 0 }
+  .lnd-hero__foto--empresa { object-position: 50% 12% }
   .lnd-parte { grid-template-columns: minmax(0, 1fr) }
   .lnd-parte__visual { border-left: 0; border-top: 1px solid var(--ds-linea); padding-right: clamp(24px, 3vw, 40px) }
   .lnd-parte__captura { border-radius: var(--ds-r-lg) var(--ds-r-lg) 0 0 }
@@ -178,5 +181,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lnd-boton, .lnd-pregunta summary svg, .lnd-hero__foto { transition: none }
+  .lnd-boton, .lnd-pregunta summary svg, .lnd-hero__foto, .lnd-hero__partes li { transition: none }
 }
