@@ -105,6 +105,7 @@
   /* ── Estructura ── */
   --ds-barra-alto: 64px;
   --ds-riel-ancho: 240px;
+  --ds-riel-contraido: 64px;   /* riel solo con iconos */
   /* Puntos de corte (referencia; en @media se escriben en px): 640 · 1024 · 1280 */
 }
 

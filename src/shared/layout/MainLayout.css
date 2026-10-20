@@ -5,7 +5,10 @@
   grid-template-rows: var(--ds-barra-alto) 1fr;
   grid-template-areas: "barra barra" "riel main";
   min-height: 100dvh;
+  transition: grid-template-columns var(--ds-dur-3) var(--ds-curva);
 }
+/* Riel contraído (solo iconos): el área de trabajo ocupa el ancho liberado */
+.layout--riel-contraido { grid-template-columns: var(--ds-riel-contraido) minmax(0, 1fr) }
 .layout__main {
   grid-area: main; min-width: 0;
   width: 100%; max-width: 1440px;

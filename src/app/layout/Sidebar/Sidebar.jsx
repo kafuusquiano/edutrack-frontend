@@ -1,11 +1,14 @@
 // src/app/layout/Sidebar/Sidebar.jsx
 // Riel de navegación agrupado por secciones, con contadores en vivo. Bajo 1024 px es un cajón que se abre
 // desde la barra superior (Escape o el fondo lo cierran). Los módulos apagados no aparecen.
-import { useEffect, useRef } from 'react'
+// Escritorio: puede contraerse a solo iconos (contraido); el nombre de cada sección aparece en un tooltip al pasar el
+// ratón o con el foco, y sigue en el enlace para lectores de pantalla.
+import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import {
   X, Bot, LayoutDashboard, FileText, Clock, FolderOpen, Star, Bell, Users, Handshake, BarChart2, UserCog,
   Building, Sparkles, Megaphone, MessagesSquare, ClipboardCheck, ListChecks, Briefcase, CalendarDays,
+  PanelLeftClose, PanelLeftOpen,
 } from 'lucide-react'
 import { useAuthContext } from '../../../shared/sesion/AuthContext'
 import { useTiempoReal } from '../../../shared/realtime/TiempoRealContext'
@@ -98,7 +101,7 @@ const agrupar = (items) => items.reduce((secciones, item) => {
   return secciones
 }, [])
 
-const Sidebar = ({ isOpen, onClose, onNavClick }) => {
+const Sidebar = ({ isOpen, onClose, onNavClick, contraido = false, onAlternar }) => {
   const { user } = useAuthContext()
   const { contadores } = useTiempoReal()
   const moduloActivo = useModuloActivo()
@@ -106,6 +109,15 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
   const secciones = agrupar((MENU[user?.rol] || []).filter(i => moduloActivo(i.modulo)))
 
   const riel = useRef(null)
+  // Tooltip del riel contraído: va fuera del flujo (position: fixed) para que el desplazamiento del riel no lo recorte
+  const [tip, setTip] = useState(null)
+  const mostrarTip = (texto) => (e) => {
+    if (!contraido || window.innerWidth < 1024) return
+    const r = e.currentTarget.getBoundingClientRect()
+    setTip({ texto, top: r.top + r.height / 2 })
+  }
+  const ocultarTip = () => setTip(null)
+  useEffect(() => { if (!contraido) setTip(null) }, [contraido])
 
   // Cajón (móvil): el foco entra al abrir, Tab no sale del cajón, Escape lo cierra y el foco vuelve al botón
   useEffect(() => {
@@ -129,7 +141,8 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
   }, [isOpen, onClose])
 
   return (
-    <aside ref={riel} className={`riel${isOpen ? ' riel--abierto' : ''}`} aria-label={t('Navegación principal')}>
+    <aside ref={riel} className={`riel${isOpen ? ' riel--abierto' : ''}${contraido ? ' riel--contraido' : ''}`}
+      aria-label={t('Navegación principal')} onScroll={ocultarTip}>
       {/* Cabecera del cajón (solo bajo 1024 px): quién soy y cerrar */}
       <div className="riel__cajon-cabecera">
         <Avatar nombre={user?.nombre} foto={user?.fotoPerfil} />
@@ -142,13 +155,24 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
         </button>
       </div>
 
+      {/* Contraer o expandir (solo escritorio) */}
+      <div className="riel__alternar-fila">
+        <button type="button" className="riel__alternar" onClick={() => { ocultarTip(); onAlternar?.() }}
+          aria-expanded={!contraido} aria-label={contraido ? t('Expandir menú') : t('Contraer menú')}
+          onMouseEnter={mostrarTip(t('Expandir menú'))} onMouseLeave={ocultarTip}
+          onFocus={mostrarTip(t('Expandir menú'))} onBlur={ocultarTip}>
+          {contraido ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+        </button>
+      </div>
+
       <nav className="riel__nav">
         {secciones.map(({ grupo, items }, i) => (
           <div key={grupo || 'inicio'} className="riel__seccion" role={grupo ? 'group' : undefined}
             aria-labelledby={grupo ? `riel-g${i}` : undefined}>
             {grupo && <span id={`riel-g${i}`} className="riel__grupo">{t(grupo)}</span>}
             {items.map(({ to, label, Icon, contador }) => (
-              <NavLink key={to} to={to} onClick={onNavClick}
+              <NavLink key={to} to={to} onClick={(e) => { ocultarTip(); onNavClick?.(e) }}
+                onMouseEnter={mostrarTip(t(label))} onMouseLeave={ocultarTip} onFocus={mostrarTip(t(label))} onBlur={ocultarTip}
                 className={({ isActive }) => `riel__enlace${isActive ? ' es-activo' : ''}`}>
                 <Icon size={18} aria-hidden="true" />
                 <span className="riel__texto">{t(label)}</span>
@@ -158,6 +182,7 @@ const Sidebar = ({ isOpen, onClose, onNavClick }) => {
           </div>
         ))}
       </nav>
+      {tip && <span className="riel__tip" style={{ top: tip.top }} aria-hidden="true">{tip.texto}</span>}
     </aside>
   )
 }

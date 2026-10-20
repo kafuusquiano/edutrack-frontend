@@ -28,7 +28,46 @@
 
 .riel__cajon-cabecera { display: none }
 
+/* ── Contraer / expandir (solo escritorio) ── */
+.riel { overflow-x: hidden }
+.riel__alternar-fila { display: flex; justify-content: flex-end; padding: var(--ds-e-3) var(--ds-e-3) 0 }
+.riel__alternar {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border: 0; border-radius: var(--ds-r-md); background: transparent; color: var(--ds-texto-3); cursor: pointer;
+  transition: background-color var(--ds-dur-1) ease, color var(--ds-dur-1) ease;
+}
+.riel__alternar:hover { background: var(--ds-hundido); color: var(--ds-texto) }
+.riel__alternar:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ds-marca-500) }
+.riel__enlace { position: relative }
+
+/* Riel contraído: solo iconos centrados. Los textos quedan para lectores de pantalla */
+.riel--contraido .riel__alternar-fila { justify-content: center; padding-inline: 0 }
+.riel--contraido .riel__nav { padding-inline: var(--ds-e-2) }
+.riel--contraido .riel__enlace { justify-content: center; gap: 0; padding: 0 }
+.riel--contraido .riel__texto, .riel--contraido .riel__grupo {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+/* Sin títulos de grupo, una línea fina separa las secciones */
+.riel--contraido .riel__seccion + .riel__seccion { margin-top: var(--ds-e-2); padding-top: var(--ds-e-2); border-top: 1px solid var(--ds-linea) }
+.riel--contraido .ui-contador { position: absolute; top: 2px; right: 2px; transform: scale(.85); transform-origin: top right }
+
+/* Tooltip con el nombre de la sección (riel contraído) */
+.riel__tip {
+  position: fixed; left: calc(var(--ds-riel-contraido) + 8px); z-index: var(--ds-z-aviso); transform: translateY(-50%);
+  padding: 6px 10px; border-radius: var(--ds-r-sm); background: var(--ds-texto); color: var(--ds-fondo);
+  font: 500 12px/1.2 var(--ds-fuente); white-space: nowrap; pointer-events: none; box-shadow: var(--ds-sombra-2);
+  animation: riel-tip var(--ds-dur-1) var(--ds-curva);
+}
+@keyframes riel-tip { from { opacity: 0; transform: translate(-4px, -50%) } }
+
 @media (max-width: 1023px) {
+  .riel__alternar-fila, .riel__tip { display: none }
+  /* El cajón muestra siempre los textos aunque en escritorio el riel esté contraído */
+  .riel--contraido .riel__texto, .riel--contraido .riel__grupo { position: static; width: auto; height: auto; overflow: visible; clip-path: none }
+  .riel--contraido .riel__enlace { justify-content: flex-start; gap: 10px; padding: 0 var(--ds-e-3) }
+  .riel--contraido .riel__nav { padding-inline: var(--ds-e-3) }
+  .riel--contraido .riel__seccion + .riel__seccion { padding-top: 0; border-top: 0 }
+  .riel--contraido .ui-contador { position: static; transform: none }
   .riel {
     position: fixed; top: 0; left: 0; bottom: 0; z-index: var(--ds-z-dialogo);
     width: min(300px, 86vw); height: 100dvh;

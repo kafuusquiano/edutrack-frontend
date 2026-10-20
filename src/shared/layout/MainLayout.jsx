@@ -4,6 +4,8 @@
 // Los formularios (Dialogo) se abren como subpantalla en el área de trabajo: la pantalla se oculta sin perder su
 // estado (filtros, búsqueda, scroll). Las confirmaciones, como panel arriba con la pantalla inactiva.
 // Al final del área de trabajo, un pie con los enlaces legales y el selector de tema.
+// Escritorio: al elegir una sección el riel se contrae a solo iconos y el área de trabajo ocupa ese ancho; su botón lo
+// vuelve a expandir. El estado se recuerda en este navegador. Bajo 1024 px el riel sigue siendo un cajón.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useShell } from './ShellContext'
@@ -13,12 +15,27 @@ import SelectorTema from '../ui/SelectorTema'
 import './MainLayout.css'
 import { t } from '../i18n'
 
+const CLAVE_RIEL = 'edutrack-riel'
+const leerRielContraido = () => {
+  try { return localStorage.getItem(CLAVE_RIEL) === 'contraido' } catch { return false }
+}
+
 const MainLayout = ({ children, title }) => {
   const { Sidebar, Navbar, Extras } = useShell()
   useTituloPagina(title)
   const [menuAbierto, setMenuAbierto] = useState(false)
   const { pathname } = useLocation()
   const cerrarMenu = useCallback(() => setMenuAbierto(false), [])
+  const [rielContraido, setRielContraido] = useState(leerRielContraido)
+  const alternarRiel = useCallback(() => setRielContraido(c => !c), [])
+  // Al elegir una sección: en móvil se cierra el cajón; en escritorio el riel se contrae a solo iconos
+  const alNavegar = useCallback(() => {
+    setMenuAbierto(false)
+    if (window.innerWidth >= 1024) setRielContraido(true)
+  }, [])
+  useEffect(() => {
+    try { localStorage.setItem(CLAVE_RIEL, rielContraido ? 'contraido' : 'expandido') } catch { /* solo en esta visita */ }
+  }, [rielContraido])
 
   // Subpantallas abiertas: 'sub' oculta la pantalla; 'panel' (confirmación) la deja visible pero inactiva
   const [zona, setZona] = useState(null)
@@ -52,10 +69,11 @@ const MainLayout = ({ children, title }) => {
   }, [menuAbierto])
 
   return (
-    <div className="ds layout">
+    <div className={`ds layout${rielContraido ? ' layout--riel-contraido' : ''}`}>
       <a className="layout__saltar" href="#contenido">{t('Saltar al contenido')}</a>
       <Navbar title={title} onMenuClick={() => setMenuAbierto(true)} />
-      <Sidebar isOpen={menuAbierto} onClose={cerrarMenu} onNavClick={cerrarMenu} />
+      <Sidebar isOpen={menuAbierto} onClose={cerrarMenu} onNavClick={alNavegar}
+        contraido={rielContraido} onAlternar={alternarRiel} />
       {menuAbierto && <div className="layout__fondo" onClick={cerrarMenu} aria-hidden="true" />}
 
       <main id="contenido" className="layout__main" tabIndex={-1}>

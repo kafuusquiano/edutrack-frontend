@@ -35,6 +35,8 @@ export default {
   "Cerrar sesión": "Log out",
   "Navegación principal": "Main navigation",
   "Cerrar menú": "Close menu",
+  "Contraer menú": "Collapse menu",
+  "Expandir menú": "Expand menu",
   "sin leer": "unread",
   "Inicio": "Home",
   "Solicitudes": "Applications",
