@@ -3,7 +3,7 @@
 //   app/       → puede usar todo; las features solo por su index.js
 //   features/x → su propia feature, el index.js de otras features, shared/, config/ y assets/
 //   shared/    → shared/, config/ y assets/ (nada de features ni app)
-//   config/    → solo config/
+//   config/    → config/ y shared/i18n (las etiquetas se traducen; i18n no usa config/, así que no hay ciclo)
 //   Además: sin ciclos entre features.
 //
 // Si una regla falla: exporta lo necesario en el index.js de la feature, o mueve la pieza a shared/ si es genérica.
@@ -55,7 +55,7 @@ for (const archivo of archivos.filter(a => /\.jsx?$/.test(a))) {
     const [fo, fd] = [feature(archivo), feature(destino)]
     const esIndice = fd && destino === `features/${fd}/index.js`
 
-    if (co === 'config' && cd !== 'config') errores.push(`${archivo}: config/ solo puede usar config/ (usa ${destino})`)
+    if (co === 'config' && cd !== 'config' && !destino.startsWith('shared/i18n/')) errores.push(`${archivo}: config/ solo puede usar config/ y shared/i18n (usa ${destino})`)
     if (co === 'shared' && ['features', 'app'].includes(cd)) errores.push(`${archivo}: shared/ no puede usar ${cd}/ (usa ${destino})`)
     if (co === 'features' && cd === 'app') errores.push(`${archivo}: una feature no puede usar app/ (usa ${destino})`)
     if (fd && fd !== fo && !esIndice) errores.push(`${archivo}: entra al interior de la feature ${fd} (${destino}); usa features/${fd}/index.js`)
