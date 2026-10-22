@@ -9,3 +9,5 @@ dist/
 .impeccable/review/
 .impeccable/mocks/
 galeria/dist/
+
+.vercel
