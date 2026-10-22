@@ -5,6 +5,10 @@ import { AudioLines, Bot, CheckCircle2, ExternalLink, Mic, MicOff, PhoneOff, Sen
 import './ConversacionEdubot.css'
 import { t } from '../../../shared/i18n'
 
+// Gemini marca lo importante con **texto**: se muestra en negrita en lugar de dejar los asteriscos
+const conNegritas = (texto) => texto.split(/\*\*(.+?)\*\*/g)
+  .map((parte, i) => (i % 2 ? <strong key={i}>{parte}</strong> : parte))
+
 const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu mensaje', filas = 1, compacta = false }) => {
   const { mensajes, input, setInput, cargando, enviar, sinHistorial, voz } = bot
   const fin = useRef(null)
@@ -37,7 +41,7 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
             {m.rol === 'model' && <span className="ebc-msj__avatar" aria-hidden="true"><Bot size={16} /></span>}
             <div className="ebc-msj__burbuja">
               <p className="ebc-msj__texto">
-                <span className="ds-oculto">{m.rol === 'user' ? `${t('Tú')}: ` : 'EduBot: '}</span>{m.rol === 'user' ? m.texto : t(m.texto)}
+                <span className="ds-oculto">{m.rol === 'user' ? `${t('Tú')}: ` : 'EduBot: '}</span>{m.rol === 'user' ? m.texto : conNegritas(t(m.texto))}
               </p>
               {m.fuentes?.some(f => f.url?.startsWith('https://')) && (
                 <ul className="ebc-msj__fuentes" aria-label={t('Fuentes')}>
