@@ -1,6 +1,7 @@
 // Conversación con EduBot: mensajes, historial que se envía al backend, voz (dictado y lectura) y reinicio.
+// En el modo conversación cada frase dicha se envía sola y la respuesta se lee antes de volver a escuchar.
 // La comparten el botón flotante (ChatWidget) y la página Asistente.
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { enviarMensaje } from '../api/asistenteApi'
 import useVoz from './useVoz'
 
@@ -10,7 +11,11 @@ const useEdubot = ({ bienvenida, textoError }) => {
   const [cargando,  setCargando]  = useState(false)
   const [historial, setHistorial] = useState([])
 
-  const voz = useVoz({ onTranscripcion: useCallback((texto) => setInput(texto), []) })
+  const enviarRef = useRef(null)
+  const voz = useVoz({
+    onTranscripcion: useCallback((texto) => setInput(texto), []),
+    onFrase:         useCallback((texto) => enviarRef.current?.(texto), []),
+  })
 
   const enviar = async (textoOverride) => {
     const texto = (textoOverride || input).trim()
@@ -21,28 +26,33 @@ const useEdubot = ({ bienvenida, textoError }) => {
     setCargando(true)
 
     try {
-      const res = await enviarMensaje(texto, historial)
+      const res = await enviarMensaje(texto, historial, voz.conversando || voz.modoVoz)
       const respuesta = res.data?.data?.respuesta || 'No pude procesar tu mensaje.'
       const accion    = res.data?.data?.accionEjecutada
+      const fuentes   = res.data?.data?.fuentes
 
-      setMensajes(prev => [...prev, { rol: 'model', texto: respuesta, accion }])
+      setMensajes(prev => [...prev, { rol: 'model', texto: respuesta, accion, fuentes }])
       setHistorial(prev => [
         ...prev,
         { rol: 'user',  texto },
         { rol: 'model', texto: respuesta },
       ])
 
-      // Leer respuesta en voz alta si modo voz está activo
-      if (voz.modoVoz) voz.hablar(respuesta)
+      // En conversación se lee y se vuelve a escuchar; con modo voz solo se lee
+      if (voz.estaConversando()) voz.responderEnConversacion(respuesta)
+      else if (voz.modoVoz) voz.hablar(respuesta)
     } catch {
       setMensajes(prev => [...prev, { rol: 'model', texto: textoError }])
+      if (voz.estaConversando()) voz.responderEnConversacion(textoError)
     } finally {
       setCargando(false)
     }
   }
 
+  enviarRef.current = enviar
+
   const limpiar = (texto) => {
-    voz.detenerVoz()
+    voz.terminarConversacion()
     setMensajes([{ rol: 'model', texto }])
     setHistorial([])
   }

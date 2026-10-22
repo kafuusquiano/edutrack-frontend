@@ -15,6 +15,10 @@ const ChatWidget = () => {
   })
   const { voz } = bot
 
+  // Al cerrar el panel termina la conversación por voz (no sigue escuchando con el panel oculto)
+  const { terminarConversacion } = voz
+  useEffect(() => { if (!abierto) terminarConversacion() }, [abierto, terminarConversacion])
+
   // Escape cierra el panel y el foco vuelve al botón
   useEffect(() => {
     if (!abierto) return undefined
@@ -37,7 +41,7 @@ const ChatWidget = () => {
             <span className="chatwidget__avatar" aria-hidden="true"><Bot size={18} /></span>
             <div className="chatwidget__titulos">
               <p className="chatwidget__nombre">EduBot</p>
-              <p className="chatwidget__sub">{t(voz.modoVoz ? 'Modo voz activo' : 'Asistente de EduTrack')}</p>
+              <p className="chatwidget__sub">{t(voz.conversando ? 'Conversación por voz' : voz.modoVoz ? 'Modo voz activo' : 'Asistente de EduTrack')}</p>
             </div>
             {voz.soportado && (
               <button type="button" className={`chatwidget__boton${voz.modoVoz ? ' es-activo' : ''}`} onClick={voz.toggleModoVoz}

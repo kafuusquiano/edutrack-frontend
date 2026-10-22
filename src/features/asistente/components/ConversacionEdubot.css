@@ -51,3 +51,23 @@
   border-radius: var(--ds-r-sm); background: var(--ds-pendiente-fondo); color: var(--ds-pendiente); font-size: var(--ds-t-sm) }
 .ebc-error-voz button { flex: none; width: 28px; height: 28px; border: 0; border-radius: var(--ds-r-sm); background: none; color: inherit; font-size: 18px; line-height: 1; cursor: pointer }
 .ebc-error-voz button:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+
+/* Fuentes de la búsqueda de Google bajo la respuesta */
+.ebc-msj__fuentes { list-style: none; margin: var(--ds-e-2) 0 0; padding: var(--ds-e-2) 0 0; border-top: 1px solid var(--ds-linea); display: flex; flex-direction: column; gap: 2px }
+.ebc-msj__fuentes a { display: inline-flex; align-items: center; gap: 4px; font-size: var(--ds-t-xs); color: var(--ds-marca-500); text-decoration: none; overflow-wrap: anywhere }
+.ebc-msj__fuentes a:hover { text-decoration: underline }
+.ebc-msj__fuentes a:focus-visible { outline: none; box-shadow: var(--ds-foco); border-radius: 4px }
+
+/* Modo conversación por voz: estado y controles sobre la caja de texto */
+.ebc-conversacion { display: flex; align-items: center; gap: var(--ds-e-2); padding: var(--ds-e-2) var(--ds-e-3); border-top: 1px solid var(--ds-linea); background: var(--ds-marca-50) }
+.ebc-conversacion__onda { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--ds-marca-500); background: var(--ds-superficie) }
+.ebc-conversacion__onda.es-activa { animation: ebc-latido 1.4s infinite ease-in-out }
+.ebc-conversacion__estado { flex: 1; min-width: 0; font-size: var(--ds-t-sm); font-weight: 500; color: var(--ds-texto) }
+.ebc-conversacion__boton { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 var(--ds-e-3); border: 1px solid var(--ds-linea-control);
+  border-radius: var(--ds-r-full); background: var(--ds-superficie); font: 500 var(--ds-t-xs) var(--ds-fuente); color: var(--ds-texto-2); cursor: pointer }
+.ebc-conversacion__boton:hover { border-color: var(--ds-marca-500); color: var(--ds-marca-500) }
+.ebc-conversacion__boton--fin:hover { border-color: var(--ds-peligro); color: var(--ds-peligro) }
+.ebc-conversacion__boton:focus-visible { outline: none; box-shadow: var(--ds-foco) }
+@keyframes ebc-latido { 0%, 100% { box-shadow: 0 0 0 0 var(--ds-marca-500) } 50% { box-shadow: 0 0 0 4px transparent } }
+@media (pointer: coarse) { .ebc-conversacion__boton { min-height: 44px } }
+@media (prefers-reduced-motion: reduce) { .ebc-conversacion__onda.es-activa { animation: none } }

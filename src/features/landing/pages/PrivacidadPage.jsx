@@ -80,7 +80,7 @@ const sections = [
       'Alojamiento de la aplicación y la base de datos: Railway y Vercel (Estados Unidos).',
       'Almacenamiento privado de archivos (CV, documentos, adjuntos): Cloudinary (Estados Unidos).',
       'Inicio de sesión con Google y envío de correos: Google (Estados Unidos).',
-      'Asistente de inteligencia artificial EduBot (solo estudiantes, si lo usan): Google Gemini (Estados Unidos). Recibe las preguntas que el estudiante le escribe.',
+      'Asistente de inteligencia artificial EduBot (solo estudiantes, si lo usan): Google Gemini (Estados Unidos). Recibe las preguntas que el estudiante le escribe o le dicta por voz; las preguntas generales pueden consultarse además en la Búsqueda de Google para responder con fuentes. El reconocimiento y la lectura de voz los hace el navegador del estudiante.',
     ],
   },
   {

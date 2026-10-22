@@ -15,7 +15,7 @@ const SUGERENCIAS = [
   '¿Qué documentos tengo subidos?',
 ]
 
-const BIENVENIDA = '¡Hola! Soy EduBot, tu asistente de EduTrack.\n\nPuedo ayudarte a:\n• Consultar tus solicitudes y su estado\n• Ver tus horas registradas\n• Registrar nuevas horas\n• Responder preguntas sobre el sistema\n\n¿En qué te puedo ayudar hoy?'
+const BIENVENIDA = '¡Hola! Soy EduBot, tu asistente de EduTrack.\n\nPuedo ayudarte a:\n• Consultar tus solicitudes y su estado\n• Ver tus horas registradas\n• Registrar nuevas horas\n• Responder preguntas sobre el sistema o de cultura general (con búsqueda en Google)\n• Conversar por voz: pulsa el botón de ondas y háblame\n\n¿En qué te puedo ayudar hoy?'
 
 const AsistentePage = () => {
   const bot = useEdubot({ bienvenida: BIENVENIDA, textoError: 'Ocurrió un error al conectar con el asistente. Intenta de nuevo.' })
@@ -25,7 +25,7 @@ const AsistentePage = () => {
     <MainLayout title="Asistente IA">
       <div className="asp">
         <EncabezadoPagina titulo="EduBot"
-          descripcion={voz.modoVoz ? 'Modo voz activo: leerá sus respuestas en voz alta.' : 'Tu asistente para consultar y registrar lo de tu práctica. Lo que puede ver se configura en Configuración.'}
+          descripcion={voz.modoVoz ? 'Modo voz activo: leerá sus respuestas en voz alta.' : 'Tu asistente para consultar y registrar lo de tu práctica o preguntarle lo que quieras, por texto o por voz. Lo que puede ver se configura en Configuración.'}
           acciones={<>
             {voz.soportado && (
               <Boton variante="secundario" icono={voz.modoVoz ? Volume2 : VolumeX} onClick={voz.toggleModoVoz} aria-pressed={voz.modoVoz}>

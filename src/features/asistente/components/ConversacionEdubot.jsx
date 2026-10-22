@@ -1,6 +1,7 @@
-// Mensajes y caja de texto de EduBot (la usan el panel flotante y la página Asistente)
+// Mensajes y caja de texto de EduBot (la usan el panel flotante y la página Asistente), con el modo conversación por
+// voz y las fuentes de las respuestas que vienen de la búsqueda de Google
 import { useEffect, useRef } from 'react'
-import { Bot, CheckCircle2, Mic, MicOff, Send, VolumeX } from 'lucide-react'
+import { AudioLines, Bot, CheckCircle2, ExternalLink, Mic, MicOff, PhoneOff, Send, VolumeX } from 'lucide-react'
 import './ConversacionEdubot.css'
 import { t } from '../../../shared/i18n'
 
@@ -38,6 +39,15 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
               <p className="ebc-msj__texto">
                 <span className="ds-oculto">{m.rol === 'user' ? `${t('Tú')}: ` : 'EduBot: '}</span>{m.rol === 'user' ? m.texto : t(m.texto)}
               </p>
+              {m.fuentes?.some(f => f.url?.startsWith('https://')) && (
+                <ul className="ebc-msj__fuentes" aria-label={t('Fuentes')}>
+                  {m.fuentes.filter(f => f.url?.startsWith('https://')).map(f => (
+                    <li key={f.url}>
+                      <a href={f.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={12} aria-hidden="true" /> {f.titulo || f.url}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {m.accion && (
                 <span className="ebc-msj__accion"><CheckCircle2 size={14} aria-hidden="true" /> {t('Acción ejecutada:')} {m.accion.replace(/_/g, ' ')}</span>
               )}
@@ -70,8 +80,28 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
           <button type="button" onClick={voz.limpiarErrorVoz} aria-label={t('Cerrar aviso')}>×</button>
         </p>
       )}
+      {voz.conversando && (
+        <div className="ebc-conversacion" role="status">
+          <span className={`ebc-conversacion__onda${voz.escuchando ? ' es-activa' : ''}`} aria-hidden="true"><AudioLines size={18} /></span>
+          <span className="ebc-conversacion__estado">
+            {t(voz.escuchando ? 'Te escucho… habla ahora' : voz.hablando ? 'EduBot está hablando' : cargando ? 'EduBot está pensando…' : 'Conversación por voz')}
+          </span>
+          {voz.hablando && (
+            <button type="button" className="ebc-conversacion__boton" onClick={voz.interrumpir}>{t('Interrumpir')}</button>
+          )}
+          <button type="button" className="ebc-conversacion__boton ebc-conversacion__boton--fin" onClick={voz.terminarConversacion}>
+            <PhoneOff size={14} aria-hidden="true" /> {t('Terminar')}
+          </button>
+        </div>
+      )}
       <div className="ebc-compositor">
-        {voz.soportado && (
+        {voz.soportado && !voz.conversando && (
+          <button type="button" className="ebc-icono" onClick={voz.iniciarConversacion} disabled={cargando}
+            aria-label={t('Conversar por voz')} title={t('Conversar por voz')}>
+            <AudioLines size={18} />
+          </button>
+        )}
+        {voz.soportado && !voz.conversando && (
           <button type="button" className={`ebc-icono${voz.escuchando ? ' es-activo' : ''}`} onClick={voz.toggleEscucha}
             disabled={cargando} aria-pressed={voz.escuchando} aria-label={t(voz.escuchando ? 'Detener dictado' : 'Dictar por voz')}>
             {voz.escuchando ? <MicOff size={18} /> : <Mic size={18} />}
