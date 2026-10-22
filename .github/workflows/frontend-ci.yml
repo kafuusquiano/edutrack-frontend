@@ -1,0 +1,33 @@
+# Integración continua del frontend: en cada push y Pull Request a main instala las dependencias exactas del lockfile,
+# verifica las fronteras entre módulos, compila el build de producción (lo mismo que ejecuta Vercel) y audita las
+# dependencias que llegan al navegador. Vite y esbuild solo se usan en desarrollo: su aviso se sigue en el backlog.
+name: frontend-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Fronteras, build y auditoría
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 22 con caché de npm
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias (lockfile)
+        run: npm ci
+
+      - name: Fronteras entre módulos y build de producción
+        run: npm run build
+
+      - name: Auditoría de dependencias de producción
+        run: npm audit --omit=dev --audit-level=high
