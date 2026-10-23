@@ -1,10 +1,12 @@
 // src/features/asistente/pages/AsistentePage.jsx
 // EduBot a pantalla completa: sugerencias para empezar, voz y reinicio de la conversación
-import { RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { useState } from 'react'
+import { AudioLines, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import MainLayout from '../../../shared/layout/MainLayout'
 import { Boton, EncabezadoPagina } from '../../../shared/ui'
 import useEdubot from '../hooks/useEdubot'
 import ConversacionEdubot from '../components/ConversacionEdubot'
+import SelectorVoz from '../components/SelectorVoz'
 import './AsistentePage.css'
 import { t } from '../../../shared/i18n'
 
@@ -20,6 +22,7 @@ const BIENVENIDA = '¡Hola! Soy EduBot, tu asistente de EduTrack.\n\nPuedo ayuda
 const AsistentePage = () => {
   const bot = useEdubot({ bienvenida: BIENVENIDA, textoError: 'Ocurrió un error al conectar con el asistente. Intenta de nuevo.' })
   const { voz } = bot
+  const [verVoces, setVerVoces] = useState(false)
 
   return (
     <MainLayout title="Asistente IA">
@@ -32,10 +35,14 @@ const AsistentePage = () => {
                 {t(voz.modoVoz ? 'Voz activada' : 'Voz desactivada')}
               </Boton>
             )}
+            {voz.soportado && (
+              <Boton variante="secundario" icono={AudioLines} onClick={() => setVerVoces(v => !v)} aria-expanded={verVoces}>Elegir voz</Boton>
+            )}
             <Boton variante="secundario" icono={RotateCcw} onClick={() => bot.limpiar('Chat reiniciado. ¿En qué te puedo ayudar?')}>Reiniciar</Boton>
           </>} />
 
         <section className="asp-chat" aria-label={t('Conversación con EduBot')}>
+          {verVoces && <SelectorVoz voz={voz} compacto conAyuda />}
           <ConversacionEdubot bot={bot} sugerencias={SUGERENCIAS} filas={2} placeholder="Escribe tu mensaje (Enter para enviar)" />
         </section>
       </div>

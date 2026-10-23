@@ -88,9 +88,10 @@ const ConversacionEdubot = ({ bot, sugerencias = [], placeholder = 'Escribe tu m
         <div className="ebc-conversacion" role="status">
           <span className={`ebc-conversacion__onda${voz.escuchando ? ' es-activa' : ''}`} aria-hidden="true"><AudioLines size={18} /></span>
           <span className="ebc-conversacion__estado">
-            {t(voz.escuchando ? 'Te escucho… habla ahora' : voz.hablando ? 'EduBot está hablando' : cargando ? 'EduBot está pensando…' : 'Conversación por voz')}
+            {t(voz.escuchando ? 'Te escucho… habla ahora' : voz.hablando ? 'EduBot está hablando' : voz.preparandoVoz ? 'Preparando la voz…'
+              : cargando ? 'EduBot está pensando…' : 'Conversación por voz')}
           </span>
-          {voz.hablando && (
+          {(voz.hablando || voz.preparandoVoz) && (
             <button type="button" className="ebc-conversacion__boton" onClick={voz.interrumpir}>{t('Interrumpir')}</button>
           )}
           <button type="button" className="ebc-conversacion__boton ebc-conversacion__boton--fin" onClick={voz.terminarConversacion}>

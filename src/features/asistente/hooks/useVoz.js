@@ -4,7 +4,13 @@
 // - Lectura: con «modo voz» las respuestas se leen en voz alta.
 // - Conversación: escucha, envía sola la frase al detectar silencio, lee la respuesta y vuelve a escuchar, hasta que
 //   el usuario la termina. «Interrumpir» corta la lectura y vuelve a escuchar.
+// La voz con que responde la elige el estudiante (selector de EduBot) y se configura en config/vozConfig.js:
+// voces del navegador o voces neuronales Piper generadas en el propio navegador.
 import { useState, useRef, useCallback, useEffect } from 'react'
+import { IDIOMA, TONO, VELOCIDAD, VOZ_POR_DEFECTO } from '../config/vozConfig'
+import { leerVozElegida } from './vozElegida'
+import { sintetizarPiper } from './motorPiper'
+import { elegirVozNavegador, esperarVoces } from './vocesNavegador'
 
 const usarSintesis  = typeof window !== 'undefined' && 'speechSynthesis' in window
 const usarReconocimiento = typeof window !== 'undefined' &&
@@ -32,9 +38,12 @@ const useVoz = ({ onTranscripcion, onFrase } = {}) => {
   const [modoVoz,     setModoVoz]     = useState(false)
   const [conversando, setConversando] = useState(false)
   const [errorVoz,    setErrorVoz]    = useState('')
+  const [preparandoVoz, setPreparandoVoz] = useState(false)   // Piper generando el audio (o descargando la voz)
 
   const reconocimientoRef = useRef(null)
   const sintesisRef       = useRef(null)
+  const audioRef          = useRef(null)   // audio de una voz Piper en reproducción
+  const turnoRef          = useRef(0)      // cambia al cortar la voz: descarta audios que lleguen tarde
   const conversandoRef    = useRef(false)
   // Últimas funciones recibidas: el reconocimiento vive más que un render
   const alTranscribir = useRef(onTranscripcion)
@@ -102,53 +111,90 @@ const useVoz = ({ onTranscripcion, onFrase } = {}) => {
     setEscuchando(false)
   }, [])
 
-  // ── Hablar (síntesis de voz); alTerminar se llama al acabar de leer ─────
-  const hablar = useCallback((texto, alTerminar) => {
-    const limpio = textoParaVoz(texto || '')
-    if (!usarSintesis || !limpio) { alTerminar?.(); return }
-
-    // Cancelar cualquier voz en curso (sin disparar lo que esperaba al terminar)
+  // ── Detener voz: corta la lectura en curso sin disparar lo que esperaba al terminar ─────
+  const detenerVoz = useCallback(() => {
+    turnoRef.current += 1
     if (sintesisRef.current) {
       sintesisRef.current.onend = null
       sintesisRef.current.onerror = null
     }
-    window.speechSynthesis.cancel()
-
-    const utterance = new SpeechSynthesisUtterance(limpio)
-    utterance.lang   = 'es-PE'
-    utterance.rate   = 1.0
-    utterance.pitch  = 1.0
-    utterance.volume = 1.0
-
-    // Elegir voz en español si está disponible
-    const voces = window.speechSynthesis.getVoices()
-    const vozEs  = voces.find(v => v.lang.startsWith('es')) || voces[0]
-    if (vozEs) utterance.voice = vozEs
-
-    let terminada = false
-    const fin = () => {
-      if (terminada) return
-      terminada = true
-      setHablando(false)
-      alTerminar?.()
+    if (usarSintesis) window.speechSynthesis.cancel()
+    const audio = audioRef.current
+    if (audio) {
+      audio.onended = null
+      audio.onerror = null
+      audio.pause()
+      URL.revokeObjectURL(audio.src)
+      audioRef.current = null
     }
+    setHablando(false)
+    setPreparandoVoz(false)
+  }, [])
+
+  // Voz del navegador (la elegida o la mejor en español), con la velocidad y el tono de vozConfig
+  const hablarNavegador = useCallback(async (texto, elegida, fin, turno) => {
+    if (!usarSintesis) { fin(); return }
+    await esperarVoces()
+    if (turno !== turnoRef.current) return
+    const utterance = new SpeechSynthesisUtterance(texto)
+    utterance.lang   = IDIOMA
+    utterance.rate   = VELOCIDAD
+    utterance.pitch  = TONO
+    utterance.volume = 1.0
+    const voz = elegirVozNavegador(elegida)
+    if (voz) { utterance.voice = voz; utterance.lang = voz.lang }
     utterance.onstart = () => setHablando(true)
     utterance.onend   = fin
     utterance.onerror = fin
-
     sintesisRef.current = utterance
     window.speechSynthesis.speak(utterance)
   }, [])
 
-  // ── Detener voz ────────────────────────────────────────────────
-  const detenerVoz = useCallback(() => {
-    if (sintesisRef.current) {
-      sintesisRef.current.onend = null
-      sintesisRef.current.onerror = null
+  // ── Hablar con la voz elegida; alTerminar se llama al acabar de leer ─────
+  // Piper genera el audio en el navegador; si falla (sin conexión, sin memoria o reproducción bloqueada) se usa
+  // la voz automática del navegador.
+  const hablar = useCallback((texto, alTerminar) => {
+    detenerVoz()
+    const limpio = textoParaVoz(texto || '')
+    if (!limpio) { alTerminar?.(); return }
+
+    const turno = turnoRef.current
+    let terminada = false
+    const fin = () => {
+      if (terminada || turno !== turnoRef.current) return
+      terminada = true
+      setHablando(false)
+      alTerminar?.()
     }
-    window.speechSynthesis?.cancel()
-    setHablando(false)
-  }, [])
+    // Una sola vez aunque fallen a la vez la reproducción y el audio
+    let enRespaldo = false
+    const respaldo = () => {
+      if (enRespaldo) return
+      enRespaldo = true
+      hablarNavegador(limpio, VOZ_POR_DEFECTO, fin, turno)
+    }
+
+    const elegida = leerVozElegida()
+    if (!elegida.startsWith('piper:')) { hablarNavegador(limpio, elegida, fin, turno); return }
+
+    setPreparandoVoz(true)
+    sintetizarPiper(elegida.slice('piper:'.length), limpio)
+      .then((wav) => {
+        if (turno !== turnoRef.current) return
+        setPreparandoVoz(false)
+        const audio = new Audio(URL.createObjectURL(wav))
+        audio.onplay  = () => setHablando(true)
+        audio.onended = () => { URL.revokeObjectURL(audio.src); audioRef.current = null; fin() }
+        audio.onerror = () => { audioRef.current = null; respaldo() }
+        audioRef.current = audio
+        audio.play().catch(() => { audioRef.current = null; respaldo() })
+      })
+      .catch(() => {
+        if (turno !== turnoRef.current) return
+        setPreparandoVoz(false)
+        respaldo()
+      })
+  }, [detenerVoz, hablarNavegador])
 
   // ── Conversación por voz ───────────────────────────────────────
   const iniciarConversacion = useCallback(() => {
@@ -200,6 +246,8 @@ const useVoz = ({ onTranscripcion, onFrase } = {}) => {
       conversandoRef.current = false
       reconocimientoRef.current?.abort()
       window.speechSynthesis?.cancel()
+      audioRef.current?.pause()
+      turnoRef.current += 1
     }
   }, [])
 
@@ -208,6 +256,7 @@ const useVoz = ({ onTranscripcion, onFrase } = {}) => {
     limpiarErrorVoz: () => setErrorVoz(''),
     escuchando,
     hablando,
+    preparandoVoz,
     soportado,
     modoVoz,
     conversando,
