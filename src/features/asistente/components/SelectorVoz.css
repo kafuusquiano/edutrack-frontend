@@ -1,6 +1,0 @@
-/* Selector de la voz de EduBot (ver SelectorVoz.jsx) — prefijo sv- */
-.sv { display: flex; flex-direction: column; gap: var(--ds-e-2) }
-.sv .ui-campo { margin: 0 }
-.sv__acciones { display: flex; align-items: center; gap: var(--ds-e-3); flex-wrap: wrap }
-.sv__estado { font-size: var(--ds-t-xs); color: var(--ds-texto-2) }
-.sv--compacto { padding: var(--ds-e-3); border-bottom: 1px solid var(--ds-linea); background: var(--ds-fondo) }
